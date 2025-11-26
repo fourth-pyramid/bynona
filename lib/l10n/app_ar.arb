@@ -1,0 +1,46 @@
+{
+  "onboarding_title_1": "كل اللي يخص موبايلك في مكان واحد",
+  "onboarding_desc_1": "من الموبايلات للإكسسوارات، كل المنتجات اللي محتاجاها متوفرة بسهولة وبأفضل جودة.",
+
+  "onboarding_title_2": "اختيارات كتير من كل الماركات المفضّلة ليك",
+  "onboarding_desc_2": "اكتشف أحدث الموديلات والعروض من أشهر الماركات العالمية والمحلية",
+
+  "onboarding_title_3": "مرحبًا بك",
+  "onboarding_desc_3": "سجّل دخولك أو أنشئ حسابًا جديدًا لتبدأ التسوّق بسهولة.",
+
+  "next_button": "التالي",
+  "send_button": "إرسال",
+  "get_started_button": "ابدأ الآن", 
+
+  "login_button": "تسجيل الدخول",
+  "sign_up_button": "إنشاء حساب",
+
+  "auth_register":"قم بالتسجيل",
+  "auth_login":"تسجيل الدخول",
+  
+  "welcome_back_text" : "مرحبا بك مرة أخرى!",
+  "welcome_start_text":"ابدأ التسويق الأن",
+
+  "email_text" : "البريد الإلكتروني",
+  "password_text" : "كلمة المرور",
+  "confirm_password_text" : "تأكيد كلمة المرور",
+  
+  "forgot_password_text" : "هل نسيت كلمة المرور؟",
+  "skip_text": "تخطى",
+
+  "or_sign_in_with_text": "أو سجّل الدخول بأستخدام",
+  "first_name_text": "الاسم الأول",
+  "last_name_text": "الاسم الأخير",
+  "phone_number_text": "رقم الهاتف",
+
+  "email_validation_error": "يرجى إدخال بريد إلكتروني صالح.",
+  "password_validation_error": "يجب أن تكون كلمة المرور 8 أحرف على الأقل",
+  "confirm_password_validation_error": "كلمتا المرور غير متطابقتين.",
+  "first_name_validation_error": "يرجى إدخال الاسم الأول.",
+  "last_name_validation_error": "يرجى إدخال الاسم الأخير.",
+  "phone_number_validation_error": "يرجى إدخال رقم هاتف صالح.",
+  "select_country_text": "اختر الدولة",
+  "search_country_text": "بحث عن دولة",
+  "reset_password_text": "تغيير كلمة المرور"
+
+}

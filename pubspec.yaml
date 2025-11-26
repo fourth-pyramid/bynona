@@ -1,0 +1,49 @@
+name: baynona
+description: "A new Flutter project."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  flutter_localizations:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  smooth_page_indicator: ^1.2.1
+  google_fonts: ^6.3.2
+  intl: ^0.20.2
+  phone_text_field: ^2.0.0
+  carousel_slider: ^5.1.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  generate: true 
+
+  assets:
+    - assets/on_boarding/
+    - assets/images/
+    - assets/icons/
+    - assets/slider/
+    - assets/categorys/
+    - assets/products/
+
+  # لو عندك خطوط مخصصة
+  # fonts:
+  #   - family: Roboto
+  #     fonts:
+  #       - asset: fonts/Roboto-Regular.ttf
+  #       - asset: fonts/Roboto-Bold.ttf
+  #         weight: 700
+  #       - asset: fonts/Roboto-Italic.ttf
+  #         style: italic

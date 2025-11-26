@@ -1,0 +1,109 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get onboarding_title_1 => 'Everything About Your Phone in One Place';
+
+  @override
+  String get onboarding_desc_1 => 'From smartphones to accessories, all the products you need are available easily and with top quality.';
+
+  @override
+  String get onboarding_title_2 => 'A Wide Selection from All Your Favorite Brands';
+
+  @override
+  String get onboarding_desc_2 => 'Discover the latest models and offers from top global and local brands.';
+
+  @override
+  String get onboarding_title_3 => 'Welcome';
+
+  @override
+  String get onboarding_desc_3 => 'Log in or create a new account to start shopping easily.';
+
+  @override
+  String get next_button => 'Next';
+
+  @override
+  String get get_started_button => 'Get Started';
+
+  @override
+  String get login_button => 'Login';
+
+  @override
+  String get sign_up_button => 'Sign Up';
+
+  @override
+  String get auth_register => 'Register';
+
+  @override
+  String get auth_login => 'Login';
+
+  @override
+  String get welcome_back_text => 'Welcome Back!';
+
+  @override
+  String get welcome_start_text => 'Start Shopping Now';
+
+  @override
+  String get email_text => 'Email';
+
+  @override
+  String get password_text => 'Password';
+
+  @override
+  String get confirm_password_text => 'Confirm Password';
+
+  @override
+  String get forgot_password_text => 'Forgot Password?';
+
+  @override
+  String get skip_text => 'Skip';
+
+  @override
+  String get or_sign_in_with_text => 'Or sign in using';
+
+  @override
+  String get first_name_text => 'First Name';
+
+  @override
+  String get last_name_text => 'Last Name';
+
+  @override
+  String get phone_number_text => 'Phone Number';
+
+  @override
+  String get email_validation_error => 'Please enter a valid email address.';
+
+  @override
+  String get password_validation_error => 'Password must be at least 8 characters.';
+
+  @override
+  String get confirm_password_validation_error => 'Passwords do not match.';
+
+  @override
+  String get first_name_validation_error => 'Please enter your first name.';
+
+  @override
+  String get last_name_validation_error => 'Please enter your last name.';
+
+  @override
+  String get phone_number_validation_error => 'Please enter a valid phone number.';
+
+  @override
+  String get select_country_text => 'Select Country';
+
+  @override
+  String get search_country_text => 'Search for a country';
+
+  @override
+  String get send_button => 'Send';
+
+  @override
+  String get reset_password_text => 'Reset Password';
+}

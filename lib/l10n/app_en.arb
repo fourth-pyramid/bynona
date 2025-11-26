@@ -1,0 +1,45 @@
+{
+  "onboarding_title_1": "Everything About Your Phone in One Place",
+  "onboarding_desc_1": "From smartphones to accessories, all the products you need are available easily and with top quality.",
+
+  "onboarding_title_2": "A Wide Selection from All Your Favorite Brands",
+  "onboarding_desc_2": "Discover the latest models and offers from top global and local brands.",
+
+  "onboarding_title_3": "Welcome",
+  "onboarding_desc_3": "Log in or create a new account to start shopping easily.",
+
+  "next_button": "Next",
+  "get_started_button": "Get Started",
+
+  "login_button": "Login",
+  "sign_up_button": "Sign Up",
+
+  "auth_register": "Register",
+  "auth_login": "Login",
+  
+  "welcome_back_text": "Welcome Back!",
+  "welcome_start_text": "Start Shopping Now",
+
+  "email_text": "Email",
+  "password_text": "Password",
+  "confirm_password_text": "Confirm Password",
+  
+  "forgot_password_text": "Forgot Password?",
+  "skip_text": "Skip",
+
+  "or_sign_in_with_text": "Or sign in using",
+  "first_name_text": "First Name",
+  "last_name_text": "Last Name",
+  "phone_number_text": "Phone Number",
+
+  "email_validation_error": "Please enter a valid email address.",
+  "password_validation_error": "Password must be at least 8 characters.",
+  "confirm_password_validation_error": "Passwords do not match.",
+  "first_name_validation_error": "Please enter your first name.",
+  "last_name_validation_error": "Please enter your last name.",
+  "phone_number_validation_error": "Please enter a valid phone number.",
+  "select_country_text": "Select Country",
+  "search_country_text": "Search for a country",
+  "send_button": "Send",
+  "reset_password_text": "Reset Password"
+}
