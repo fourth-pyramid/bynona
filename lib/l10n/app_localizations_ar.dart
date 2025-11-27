@@ -147,7 +147,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get cahnge_language_text => 'تغيير اللغة';
 
   @override
-  String get dark_mode_text => 'المظهر ';
+  String get mode_text => 'المظهر ';
 
   @override
   String get enable_dark_mode_text => 'تفعير المظهر  ';
@@ -199,4 +199,22 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get save_text => 'حفظ';
+
+  @override
+  String get cheack_language_text => '  اختر اللغه';
+
+  @override
+  String get arabic_text => 'العربية';
+
+  @override
+  String get select_dark_mode_text => 'اختر المظهر';
+
+  @override
+  String get light_mode_text => ' الفاتح';
+
+  @override
+  String get dark_mode_text => 'الداكن';
+
+  @override
+  String get system_mode_text => 'وضع النظام';
 }

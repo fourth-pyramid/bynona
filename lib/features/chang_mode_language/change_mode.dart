@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 
 import '../../core/utils/widgets/custom_modal_sheet.dart';
+import '../../l10n/app_localizations.dart';
 
 // ignore: avoid_classes_with_only_static_members
 class ModeBottomSheet {
   static void show(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
     showCustomModalBottomSheet(
       context: context,
     
@@ -15,15 +17,15 @@ class ModeBottomSheet {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
           
-              const Text(
-                'اختر الوضع',
+              Text(
+                localizations.select_dark_mode_text,
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 16),
 
               ListTile(
                 leading: const Icon(Icons.dark_mode_outlined),
-                title: const Text('وضع النظام'),
+                title: Text(localizations.system_mode_text),
                 onTap: () {
                   // TODO: change language
                   
@@ -39,7 +41,7 @@ class ModeBottomSheet {
 
               ListTile(
                 leading: const Icon(Icons.dark_mode),
-                title: const Text("داكن"),
+                title: Text(localizations.dark_mode_text),
                 onTap: () {
                   // TODO: change language
                   
@@ -54,7 +56,7 @@ class ModeBottomSheet {
           ),
                ListTile(
                 leading: const Icon(Icons.light_mode_outlined),
-                title: const Text('فاتح'),
+                title: Text(localizations.light_mode_text),
                 onTap: () {
                   // TODO: change language
                   

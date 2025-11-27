@@ -117,7 +117,7 @@ class ProfileView extends StatelessWidget {
             ),
           ),
           ProfileItem(
-            title: localizations.dark_mode_text,
+            title: localizations.select_dark_mode_text,
             subtitle: localizations.enable_dark_mode_text,
             icon: Icons.brightness_6 ,
       

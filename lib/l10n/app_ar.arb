@@ -56,7 +56,7 @@
   "notification_settings_text": "إدارة إعدادات الإشعاراتدات  ",
   "english_text": "الإنجليزية",
   "cahnge_language_text": "تغيير اللغة",
-  "dark_mode_text": "المظهر ",
+  "mode_text": "المظهر ",
   "enable_dark_mode_text": "تفعير المظهر  ",
   "call_us_text": "اتصل بنا",
     "contact_us_text": "تواصل معنا",
@@ -74,7 +74,17 @@
     "password_old_text": "كلمة المرور الحالية",
     "password_new_text": "كلمة المرور الجديدة",
     "password_confirm_text": "تأكيد كلمة المرور الجديدة",
-    "save_text": "حفظ"
+    "save_text": "حفظ",
+
+    "cheack_language_text": "  اختر اللغه",
+    "arabic_text": "العربية",
+    "select_dark_mode_text": "اختر المظهر",
+    "light_mode_text": " الفاتح",
+    "dark_mode_text": "الداكن",
+    "system_mode_text": "وضع النظام"
+
+
+
 
 
 

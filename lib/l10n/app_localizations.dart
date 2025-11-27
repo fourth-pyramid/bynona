@@ -371,11 +371,11 @@ abstract class AppLocalizations {
   /// **'Change Language'**
   String get cahnge_language_text;
 
-  /// No description provided for @dark_mode_text.
+  /// No description provided for @mode_text.
   ///
   /// In en, this message translates to:
   /// **'Dark Mode'**
-  String get dark_mode_text;
+  String get mode_text;
 
   /// No description provided for @enable_dark_mode_text.
   ///
@@ -478,6 +478,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save'**
   String get save_text;
+
+  /// No description provided for @cheack_language_text.
+  ///
+  /// In en, this message translates to:
+  /// **' choose language '**
+  String get cheack_language_text;
+
+  /// No description provided for @arabic_text.
+  ///
+  /// In en, this message translates to:
+  /// **'arabic'**
+  String get arabic_text;
+
+  /// No description provided for @select_dark_mode_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Mode'**
+  String get select_dark_mode_text;
+
+  /// No description provided for @light_mode_text.
+  ///
+  /// In en, this message translates to:
+  /// **' Light'**
+  String get light_mode_text;
+
+  /// No description provided for @dark_mode_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get dark_mode_text;
+
+  /// No description provided for @system_mode_text.
+  ///
+  /// In en, this message translates to:
+  /// **'System Mode'**
+  String get system_mode_text;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

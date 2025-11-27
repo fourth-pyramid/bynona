@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 
 import '../../core/utils/widgets/custom_modal_sheet.dart';
+import '../../l10n/app_localizations.dart';
 
 // ignore: avoid_classes_with_only_static_members
 class LanguageBottomSheet {
+  
   static void show(BuildContext context) {
+     final localizations = AppLocalizations.of(context)!;
+    
     showCustomModalBottomSheet(
       context: context,
    
@@ -16,15 +20,15 @@ class LanguageBottomSheet {
             children: [
          
               const SizedBox(height: 16),
-              const Text(
-                'اختر اللغة',
+             Text(
+              localizations.cheack_language_text,
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 16),
 
               ListTile(
                 leading: const Icon(Icons.language_outlined),
-                title: const Text('English'),
+                title: Text(localizations.english_text),
                 onTap: () {
                   // TODO: change language
                   
@@ -40,7 +44,7 @@ class LanguageBottomSheet {
 
               ListTile(
                 leading:  Image.asset('assets/icons/arabic.png', width: 24, height: 24),
-                title: const Text("العربية"),
+                title: Text(localizations.arabic_text),
                 onTap: () {
                   // TODO: change language
                   
