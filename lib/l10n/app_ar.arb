@@ -53,7 +53,7 @@
   "order_history_text": "تاريخ الطلبات",
   "settings_text": "الإعدادات",
   "notifications_text": "الإشعارات",
-  "notification_settings_trext": "إدارة إعدادات الإشعاراتدات  ",
+  "notification_settings_text": "إدارة إعدادات الإشعاراتدات  ",
   "english_text": "الإنجليزية",
   "cahnge_language_text": "تغيير اللغة",
   "dark_mode_text": "المظهر ",
@@ -62,7 +62,21 @@
     "contact_us_text": "تواصل معنا",
 
     "edit_profile_text": "تعديل الملف الشخصي",
-    "change_account_mill_text": "تغيير حساب البريد الإلكتروني"
+    "change_account_mill_text": "تغيير البريد الإلكتروني",
+    "mail_account_text": "البريد الإلكتروني ",
+    "chang_mail_account_one_text":  "تغير البريد الالكنروني فى المعلومات الشخصية",
+    "change_phone_number_text": "تغيير الهاتف",
+    "edit_phone_text": "تعديل الهاتف",
+    "change_phone_persnol_text": "تغيير الهاتف الشخصي الخاص بك ",
+    "change_password_text": "تغيير كلمة المرور",
+    "edit_password_text": "تعديل كلمة المرور",
+    "change_your_password_text": "تغيير كلمه السر   ",
+    "password_old_text": "كلمة المرور الحالية",
+    "password_new_text": "كلمة المرور الجديدة",
+    "password_confirm_text": "تأكيد كلمة المرور الجديدة",
+    "save_text": "حفظ"
+
+
 
 
 

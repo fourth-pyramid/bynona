@@ -102,7 +102,7 @@ class _ProfileViewState extends State<ProfileView> {
           ),
           ProfileItem(
             title: localizations.english_text,
-            subtitle: localizations.change_language_text,
+            subtitle: localizations.cahnge_language_text,
             image: Image.asset('assets/icons/tran.png', width: 24, height: 24),
             onTap: () {},
           ),

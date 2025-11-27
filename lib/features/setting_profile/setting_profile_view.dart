@@ -5,7 +5,10 @@ import '../../core/utils/navigation_helper.dart';
 
 import '../../core/utils/widgets/custom_button.dart';
 import '../../core/utils/widgets/custom_form_field.dart';
+import '../../l10n/app_localizations.dart';
 import 'widget/change_acount.dart';
+import 'widget/change_password_setting.dart';
+import 'widget/change_phone_number.dart';
 import 'widget/setting_item.dart';
 
 class SettingProfileView extends StatelessWidget {
@@ -13,6 +16,7 @@ class SettingProfileView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+       final localizations = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
 
     return Scaffold(
@@ -33,8 +37,8 @@ class SettingProfileView extends StatelessWidget {
                 color: Colors.black,
               ),
             ),
-            const Text(
-              'تعديل الملف الشخصي',
+            Text(
+              localizations.edit_profile_text,
               style: TextStyle(color: Colors.black, fontSize: 18),
             ),
           ],
@@ -50,21 +54,21 @@ class SettingProfileView extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    CustomFormField(hint: 'الاسم الاول', theme: theme),
+                    CustomFormField(hint: localizations.first_name_text, theme: theme),
                     const SizedBox(height: 16),
-                    CustomFormField(hint: 'الاسم الاخير', theme: theme),
+                    CustomFormField(hint: localizations.last_name_text, theme: theme),
                     const SizedBox(height: 16),
-                    const Text(
-                      'إعدادات',
-                      style: TextStyle(
+                    Text(
+                      localizations.settings_text,
+                      style: const TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 16,
                       ),
                     ),
                     const SizedBox(height: 16),
                     SettingItem(
-                      title: 'تغيير البريد الإلكتروني',
-                      subtitle: 'تغيير البريد الإلكتروني في المعلومات الشخصية',
+                      title: localizations.change_account_mill_text,
+                      subtitle: localizations.chang_mail_account_one_text,
                       icon: Icons.mail_outline,
                       onTap: () {
                         navigateWithTransition(
@@ -76,19 +80,33 @@ class SettingProfileView extends StatelessWidget {
                     ),
                     const SizedBox(height: 16),
                     SettingItem(
-                      title: ' تغيير الهاتف ',
-                      subtitle: ' تغيير الهاتف الشخصي الخاص بك  ',
+                      title: localizations.change_phone_number_text,
+                      subtitle: localizations.change_phone_persnol_text,
                       image: Image.asset(
                         'assets/icons/call2.png',
                         width: 24,
                         height: 24,
                       ),
+                      onTap: () {
+                        navigateWithTransition(
+                          context,
+                          const ChangePhoneNumber(),
+                          type: TransitionType.fade,
+                        );
+                      },
                     ),
                     const SizedBox(height: 16),
-                    const SettingItem(
-                      title: '  تغيير كلمة المرور',
-                      subtitle: ' تغيير كلمة السر',
+                    SettingItem(
+                      title: localizations.change_password_text,
+                      subtitle: localizations.change_your_password_text,
                       icon: Icons.lock,
+                      onTap: () {
+                        navigateWithTransition(
+                          context,
+                          const ChangePasswordSetting(),
+                          type: TransitionType.fade,
+                        );
+                      },
                     ),
                     const SizedBox(height: 20), // مساحة افتراضية أسفل المحتوى
                   ],
@@ -99,7 +117,7 @@ class SettingProfileView extends StatelessWidget {
             // الزرار ثابت في أسفل الشاشة
             Padding(
               padding: const EdgeInsets.only(left: 16, right: 16, bottom: 24),
-              child: CustomButton(text: 'حفظ ', onPressed: () {}),
+              child: CustomButton(text: localizations.save_text, onPressed: () {}),
             ),
           ],
         ),

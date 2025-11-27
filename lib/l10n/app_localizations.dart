@@ -365,11 +365,11 @@ abstract class AppLocalizations {
   /// **'English'**
   String get english_text;
 
-  /// No description provided for @change_language_text.
+  /// No description provided for @cahnge_language_text.
   ///
   /// In en, this message translates to:
   /// **'Change Language'**
-  String get change_language_text;
+  String get cahnge_language_text;
 
   /// No description provided for @dark_mode_text.
   ///
@@ -394,6 +394,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Contact Us'**
   String get contact_us_text;
+
+  /// No description provided for @edit_profile_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Profile'**
+  String get edit_profile_text;
+
+  /// No description provided for @change_account_mill_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Change Email'**
+  String get change_account_mill_text;
+
+  /// No description provided for @mail_account_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get mail_account_text;
+
+  /// No description provided for @chang_mail_account_one_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the email in personal information'**
+  String get chang_mail_account_one_text;
+
+  /// No description provided for @change_phone_number_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Change Phone'**
+  String get change_phone_number_text;
+
+  /// No description provided for @edit_phone_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Phone'**
+  String get edit_phone_text;
+
+  /// No description provided for @change_phone_persnol_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Change your personal phone'**
+  String get change_phone_persnol_text;
+
+  /// No description provided for @change_password_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Change Password'**
+  String get change_password_text;
+
+  /// No description provided for @edit_password_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Password'**
+  String get edit_password_text;
+
+  /// No description provided for @change_your_password_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Change your password'**
+  String get change_your_password_text;
+
+  /// No description provided for @password_old_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Password'**
+  String get password_old_text;
+
+  /// No description provided for @password_new_text.
+  ///
+  /// In en, this message translates to:
+  /// **'New Password'**
+  String get password_new_text;
+
+  /// No description provided for @password_confirm_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm New Password'**
+  String get password_confirm_text;
+
+  /// No description provided for @save_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save_text;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

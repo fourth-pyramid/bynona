@@ -14,7 +14,7 @@ class CustomFormField extends StatelessWidget {
     this.validator,
     this.onChanged,
     this.onTap,
-    this.keyboardType = TextInputType.text,
+    this.keyboardType = TextInputType.text, 
     this.obscureText = false,
     this.readOnly = false,
   });
