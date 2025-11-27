@@ -39,7 +39,7 @@ class SettingProfileView extends StatelessWidget {
             ),
             Text(
               localizations.edit_profile_text,
-              style: TextStyle(color: Colors.black, fontSize: 18),
+              style: const TextStyle(color: Colors.black, fontSize: 18),
             ),
           ],
         ),

@@ -14,7 +14,6 @@ class _HederSettingState extends State<HederSetting> {
   @override
   // ignore: prefer_expression_function_bodies
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final localizations = AppLocalizations.of(context)!;
     return  Container(
      //  color: Colors.white,

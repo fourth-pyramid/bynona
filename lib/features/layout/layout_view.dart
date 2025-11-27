@@ -26,7 +26,13 @@ class _LayoutViewState extends State<LayoutView> {
     const Center(child: Text('Cart Screen')),
     const Center(child: Text('Wishlist Screen')),
     const Center(child: Text('Profile Screen')),
-    const ProfileView(),
+     ProfileView(
+      goToFavourte: () {
+        setState(() {
+          _currentIndex = 4;
+        });
+      },
+    ),
   ];
 
   @override

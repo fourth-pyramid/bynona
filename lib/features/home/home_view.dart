@@ -35,7 +35,7 @@ class HomeView extends StatelessWidget {
               },
             ),
             SizedBox(height: size.height * 0.015),
-            CategoriesListView(theme: theme, height: size.height * 0.09),
+            CategoriesListView(theme: theme, height: size.height * 0.1),
             SizedBox(height: size.height * 0.015),
             ShowAllItemsWidget(
               theme: theme,

@@ -4,19 +4,18 @@ import 'package:flutter/material.dart';
 
 import '../../core/utils/navigation_helper.dart';
 import '../../l10n/app_localizations.dart';
+import '../chang_mode_language/chang_language.dart';
+import '../chang_mode_language/change_mode.dart';
 import '../setting_profile/setting_profile_view.dart';
 import 'widget/profile_header.dart';
 import 'widget/profile_item.dart';
 import 'widget/section_title.dart';
 
-class ProfileView extends StatefulWidget {
-  const ProfileView({super.key});
+class ProfileView extends StatelessWidget {
+  const ProfileView({super.key, this.goToFavourte});
+  final VoidCallback? goToFavourte;
 
-  @override
-  State<ProfileView> createState() => _ProfileViewState();
-}
 
-class _ProfileViewState extends State<ProfileView> {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
@@ -64,7 +63,9 @@ class _ProfileViewState extends State<ProfileView> {
               width: 24,
               height: 24,
             ),
-            onTap: () {},
+            onTap: () {
+              goToFavourte?.call();
+            },
           ),
           Container(
             color: Colors.white,
@@ -104,7 +105,9 @@ class _ProfileViewState extends State<ProfileView> {
             title: localizations.english_text,
             subtitle: localizations.cahnge_language_text,
             image: Image.asset('assets/icons/tran.png', width: 24, height: 24),
-            onTap: () {},
+            onTap: () {
+          LanguageBottomSheet.show(context);
+            },
           ),
           Container(
             color: Colors.white,
@@ -118,7 +121,9 @@ class _ProfileViewState extends State<ProfileView> {
             subtitle: localizations.enable_dark_mode_text,
             icon: Icons.brightness_6 ,
       
-            onTap: () {},
+            onTap: () {
+              ModeBottomSheet.show(context);
+            },
           ),
       
           const SizedBox(height: 16),
