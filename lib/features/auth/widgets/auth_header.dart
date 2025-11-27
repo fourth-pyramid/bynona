@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_colors.dart';
-import '../../../core/utils/logo.dart';
+import '../../../core/utils/widgets/logo.dart';
 import '../../../l10n/app_localizations.dart';
 import 'triangel_printer.dart';
 

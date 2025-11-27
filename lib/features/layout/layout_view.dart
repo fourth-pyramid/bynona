@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../categories/categories_view.dart';
 import '../home/home_view.dart';
 
 class LayoutView extends StatefulWidget {
@@ -12,9 +13,15 @@ class LayoutView extends StatefulWidget {
 class _LayoutViewState extends State<LayoutView> {
   int _currentIndex = 0;
 
-  final List<Widget> _screens = [
-    const HomeView(),
-    const Center(child: Text('Categories Screen')),
+  List<Widget> get _screens => [
+    HomeView(
+      onShowAllSections: () {
+        setState(() {
+          _currentIndex = 1;
+        });
+      },
+    ),
+    const CategoriesView(),
     const Center(child: Text('Cart Screen')),
     const Center(child: Text('Wishlist Screen')),
     const Center(child: Text('Profile Screen')),
@@ -25,6 +32,7 @@ class _LayoutViewState extends State<LayoutView> {
   Widget build(BuildContext context) => Scaffold(
     body: IndexedStack(index: _currentIndex, children: _screens),
     bottomNavigationBar: BottomNavigationBar(
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       elevation: 20,
       currentIndex: _currentIndex,
       onTap: (index) {

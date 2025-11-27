@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
-import '../../core/utils/custom_button.dart';
-import '../../core/utils/custom_faded_button.dart';
+import '../../core/utils/widgets/custom_button.dart';
+import '../../core/utils/widgets/custom_faded_button.dart';
 import '../../core/utils/navigation_helper.dart';
 import '../layout/layout_view.dart';
 

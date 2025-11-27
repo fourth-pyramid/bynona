@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
-import '../../../../core/utils/custom_button.dart';
+import '../../../../core/utils/widgets/custom_button.dart';
 
 class ShowAllButton extends StatelessWidget {
   const ShowAllButton({required this.size, super.key, this.onPressed});

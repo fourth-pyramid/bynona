@@ -21,15 +21,15 @@ class CategoryItem extends StatelessWidget {
     child: Column(
       children: [
         Container(
-          height: 65,
-          width: 65,
+          height: 60,
+          width: 60,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             color: Colors.grey[200],
             image: DecorationImage(image: AssetImage(image), fit: BoxFit.cover),
           ),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 5),
         Text(title, style: theme.textTheme.bodySmall),
       ],
     ),
