@@ -15,7 +15,7 @@ class AppThemeFactory {
     return ThemeData(
       brightness: Brightness.light,
       primaryColor: AppColors.primary,
-      scaffoldBackgroundColor: AppColors.white,
+      scaffoldBackgroundColor: AppColors.scaffoldColor,
       fontFamily: GoogleFonts.cairo().fontFamily,
       appBarTheme: AppBarTheme(
         backgroundColor: AppColors.primary,

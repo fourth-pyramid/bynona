@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/utils/custom_faded_button.dart';
-import '../../../core/utils/custom_form_field.dart';
-import '../../../core/utils/custom_button.dart';
+import '../../../core/utils/widgets/custom_faded_button.dart';
+import '../../../core/utils/widgets/custom_form_field.dart';
+import '../../../core/utils/widgets/custom_button.dart';
 import '../../../core/utils/navigation_helper.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../wholesale_or_retail/wholesale_or_retail_view.dart';
