@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../core/utils/widgets/custom_button.dart';
+import '../../core/utils/widgets/custom_modal_sheet.dart';
 import '../../core/utils/widgets/search_text_field.dart';
 import '../home/widgets/products/product_item.dart';
 
@@ -158,7 +160,77 @@ class CategoryItemsView extends StatelessWidget {
                       borderRadius: BorderRadius.circular(12),
                       child: InkWell(
                         borderRadius: BorderRadius.circular(12),
-                        onTap: () {},
+                        onTap: () {
+                          showCustomModalBottomSheet(
+                            isScrollControlled: true,
+                            context: context,
+                            builder: (context) {
+                              int selectedOption = 0;
+                              final List<String> options = [
+                                'الأكثر شيوعا',
+                                'أ>ي',
+                                'ي<أ',
+                                'منخفض إلي مرتفع',
+                                'مرتفع إلي منخفض ',
+                                'الأحدث',
+                                'تخفضيات مميزة ',
+                              ];
+
+                              return StatefulBuilder(
+                                builder: (context, setState) => Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 16.0,
+                                  ),
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Row(
+                                        children: [
+                                          Text(
+                                            'ترتيب ب ',
+                                            style: theme.textTheme.titleLarge,
+                                          ),
+                                          const Spacer(),
+                                          IconButton(
+                                            onPressed: () =>
+                                                Navigator.pop(context),
+                                            icon: const Icon(
+                                              Icons.close,
+                                              size: 28,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      const SizedBox(height: 10),
+                                      RadioGroup<int>(
+                                        groupValue: selectedOption,
+                                        onChanged: (value) {
+                                          setState(() {
+                                            selectedOption = value!;
+                                          });
+                                        },
+                                        child: Column(
+                                          children: List.generate(
+                                            options.length,
+                                            (index) => RadioListTile<int>(
+                                              value: index,
+                                              title: Text(options[index]),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                      const SizedBox(height: 12),
+                                      CustomButton(
+                                        text: 'تطبيق',
+                                        onPressed: () {},
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              );
+                            },
+                          );
+                        },
                         child: Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 12),
 
