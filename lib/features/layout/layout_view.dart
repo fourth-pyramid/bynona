@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../categories/categories_view.dart';
 import '../home/home_view.dart';
+import '../profile/profile_view.dart';
 
 class LayoutView extends StatefulWidget {
   const LayoutView({super.key});
@@ -25,7 +26,7 @@ class _LayoutViewState extends State<LayoutView> {
     const Center(child: Text('Cart Screen')),
     const Center(child: Text('Wishlist Screen')),
     const Center(child: Text('Profile Screen')),
-    const Center(child: Text('Settings Screen')),
+    const ProfileView(),
   ];
 
   @override

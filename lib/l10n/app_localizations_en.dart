@@ -106,4 +106,55 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reset_password_text => 'Reset Password';
+
+  @override
+  String get login_your_account => 'Log in to your account';
+
+  @override
+  String get account_text => 'Account';
+
+  @override
+  String get personal_info_text => 'Personal Info';
+
+  @override
+  String get change_personal_info_text => 'Change Personal Info';
+
+  @override
+  String get fevorite_text => 'Favorites';
+
+  @override
+  String get order_fevorite_text => 'Your favorite products';
+
+  @override
+  String get order_text => 'Orders';
+
+  @override
+  String get order_history_text => 'Order History';
+
+  @override
+  String get settings_text => 'Settings';
+
+  @override
+  String get notifications_text => 'Notifications';
+
+  @override
+  String get notification_settings_text => 'Manage notification settings';
+
+  @override
+  String get english_text => 'English';
+
+  @override
+  String get change_language_text => 'Change Language';
+
+  @override
+  String get dark_mode_text => 'Dark Mode';
+
+  @override
+  String get enable_dark_mode_text => 'Enable Dark Mode';
+
+  @override
+  String get call_us_text => 'Call Us';
+
+  @override
+  String get contact_us_text => 'Contact Us';
 }

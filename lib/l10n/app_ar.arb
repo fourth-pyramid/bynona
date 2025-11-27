@@ -41,6 +41,33 @@
   "phone_number_validation_error": "يرجى إدخال رقم هاتف صالح.",
   "select_country_text": "اختر الدولة",
   "search_country_text": "بحث عن دولة",
-  "reset_password_text": "تغيير كلمة المرور"
+  "reset_password_text": "تغيير كلمة المرور",
+
+  "login_your_account": "ادخل إلى حسابك",
+  "account_text": "الحساب" ,
+  "personal_info_text": " الملف الشخصي",
+  "change_personal_info_text": "تغيير الملف الشخصي",
+  "fevorite_text": "المفضله",
+  "order_fevorite_text": "منتتجاتك المفضلة",
+  "order_text": "الطلبات",
+  "order_history_text": "تاريخ الطلبات",
+  "settings_text": "الإعدادات",
+  "notifications_text": "الإشعارات",
+  "notification_settings_trext": "إدارة إعدادات الإشعاراتدات  ",
+  "english_text": "الإنجليزية",
+  "cahnge_language_text": "تغيير اللغة",
+  "dark_mode_text": "المظهر ",
+  "enable_dark_mode_text": "تفعير المظهر  ",
+  "call_us_text": "اتصل بنا",
+    "contact_us_text": "تواصل معنا"
+
+
+
+
+
+  
+
+  
+  
 
 }

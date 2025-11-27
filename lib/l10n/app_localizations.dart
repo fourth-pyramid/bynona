@@ -292,6 +292,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reset Password'**
   String get reset_password_text;
+
+  /// No description provided for @login_your_account.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in to your account'**
+  String get login_your_account;
+
+  /// No description provided for @account_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get account_text;
+
+  /// No description provided for @personal_info_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal Info'**
+  String get personal_info_text;
+
+  /// No description provided for @change_personal_info_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Change Personal Info'**
+  String get change_personal_info_text;
+
+  /// No description provided for @fevorite_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get fevorite_text;
+
+  /// No description provided for @order_fevorite_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Your favorite products'**
+  String get order_fevorite_text;
+
+  /// No description provided for @order_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Orders'**
+  String get order_text;
+
+  /// No description provided for @order_history_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Order History'**
+  String get order_history_text;
+
+  /// No description provided for @settings_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settings_text;
+
+  /// No description provided for @notifications_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notifications_text;
+
+  /// No description provided for @notification_settings_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage notification settings'**
+  String get notification_settings_text;
+
+  /// No description provided for @english_text.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get english_text;
+
+  /// No description provided for @change_language_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Change Language'**
+  String get change_language_text;
+
+  /// No description provided for @dark_mode_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark Mode'**
+  String get dark_mode_text;
+
+  /// No description provided for @enable_dark_mode_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable Dark Mode'**
+  String get enable_dark_mode_text;
+
+  /// No description provided for @call_us_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Call Us'**
+  String get call_us_text;
+
+  /// No description provided for @contact_us_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact Us'**
+  String get contact_us_text;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

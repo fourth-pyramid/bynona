@@ -106,4 +106,55 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reset_password_text => 'تغيير كلمة المرور';
+
+  @override
+  String get login_your_account => 'ادخل إلى حسابك';
+
+  @override
+  String get account_text => 'الحساب';
+
+  @override
+  String get personal_info_text => ' الملف الشخصي';
+
+  @override
+  String get change_personal_info_text => 'تغيير الملف الشخصي';
+
+  @override
+  String get fevorite_text => 'المفضله';
+
+  @override
+  String get order_fevorite_text => 'منتتجاتك المفضلة';
+
+  @override
+  String get order_text => 'الطلبات';
+
+  @override
+  String get order_history_text => 'تاريخ الطلبات';
+
+  @override
+  String get settings_text => 'الإعدادات';
+
+  @override
+  String get notifications_text => 'الإشعارات';
+
+  @override
+  String get notification_settings_text => 'Manage notification settings';
+
+  @override
+  String get english_text => 'الإنجليزية';
+
+  @override
+  String get change_language_text => 'Change Language';
+
+  @override
+  String get dark_mode_text => 'المظهر ';
+
+  @override
+  String get enable_dark_mode_text => 'تفعير المظهر  ';
+
+  @override
+  String get call_us_text => 'اتصل بنا';
+
+  @override
+  String get contact_us_text => 'تواصل معنا';
 }
