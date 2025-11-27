@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_text_style.dart';
-import '../../../core/utils/custom_button.dart';
-import '../../../core/utils/custom_form_field.dart';
-
+import '../../../core/utils/widgets/custom_button.dart';
+import '../../../core/utils/widgets/custom_form_field.dart';
 
 class ChangeAcount extends StatelessWidget {
   const ChangeAcount({super.key});
@@ -11,7 +10,7 @@ class ChangeAcount extends StatelessWidget {
   @override
   // ignore: prefer_expression_function_bodies
   Widget build(BuildContext context) {
-     final theme = Theme.of(context);
+    final theme = Theme.of(context);
     return Scaffold(
       backgroundColor: Colors.white,
       resizeToAvoidBottomInset: false, // مهم: الزرار مش يتحرك مع الكيبورد
@@ -32,17 +31,13 @@ class ChangeAcount extends StatelessWidget {
             ),
             Text(
               '  تغيير البريد الإلكتروني ف المعلومات الشخصية',
-              style: AppTextStyles().titleSmall.copyWith(
-                color: Colors.black,
-                
-              ),
-              
+              style: AppTextStyles().titleSmall.copyWith(color: Colors.black),
             ),
           ],
         ),
       ),
-   
-      body:SafeArea(
+
+      body: SafeArea(
         child: Column(
           children: [
             // المحتوى اللي ممكن يعمل scroll
@@ -54,23 +49,19 @@ class ChangeAcount extends StatelessWidget {
                   children: [
                     CustomFormField(hint: ' البريد الإلكتروني', theme: theme),
                     const SizedBox(height: 16),
-                    
-                  ]
+                  ],
                 ),
               ),
             ),
 
             // الزرار ثابت في أسفل الشاشة
             Padding(
-              padding: const EdgeInsets.only(
-                  left: 16, right: 16, bottom: 24),
+              padding: const EdgeInsets.only(left: 16, right: 16, bottom: 24),
               child: CustomButton(text: 'حفظ ', onPressed: () {}),
             ),
           ],
         ),
       ),
-         
-                  
     );
   }
 }
