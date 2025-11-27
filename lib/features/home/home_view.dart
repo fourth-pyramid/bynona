@@ -2,12 +2,13 @@ import 'package:flutter/material.dart';
 
 import 'widgets/categories/categories_list_view.dart';
 import 'widgets/products/products_list_view.dart';
-import 'widgets/search_text_field.dart';
+import '../../core/utils/widgets/search_text_field.dart';
 import 'widgets/show_more_section/show_all_items_widget.dart';
 import 'widgets/slider_widget.dart';
 
 class HomeView extends StatelessWidget {
-  const HomeView({super.key});
+  const HomeView({super.key, this.onShowAllSections});
+  final VoidCallback? onShowAllSections;
 
   @override
   Widget build(BuildContext context) {
@@ -29,10 +30,12 @@ class HomeView extends StatelessWidget {
               theme: theme,
               size: size,
               text: 'الأقسام الرئيسية',
-              onPressed: () {},
+              onPressed: () {
+                onShowAllSections?.call();
+              },
             ),
             SizedBox(height: size.height * 0.015),
-            CategoriesListView(theme: theme, height: size.height * 0.1),
+            CategoriesListView(theme: theme, height: size.height * 0.09),
             SizedBox(height: size.height * 0.015),
             ShowAllItemsWidget(
               theme: theme,
@@ -41,7 +44,11 @@ class HomeView extends StatelessWidget {
               onPressed: () {},
             ),
             SizedBox(height: size.height * 0.015),
-            ProductsListView(theme: theme, height: size.height * 0.33),
+            ProductsListView(
+              theme: theme,
+              height: size.height * 0.35,
+              size: size,
+            ),
           ],
         ),
       ),

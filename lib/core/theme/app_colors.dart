@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 /// App color palette
 class AppColors {
   static const Color primary = Color(0xffFAD52E);
+  static const Color scaffoldColor = Color(0xffF9F9F9);
   static const Color white = Colors.white;
   static const Color black87 = Colors.black87;
   static const Color black54 = Colors.black54;

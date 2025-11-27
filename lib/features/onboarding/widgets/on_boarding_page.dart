@@ -1,6 +1,6 @@
 import '../../../core/theme/app_colors.dart';
-import '../../../core/utils/custom_button.dart';
-import '../../../core/utils/custom_faded_button.dart';
+import '../../../core/utils/widgets/custom_button.dart';
+import '../../../core/utils/widgets/custom_faded_button.dart';
 import '../../../core/utils/navigation_helper.dart';
 import '../../../l10n/app_localizations.dart';
 import 'package:flutter/material.dart';

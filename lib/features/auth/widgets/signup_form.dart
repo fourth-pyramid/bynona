@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:phone_text_field/phone_text_field.dart';
 
-import '../../../core/utils/custom_form_field.dart';
-import '../../../core/utils/custom_button.dart';
+import '../../../core/utils/widgets/custom_form_field.dart';
+import '../../../core/utils/widgets/custom_button.dart';
 import '../../../l10n/app_localizations.dart';
 import 'sign_with_google.dart';
 

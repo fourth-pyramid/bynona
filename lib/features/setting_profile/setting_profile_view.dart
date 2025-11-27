@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../../core/utils/custom_button.dart';
-import '../../core/utils/custom_form_field.dart';
 import '../../core/utils/navigation_helper.dart';
 
+
+import '../../core/utils/widgets/custom_button.dart';
+import '../../core/utils/widgets/custom_form_field.dart';
 import 'widget/change_acount.dart';
 import 'widget/setting_item.dart';
 
@@ -63,12 +64,14 @@ class SettingProfileView extends StatelessWidget {
                     const SizedBox(height: 16),
                     SettingItem(
                       title: 'تغيير البريد الإلكتروني',
-                      subtitle:
-                          'تغيير البريد الإلكتروني في المعلومات الشخصية',
+                      subtitle: 'تغيير البريد الإلكتروني في المعلومات الشخصية',
                       icon: Icons.mail_outline,
                       onTap: () {
-
-                        navigateWithTransition(context, const ChangeAcount(), type: TransitionType.fade);
+                        navigateWithTransition(
+                          context,
+                          const ChangeAcount(),
+                          type: TransitionType.fade,
+                        );
                       },
                     ),
                     const SizedBox(height: 16),
@@ -87,16 +90,15 @@ class SettingProfileView extends StatelessWidget {
                       subtitle: ' تغيير كلمة السر',
                       icon: Icons.lock,
                     ),
-                    const SizedBox(height:20), // مساحة افتراضية أسفل المحتوى
-                  ]
+                    const SizedBox(height: 20), // مساحة افتراضية أسفل المحتوى
+                  ],
                 ),
               ),
             ),
 
             // الزرار ثابت في أسفل الشاشة
             Padding(
-              padding: const EdgeInsets.only(
-                  left: 16, right: 16, bottom: 24, ),
+              padding: const EdgeInsets.only(left: 16, right: 16, bottom: 24),
               child: CustomButton(text: 'حفظ ', onPressed: () {}),
             ),
           ],
