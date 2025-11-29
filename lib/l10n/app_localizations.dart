@@ -371,11 +371,16 @@ abstract class AppLocalizations {
   /// **'Change Language'**
   String get cahnge_language_text;
 
-  /// No description provided for @dark_mode_text.
+  /// No description provided for @mode_text.
   ///
   /// In en, this message translates to:
+<<<<<<< HEAD
   /// **'Appearance'**
   String get dark_mode_text;
+=======
+  /// **'Dark Mode'**
+  String get mode_text;
+>>>>>>> 3ee2648a08a06e308be4e0a8c51a50be9aad6584
 
   /// No description provided for @enable_dark_mode_text.
   ///
@@ -395,6 +400,7 @@ abstract class AppLocalizations {
   /// **'Contact Us'**
   String get contact_us_text;
 
+<<<<<<< HEAD
   /// No description provided for @otp_verification.
   ///
   /// In en, this message translates to:
@@ -436,6 +442,127 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Resend after'**
   String get resend_after;
+=======
+  /// No description provided for @edit_profile_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Profile'**
+  String get edit_profile_text;
+
+  /// No description provided for @change_account_mill_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Change Email'**
+  String get change_account_mill_text;
+
+  /// No description provided for @mail_account_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get mail_account_text;
+
+  /// No description provided for @chang_mail_account_one_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the email in personal information'**
+  String get chang_mail_account_one_text;
+
+  /// No description provided for @change_phone_number_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Change Phone'**
+  String get change_phone_number_text;
+
+  /// No description provided for @edit_phone_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Phone'**
+  String get edit_phone_text;
+
+  /// No description provided for @change_phone_persnol_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Change your personal phone'**
+  String get change_phone_persnol_text;
+
+  /// No description provided for @change_password_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Change Password'**
+  String get change_password_text;
+
+  /// No description provided for @edit_password_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Password'**
+  String get edit_password_text;
+
+  /// No description provided for @change_your_password_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Change your password'**
+  String get change_your_password_text;
+
+  /// No description provided for @password_old_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Password'**
+  String get password_old_text;
+
+  /// No description provided for @password_new_text.
+  ///
+  /// In en, this message translates to:
+  /// **'New Password'**
+  String get password_new_text;
+
+  /// No description provided for @password_confirm_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm New Password'**
+  String get password_confirm_text;
+
+  /// No description provided for @save_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save_text;
+
+  /// No description provided for @cheack_language_text.
+  ///
+  /// In en, this message translates to:
+  /// **' choose language '**
+  String get cheack_language_text;
+
+  /// No description provided for @arabic_text.
+  ///
+  /// In en, this message translates to:
+  /// **'arabic'**
+  String get arabic_text;
+
+  /// No description provided for @select_dark_mode_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Mode'**
+  String get select_dark_mode_text;
+
+  /// No description provided for @light_mode_text.
+  ///
+  /// In en, this message translates to:
+  /// **' Light'**
+  String get light_mode_text;
+
+  /// No description provided for @dark_mode_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get dark_mode_text;
+
+  /// No description provided for @system_mode_text.
+  ///
+  /// In en, this message translates to:
+  /// **'System Mode'**
+  String get system_mode_text;
+>>>>>>> 3ee2648a08a06e308be4e0a8c51a50be9aad6584
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -8,7 +8,7 @@ import 'widgets/show_more_section/show_all_items_widget.dart';
 import 'widgets/slider_widget.dart';
 
 class HomeView extends StatelessWidget {
-  const HomeView({super.key, this.onShowAllSections});
+  const HomeView({super.key, this.onShowAllSections, });
   final VoidCallback? onShowAllSections;
   static const List<Map<String, String>> products = [
     {

@@ -4,16 +4,21 @@ import '../../../core/theme/app_text_style.dart';
 
 class ProfileItem extends StatelessWidget {
   const ProfileItem({
+<<<<<<< HEAD
     required this.title,
     required this.subtitle,
     this.image,
 
+=======
+    required this.title,  this.subtitle, this.image,
+    
+>>>>>>> 3ee2648a08a06e308be4e0a8c51a50be9aad6584
     super.key,
     this.onTap,
     this.icon,
   });
   final String title;
-  final String subtitle;
+  final String? subtitle;
   final Image? image;
   final VoidCallback? onTap;
   final IconData? icon;
@@ -60,7 +65,27 @@ class ProfileItem extends StatelessWidget {
 
           onTap: onTap,
         ),
+<<<<<<< HEAD
       ],
     ),
+=======
+        trailing: const Icon(Icons.arrow_forward_ios_rounded , size: 20,),
+        title: Text(
+          title,
+          textAlign: TextAlign.right,
+          style:  AppTextStyles().titleSmall.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: Colors.black
+                      ),
+        ),
+        subtitle: Text(
+          subtitle!,
+          textAlign: TextAlign.right,
+          style: AppTextStyles().bodySmall.copyWith(
+                        color: Colors.grey.shade600
+        )),
+        onTap: onTap,
+      ),
+>>>>>>> 3ee2648a08a06e308be4e0a8c51a50be9aad6584
   );
 }
