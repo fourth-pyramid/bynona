@@ -19,7 +19,7 @@ class ModeBottomSheet {
           
               Text(
                 localizations.select_dark_mode_text,
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 16),
 
@@ -27,7 +27,7 @@ class ModeBottomSheet {
                 leading: const Icon(Icons.dark_mode_outlined),
                 title: Text(localizations.system_mode_text),
                 onTap: () {
-                  // TODO: change language
+                
                   
                 },
               ),
@@ -43,7 +43,7 @@ class ModeBottomSheet {
                 leading: const Icon(Icons.dark_mode),
                 title: Text(localizations.dark_mode_text),
                 onTap: () {
-                  // TODO: change language
+                 
                   
                 },
               ),
@@ -58,7 +58,7 @@ class ModeBottomSheet {
                 leading: const Icon(Icons.light_mode_outlined),
                 title: Text(localizations.light_mode_text),
                 onTap: () {
-                  // TODO: change language
+                 
                   
                 },
               ),

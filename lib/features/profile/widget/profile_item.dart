@@ -4,13 +4,13 @@ import '../../../core/theme/app_text_style.dart';
 
 class ProfileItem extends StatelessWidget {
   const ProfileItem({
-    required this.title, required this.subtitle, this.image,
+    required this.title,  this.subtitle, this.image,
     
     super.key,
     this.onTap, this.icon,
   });
   final String title;
-  final String subtitle;
+  final String? subtitle;
   final Image? image;
   final VoidCallback? onTap;
   final IconData? icon; 
@@ -37,7 +37,7 @@ class ProfileItem extends StatelessWidget {
                       ),
         ),
         subtitle: Text(
-          subtitle,
+          subtitle!,
           textAlign: TextAlign.right,
           style: AppTextStyles().bodySmall.copyWith(
                         color: Colors.grey.shade600

@@ -22,7 +22,7 @@ class LanguageBottomSheet {
               const SizedBox(height: 16),
              Text(
               localizations.cheack_language_text,
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 16),
 
@@ -30,7 +30,7 @@ class LanguageBottomSheet {
                 leading: const Icon(Icons.language_outlined),
                 title: Text(localizations.english_text),
                 onTap: () {
-                  // TODO: change language
+             
                   
                 },
               ),
@@ -46,7 +46,7 @@ class LanguageBottomSheet {
                 leading:  Image.asset('assets/icons/arabic.png', width: 24, height: 24),
                 title: Text(localizations.arabic_text),
                 onTap: () {
-                  // TODO: change language
+               
                   
                 },
               ),

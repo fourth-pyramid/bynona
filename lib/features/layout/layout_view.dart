@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../categories/categories_view.dart';
 import '../home/home_view.dart';
 import '../profile/profile_view.dart';
+import '../shopping cart/shopping_catr_view.dart';
 
 class LayoutView extends StatefulWidget {
   const LayoutView({super.key});
@@ -20,10 +21,18 @@ class _LayoutViewState extends State<LayoutView> {
         setState(() {
           _currentIndex = 1;
         });
-      },
+      }, 
+    
     ),
     const CategoriesView(),
-    const Center(child: Text('Cart Screen')),
+    ProductsCart(
+ gnToHome: () {
+    setState(() {
+      _currentIndex = 0;
+    });
+  },
+
+   ),
     const Center(child: Text('Wishlist Screen')),
     const Center(child: Text('Profile Screen')),
      ProfileView(
