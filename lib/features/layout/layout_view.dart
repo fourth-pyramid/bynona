@@ -5,7 +5,8 @@ import '../home/home_view.dart';
 import '../profile/profile_view.dart';
 
 class LayoutView extends StatefulWidget {
-  const LayoutView({super.key});
+  const LayoutView({required this.selectedType, super.key});
+  final String selectedType;
 
   @override
   State<LayoutView> createState() => _LayoutViewState();

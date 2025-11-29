@@ -53,6 +53,7 @@ class CustomFormField extends StatelessWidget {
 
     style: theme.textTheme.titleMedium?.copyWith(color: AppColors.black54),
     decoration: InputDecoration(
+      
       labelText: label,
       hintText: hint,
       filled: true,

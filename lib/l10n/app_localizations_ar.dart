@@ -30,6 +30,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get next_button => 'التالي';
 
   @override
+  String get send_button => 'إرسال';
+
+  @override
   String get get_started_button => 'ابدأ الآن';
 
   @override
@@ -102,9 +105,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get search_country_text => 'بحث عن دولة';
 
   @override
-  String get send_button => 'إرسال';
-
-  @override
   String get reset_password_text => 'تغيير كلمة المرور';
 
   @override
@@ -138,13 +138,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get notifications_text => 'الإشعارات';
 
   @override
-  String get notification_settings_text => 'Manage notification settings';
+  String get notification_settings_text => 'إدارة إعدادات الإشعاراتدات ';
 
   @override
   String get english_text => 'الإنجليزية';
 
   @override
-  String get change_language_text => 'Change Language';
+  String get cahnge_language_text => 'تغيير اللغة';
 
   @override
   String get dark_mode_text => 'المظهر ';
@@ -157,4 +157,25 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get contact_us_text => 'تواصل معنا';
+
+  @override
+  String get otp_verification => 'التحقق من الرمز';
+
+  @override
+  String get enter_otp => 'أدخل الرمز المرسل إلى هاتفك';
+
+  @override
+  String get verify => 'تحقق';
+
+  @override
+  String get resend_code => 'إعادة إرسال الرمز';
+
+  @override
+  String get otp_sent_to => 'تم إرسال الرمز إلى';
+
+  @override
+  String get code_sent_successfully => 'تم إرسال الكود بنجاح';
+
+  @override
+  String get resend_after => 'إعادة الإرسال بعد';
 }

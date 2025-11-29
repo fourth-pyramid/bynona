@@ -53,14 +53,21 @@
   "order_history_text": "تاريخ الطلبات",
   "settings_text": "الإعدادات",
   "notifications_text": "الإشعارات",
-  "notification_settings_trext": "إدارة إعدادات الإشعاراتدات  ",
+  "notification_settings_text": "إدارة إعدادات الإشعاراتدات ",
   "english_text": "الإنجليزية",
   "cahnge_language_text": "تغيير اللغة",
   "dark_mode_text": "المظهر ",
   "enable_dark_mode_text": "تفعير المظهر  ",
   "call_us_text": "اتصل بنا",
-    "contact_us_text": "تواصل معنا"
+    "contact_us_text": "تواصل معنا",
 
+  "otp_verification": "التحقق من الرمز",
+  "enter_otp": "أدخل الرمز المرسل إلى هاتفك",
+  "verify": "تحقق",
+  "resend_code": "إعادة إرسال الرمز",
+  "otp_sent_to": "تم إرسال الرمز إلى",
+  "code_sent_successfully" : "تم إرسال الكود بنجاح",
+  "resend_after" : "إعادة الإرسال بعد"
 
 
 
