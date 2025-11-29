@@ -147,11 +147,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cahnge_language_text => 'Change Language';
 
   @override
-<<<<<<< HEAD
-  String get dark_mode_text => 'Appearance';
-=======
-  String get mode_text => 'Dark Mode';
->>>>>>> 3ee2648a08a06e308be4e0a8c51a50be9aad6584
+  String get dark_mode_text => 'Dark';
 
   @override
   String get enable_dark_mode_text => 'Enable Dark Mode';
@@ -163,27 +159,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contact_us_text => 'Contact Us';
 
   @override
-<<<<<<< HEAD
-  String get otp_verification => 'OTP Verification';
+  String get mode_text => 'Dark Mode';
 
   @override
-  String get enter_otp => 'Enter the code sent to your phone';
-
-  @override
-  String get verify => 'Verify';
-
-  @override
-  String get resend_code => 'Resend Code';
-
-  @override
-  String get otp_sent_to => 'Code sent to';
-
-  @override
-  String get code_sent_successfully => 'Code sent successfully';
-
-  @override
-  String get resend_after => 'Resend after';
-=======
   String get edit_profile_text => 'Edit Profile';
 
   @override
@@ -238,9 +216,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get light_mode_text => ' Light';
 
   @override
-  String get dark_mode_text => 'Dark';
+  String get system_mode_text => 'System Mode';
 
   @override
-  String get system_mode_text => 'System Mode';
->>>>>>> 3ee2648a08a06e308be4e0a8c51a50be9aad6584
+  String get otp_verification => 'OTP Verification';
+
+  @override
+  String get enter_otp => 'Enter the code sent to your phone';
+
+  @override
+  String get verify => 'Verify';
+
+  @override
+  String get resend_code => 'Resend Code';
+
+  @override
+  String get otp_sent_to => 'Code sent to';
+
+  @override
+  String get code_sent_successfully => 'Code sent successfully';
+
+  @override
+  String get resend_after => 'Resend after';
 }

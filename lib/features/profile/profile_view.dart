@@ -15,15 +15,9 @@ class ProfileView extends StatelessWidget {
   const ProfileView({super.key, this.goToFavourte});
   final VoidCallback? goToFavourte;
 
-
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
-    final divier = Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      color: Colors.white,
-      child: Divider(thickness: 1, color: Colors.grey.shade300),
-    );
 
     return SafeArea(
       child: Scaffold(
@@ -32,7 +26,10 @@ class ProfileView extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: 16),
           children: [
             const ProfileHeader(),
+
+            // Account Section
             SectionTitle(title: localizations.account_text),
+
             ProfileItem(
               title: localizations.personal_info_text,
               subtitle: localizations.change_personal_info_text,
@@ -49,8 +46,7 @@ class ProfileView extends StatelessWidget {
                 );
               },
             ),
-<<<<<<< HEAD
-            divier,
+            const CustomDivier(),
 
             ProfileItem(
               title: localizations.fevorite_text,
@@ -60,22 +56,22 @@ class ProfileView extends StatelessWidget {
                 width: 24,
                 height: 24,
               ),
-              onTap: () {},
+              onTap: () {
+                goToFavourte?.call();
+              },
             ),
-            divier,
+            const CustomDivier(),
 
             ProfileItem(
               title: localizations.order_text,
               subtitle: localizations.order_history_text,
-              image: Image.asset(
-                'assets/icons/more.png',
-                width: 24,
-                height: 24,
-              ),
+              image: Image.asset('assets/icons/more.png', width: 24, height: 24),
               onTap: () {},
             ),
 
             const SizedBox(height: 16),
+
+            // Settings Section
             SectionTitle(title: localizations.settings_text),
 
             ProfileItem(
@@ -88,124 +84,46 @@ class ProfileView extends StatelessWidget {
               ),
               onTap: () {},
             ),
-            divier,
+            const CustomDivier(),
 
             ProfileItem(
               title: localizations.english_text,
               subtitle: localizations.cahnge_language_text,
-              image: Image.asset(
-                'assets/icons/tran.png',
-                width: 24,
-                height: 24,
-              ),
-              onTap: () {},
+              image: Image.asset('assets/icons/tran.png', width: 24, height: 24),
+              onTap: () {
+                LanguageBottomSheet.show(context);
+              },
             ),
-            divier,
+            const CustomDivier(),
 
             ProfileItem(
-              title: localizations.dark_mode_text,
+              title: localizations.select_dark_mode_text,
               subtitle: localizations.enable_dark_mode_text,
               icon: Icons.brightness_6,
-
-              onTap: () {},
+              onTap: () {
+                ModeBottomSheet.show(context);
+              },
             ),
 
             const SizedBox(height: 16),
-            SectionTitle(title: localizations.call_us_text),
+
+            // Privacy / Logout Section
+            const SectionTitle(title: 'الخصوصية'),
+
             ProfileItem(
-              title: localizations.call_us_text,
-              subtitle: localizations.contact_us_text,
-              image: Image.asset(
-                'assets/icons/call.png',
-                width: 24,
-                height: 24,
-              ),
-              onTap: () {},
+              title: 'تسجيل الخروج',
+              subtitle: '',
+              image: Image.asset('assets/icons/logout.png', width: 24, height: 24),
+              onTap: () {
+                Navigator.pushAndRemoveUntil(
+                  context,
+                  MaterialPageRoute(builder: (context) => const AuthView()),
+                  (Route<dynamic> route) => false,
+                );
+              },
             ),
           ],
         ),
-=======
-            onTap: () {
-            navigateWithTransition(context, const SettingProfileView(), type: TransitionType.fade);
-            },
-          ),
-   const   CustomDivier(),
-          ProfileItem(
-            title: localizations.fevorite_text,
-            subtitle: localizations.order_fevorite_text,
-            image: Image.asset(
-              'assets/icons/favourite.png',
-              width: 24,
-              height: 24,
-            ),
-            onTap: () {
-              goToFavourte?.call();
-            },
-          ),
-          const   CustomDivier(),
-          ProfileItem(
-            title: localizations.order_text,
-            subtitle: localizations.order_history_text,
-            image: Image.asset('assets/icons/more.png', width: 24, height: 24),
-            onTap: () {},
-          ),
-      
-          const SizedBox(height: 16),
-          SectionTitle(title: localizations.settings_text),
-      
-          ProfileItem(
-            title: localizations.notifications_text,
-            subtitle: localizations.notification_settings_text,
-            image: Image.asset(
-              'assets/icons/notification.png',
-              width: 24,
-              height: 24,
-            ),
-            onTap: () {},
-          ),
-        const   CustomDivier(),
-          ProfileItem(
-            title: localizations.english_text,
-            subtitle: localizations.cahnge_language_text,
-            image: Image.asset('assets/icons/tran.png', width: 24, height: 24),
-            onTap: () {
-          LanguageBottomSheet.show(context);
-            },
-          ),
-          const   CustomDivier(),
-          
-          ProfileItem(
-            title: localizations.select_dark_mode_text,
-            subtitle: localizations.enable_dark_mode_text,
-            icon: Icons.brightness_6 ,
-      
-            onTap: () {
-              ModeBottomSheet.show(context);
-            },
-          ),
-      
-          const SizedBox(height: 16),
-      const    SectionTitle(title: 'الخصوصية'),
-      
-          ProfileItem(
-             title: 'تسجيل الخروج',
-           
-          
-           subtitle: '',
-            image: Image.asset('assets/icons/logout.png', width: 24, height: 24),
-            onTap: () {
-Navigator.pushAndRemoveUntil(
-  context,
-  MaterialPageRoute(builder: (context) =>const AuthView() ), 
-  (Route<dynamic> route) => false,
-);
-
-              
-            }
-            
-          ),
-        ],
->>>>>>> 3ee2648a08a06e308be4e0a8c51a50be9aad6584
       ),
     );
   }

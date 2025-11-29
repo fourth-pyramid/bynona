@@ -371,16 +371,11 @@ abstract class AppLocalizations {
   /// **'Change Language'**
   String get cahnge_language_text;
 
-  /// No description provided for @mode_text.
+  /// No description provided for @dark_mode_text.
   ///
   /// In en, this message translates to:
-<<<<<<< HEAD
-  /// **'Appearance'**
+  /// **'Dark'**
   String get dark_mode_text;
-=======
-  /// **'Dark Mode'**
-  String get mode_text;
->>>>>>> 3ee2648a08a06e308be4e0a8c51a50be9aad6584
 
   /// No description provided for @enable_dark_mode_text.
   ///
@@ -400,49 +395,12 @@ abstract class AppLocalizations {
   /// **'Contact Us'**
   String get contact_us_text;
 
-<<<<<<< HEAD
-  /// No description provided for @otp_verification.
+  /// No description provided for @mode_text.
   ///
   /// In en, this message translates to:
-  /// **'OTP Verification'**
-  String get otp_verification;
+  /// **'Dark Mode'**
+  String get mode_text;
 
-  /// No description provided for @enter_otp.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter the code sent to your phone'**
-  String get enter_otp;
-
-  /// No description provided for @verify.
-  ///
-  /// In en, this message translates to:
-  /// **'Verify'**
-  String get verify;
-
-  /// No description provided for @resend_code.
-  ///
-  /// In en, this message translates to:
-  /// **'Resend Code'**
-  String get resend_code;
-
-  /// No description provided for @otp_sent_to.
-  ///
-  /// In en, this message translates to:
-  /// **'Code sent to'**
-  String get otp_sent_to;
-
-  /// No description provided for @code_sent_successfully.
-  ///
-  /// In en, this message translates to:
-  /// **'Code sent successfully'**
-  String get code_sent_successfully;
-
-  /// No description provided for @resend_after.
-  ///
-  /// In en, this message translates to:
-  /// **'Resend after'**
-  String get resend_after;
-=======
   /// No description provided for @edit_profile_text.
   ///
   /// In en, this message translates to:
@@ -551,18 +509,53 @@ abstract class AppLocalizations {
   /// **' Light'**
   String get light_mode_text;
 
-  /// No description provided for @dark_mode_text.
-  ///
-  /// In en, this message translates to:
-  /// **'Dark'**
-  String get dark_mode_text;
-
   /// No description provided for @system_mode_text.
   ///
   /// In en, this message translates to:
   /// **'System Mode'**
   String get system_mode_text;
->>>>>>> 3ee2648a08a06e308be4e0a8c51a50be9aad6584
+
+  /// No description provided for @otp_verification.
+  ///
+  /// In en, this message translates to:
+  /// **'OTP Verification'**
+  String get otp_verification;
+
+  /// No description provided for @enter_otp.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code sent to your phone'**
+  String get enter_otp;
+
+  /// No description provided for @verify.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify'**
+  String get verify;
+
+  /// No description provided for @resend_code.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend Code'**
+  String get resend_code;
+
+  /// No description provided for @otp_sent_to.
+  ///
+  /// In en, this message translates to:
+  /// **'Code sent to'**
+  String get otp_sent_to;
+
+  /// No description provided for @code_sent_successfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Code sent successfully'**
+  String get code_sent_successfully;
+
+  /// No description provided for @resend_after.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend after'**
+  String get resend_after;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

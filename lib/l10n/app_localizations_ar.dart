@@ -138,11 +138,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get notifications_text => 'الإشعارات';
 
   @override
-<<<<<<< HEAD
   String get notification_settings_text => 'إدارة إعدادات الإشعاراتدات ';
-=======
-  String get notification_settings_text => 'إدارة إعدادات الإشعاراتدات  ';
->>>>>>> 3ee2648a08a06e308be4e0a8c51a50be9aad6584
 
   @override
   String get english_text => 'الإنجليزية';
@@ -151,7 +147,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get cahnge_language_text => 'تغيير اللغة';
 
   @override
-  String get mode_text => 'المظهر ';
+  String get dark_mode_text => 'الداكن';
 
   @override
   String get enable_dark_mode_text => 'تفعير المظهر  ';
@@ -163,27 +159,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get contact_us_text => 'تواصل معنا';
 
   @override
-<<<<<<< HEAD
-  String get otp_verification => 'التحقق من الرمز';
+  String get mode_text => 'المظهر ';
 
   @override
-  String get enter_otp => 'أدخل الرمز المرسل إلى هاتفك';
-
-  @override
-  String get verify => 'تحقق';
-
-  @override
-  String get resend_code => 'إعادة إرسال الرمز';
-
-  @override
-  String get otp_sent_to => 'تم إرسال الرمز إلى';
-
-  @override
-  String get code_sent_successfully => 'تم إرسال الكود بنجاح';
-
-  @override
-  String get resend_after => 'إعادة الإرسال بعد';
-=======
   String get edit_profile_text => 'تعديل الملف الشخصي';
 
   @override
@@ -238,9 +216,26 @@ class AppLocalizationsAr extends AppLocalizations {
   String get light_mode_text => ' الفاتح';
 
   @override
-  String get dark_mode_text => 'الداكن';
+  String get system_mode_text => 'وضع النظام';
 
   @override
-  String get system_mode_text => 'وضع النظام';
->>>>>>> 3ee2648a08a06e308be4e0a8c51a50be9aad6584
+  String get otp_verification => 'التحقق من الرمز';
+
+  @override
+  String get enter_otp => 'أدخل الرمز المرسل إلى هاتفك';
+
+  @override
+  String get verify => 'تحقق';
+
+  @override
+  String get resend_code => 'إعادة إرسال الرمز';
+
+  @override
+  String get otp_sent_to => 'تم إرسال الرمز إلى';
+
+  @override
+  String get code_sent_successfully => 'تم إرسال الكود بنجاح';
+
+  @override
+  String get resend_after => 'إعادة الإرسال بعد';
 }
