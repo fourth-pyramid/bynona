@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../l10n/app_localizations.dart';
 import 'widgets/auth_header.dart';
-import 'widgets/login_form.dart';
-import 'widgets/signup_form.dart';
+import 'widgets/form/login_form.dart';
+import 'widgets/form/signup_form.dart';
 
 class AuthView extends StatefulWidget {
   const AuthView({super.key, this.startWithLogin = true});

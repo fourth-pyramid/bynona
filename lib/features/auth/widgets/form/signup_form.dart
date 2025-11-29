@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:phone_text_field/phone_text_field.dart';
 
-import '../../../core/utils/widgets/custom_form_field.dart';
-import '../../../core/utils/widgets/custom_button.dart';
-import '../../../l10n/app_localizations.dart';
-import 'sign_with_google.dart';
+import '../../../../core/service/dio_helper.dart';
+import '../../../../core/utils/widgets/custom_form_field.dart';
+import '../../../../core/utils/widgets/custom_button.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../sign_with_google.dart';
 
 class SignupForm extends StatefulWidget {
   const SignupForm({required this.localizations, super.key});
@@ -26,6 +27,8 @@ class _SignupFormState extends State<SignupForm> {
   bool _obscurePassword = true;
   bool _obscureConfirmPassword = true;
 
+  bool isLoading = false;
+
   @override
   void dispose() {
     _firstNameController.dispose();
@@ -35,6 +38,7 @@ class _SignupFormState extends State<SignupForm> {
     _confirmPasswordController.dispose();
     _phoneController.dispose();
     _formKey.currentState?.dispose();
+    isLoading = false;
     super.dispose();
   }
 
@@ -147,7 +151,7 @@ class _SignupFormState extends State<SignupForm> {
                   if (value == null || value.isEmpty) {
                     return localizations.password_validation_error;
                   }
-                  if (value.length < 6) {
+                  if (value.length < 8) {
                     return localizations.password_validation_error;
                   }
                   return null;
@@ -184,12 +188,44 @@ class _SignupFormState extends State<SignupForm> {
               ),
               const SizedBox(height: 20),
 
-              CustomButton(
-                text: localizations.auth_register,
-                onPressed: () {
-                  // if (_formKey.currentState!.validate()) {}
-                },
-              ),
+              isLoading
+                  ? const Center(child: CircularProgressIndicator())
+                  : CustomButton(
+                      text: localizations.auth_register,
+                      onPressed: () async {
+                        if (_formKey.currentState!.validate()) {
+                          setState(() {
+                            isLoading = true;
+                          });
+                          try {
+                            await DioHelper.postData(
+                              url: 'register',
+                              data: {
+                                'first_name': _firstNameController.text,
+                                'last_name': _lastNameController.text,
+                                'email': _emailController.text,
+                                'phone': _phoneController.text,
+                                'password': _passwordController.text,
+                                'password_confirmation':
+                                    _confirmPasswordController.text,
+                              },
+                            );
+                            setState(() {
+                              isLoading = false;
+                            });
+                          } catch (e) {
+                            if (e is CustomDioError && context.mounted) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(content: Text(e.message)),
+                              );
+                            }
+                            setState(() {
+                              isLoading = false;
+                            });
+                          }
+                        }
+                      },
+                    ),
               const SizedBox(height: 22),
               SignWithGoogle(theme: theme, localizations: localizations),
               const SizedBox(height: 40),

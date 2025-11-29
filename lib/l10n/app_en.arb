@@ -1,38 +1,39 @@
 {
-  "onboarding_title_1": "Everything About Your Phone in One Place",
-  "onboarding_desc_1": "From smartphones to accessories, all the products you need are available easily and with top quality.",
+  "onboarding_title_1": "Everything about your phone in one place",
+  "onboarding_desc_1": "From phones to accessories, all the products you need are available easily and with the best quality.",
 
-  "onboarding_title_2": "A Wide Selection from All Your Favorite Brands",
-  "onboarding_desc_2": "Discover the latest models and offers from top global and local brands.",
+  "onboarding_title_2": "Lots of choices from all your favorite brands",
+  "onboarding_desc_2": "Discover the latest models and offers from the most famous global and local brands.",
 
   "onboarding_title_3": "Welcome",
   "onboarding_desc_3": "Log in or create a new account to start shopping easily.",
 
   "next_button": "Next",
+  "send_button": "Send",
   "get_started_button": "Get Started",
 
-  "login_button": "Login",
+  "login_button": "Log In",
   "sign_up_button": "Sign Up",
 
   "auth_register": "Register",
-  "auth_login": "Login",
+  "auth_login": "Log In",
   
-  "welcome_back_text": "Welcome Back!",
-  "welcome_start_text": "Start Shopping Now",
+  "welcome_back_text": "Welcome back!",
+  "welcome_start_text": "Start shopping now",
 
   "email_text": "Email",
   "password_text": "Password",
   "confirm_password_text": "Confirm Password",
   
-  "forgot_password_text": "Forgot Password?",
+  "forgot_password_text": "Forgot your password?",
   "skip_text": "Skip",
 
-  "or_sign_in_with_text": "Or sign in using",
+  "or_sign_in_with_text": "Or sign in with",
   "first_name_text": "First Name",
   "last_name_text": "Last Name",
   "phone_number_text": "Phone Number",
 
-  "email_validation_error": "Please enter a valid email address.",
+  "email_validation_error": "Please enter a valid email.",
   "password_validation_error": "Password must be at least 8 characters.",
   "confirm_password_validation_error": "Passwords do not match.",
   "first_name_validation_error": "Please enter your first name.",
@@ -40,23 +41,25 @@
   "phone_number_validation_error": "Please enter a valid phone number.",
   "select_country_text": "Select Country",
   "search_country_text": "Search for a country",
-  "send_button": "Send",
   "reset_password_text": "Reset Password",
-
 
   "login_your_account": "Log in to your account",
   "account_text": "Account",
-  "personal_info_text": "Personal Info",
-  "change_personal_info_text": "Change Personal Info",
+  "personal_info_text": "Profile",
+  "change_personal_info_text": "Edit Profile",
   "fevorite_text": "Favorites",
-  "order_fevorite_text": "Your favorite products",
+  "order_fevorite_text": "Your Favorite Products",
   "order_text": "Orders",
   "order_history_text": "Order History",
   "settings_text": "Settings",
   "notifications_text": "Notifications",
-  "notification_settings_text": "Manage notification settings",
+  "notification_settings_text": "Manage Notification Settings",
   "english_text": "English",
   "cahnge_language_text": "Change Language",
+  "dark_mode_text": "Appearance",
+  "enable_dark_mode_text": "Enable Dark Mode",
+  "call_us_text": "Call Us",
+  "contact_us_text": "Contact Us",
   "mode_text": "Dark Mode",
   "enable_dark_mode_text": "Enable Dark Mode",
   "call_us_text": "Call Us",
@@ -84,6 +87,13 @@
     "select_dark_mode_text": "Select Mode",
     "light_mode_text": " Light",
     "dark_mode_text": "Dark",
-    "system_mode_text": "System Mode"
+    "system_mode_text": "System Mode",
 
+  "otp_verification": "OTP Verification",
+  "enter_otp": "Enter the code sent to your phone",
+  "verify": "Verify",
+  "resend_code": "Resend Code",
+  "otp_sent_to": "Code sent to",
+  "code_sent_successfully" : "Code sent successfully",
+  "resend_after" : "Resend after"
 }

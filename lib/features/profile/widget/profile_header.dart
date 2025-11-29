@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_text_style.dart';
@@ -12,36 +11,31 @@ class ProfileHeader extends StatelessWidget {
     final localizations = AppLocalizations.of(context)!;
 
     return Container(
-   // width: double.infinity,
-    
-    color: Colors.white,
-    
+      color: Colors.white,
       padding: const EdgeInsets.symmetric(horizontal: 16),
-    
+
       child: Row(
         children: [
-           Image.asset('assets/images/logo.jpg', width: 70, height: 60),
-           const SizedBox(width: 12),
+          Image.asset('assets/images/logo.jpg', width: 70, height: 60),
+          const SizedBox(width: 12),
           Column(
-           
             children: [
-              
               Text(
                 localizations.auth_login,
                 style: AppTextStyles().bodyLarge.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: Colors.black
-                    ) ),
-              
+                  fontWeight: FontWeight.bold,
+                  color: Colors.black,
+                ),
+              ),
+
               const SizedBox(height: 4),
               Text(
                 localizations.login_your_account,
-                style:const TextStyle(color: Colors.grey),
+                style: const TextStyle(color: Colors.grey),
               ),
             ],
           ),
           const SizedBox(width: 12),
-     
         ],
       ),
     );

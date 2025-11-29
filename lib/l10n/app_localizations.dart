@@ -98,25 +98,25 @@ abstract class AppLocalizations {
   /// No description provided for @onboarding_title_1.
   ///
   /// In en, this message translates to:
-  /// **'Everything About Your Phone in One Place'**
+  /// **'Everything about your phone in one place'**
   String get onboarding_title_1;
 
   /// No description provided for @onboarding_desc_1.
   ///
   /// In en, this message translates to:
-  /// **'From smartphones to accessories, all the products you need are available easily and with top quality.'**
+  /// **'From phones to accessories, all the products you need are available easily and with the best quality.'**
   String get onboarding_desc_1;
 
   /// No description provided for @onboarding_title_2.
   ///
   /// In en, this message translates to:
-  /// **'A Wide Selection from All Your Favorite Brands'**
+  /// **'Lots of choices from all your favorite brands'**
   String get onboarding_title_2;
 
   /// No description provided for @onboarding_desc_2.
   ///
   /// In en, this message translates to:
-  /// **'Discover the latest models and offers from top global and local brands.'**
+  /// **'Discover the latest models and offers from the most famous global and local brands.'**
   String get onboarding_desc_2;
 
   /// No description provided for @onboarding_title_3.
@@ -137,6 +137,12 @@ abstract class AppLocalizations {
   /// **'Next'**
   String get next_button;
 
+  /// No description provided for @send_button.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get send_button;
+
   /// No description provided for @get_started_button.
   ///
   /// In en, this message translates to:
@@ -146,7 +152,7 @@ abstract class AppLocalizations {
   /// No description provided for @login_button.
   ///
   /// In en, this message translates to:
-  /// **'Login'**
+  /// **'Log In'**
   String get login_button;
 
   /// No description provided for @sign_up_button.
@@ -164,19 +170,19 @@ abstract class AppLocalizations {
   /// No description provided for @auth_login.
   ///
   /// In en, this message translates to:
-  /// **'Login'**
+  /// **'Log In'**
   String get auth_login;
 
   /// No description provided for @welcome_back_text.
   ///
   /// In en, this message translates to:
-  /// **'Welcome Back!'**
+  /// **'Welcome back!'**
   String get welcome_back_text;
 
   /// No description provided for @welcome_start_text.
   ///
   /// In en, this message translates to:
-  /// **'Start Shopping Now'**
+  /// **'Start shopping now'**
   String get welcome_start_text;
 
   /// No description provided for @email_text.
@@ -200,7 +206,7 @@ abstract class AppLocalizations {
   /// No description provided for @forgot_password_text.
   ///
   /// In en, this message translates to:
-  /// **'Forgot Password?'**
+  /// **'Forgot your password?'**
   String get forgot_password_text;
 
   /// No description provided for @skip_text.
@@ -212,7 +218,7 @@ abstract class AppLocalizations {
   /// No description provided for @or_sign_in_with_text.
   ///
   /// In en, this message translates to:
-  /// **'Or sign in using'**
+  /// **'Or sign in with'**
   String get or_sign_in_with_text;
 
   /// No description provided for @first_name_text.
@@ -236,7 +242,7 @@ abstract class AppLocalizations {
   /// No description provided for @email_validation_error.
   ///
   /// In en, this message translates to:
-  /// **'Please enter a valid email address.'**
+  /// **'Please enter a valid email.'**
   String get email_validation_error;
 
   /// No description provided for @password_validation_error.
@@ -281,12 +287,6 @@ abstract class AppLocalizations {
   /// **'Search for a country'**
   String get search_country_text;
 
-  /// No description provided for @send_button.
-  ///
-  /// In en, this message translates to:
-  /// **'Send'**
-  String get send_button;
-
   /// No description provided for @reset_password_text.
   ///
   /// In en, this message translates to:
@@ -308,13 +308,13 @@ abstract class AppLocalizations {
   /// No description provided for @personal_info_text.
   ///
   /// In en, this message translates to:
-  /// **'Personal Info'**
+  /// **'Profile'**
   String get personal_info_text;
 
   /// No description provided for @change_personal_info_text.
   ///
   /// In en, this message translates to:
-  /// **'Change Personal Info'**
+  /// **'Edit Profile'**
   String get change_personal_info_text;
 
   /// No description provided for @fevorite_text.
@@ -326,7 +326,7 @@ abstract class AppLocalizations {
   /// No description provided for @order_fevorite_text.
   ///
   /// In en, this message translates to:
-  /// **'Your favorite products'**
+  /// **'Your Favorite Products'**
   String get order_fevorite_text;
 
   /// No description provided for @order_text.
@@ -356,7 +356,7 @@ abstract class AppLocalizations {
   /// No description provided for @notification_settings_text.
   ///
   /// In en, this message translates to:
-  /// **'Manage notification settings'**
+  /// **'Manage Notification Settings'**
   String get notification_settings_text;
 
   /// No description provided for @english_text.
@@ -371,11 +371,11 @@ abstract class AppLocalizations {
   /// **'Change Language'**
   String get cahnge_language_text;
 
-  /// No description provided for @mode_text.
+  /// No description provided for @dark_mode_text.
   ///
   /// In en, this message translates to:
-  /// **'Dark Mode'**
-  String get mode_text;
+  /// **'Dark'**
+  String get dark_mode_text;
 
   /// No description provided for @enable_dark_mode_text.
   ///
@@ -394,6 +394,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Contact Us'**
   String get contact_us_text;
+
+  /// No description provided for @mode_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark Mode'**
+  String get mode_text;
 
   /// No description provided for @edit_profile_text.
   ///
@@ -503,17 +509,53 @@ abstract class AppLocalizations {
   /// **' Light'**
   String get light_mode_text;
 
-  /// No description provided for @dark_mode_text.
-  ///
-  /// In en, this message translates to:
-  /// **'Dark'**
-  String get dark_mode_text;
-
   /// No description provided for @system_mode_text.
   ///
   /// In en, this message translates to:
   /// **'System Mode'**
   String get system_mode_text;
+
+  /// No description provided for @otp_verification.
+  ///
+  /// In en, this message translates to:
+  /// **'OTP Verification'**
+  String get otp_verification;
+
+  /// No description provided for @enter_otp.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code sent to your phone'**
+  String get enter_otp;
+
+  /// No description provided for @verify.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify'**
+  String get verify;
+
+  /// No description provided for @resend_code.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend Code'**
+  String get resend_code;
+
+  /// No description provided for @otp_sent_to.
+  ///
+  /// In en, this message translates to:
+  /// **'Code sent to'**
+  String get otp_sent_to;
+
+  /// No description provided for @code_sent_successfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Code sent successfully'**
+  String get code_sent_successfully;
+
+  /// No description provided for @resend_after.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend after'**
+  String get resend_after;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

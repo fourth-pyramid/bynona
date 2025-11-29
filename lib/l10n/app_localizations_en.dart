@@ -9,16 +9,16 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get onboarding_title_1 => 'Everything About Your Phone in One Place';
+  String get onboarding_title_1 => 'Everything about your phone in one place';
 
   @override
-  String get onboarding_desc_1 => 'From smartphones to accessories, all the products you need are available easily and with top quality.';
+  String get onboarding_desc_1 => 'From phones to accessories, all the products you need are available easily and with the best quality.';
 
   @override
-  String get onboarding_title_2 => 'A Wide Selection from All Your Favorite Brands';
+  String get onboarding_title_2 => 'Lots of choices from all your favorite brands';
 
   @override
-  String get onboarding_desc_2 => 'Discover the latest models and offers from top global and local brands.';
+  String get onboarding_desc_2 => 'Discover the latest models and offers from the most famous global and local brands.';
 
   @override
   String get onboarding_title_3 => 'Welcome';
@@ -30,10 +30,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get next_button => 'Next';
 
   @override
+  String get send_button => 'Send';
+
+  @override
   String get get_started_button => 'Get Started';
 
   @override
-  String get login_button => 'Login';
+  String get login_button => 'Log In';
 
   @override
   String get sign_up_button => 'Sign Up';
@@ -42,13 +45,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get auth_register => 'Register';
 
   @override
-  String get auth_login => 'Login';
+  String get auth_login => 'Log In';
 
   @override
-  String get welcome_back_text => 'Welcome Back!';
+  String get welcome_back_text => 'Welcome back!';
 
   @override
-  String get welcome_start_text => 'Start Shopping Now';
+  String get welcome_start_text => 'Start shopping now';
 
   @override
   String get email_text => 'Email';
@@ -60,13 +63,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get confirm_password_text => 'Confirm Password';
 
   @override
-  String get forgot_password_text => 'Forgot Password?';
+  String get forgot_password_text => 'Forgot your password?';
 
   @override
   String get skip_text => 'Skip';
 
   @override
-  String get or_sign_in_with_text => 'Or sign in using';
+  String get or_sign_in_with_text => 'Or sign in with';
 
   @override
   String get first_name_text => 'First Name';
@@ -78,7 +81,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get phone_number_text => 'Phone Number';
 
   @override
-  String get email_validation_error => 'Please enter a valid email address.';
+  String get email_validation_error => 'Please enter a valid email.';
 
   @override
   String get password_validation_error => 'Password must be at least 8 characters.';
@@ -102,9 +105,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get search_country_text => 'Search for a country';
 
   @override
-  String get send_button => 'Send';
-
-  @override
   String get reset_password_text => 'Reset Password';
 
   @override
@@ -114,16 +114,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get account_text => 'Account';
 
   @override
-  String get personal_info_text => 'Personal Info';
+  String get personal_info_text => 'Profile';
 
   @override
-  String get change_personal_info_text => 'Change Personal Info';
+  String get change_personal_info_text => 'Edit Profile';
 
   @override
   String get fevorite_text => 'Favorites';
 
   @override
-  String get order_fevorite_text => 'Your favorite products';
+  String get order_fevorite_text => 'Your Favorite Products';
 
   @override
   String get order_text => 'Orders';
@@ -138,7 +138,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notifications_text => 'Notifications';
 
   @override
-  String get notification_settings_text => 'Manage notification settings';
+  String get notification_settings_text => 'Manage Notification Settings';
 
   @override
   String get english_text => 'English';
@@ -147,7 +147,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cahnge_language_text => 'Change Language';
 
   @override
-  String get mode_text => 'Dark Mode';
+  String get dark_mode_text => 'Dark';
 
   @override
   String get enable_dark_mode_text => 'Enable Dark Mode';
@@ -157,6 +157,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get contact_us_text => 'Contact Us';
+
+  @override
+  String get mode_text => 'Dark Mode';
 
   @override
   String get edit_profile_text => 'Edit Profile';
@@ -213,8 +216,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get light_mode_text => ' Light';
 
   @override
-  String get dark_mode_text => 'Dark';
+  String get system_mode_text => 'System Mode';
 
   @override
-  String get system_mode_text => 'System Mode';
+  String get otp_verification => 'OTP Verification';
+
+  @override
+  String get enter_otp => 'Enter the code sent to your phone';
+
+  @override
+  String get verify => 'Verify';
+
+  @override
+  String get resend_code => 'Resend Code';
+
+  @override
+  String get otp_sent_to => 'Code sent to';
+
+  @override
+  String get code_sent_successfully => 'Code sent successfully';
+
+  @override
+  String get resend_after => 'Resend after';
 }

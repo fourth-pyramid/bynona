@@ -14,7 +14,7 @@ class PurchaseTypeView extends StatefulWidget {
 }
 
 class _PurchaseTypeViewState extends State<PurchaseTypeView> {
-  String? selectedType; // لتخزين الاختيار
+  String? selectedType;
 
   @override
   Widget build(BuildContext context) {
@@ -84,9 +84,8 @@ class _PurchaseTypeViewState extends State<PurchaseTypeView> {
                           debugPrint('اختار المستخدم: $selectedType');
                           navigateWithTransition(
                             context,
-                            const LayoutView(),
+                            LayoutView(selectedType: selectedType!),
                             replace: true,
-                            
                           );
                         }
                       : null,

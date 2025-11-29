@@ -30,6 +30,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get next_button => 'التالي';
 
   @override
+  String get send_button => 'إرسال';
+
+  @override
   String get get_started_button => 'ابدأ الآن';
 
   @override
@@ -102,9 +105,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get search_country_text => 'بحث عن دولة';
 
   @override
-  String get send_button => 'إرسال';
-
-  @override
   String get reset_password_text => 'تغيير كلمة المرور';
 
   @override
@@ -138,7 +138,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get notifications_text => 'الإشعارات';
 
   @override
-  String get notification_settings_text => 'إدارة إعدادات الإشعاراتدات  ';
+  String get notification_settings_text => 'إدارة إعدادات الإشعاراتدات ';
 
   @override
   String get english_text => 'الإنجليزية';
@@ -147,7 +147,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get cahnge_language_text => 'تغيير اللغة';
 
   @override
-  String get mode_text => 'المظهر ';
+  String get dark_mode_text => 'الداكن';
 
   @override
   String get enable_dark_mode_text => 'تفعير المظهر  ';
@@ -157,6 +157,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get contact_us_text => 'تواصل معنا';
+
+  @override
+  String get mode_text => 'المظهر ';
 
   @override
   String get edit_profile_text => 'تعديل الملف الشخصي';
@@ -213,8 +216,26 @@ class AppLocalizationsAr extends AppLocalizations {
   String get light_mode_text => ' الفاتح';
 
   @override
-  String get dark_mode_text => 'الداكن';
+  String get system_mode_text => 'وضع النظام';
 
   @override
-  String get system_mode_text => 'وضع النظام';
+  String get otp_verification => 'التحقق من الرمز';
+
+  @override
+  String get enter_otp => 'أدخل الرمز المرسل إلى هاتفك';
+
+  @override
+  String get verify => 'تحقق';
+
+  @override
+  String get resend_code => 'إعادة إرسال الرمز';
+
+  @override
+  String get otp_sent_to => 'تم إرسال الرمز إلى';
+
+  @override
+  String get code_sent_successfully => 'تم إرسال الكود بنجاح';
+
+  @override
+  String get resend_after => 'إعادة الإرسال بعد';
 }
