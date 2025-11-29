@@ -7,7 +7,7 @@ import 'widgets/show_more_section/show_all_items_widget.dart';
 import 'widgets/slider_widget.dart';
 
 class HomeView extends StatelessWidget {
-  const HomeView({super.key, this.onShowAllSections});
+  const HomeView({super.key, this.onShowAllSections, });
   final VoidCallback? onShowAllSections;
 
   @override
@@ -35,7 +35,7 @@ class HomeView extends StatelessWidget {
               },
             ),
             SizedBox(height: size.height * 0.015),
-            CategoriesListView(theme: theme, height: size.height * 0.09),
+            CategoriesListView(theme: theme, height: size.height * 0.1),
             SizedBox(height: size.height * 0.015),
             ShowAllItemsWidget(
               theme: theme,

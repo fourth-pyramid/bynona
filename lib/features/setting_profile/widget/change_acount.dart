@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/app_text_style.dart';
 import '../../../core/utils/widgets/custom_button.dart';
 import '../../../core/utils/widgets/custom_form_field.dart';
+import '../../../l10n/app_localizations.dart';
+
+
 
 class ChangeAcount extends StatelessWidget {
   const ChangeAcount({super.key});
@@ -10,6 +13,7 @@ class ChangeAcount extends StatelessWidget {
   @override
   // ignore: prefer_expression_function_bodies
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     return Scaffold(
       backgroundColor: Colors.white,
@@ -30,7 +34,7 @@ class ChangeAcount extends StatelessWidget {
               ),
             ),
             Text(
-              '  تغيير البريد الإلكتروني ف المعلومات الشخصية',
+              localizations.chang_mail_account_one_text,
               style: AppTextStyles().titleSmall.copyWith(color: Colors.black),
             ),
           ],
@@ -47,7 +51,7 @@ class ChangeAcount extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    CustomFormField(hint: ' البريد الإلكتروني', theme: theme),
+                    CustomFormField(hint: localizations.mail_account_text, theme: theme),
                     const SizedBox(height: 16),
                   ],
                 ),
@@ -57,7 +61,7 @@ class ChangeAcount extends StatelessWidget {
             // الزرار ثابت في أسفل الشاشة
             Padding(
               padding: const EdgeInsets.only(left: 16, right: 16, bottom: 24),
-              child: CustomButton(text: 'حفظ ', onPressed: () {}),
+              child: CustomButton(text: localizations.save_text, onPressed: () {}),
             ),
           ],
         ),

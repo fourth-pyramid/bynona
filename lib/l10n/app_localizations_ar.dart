@@ -138,16 +138,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get notifications_text => 'الإشعارات';
 
   @override
-  String get notification_settings_text => 'Manage notification settings';
+  String get notification_settings_text => 'إدارة إعدادات الإشعاراتدات  ';
 
   @override
   String get english_text => 'الإنجليزية';
 
   @override
-  String get change_language_text => 'Change Language';
+  String get cahnge_language_text => 'تغيير اللغة';
 
   @override
-  String get dark_mode_text => 'المظهر ';
+  String get mode_text => 'المظهر ';
 
   @override
   String get enable_dark_mode_text => 'تفعير المظهر  ';
@@ -157,4 +157,64 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get contact_us_text => 'تواصل معنا';
+
+  @override
+  String get edit_profile_text => 'تعديل الملف الشخصي';
+
+  @override
+  String get change_account_mill_text => 'تغيير البريد الإلكتروني';
+
+  @override
+  String get mail_account_text => 'البريد الإلكتروني ';
+
+  @override
+  String get chang_mail_account_one_text => 'تغير البريد الالكنروني فى المعلومات الشخصية';
+
+  @override
+  String get change_phone_number_text => 'تغيير الهاتف';
+
+  @override
+  String get edit_phone_text => 'تعديل الهاتف';
+
+  @override
+  String get change_phone_persnol_text => 'تغيير الهاتف الشخصي الخاص بك ';
+
+  @override
+  String get change_password_text => 'تغيير كلمة المرور';
+
+  @override
+  String get edit_password_text => 'تعديل كلمة المرور';
+
+  @override
+  String get change_your_password_text => 'تغيير كلمه السر   ';
+
+  @override
+  String get password_old_text => 'كلمة المرور الحالية';
+
+  @override
+  String get password_new_text => 'كلمة المرور الجديدة';
+
+  @override
+  String get password_confirm_text => 'تأكيد كلمة المرور الجديدة';
+
+  @override
+  String get save_text => 'حفظ';
+
+  @override
+  String get cheack_language_text => '  اختر اللغه';
+
+  @override
+  String get arabic_text => 'العربية';
+
+  @override
+  String get select_dark_mode_text => 'اختر المظهر';
+
+  @override
+  String get light_mode_text => ' الفاتح';
+
+  @override
+  String get dark_mode_text => 'الداكن';
+
+  @override
+  String get system_mode_text => 'وضع النظام';
 }

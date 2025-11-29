@@ -56,10 +56,34 @@
   "notifications_text": "Notifications",
   "notification_settings_text": "Manage notification settings",
   "english_text": "English",
-  "change_language_text": "Change Language",
-  "dark_mode_text": "Dark Mode",
+  "cahnge_language_text": "Change Language",
+  "mode_text": "Dark Mode",
   "enable_dark_mode_text": "Enable Dark Mode",
   "call_us_text": "Call Us",
-  "contact_us_text": "Contact Us"
+  "contact_us_text": "Contact Us",
+
+
+  "edit_profile_text": "Edit Profile",
+    "change_account_mill_text": "Change Email",
+    "mail_account_text": "Email",
+    "chang_mail_account_one_text":  "Change the email in personal information",
+    "change_phone_number_text": "Change Phone",
+    "edit_phone_text": "Edit Phone",
+    "change_phone_persnol_text": "Change your personal phone",
+    "change_password_text": "Change Password",
+     "edit_password_text": "Edit Password",
+    "change_your_password_text": "Change your password",
+    "password_old_text": "Current Password",
+    "password_new_text": "New Password",
+    "password_confirm_text": "Confirm New Password",
+    "save_text": "Save",
+
+
+    "cheack_language_text": " choose language ",
+    "arabic_text": "arabic",
+    "select_dark_mode_text": "Select Mode",
+    "light_mode_text": " Light",
+    "dark_mode_text": "Dark",
+    "system_mode_text": "System Mode"
 
 }

@@ -144,10 +144,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get english_text => 'English';
 
   @override
-  String get change_language_text => 'Change Language';
+  String get cahnge_language_text => 'Change Language';
 
   @override
-  String get dark_mode_text => 'Dark Mode';
+  String get mode_text => 'Dark Mode';
 
   @override
   String get enable_dark_mode_text => 'Enable Dark Mode';
@@ -157,4 +157,64 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get contact_us_text => 'Contact Us';
+
+  @override
+  String get edit_profile_text => 'Edit Profile';
+
+  @override
+  String get change_account_mill_text => 'Change Email';
+
+  @override
+  String get mail_account_text => 'Email';
+
+  @override
+  String get chang_mail_account_one_text => 'Change the email in personal information';
+
+  @override
+  String get change_phone_number_text => 'Change Phone';
+
+  @override
+  String get edit_phone_text => 'Edit Phone';
+
+  @override
+  String get change_phone_persnol_text => 'Change your personal phone';
+
+  @override
+  String get change_password_text => 'Change Password';
+
+  @override
+  String get edit_password_text => 'Edit Password';
+
+  @override
+  String get change_your_password_text => 'Change your password';
+
+  @override
+  String get password_old_text => 'Current Password';
+
+  @override
+  String get password_new_text => 'New Password';
+
+  @override
+  String get password_confirm_text => 'Confirm New Password';
+
+  @override
+  String get save_text => 'Save';
+
+  @override
+  String get cheack_language_text => ' choose language ';
+
+  @override
+  String get arabic_text => 'arabic';
+
+  @override
+  String get select_dark_mode_text => 'Select Mode';
+
+  @override
+  String get light_mode_text => ' Light';
+
+  @override
+  String get dark_mode_text => 'Dark';
+
+  @override
+  String get system_mode_text => 'System Mode';
 }

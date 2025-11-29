@@ -3,20 +3,21 @@
 import 'package:flutter/material.dart';
 
 import '../../core/utils/navigation_helper.dart';
+import '../../core/utils/widgets/divier.dart';
 import '../../l10n/app_localizations.dart';
+import '../auth/auth_view.dart';
+import '../chang_mode_language/chang_language.dart';
+import '../chang_mode_language/change_mode.dart';
 import '../setting_profile/setting_profile_view.dart';
 import 'widget/profile_header.dart';
 import 'widget/profile_item.dart';
 import 'widget/section_title.dart';
 
-class ProfileView extends StatefulWidget {
-  const ProfileView({super.key});
+class ProfileView extends StatelessWidget {
+  const ProfileView({super.key, this.goToFavourte});
+  final VoidCallback? goToFavourte;
 
-  @override
-  State<ProfileView> createState() => _ProfileViewState();
-}
 
-class _ProfileViewState extends State<ProfileView> {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
@@ -49,13 +50,7 @@ class _ProfileViewState extends State<ProfileView> {
             navigateWithTransition(context, const SettingProfileView(), type: TransitionType.fade);
             },
           ),
-          Container(
-            color: Colors.white,
-            child: Padding(
-              padding: const EdgeInsets.only(left: 16, right: 16),
-              child: Divider(thickness: 1, color: Colors.grey.shade300),
-            ),
-          ),
+   const   CustomDivier(),
           ProfileItem(
             title: localizations.fevorite_text,
             subtitle: localizations.order_fevorite_text,
@@ -64,15 +59,11 @@ class _ProfileViewState extends State<ProfileView> {
               width: 24,
               height: 24,
             ),
-            onTap: () {},
+            onTap: () {
+              goToFavourte?.call();
+            },
           ),
-          Container(
-            color: Colors.white,
-            child: Padding(
-              padding: const EdgeInsets.only(left: 16, right: 16),
-              child: Divider(thickness: 1, color: Colors.grey.shade300),
-            ),
-          ),
+          const   CustomDivier(),
           ProfileItem(
             title: localizations.order_text,
             subtitle: localizations.order_history_text,
@@ -93,42 +84,46 @@ class _ProfileViewState extends State<ProfileView> {
             ),
             onTap: () {},
           ),
-          Container(
-            color: Colors.white,
-            child: Padding(
-              padding: const EdgeInsets.only(left: 16, right: 16),
-              child: Divider(thickness: 1, color: Colors.grey.shade300),
-            ),
-          ),
+        const   CustomDivier(),
           ProfileItem(
             title: localizations.english_text,
-            subtitle: localizations.change_language_text,
+            subtitle: localizations.cahnge_language_text,
             image: Image.asset('assets/icons/tran.png', width: 24, height: 24),
-            onTap: () {},
+            onTap: () {
+          LanguageBottomSheet.show(context);
+            },
           ),
-          Container(
-            color: Colors.white,
-            child: Padding(
-              padding: const EdgeInsets.only(left: 16, right: 16),
-              child: Divider(thickness: 1, color: Colors.grey.shade300),
-            ),
-          ),
+          const   CustomDivier(),
+          
           ProfileItem(
-            title: localizations.dark_mode_text,
+            title: localizations.select_dark_mode_text,
             subtitle: localizations.enable_dark_mode_text,
             icon: Icons.brightness_6 ,
       
-            onTap: () {},
+            onTap: () {
+              ModeBottomSheet.show(context);
+            },
           ),
       
           const SizedBox(height: 16),
-          SectionTitle(title: localizations.call_us_text),
+      const    SectionTitle(title: 'الخصوصية'),
       
           ProfileItem(
-            title: localizations.call_us_text,
-            subtitle: localizations.contact_us_text,
-            image: Image.asset('assets/icons/call.png', width: 24, height: 24),
-            onTap: () {},
+             title: 'تسجيل الخروج',
+           
+          
+           subtitle: '',
+            image: Image.asset('assets/icons/logout.png', width: 24, height: 24),
+            onTap: () {
+Navigator.pushAndRemoveUntil(
+  context,
+  MaterialPageRoute(builder: (context) =>const AuthView() ), 
+  (Route<dynamic> route) => false,
+);
+
+              
+            }
+            
           ),
         ],
       ),
