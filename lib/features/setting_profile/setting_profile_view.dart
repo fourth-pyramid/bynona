@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../core/utils/navigation_helper.dart';
 
-
 import '../../core/utils/widgets/custom_button.dart';
 import '../../core/utils/widgets/custom_form_field.dart';
 import '../../l10n/app_localizations.dart';
@@ -16,7 +15,7 @@ class SettingProfileView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-       final localizations = AppLocalizations.of(context)!;
+    final localizations = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
 
     return Scaffold(
@@ -53,9 +52,15 @@ class SettingProfileView extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    CustomFormField(hint: localizations.first_name_text, theme: theme),
+                    CustomFormField(
+                      hint: localizations.first_name_text,
+                      theme: theme,
+                    ),
                     const SizedBox(height: 16),
-                    CustomFormField(hint: localizations.last_name_text, theme: theme),
+                    CustomFormField(
+                      hint: localizations.last_name_text,
+                      theme: theme,
+                    ),
                     const SizedBox(height: 16),
                     Text(
                       localizations.settings_text,
@@ -116,7 +121,10 @@ class SettingProfileView extends StatelessWidget {
             // الزرار ثابت في أسفل الشاشة
             Padding(
               padding: const EdgeInsets.only(left: 16, right: 16, bottom: 24),
-              child: CustomButton(text: localizations.save_text, onPressed: () {}),
+              child: CustomButton(
+                text: Text(localizations.save_text),
+                onPressed: () {},
+              ),
             ),
           ],
         ),

@@ -1,5 +1,6 @@
 // ignore_for_file: avoid_classes_with_only_static_members
 
+import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dio_helper.dart';
 
@@ -61,7 +62,6 @@ class CacheHelper {
     await _prefs!.remove('refresh_token_expiry');
   }
 
-  /// مسح كل شيء
   static Future clearAll() async {
     if (_prefs == null) return;
     await _prefs!.clear();
@@ -71,7 +71,7 @@ class CacheHelper {
 Future<bool> refreshAccessToken() async {
   final refreshToken = CacheHelper.getRefreshToken();
   if (refreshToken == null) {
-    print('Refresh token expired or missing. User must login again.');
+    debugPrint('Refresh token expired or missing. User must login again.');
     return false;
   }
 
@@ -97,7 +97,7 @@ Future<bool> refreshAccessToken() async {
 
     return false;
   } catch (e) {
-    print('Error refreshing token: $e');
+    debugPrint('Error refreshing token: $e');
     return false;
   }
 }

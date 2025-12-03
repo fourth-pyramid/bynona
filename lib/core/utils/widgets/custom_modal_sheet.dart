@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../responsive_helper.dart';
+
 Future<T?> showCustomModalBottomSheet<T>({
   required BuildContext context,
   required WidgetBuilder builder,
@@ -23,9 +25,9 @@ Future<T?> showCustomModalBottomSheet<T>({
         minChildSize != null ||
         maxChildSize != null) {
       return DraggableScrollableSheet(
-        initialChildSize: initialChildSize ?? 0.5,
-        minChildSize: minChildSize ?? 0.3,
-        maxChildSize: maxChildSize ?? 0.9,
+        initialChildSize: initialChildSize ?? 0.5.toH,
+        minChildSize: minChildSize ?? 0.3.toH,
+        maxChildSize: maxChildSize ?? 0.9.toH,
         expand: false,
         builder: (context, scrollController) =>
             useSafeArea ? SafeArea(child: content) : content,

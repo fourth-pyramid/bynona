@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart' show GoogleFonts;
 
+import '../utils/responsive_helper.dart';
 import 'app_colors.dart' show AppColors;
 import 'app_text_style.dart' show AppTextStyles;
 
@@ -18,11 +19,11 @@ class AppThemeFactory {
       scaffoldBackgroundColor: AppColors.scaffoldColor,
       fontFamily: GoogleFonts.cairo().fontFamily,
       appBarTheme: AppBarTheme(
-        backgroundColor: AppColors.primary,
+        backgroundColor: Colors.black,
         foregroundColor: AppColors.white,
         elevation: 0,
         centerTitle: true,
-        titleTextStyle: textStyles.title.copyWith(color: AppColors.white),
+        titleTextStyle: textStyles.titleMedium.copyWith(color: AppColors.white),
       ),
       tabBarTheme: _lightTabBarTheme(textStyles),
       colorScheme: const ColorScheme.light(
@@ -137,18 +138,18 @@ class AppThemeFactory {
       );
 
   // Component Themes
-  static const SliderThemeData _lightSliderTheme = SliderThemeData(
+  static final SliderThemeData _lightSliderTheme = SliderThemeData(
     activeTrackColor: AppColors.primary,
     inactiveTrackColor: AppColors.lightInactiveTrack,
     thumbColor: AppColors.primary,
-    thumbShape: RoundSliderThumbShape(enabledThumbRadius: 8),
+    thumbShape: RoundSliderThumbShape(enabledThumbRadius: 8.toR),
   );
 
-  static const SliderThemeData _darkSliderTheme = SliderThemeData(
+  static final SliderThemeData _darkSliderTheme = SliderThemeData(
     activeTrackColor: AppColors.primary,
     inactiveTrackColor: AppColors.darkInactiveTrack,
     thumbColor: AppColors.primary,
-    thumbShape: RoundSliderThumbShape(enabledThumbRadius: 8),
+    thumbShape: RoundSliderThumbShape(enabledThumbRadius: 8.toR),
   );
 
   ElevatedButtonThemeData _lightElevatedButtonTheme(AppTextStyles styles) =>
@@ -157,7 +158,9 @@ class AppThemeFactory {
           backgroundColor: AppColors.primary,
           foregroundColor: AppColors.white,
           textStyle: styles.titleSmall,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(8.toR),
+          ),
           elevation: 2,
         ),
       );
@@ -181,14 +184,16 @@ class AppThemeFactory {
           backgroundColor: AppColors.primary.withAlpha((0.2 * 255).toInt()),
           foregroundColor: AppColors.white,
           textStyle: styles.titleSmall,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(8.toR),
+          ),
           elevation: 2,
         ),
       );
 
   static final CardThemeData _cardTheme = CardThemeData(
     elevation: 2,
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.toR)),
   );
 
   InputDecorationTheme _lightInputDecorationTheme(AppTextStyles styles) =>
@@ -196,12 +201,12 @@ class AppThemeFactory {
         filled: true,
         fillColor: AppColors.lightInputFill,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(8.toR),
           borderSide: BorderSide.none,
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
-          borderSide: const BorderSide(color: AppColors.primary, width: 2),
+          borderRadius: BorderRadius.circular(8.toR),
+          borderSide: BorderSide(color: AppColors.primary, width: 2.toW),
         ),
         labelStyle: styles.titleMedium.copyWith(color: AppColors.black54),
       );
@@ -211,12 +216,12 @@ class AppThemeFactory {
         filled: true,
         fillColor: AppColors.darkInputFill,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(8.toR),
           borderSide: BorderSide.none,
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
-          borderSide: const BorderSide(color: AppColors.primary, width: 2),
+          borderRadius: BorderRadius.circular(8.toR),
+          borderSide: BorderSide(color: AppColors.primary, width: 2.toW),
         ),
         labelStyle: styles.bodyLarge.copyWith(color: Colors.white70),
       );
@@ -235,8 +240,8 @@ class AppThemeFactory {
   );
 
   static final ScrollbarThemeData _lightScrollbarTheme = ScrollbarThemeData(
-    thickness: WidgetStateProperty.all(8.0),
-    radius: const Radius.circular(16),
+    thickness: WidgetStateProperty.all(8.toW),
+    radius: Radius.circular(16.toR),
     thumbColor: WidgetStateProperty.all(
       AppColors.primary.withAlpha((0.5 * 255).toInt()),
     ),
@@ -250,8 +255,8 @@ class AppThemeFactory {
   );
 
   static final ScrollbarThemeData _darkScrollbarTheme = ScrollbarThemeData(
-    thickness: WidgetStateProperty.all(8.0),
-    radius: const Radius.circular(16),
+    thickness: WidgetStateProperty.all(8.toW),
+    radius: Radius.circular(16.toR),
     thumbColor: WidgetStateProperty.all(
       AppColors.primary.withAlpha((0.7 * 255).toInt()),
     ),

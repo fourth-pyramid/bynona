@@ -1,10 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:phone_text_field/phone_text_field.dart';
 
-import '../../../../core/service/dio_helper.dart';
+import '../../../../core/utils/navigation_helper.dart';
+import '../../../../core/utils/responsive_helper.dart';
 import '../../../../core/utils/widgets/custom_form_field.dart';
 import '../../../../core/utils/widgets/custom_button.dart';
+import '../../../../core/utils/widgets/custom_loading_indicator.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../view_model/signup_cubit/signup_cubit.dart';
+import '../../view_model/signup_cubit/signup_state.dart';
+import '../otp_view.dart';
 import '../sign_with_google.dart';
 
 class SignupForm extends StatefulWidget {
@@ -27,8 +33,6 @@ class _SignupFormState extends State<SignupForm> {
   bool _obscurePassword = true;
   bool _obscureConfirmPassword = true;
 
-  bool isLoading = false;
-
   @override
   void dispose() {
     _firstNameController.dispose();
@@ -38,7 +42,6 @@ class _SignupFormState extends State<SignupForm> {
     _confirmPasswordController.dispose();
     _phoneController.dispose();
     _formKey.currentState?.dispose();
-    isLoading = false;
     super.dispose();
   }
 
@@ -47,192 +50,180 @@ class _SignupFormState extends State<SignupForm> {
     final theme = Theme.of(context);
     final locale = Localizations.localeOf(context);
     final localizations = widget.localizations;
-    return Form(
-      key: _formKey,
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 24),
-        child: Padding(
-          padding: const EdgeInsets.only(top: 30),
-          child: Column(
-            children: [
-              Text(
-                localizations.welcome_start_text,
-                style: theme.textTheme.titleLarge,
-              ),
-              const SizedBox(height: 15),
-              CustomFormField(
-                controller: _firstNameController,
-                hint: localizations.first_name_text,
-                theme: theme,
-                validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return localizations.first_name_validation_error;
-                  }
-                  return null;
-                },
-              ),
-              const SizedBox(height: 16),
 
-              CustomFormField(
-                controller: _lastNameController,
-                hint: localizations.last_name_text,
-                theme: theme,
-                validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return localizations.last_name_validation_error;
-                  }
-                  return null;
-                },
-              ),
-              const SizedBox(height: 16),
+    return BlocConsumer<SignupCubit, SignupState>(
+      listener: (context, state) {
+        if (state.status == SignupStatus.success) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(state.response?.message ?? 'Success')),
+          );
+          navigateWithTransition(
+            type: TransitionType.fade,
+            context,
+            OtpView(email: _emailController.text.trim()),
+          );
+        } else if (state.status == SignupStatus.failure) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(state.errorMessage ?? 'Error')),
+          );
+        }
+      },
+      builder: (context, state) {
+        final isLoading = state.status == SignupStatus.loading;
 
-              CustomFormField(
-                controller: _emailController,
-                hint: localizations.email_text,
-                keyboardType: TextInputType.emailAddress,
-                theme: theme,
-                validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return localizations.email_validation_error;
-                  }
-
-                  if (!RegExp(
-                    r'^[a-zA-Z0-9._%+-]+@gmail\.com$',
-                  ).hasMatch(value)) {
-                    return localizations.email_validation_error;
-                  }
-
-                  return null;
-                },
-              ),
-              const SizedBox(height: 16),
-
-              PhoneTextField(
-                invalidNumberMessage:
-                    localizations.phone_number_validation_error,
-                controller: _phoneController,
-                locale: locale,
-                dialogTitle: '',
-                initialCountryCode: 'EG',
-                searchTextStyle: theme.textTheme.titleMedium,
-                decoration: InputDecoration(
-                  labelText: localizations.phone_number_text,
-                  labelStyle: theme.textTheme.titleMedium,
-                  border: theme.inputDecorationTheme.border,
+        return Form(
+          key: _formKey,
+          child: SingleChildScrollView(
+            padding: EdgeInsets.symmetric(horizontal: 24.toW, vertical: 16.toH),
+            child: Column(
+              children: [
+                Text(
+                  localizations.welcome_start_text,
+                  style: theme.textTheme.titleLarge,
                 ),
-                searchFieldInputDecoration: InputDecoration(
-                  hintText: localizations.search_country_text,
-                  border: theme.inputDecorationTheme.border,
-                  suffixIcon: const Icon(Icons.search),
-                ),
-                onChanged: (phoneNumber) {
-                  debugPrint(phoneNumber.completeNumber);
-                },
-              ),
-              const SizedBox(height: 16),
-
-              CustomFormField(
-                controller: _passwordController,
-                hint: localizations.password_text,
-                obscureText: _obscurePassword,
-                suffixIcon: IconButton(
-                  icon: Icon(
-                    _obscurePassword ? Icons.visibility_off : Icons.visibility,
-                    color: Colors.grey,
-                  ),
-                  onPressed: () {
-                    setState(() {
-                      _obscurePassword = !_obscurePassword;
-                    });
+                SizedBox(height: 15.toH),
+                CustomFormField(
+                  controller: _firstNameController,
+                  hint: localizations.first_name_text,
+                  theme: theme,
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return localizations.first_name_validation_error;
+                    }
+                    return null;
                   },
                 ),
-                theme: theme,
-                validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return localizations.password_validation_error;
-                  }
-                  if (value.length < 8) {
-                    return localizations.password_validation_error;
-                  }
-                  return null;
-                },
-              ),
-              const SizedBox(height: 16),
-              CustomFormField(
-                controller: _confirmPasswordController,
-                hint: localizations.confirm_password_text,
-                obscureText: _obscureConfirmPassword,
-                suffixIcon: IconButton(
-                  icon: Icon(
-                    _obscureConfirmPassword
-                        ? Icons.visibility_off
-                        : Icons.visibility,
-                    color: Colors.grey,
-                  ),
-                  onPressed: () {
-                    setState(() {
-                      _obscureConfirmPassword = !_obscureConfirmPassword;
-                    });
+                SizedBox(height: 16.toH),
+                CustomFormField(
+                  controller: _lastNameController,
+                  hint: localizations.last_name_text,
+                  theme: theme,
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return localizations.last_name_validation_error;
+                    }
+                    return null;
                   },
                 ),
-                theme: theme,
-                validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return localizations.confirm_password_validation_error;
-                  }
-                  if (value != _passwordController.text) {
-                    return localizations.confirm_password_validation_error;
-                  }
-                  return null;
-                },
-              ),
-              const SizedBox(height: 20),
-
-              isLoading
-                  ? const Center(child: CircularProgressIndicator())
-                  : CustomButton(
-                      text: localizations.auth_register,
-                      onPressed: () async {
-                        if (_formKey.currentState!.validate()) {
-                          setState(() {
-                            isLoading = true;
-                          });
-                          try {
-                            await DioHelper.postData(
-                              url: 'register',
-                              data: {
-                                'first_name': _firstNameController.text,
-                                'last_name': _lastNameController.text,
-                                'email': _emailController.text,
-                                'phone': _phoneController.text,
-                                'password': _passwordController.text,
-                                'password_confirmation':
-                                    _confirmPasswordController.text,
-                              },
-                            );
-                            setState(() {
-                              isLoading = false;
-                            });
-                          } catch (e) {
-                            if (e is CustomDioError && context.mounted) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(content: Text(e.message)),
-                              );
-                            }
-                            setState(() {
-                              isLoading = false;
-                            });
-                          }
-                        }
-                      },
+                SizedBox(height: 16.toH),
+                CustomFormField(
+                  controller: _emailController,
+                  hint: localizations.email_text,
+                  keyboardType: TextInputType.emailAddress,
+                  theme: theme,
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return localizations.email_validation_error;
+                    }
+                    if (!RegExp(
+                      r'^[a-zA-Z0-9._%+-]+@gmail\.com$',
+                    ).hasMatch(value)) {
+                      return localizations.email_validation_error;
+                    }
+                    return null;
+                  },
+                ),
+                SizedBox(height: 16.toH),
+                PhoneTextField(
+                  invalidNumberMessage:
+                      localizations.phone_number_validation_error,
+                  controller: _phoneController,
+                  locale: locale,
+                  dialogTitle: '',
+                  initialCountryCode: 'EG',
+                  decoration: InputDecoration(
+                    labelText: localizations.phone_number_text,
+                    labelStyle: theme.textTheme.titleMedium,
+                    border: theme.inputDecorationTheme.border,
+                  ),
+                ),
+                SizedBox(height: 16.toH),
+                CustomFormField(
+                  controller: _passwordController,
+                  hint: localizations.password_text,
+                  obscureText: _obscurePassword,
+                  suffixIcon: IconButton(
+                    icon: Icon(
+                      _obscurePassword
+                          ? Icons.visibility_off
+                          : Icons.visibility,
+                      color: Colors.grey,
                     ),
-              const SizedBox(height: 22),
-              SignWithGoogle(theme: theme, localizations: localizations),
-              const SizedBox(height: 40),
-            ],
+                    onPressed: () {
+                      setState(() {
+                        _obscurePassword = !_obscurePassword;
+                      });
+                    },
+                  ),
+                  theme: theme,
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return localizations.password_validation_error;
+                    }
+                    if (value.length < 8) {
+                      return localizations.password_validation_error;
+                    }
+                    return null;
+                  },
+                ),
+                SizedBox(height: 16.toH),
+                CustomFormField(
+                  controller: _confirmPasswordController,
+                  hint: localizations.confirm_password_text,
+                  obscureText: _obscureConfirmPassword,
+                  suffixIcon: IconButton(
+                    icon: Icon(
+                      _obscureConfirmPassword
+                          ? Icons.visibility_off
+                          : Icons.visibility,
+                      color: Colors.grey,
+                    ),
+                    onPressed: () {
+                      setState(() {
+                        _obscureConfirmPassword = !_obscureConfirmPassword;
+                      });
+                    },
+                  ),
+                  theme: theme,
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return localizations.confirm_password_validation_error;
+                    }
+                    if (value != _passwordController.text) {
+                      return localizations.confirm_password_validation_error;
+                    }
+                    return null;
+                  },
+                ),
+                SizedBox(height: 20.toH),
+
+                CustomButton(
+                  text: isLoading
+                      ? const CustomLoadingIndicator()
+                      : Text(localizations.auth_register),
+                  onPressed: isLoading
+                      ? null
+                      : () {
+                          if (_formKey.currentState!.validate()) {
+                            context.read<SignupCubit>().signup(
+                              firstName: _firstNameController.text,
+                              lastName: _lastNameController.text,
+                              email: _emailController.text,
+                              phone: _phoneController.text,
+                              password: _passwordController.text,
+                              passwordConfirmation:
+                                  _confirmPasswordController.text,
+                            );
+                          }
+                        },
+                ),
+                SizedBox(height: 22.toH),
+                SignWithGoogle(theme: theme, localizations: localizations),
+              ],
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 }

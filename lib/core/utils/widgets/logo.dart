@@ -1,74 +1,79 @@
 import 'package:flutter/material.dart';
 
+import '../responsive_helper.dart';
+
 class Logo extends StatelessWidget {
   const Logo({super.key});
 
   @override
-  Widget build(BuildContext context) => Container(
-    decoration: BoxDecoration(
-      boxShadow: [
-        BoxShadow(
-          color: Colors.black.withAlpha((0.1 * 255).toInt()),
-          blurRadius: 20,
-          offset: const Offset(0, 4),
-        ),
-      ],
-    ),
-    child: Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-          decoration: BoxDecoration(
-            color: Colors.black,
-            borderRadius: const BorderRadius.horizontal(
-              right: Radius.circular(12),
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withAlpha((0.15 * 255).toInt()),
-                blurRadius: 4,
-                offset: const Offset(-2, 0),
-              ),
-            ],
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      decoration: BoxDecoration(
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withAlpha((0.1 * 255).toInt()),
+            blurRadius: 20.toR,
+            offset: Offset(0, 4.toH),
           ),
-          child: const Text(
-            'ynona',
-            style: TextStyle(
-              fontSize: 32,
-              fontWeight: FontWeight.w900,
-              color: Colors.white,
-              letterSpacing: 0.5,
-            ),
-          ),
-        ),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: const BorderRadius.horizontal(
-              left: Radius.circular(12),
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withAlpha((0.05 * 255).toInt()),
-                blurRadius: 4,
-                offset: const Offset(2, 0),
-              ),
-            ],
-          ),
-          child: const Text(
-            'B',
-            style: TextStyle(
-              fontSize: 32,
-              fontWeight: FontWeight.w900,
+        ],
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            padding: EdgeInsets.symmetric(horizontal: 16.toW, vertical: 10.toH),
+            decoration: BoxDecoration(
               color: Colors.black,
-              letterSpacing: 1,
+              borderRadius: BorderRadius.horizontal(
+                right: Radius.circular(12.toR),
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withAlpha((0.15 * 255).toInt()),
+                  blurRadius: 4.toR,
+                  offset: Offset(-2.toW, 0),
+                ),
+              ],
+            ),
+            child: Text(
+              'ynona',
+              style: theme.textTheme.headlineLarge?.copyWith(
+                fontWeight: FontWeight.w900,
+                color: Colors.white,
+                letterSpacing: 1,
+                fontSize: 36.5.toW,
+              ),
             ),
           ),
-        ),
-      ],
-    ),
-  );
+          Container(
+            padding: EdgeInsets.symmetric(horizontal: 16.toW, vertical: 10.toH),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.horizontal(
+                left: Radius.circular(12.toR),
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withAlpha((0.05 * 255).toInt()),
+                  blurRadius: 4.toR,
+                  offset: Offset(2.toW, 0),
+                ),
+              ],
+            ),
+            child: Text(
+              'B',
+              style: theme.textTheme.headlineLarge?.copyWith(
+                fontWeight: FontWeight.w900,
+                color: Colors.black,
+                letterSpacing: 1,
+                fontSize: 36.5.toW,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }

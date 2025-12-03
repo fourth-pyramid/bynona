@@ -1,11 +1,12 @@
 import '../../theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
+import '../responsive_helper.dart';
+
 class CustomButton extends StatelessWidget {
   const CustomButton({
     required this.text,
     this.onPressed,
-    this.textStyle, // جديد: تمرير TextStyle مخصص
     super.key,
     this.backgroundColor = AppColors.primary,
     this.textColor = Colors.white,
@@ -16,7 +17,7 @@ class CustomButton extends StatelessWidget {
     this.controller,
   });
 
-  final String text;
+  final Widget text;
   final VoidCallback? onPressed;
   final Color backgroundColor;
   final Color textColor;
@@ -25,48 +26,32 @@ class CustomButton extends StatelessWidget {
   final double width;
   final Widget? icon;
   final TextEditingController? controller;
-  final TextStyle? textStyle; // جديد
 
   @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final defaultTextStyle = theme.textTheme.titleLarge?.copyWith(
-      color: textColor,
-      fontSize: 19,
-    );
-
-    return SizedBox(
-      width: width,
-      height: height,
-      child: ElevatedButton(
-        style: ElevatedButton.styleFrom(
-          backgroundColor: backgroundColor,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(borderRadius),
-          ),
+  Widget build(BuildContext context) => SizedBox(
+    width: width.toW,
+    height: height.toH,
+    child: ElevatedButton(
+      style: ElevatedButton.styleFrom(
+        backgroundColor: backgroundColor,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(borderRadius.toR),
         ),
-        onPressed: onPressed == null
-            ? null
-            : () {
-                if (controller != null) {
-                  debugPrint('Controller value: ${controller!.text}');
-                }
-                onPressed!();
-              },
-        child: icon == null
-            ? Text(
-                text,
-                style:
-                    textStyle ?? defaultTextStyle, // يستخدم الافتراضي أو المخصص
-              )
-            : Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(text, style: textStyle ?? defaultTextStyle),
-                  icon!,
-                ],
-              ),
       ),
-    );
-  }
+      onPressed: onPressed == null
+          ? null
+          : () {
+              if (controller != null) {
+                debugPrint('Controller value: ${controller!.text}');
+              }
+              onPressed!();
+            },
+      child: icon == null
+          ? text
+          : Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [text, icon!],
+            ),
+    ),
+  );
 }

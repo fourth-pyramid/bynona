@@ -1,4 +1,5 @@
 import '../../../core/theme/app_colors.dart';
+import '../../../core/utils/responsive_helper.dart';
 import '../../../core/utils/widgets/custom_button.dart';
 import '../../../core/utils/widgets/custom_faded_button.dart';
 import '../../../core/utils/navigation_helper.dart';
@@ -28,108 +29,98 @@ class OnboardingPage extends StatelessWidget {
   final AppLocalizations localization;
 
   @override
-  Widget build(BuildContext context) {
-    final size = MediaQuery.of(context).size;
+  Widget build(BuildContext context) => Stack(
+    children: [
+      // Background image
+      SizedBox(
+        height: 500.toH,
+        width: 500.toW,
+        child: Image.asset(image, fit: BoxFit.cover, cacheHeight: 500),
+      ),
 
-    return Stack(
-      children: [
-        // Background image
-        SizedBox(
-          height: size.height,
-          width: size.width,
-          child: Image.asset(
-            image,
-            fit: BoxFit.cover,
-            cacheHeight: size.height.toInt(),
+      // Bottom white container
+      Align(
+        alignment: Alignment.bottomCenter,
+        child: Container(
+          width: double.infinity,
+          padding: EdgeInsets.symmetric(horizontal: 26.toW, vertical: 26.toH),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(16.toR)),
           ),
-        ),
-
-        // Bottom white container
-        Align(
-          alignment: Alignment.bottomCenter,
-          child: Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(30),
-            decoration: const BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                // Indicator يظهر بس لو مش آخر صفحة
-                if (!isLastPage)
-                  SmoothPageIndicator(
-                    controller: controller,
-                    count: 2, // خليها 2 indicators بس
-                    effect: const WormEffect(
-                      dotHeight: 4,
-                      dotWidth: 48,
-                      activeDotColor: AppColors.primary,
-                    ),
-                  ),
-                if (!isLastPage) const SizedBox(height: 24),
-
-                Text(
-                  title,
-                  style: theme.textTheme.titleLarge,
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 15),
-                Text(
-                  description,
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.titleSmall?.copyWith(
-                    color: Colors.grey,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // Indicator يظهر بس لو مش آخر صفحة
+              if (!isLastPage)
+                SmoothPageIndicator(
+                  controller: controller,
+                  count: 2, // خليها 2 indicators بس
+                  effect: WormEffect(
+                    dotHeight: 4.toH,
+                    dotWidth: 48.toW,
+                    activeDotColor: AppColors.primary,
                   ),
                 ),
-                const SizedBox(height: 24),
+              if (!isLastPage) SizedBox(height: 20.toH),
 
-                if (isLastPage)
-                  Column(
-                    children: [
-                      CustomButton(
-                        onPressed: () {
-                          navigateWithTransition(
-                            context,
-                            const AuthView(),
-                            replace: true,
-                          );
-                        },
-                        text: localization.login_button,
-                      ),
-                      const SizedBox(height: 16),
-                      CustomFadeButton(
-                        onPressed: () {
-                          navigateWithTransition(
-                            context,
-                            const AuthView(startWithLogin: false),
-                            replace: true,
-                          );
-                        },
-                        text: localization.sign_up_button,
-                      ),
-                    ],
-                  )
-                else
-                  SizedBox(
-                    width: double.infinity,
-                    child: CustomButton(
+              Text(
+                title,
+                style: theme.textTheme.titleLarge,
+                textAlign: TextAlign.center,
+              ),
+              SizedBox(height: 15.toH),
+              Text(
+                description,
+                textAlign: TextAlign.center,
+                style: theme.textTheme.titleSmall?.copyWith(color: Colors.grey),
+              ),
+              SizedBox(height: 24.toH),
+
+              if (isLastPage)
+                Column(
+                  children: [
+                    CustomButton(
                       onPressed: () {
-                        controller.nextPage(
-                          duration: const Duration(milliseconds: 400),
-                          curve: Curves.easeOut,
+                        navigateWithTransition(
+                          context,
+                          const AuthView(),
+                          replace: true,
                         );
                       },
-                      text: localization.next_button,
+                      text: Text(localization.login_button),
                     ),
+                    SizedBox(height: 16.toH),
+                    CustomFadeButton(
+                      onPressed: () {
+                        navigateWithTransition(
+                          context,
+                          const AuthView(startWithLogin: false),
+                          replace: true,
+                        );
+                      },
+                      text: localization.sign_up_button,
+                    ),
+                  ],
+                )
+              else
+                SizedBox(
+                  width: double.infinity,
+                  child: CustomButton(
+                    onPressed: () {
+                      controller.nextPage(
+                        duration: const Duration(milliseconds: 400),
+                        curve: Curves.easeOut,
+                      );
+                    },
+                    text: Text(localization.next_button),
                   ),
-                const SizedBox(height: 8),
-              ],
-            ),
+                ),
+              SizedBox(height: 8.toH),
+            ],
           ),
         ),
-      ],
-    );
-  }
+      ),
+    ],
+  );
 }

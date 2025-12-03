@@ -6,13 +6,11 @@ class ShowAllItemsWidget extends StatelessWidget {
   const ShowAllItemsWidget({
     required this.text,
     required this.theme,
-    required this.size,
     super.key,
     this.onPressed,
   });
 
   final ThemeData theme;
-  final Size size;
   final String text;
   final void Function()? onPressed;
 
@@ -28,7 +26,7 @@ class ShowAllItemsWidget extends StatelessWidget {
             fontWeight: FontWeight.w900,
           ),
         ),
-        ShowAllButton(size: size, onPressed: onPressed),
+        ShowAllButton(onPressed: onPressed),
       ],
     ),
   );

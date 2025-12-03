@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../core/service/cache_helper.dart';
 import '../../core/utils/navigation_helper.dart';
-import '../../core/utils/widgets/divier.dart';
+import '../../core/utils/widgets/divider.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_view.dart';
 import '../chang_mode_language/chang_language.dart';
@@ -65,7 +66,11 @@ class ProfileView extends StatelessWidget {
             ProfileItem(
               title: localizations.order_text,
               subtitle: localizations.order_history_text,
-              image: Image.asset('assets/icons/more.png', width: 24, height: 24),
+              image: Image.asset(
+                'assets/icons/more.png',
+                width: 24,
+                height: 24,
+              ),
               onTap: () {},
             ),
 
@@ -89,7 +94,11 @@ class ProfileView extends StatelessWidget {
             ProfileItem(
               title: localizations.english_text,
               subtitle: localizations.cahnge_language_text,
-              image: Image.asset('assets/icons/tran.png', width: 24, height: 24),
+              image: Image.asset(
+                'assets/icons/tran.png',
+                width: 24,
+                height: 24,
+              ),
               onTap: () {
                 LanguageBottomSheet.show(context);
               },
@@ -109,16 +118,45 @@ class ProfileView extends StatelessWidget {
 
             // Privacy / Logout Section
             const SectionTitle(title: 'الخصوصية'),
-
             ProfileItem(
               title: 'تسجيل الخروج',
               subtitle: '',
-              image: Image.asset('assets/icons/logout.png', width: 24, height: 24),
+              image: Image.asset(
+                'assets/icons/logout.png',
+                width: 24,
+                height: 24,
+              ),
               onTap: () {
-                Navigator.pushAndRemoveUntil(
-                  context,
-                  MaterialPageRoute(builder: (context) => const AuthView()),
-                  (Route<dynamic> route) => false,
+                showDialog(
+                  context: context,
+                  builder: (BuildContext context) => AlertDialog(
+                    title: const Text('تأكيد تسجيل الخروج'),
+                    content: const Text('هل أنت متأكد أنك تريد تسجيل الخروج؟'),
+                    actions: <Widget>[
+                      TextButton(
+                        onPressed: () {
+                          Navigator.of(context).pop();
+                        },
+                        child: const Text('إلغاء'),
+                      ),
+                      TextButton(
+                        style: TextButton.styleFrom(
+                          foregroundColor: Colors.red,
+                        ),
+                        onPressed: () async {
+                          await CacheHelper.clearAll();
+                          Navigator.pushAndRemoveUntil(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const AuthView(),
+                            ),
+                            (Route<dynamic> route) => false,
+                          );
+                        },
+                        child: const Text('تسجيل الخروج'),
+                      ),
+                    ],
+                  ),
                 );
               },
             ),

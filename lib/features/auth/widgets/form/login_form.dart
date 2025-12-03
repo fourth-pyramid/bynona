@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../core/service/cache_helper.dart';
-import '../../../../core/service/dio_helper.dart';
+import '../../../../core/utils/responsive_helper.dart';
 import '../../../../core/utils/widgets/custom_faded_button.dart';
 import '../../../../core/utils/widgets/custom_form_field.dart';
 import '../../../../core/utils/widgets/custom_button.dart';
 import '../../../../core/utils/navigation_helper.dart';
+import '../../../../core/utils/widgets/custom_loading_indicator.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../wholesale_or_retail/wholesale_or_retail_view.dart';
 import '../../forget_password_view.dart';
+import '../../view_model/login_cubit/login_cubit.dart';
+import '../../view_model/login_cubit/login_state.dart';
 import '../otp_view.dart';
 import '../sign_with_google.dart';
 
@@ -25,14 +28,11 @@ class _LoginFormState extends State<LoginForm> {
   final TextEditingController _passwordController = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   bool _obscurePassword = true;
-  bool isLoading = false;
 
   @override
   void dispose() {
     _emailController.dispose();
     _passwordController.dispose();
-    _formKey.currentState?.dispose();
-    isLoading = false;
     super.dispose();
   }
 
@@ -44,182 +44,142 @@ class _LoginFormState extends State<LoginForm> {
     return Form(
       key: _formKey,
       child: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 24),
-        child: Padding(
-          padding: const EdgeInsets.only(top: 30),
-          child: Column(
-            children: [
-              Text(
-                localizations.welcome_back_text,
-                style: theme.textTheme.titleLarge,
-              ),
-              const SizedBox(height: 28),
-              CustomFormField(
-                controller: _emailController,
-                hint: localizations.email_text,
-                keyboardType: TextInputType.emailAddress,
-                theme: theme,
-                validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return localizations.email_validation_error;
-                  }
-                  return null;
-                },
-              ),
-              const SizedBox(height: 16),
-              CustomFormField(
-                controller: _passwordController,
-                hint: localizations.password_text,
-                suffixIcon: IconButton(
-                  icon: Icon(
-                    _obscurePassword ? Icons.visibility_off : Icons.visibility,
-                    color: Colors.grey.shade400,
-                  ),
-                  onPressed: () {
-                    setState(() {
-                      _obscurePassword = !_obscurePassword;
-                    });
+        padding: EdgeInsets.symmetric(horizontal: 24.toW, vertical: 16.toH),
+        child: BlocConsumer<LoginCubit, LoginState>(
+          listener: (context, state) {
+            if (state.status == LoginStatus.success) {
+              navigateWithTransition(
+                context,
+                const PurchaseTypeView(),
+                type: TransitionType.fade,
+              );
+            } else if (state.status == LoginStatus.emailNotVerified) {
+              navigateWithTransition(
+                context,
+                OtpView(email: _emailController.text.trim()),
+                type: TransitionType.fade,
+              );
+            } else if (state.status == LoginStatus.failure) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text(state.error ?? "Login Failed")),
+              );
+            }
+          },
+          builder: (context, state) {
+            final isLoading = state.status == LoginStatus.loading;
+
+            return Column(
+              children: [
+                Text(
+                  localizations.welcome_back_text,
+                  style: theme.textTheme.titleLarge,
+                ),
+                SizedBox(height: 28.toH),
+                CustomFormField(
+                  controller: _emailController,
+                  hint: localizations.email_text,
+                  keyboardType: TextInputType.emailAddress,
+                  theme: theme,
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return localizations.email_validation_error;
+                    }
+                    return null;
                   },
                 ),
-                obscureText: _obscurePassword,
-                theme: theme,
-                validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return localizations.password_validation_error;
-                  }
-                  if (value.length < 8) {
-                    return localizations.password_validation_error;
-                  }
-                  return null;
-                },
-              ),
-              const SizedBox(height: 8),
-              Align(
-                alignment: Alignment.centerRight,
-                child: TextButton(
-                  onPressed: () {
-                    navigateWithTransition(
-                      context,
-                      ForgetPasswordView(localizations: localizations),
-                      type: TransitionType.fade,
-                    );
+                SizedBox(height: 16.toH),
+
+                CustomFormField(
+                  controller: _passwordController,
+                  hint: localizations.password_text,
+                  obscureText: _obscurePassword,
+                  suffixIcon: IconButton(
+                    icon: Icon(
+                      _obscurePassword
+                          ? Icons.visibility_off
+                          : Icons.visibility,
+                      color: Colors.grey.shade400,
+                    ),
+                    onPressed: () {
+                      setState(() {
+                        _obscurePassword = !_obscurePassword;
+                      });
+                    },
+                  ),
+                  theme: theme,
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return localizations.password_validation_error;
+                    }
+                    if (value.length < 8) {
+                      return localizations.password_validation_error;
+                    }
+                    return null;
                   },
-                  child: Text(
-                    localizations.forgot_password_text,
-                    style: theme.textTheme.titleSmall?.copyWith(
-                      decoration: TextDecoration.underline,
+                ),
+
+                SizedBox(height: 8.toH),
+
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: TextButton(
+                    onPressed: () {
+                      navigateWithTransition(
+                        context,
+                        ForgetPasswordView(localizations: localizations),
+                        type: TransitionType.fade,
+                      );
+                    },
+                    child: Text(
+                      localizations.forgot_password_text,
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        decoration: TextDecoration.underline,
+                      ),
                     ),
                   ),
                 ),
-              ),
-              const SizedBox(height: 8),
-              Row(
-                children: [
-                  Expanded(
-                    child: CustomFadeButton(
-                      text: localizations.skip_text,
-                      onPressed: () {},
+
+                SizedBox(height: 8.toH),
+
+                Row(
+                  children: [
+                    Expanded(
+                      child: CustomFadeButton(
+                        text: localizations.skip_text,
+                        onPressed: () {},
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: isLoading
-                        ? const Center(child: CircularProgressIndicator())
-                        : CustomButton(
-                            text: localizations.auth_login,
-                            onPressed: () async {
-                              if (!_formKey.currentState!.validate()) return;
+                    SizedBox(width: 12.toW),
+                    Expanded(
+                      child: CustomButton(
+                        text: isLoading
+                            ? const CustomLoadingIndicator()
+                            : Text(localizations.auth_login),
 
-                              setState(() => isLoading = true);
-
-                              try {
-                                final response = await DioHelper.postData(
-                                  url: 'login',
-                                  data: {
-                                    'email': _emailController.text,
-                                    'password': _passwordController.text,
-                                  },
+                        onPressed: isLoading
+                            ? null
+                            : () {
+                                if (!_formKey.currentState!.validate()) {
+                                  return;
+                                }
+                                context.read<LoginCubit>().login(
+                                  email: _emailController.text.trim(),
+                                  password: _passwordController.text.trim(),
                                 );
+                              },
+                      ),
+                    ),
+                  ],
+                ),
 
-                                final data =
-                                    response.data as Map<String, dynamic>? ??
-                                    {};
-                                final status =
-                                    data['status']?.toString().toLowerCase() ??
-                                    '';
-                                final message =
-                                    data['message']?.toString() ?? '';
-
-                                if (status == 'success') {
-                                  final user =
-                                      data['user'] as Map<String, dynamic>? ??
-                                      {};
-                                  final refreshToken = data['refresh_token']
-                                      ?.toString();
-
-                                  final accessToken = data['token']?.toString();
-                                  final isVerified = user['is_verfived'] == 1;
-
-                                  if (accessToken != null &&
-                                      refreshToken != null &&
-                                      isVerified) {
-                                    await CacheHelper.saveToken(accessToken);
-                                    await CacheHelper.saveRefreshToken(
-                                      refreshToken,
-                                    );
-                                    DioHelper.setToken(accessToken);
-
-                                    if (context.mounted) {
-                                      navigateWithTransition(
-                                        context,
-                                        const PurchaseTypeView(),
-                                        type: TransitionType.fade,
-                                      );
-                                    }
-                                  } else if (refreshToken != null &&
-                                      !isVerified &&
-                                      context.mounted) {
-                                    navigateWithTransition(
-                                      context,
-                                      OtpView(email: _emailController.text),
-                                      type: TransitionType.fade,
-                                    );
-                                  }
-                                } else if (status == 'error') {
-                                  if (message.toLowerCase().contains(
-                                    'verify',
-                                  )) {
-                                    if (context.mounted) {
-                                      navigateWithTransition(
-                                        context,
-                                        OtpView(email: _emailController.text),
-                                        type: TransitionType.fade,
-                                      );
-                                    }
-                                  } else if (context.mounted) {
-                                    ScaffoldMessenger.of(context).showSnackBar(
-                                      SnackBar(content: Text(message)),
-                                    );
-                                  }
-                                }
-                              } catch (e) {
-                                if (context.mounted) {
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(content: Text(e.toString())),
-                                  );
-                                }
-                              } finally {
-                                setState(() => isLoading = false);
-                              }
-                            },
-                          ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 22),
-              SignWithGoogle(theme: theme, localizations: widget.localizations),
-            ],
-          ),
+                SizedBox(height: 22.toH),
+                SignWithGoogle(
+                  theme: theme,
+                  localizations: widget.localizations,
+                ),
+              ],
+            );
+          },
         ),
       ),
     );

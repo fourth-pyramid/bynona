@@ -1,7 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../l10n/app_localizations.dart';
+import 'repo/login_repo.dart';
+import 'repo/signup_repo.dart';
+import 'service/login_service.dart';
+import 'service/signup_service.dart';
+import 'view_model/login_cubit/login_cubit.dart';
+import 'view_model/signup_cubit/signup_cubit.dart';
 import 'widgets/auth_header.dart';
 import 'widgets/form/login_form.dart';
 import 'widgets/form/signup_form.dart';
@@ -39,10 +46,24 @@ class _AuthViewState extends State<AuthView> {
             },
             localizations: localizations,
           ),
-          Expanded(
-            child: isLogin
-                ? LoginForm(localizations: localizations)
-                : SignupForm(localizations: localizations),
+          MultiBlocProvider(
+            providers: [
+              BlocProvider(
+                create: (context) => LoginCubit(
+                  loginRepo: LoginRepo(loginService: LoginService()),
+                ),
+              ),
+              BlocProvider(
+                create: (context) => SignupCubit(
+                  repository: SignupRepo(signupService: SignupService()),
+                ),
+              ),
+            ],
+            child: Expanded(
+              child: isLogin
+                  ? LoginForm(localizations: localizations)
+                  : SignupForm(localizations: localizations),
+            ),
           ),
         ],
       ),

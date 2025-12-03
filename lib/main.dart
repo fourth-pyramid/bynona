@@ -1,58 +1,39 @@
+import 'package:device_preview/device_preview.dart';
 import 'package:flutter/material.dart';
-import 'core/service/dio_helper.dart';
-import 'core/service/cache_helper.dart';
-import 'core/theme/app_theme.dart';
-import 'features/onboarding/on_boarding_view.dart';
-import 'features/wholesale_or_retail/wholesale_or_retail_view.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'core/main/app_content.dart';
+import 'core/main/app_initializer.dart';
+import 'features/setting_profile/view_model/language_cubit/language_cubit.dart';
+import 'features/setting_profile/view_model/theme_cubit/theme_cubit.dart';
 import 'l10n/app_localizations.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await SystemChrome.setEnabledSystemUIMode(
+    SystemUiMode.edgeToEdge,
+    overlays: [SystemUiOverlay.top],
+  );
 
-  DioHelper.init();
-  await CacheHelper.init();
+  final prefs = await SharedPreferences.getInstance();
+  final initializer = AppInitializer(prefs);
+  final result = await initializer.initialize();
 
-  final accessToken = CacheHelper.getToken();
-  final refreshToken = CacheHelper.getRefreshToken();
-  bool tokenValid = false;
-
-  if (accessToken != null) {
-    DioHelper.setToken(accessToken);
-    tokenValid = true;
-  } else if (refreshToken != null) {
-    tokenValid = await refreshAccessToken();
-  }
-
-  runApp(MyApp(initialTokenValid: tokenValid));
-}
-
-class MyApp extends StatelessWidget {
-  const MyApp({required this.initialTokenValid, super.key});
-  final bool initialTokenValid;
-
-  @override
-  Widget build(BuildContext context) {
-    final themeFactory = AppThemeFactory();
-
-    final Widget homeScreen = initialTokenValid
-        ? const PurchaseTypeView()
-        : const OnboardingView();
-
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      theme: themeFactory.lightTheme,
-      darkTheme: themeFactory.darkTheme,
-      themeMode: ThemeMode.light,
-      locale: const Locale('ar'),
-      supportedLocales: AppLocalizations.supportedLocales,
-      localizationsDelegates: const [
-        AppLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
-      home: homeScreen,
-    );
-  }
+  runApp(
+    DevicePreview(
+      builder: (context) => MultiBlocProvider(
+        providers: [
+          BlocProvider(create: (context) => ThemeCubit(result.themeMode)),
+          BlocProvider(create: (context) => LanguageCubit(result.locale)),
+        ],
+        child: AppContent(
+          initialTokenValid: result.tokenValid,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+        ),
+      ),
+    ),
+  );
 }

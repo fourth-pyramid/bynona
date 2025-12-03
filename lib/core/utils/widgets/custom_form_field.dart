@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../theme/app_colors.dart';
+import '../responsive_helper.dart';
 
 class CustomFormField extends StatelessWidget {
   const CustomFormField({
@@ -14,7 +15,7 @@ class CustomFormField extends StatelessWidget {
     this.validator,
     this.onChanged,
     this.onTap,
-    this.keyboardType = TextInputType.text, 
+    this.keyboardType = TextInputType.text,
     this.obscureText = false,
     this.readOnly = false,
   });
@@ -53,14 +54,16 @@ class CustomFormField extends StatelessWidget {
 
     style: theme.textTheme.titleMedium?.copyWith(color: AppColors.black54),
     decoration: InputDecoration(
-      
       labelText: label,
       hintText: hint,
       filled: true,
       fillColor: Colors.grey.shade100,
       prefixIcon: prefixIcon,
       suffixIcon: suffixIcon,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      contentPadding: EdgeInsets.symmetric(
+        horizontal: 16.toW,
+        vertical: 14.toH,
+      ),
     ),
   );
 }

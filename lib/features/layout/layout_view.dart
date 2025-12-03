@@ -1,102 +1,78 @@
+import 'package:circle_nav_bar/circle_nav_bar.dart';
 import 'package:flutter/material.dart';
 
-import '../categories/categories_view.dart';
+import '../../core/utils/responsive_helper.dart';
+import '../categories/view/categories_view.dart';
 import '../home/home_view.dart';
 import '../profile/profile_view.dart';
-import '../shopping cart/shopping_catr_view.dart';
+import '../cart/cart_view.dart';
 
 class LayoutView extends StatefulWidget {
-  const LayoutView({required this.selectedType, super.key});
-  final String selectedType;
+  const LayoutView({super.key});
 
   @override
   State<LayoutView> createState() => _LayoutViewState();
 }
 
 class _LayoutViewState extends State<LayoutView> {
-  int _currentIndex = 0;
+  int _currentIndex = 4;
 
-  List<Widget> get _screens => [
-    HomeView(
-      onShowAllSections: () {
-        setState(() {
-          _currentIndex = 1;
-        });
-      }, 
-    
-    ),
-    const CategoriesView(),
-    ProductsCart(
- gnToHome: () {
-    setState(() {
-      _currentIndex = 0;
-    });
-  },
+  late final List<Widget> _screens;
 
-   ),
-    const Center(child: Text('Wishlist Screen')),
-    const Center(child: Text('Profile Screen')),
-     ProfileView(
-      goToFavourte: () {
-        setState(() {
-          _currentIndex = 4;
-        });
-      },
-    ),
-  ];
+  @override
+  void initState() {
+    super.initState();
+
+    _screens = [
+      ProfileView(goToFavourte: () => setState(() => _currentIndex = 1)),
+      const Center(child: Text('Wishlist Screen')),
+      ProductsCart(gnToHome: () => setState(() => _currentIndex = 4)),
+      const CategoriesView(),
+      HomeView(onShowAllSections: () => setState(() => _currentIndex = 3)),
+    ];
+  }
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    body: IndexedStack(index: _currentIndex, children: _screens),
-    bottomNavigationBar: BottomNavigationBar(
-      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-      elevation: 20,
-      currentIndex: _currentIndex,
-      onTap: (index) {
-        setState(() {
-          _currentIndex = index;
-        });
-      },
-      type: BottomNavigationBarType.fixed,
-      selectedFontSize: 13,
-      unselectedFontSize: 11,
-      selectedItemColor: Theme.of(context).primaryColor,
-      unselectedItemColor: Colors.grey,
-      items: [
-        BottomNavigationBarItem(
-          icon: _buildIcon('assets/icons/home.png', 0),
-          label: 'الرئيسية',
+    body: Stack(
+      children: List.generate(
+        _screens.length,
+        (index) => Offstage(
+          offstage: _currentIndex != index,
+          child: TickerMode(
+            enabled: _currentIndex == index,
+            child: _screens[index],
+          ),
         ),
-        BottomNavigationBarItem(
-          icon: _buildIcon('assets/icons/category.png', 1),
-          label: 'الأقسام',
-        ),
-        BottomNavigationBarItem(
-          icon: _buildIcon('assets/icons/cart.png', 2),
-          label: 'عربة التسويق',
-        ),
-        BottomNavigationBarItem(
-          icon: _buildIcon('assets/icons/offers.png', 3),
-          label: 'العروض',
-        ),
-        BottomNavigationBarItem(
-          icon: _buildIcon('assets/icons/favourite.png', 4),
-          label: 'المفضلة',
-        ),
-        BottomNavigationBarItem(
-          icon: _buildIcon('assets/icons/more.png', 5),
-          label: 'المزيد',
-        ),
-      ],
+      ),
     ),
-  );
-  Widget _buildIcon(String path, int index) => ColorFiltered(
-    colorFilter: ColorFilter.mode(
-      _currentIndex == index
-          ? Theme.of(context).primaryColor
-          : const Color(0xff8B8B8B),
-      BlendMode.srcIn,
+    bottomNavigationBar: Directionality(
+      textDirection: TextDirection.ltr,
+      child: CircleNavBar(
+        activeIcons: const [
+          Icon(Icons.menu, color: Colors.white),
+          Icon(Icons.favorite_border, color: Colors.white),
+          Icon(Icons.shopping_cart_outlined, color: Colors.white),
+          Icon(Icons.grid_view, color: Colors.white),
+          Icon(Icons.home_outlined, color: Colors.white),
+        ],
+        inactiveIcons: const [
+          Icon(Icons.menu, color: Color(0xff8B8B8B)),
+          Icon(Icons.favorite_border, color: Color(0xff8B8B8B)),
+          Icon(Icons.shopping_cart_outlined, color: Color(0xff8B8B8B)),
+          Icon(Icons.grid_view, color: Color(0xff8B8B8B)),
+          Icon(Icons.home_outlined, color: Color(0xff8B8B8B)),
+        ],
+        color: Colors.white,
+        circleColor: Theme.of(context).primaryColor,
+        height: 70.toH,
+        activeIndex: _currentIndex,
+        onTap: (index) => setState(() => _currentIndex = index),
+        cornerRadius: BorderRadius.only(
+          bottomRight: Radius.circular(24.toR),
+          bottomLeft: Radius.circular(24.toR),
+        ),
+      ),
     ),
-    child: Image.asset(path, width: 24, height: 24),
   );
 }
