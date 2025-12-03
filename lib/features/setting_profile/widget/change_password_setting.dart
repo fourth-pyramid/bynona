@@ -122,7 +122,7 @@ class _ChangePasswordSettingState extends State<ChangePasswordSetting> {
               padding:
                   const EdgeInsets.only(left: 16, right: 16, bottom: 24),
               child: CustomButton(
-                text: localizations.save_text,
+                text: Text(localizations.save_text),
                 onPressed: () {},
               ),
             ),

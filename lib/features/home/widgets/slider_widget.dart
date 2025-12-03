@@ -1,10 +1,10 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 
-class SliderWidget extends StatelessWidget {
-  const SliderWidget({required this.size, super.key});
+import '../../../core/utils/responsive_helper.dart';
 
-  final Size size;
+class SliderWidget extends StatelessWidget {
+  const SliderWidget({super.key});
 
   static const List<String> images = [
     'assets/slider/slider1.png',
@@ -15,7 +15,7 @@ class SliderWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) => CarouselSlider(
     options: CarouselOptions(
-      height: size.height * 0.18,
+      height: 180.toH,
       autoPlay: true,
       enlargeCenterPage: true,
       autoPlayInterval: const Duration(seconds: 3),
@@ -25,9 +25,9 @@ class SliderWidget extends StatelessWidget {
         .map(
           (imagePath) => Builder(
             builder: (BuildContext context) => Container(
-              margin: const EdgeInsets.symmetric(horizontal: 5),
+              margin: EdgeInsets.symmetric(horizontal: 5.toW),
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(12.toR),
                 image: DecorationImage(
                   image: AssetImage(imagePath),
                   fit: BoxFit.fill,

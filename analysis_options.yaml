@@ -1,6 +1,7 @@
 analyzer:
   errors:
     prefer_single_quotes: ignore
+    avoid_classes_with_only_static_members: ignore
 include: package:flutter_lints/flutter.yaml
 
 linter:

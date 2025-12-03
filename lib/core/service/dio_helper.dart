@@ -12,7 +12,7 @@ class DioHelper {
       BaseOptions(
         baseUrl: 'https://bynona.store/api/v1/',
         receiveDataWhenStatusError: true,
-        headers: {'Accept': 'application/json', 'Accept-Language': 'ar'},
+        headers: {'Accept': 'application/json'},
       ),
     );
 
@@ -28,15 +28,11 @@ class DioHelper {
             if (isRefreshed) {
               final newToken = CacheHelper.getToken();
               if (newToken != null) {
-                debugPrint(
-                  '✅ Token refreshed successfully. Retrying request...',
-                );
+                debugPrint('✅ Token refreshed successfully. Retrying request');
 
-                // Update the token in the failed request headers
                 e.requestOptions.headers['Authorization'] = 'Bearer $newToken';
 
                 try {
-                  // Retry the request with the new token
                   final response = await dio.fetch(e.requestOptions);
                   return handler.resolve(response);
                 } on DioException catch (retryError) {
@@ -65,7 +61,6 @@ class DioHelper {
     dio.options.headers['Price-Mode'] = priceMode;
   }
 
-  // GET request
   static Future<Response> getData({
     required String url,
     Map<String, dynamic>? query,
@@ -74,17 +69,22 @@ class DioHelper {
     String? priceMode,
   }) async {
     try {
-      if (token != null) setToken(token);
-      if (language != null) setLanguage(language);
-      if (priceMode != null) setPriceMode(priceMode);
-
-      return await dio.get(url, queryParameters: query);
+      return await dio.get(
+        url,
+        queryParameters: query,
+        options: Options(
+          headers: {
+            if (token != null) 'Authorization': 'Bearer $token',
+            if (language != null) 'Accept-Language': language,
+            if (priceMode != null) 'Price-Mode': priceMode,
+          },
+        ),
+      );
     } on DioException catch (e) {
       throw _handleError(e);
     }
   }
 
-  // POST request
   static Future<Response> postData({
     required String url,
     required Map<String, dynamic> data,
@@ -94,17 +94,23 @@ class DioHelper {
     String? priceMode,
   }) async {
     try {
-      if (token != null) setToken(token);
-      if (language != null) setLanguage(language);
-      if (priceMode != null) setPriceMode(priceMode);
-
-      return await dio.post(url, data: data, queryParameters: query);
+      return await dio.post(
+        url,
+        data: data,
+        queryParameters: query,
+        options: Options(
+          headers: {
+            if (token != null) 'Authorization': 'Bearer $token',
+            if (language != null) 'Accept-Language': language,
+            if (priceMode != null) 'Price-Mode': priceMode,
+          },
+        ),
+      );
     } on DioException catch (e) {
       throw _handleError(e);
     }
   }
 
-  // PUT request
   static Future<Response> putData({
     required String url,
     required Map<String, dynamic> data,
@@ -114,17 +120,23 @@ class DioHelper {
     String? priceMode,
   }) async {
     try {
-      if (token != null) setToken(token);
-      if (language != null) setLanguage(language);
-      if (priceMode != null) setPriceMode(priceMode);
-
-      return await dio.put(url, data: data, queryParameters: query);
+      return await dio.put(
+        url,
+        data: data,
+        queryParameters: query,
+        options: Options(
+          headers: {
+            if (token != null) 'Authorization': 'Bearer $token',
+            if (language != null) 'Accept-Language': language,
+            if (priceMode != null) 'Price-Mode': priceMode,
+          },
+        ),
+      );
     } on DioException catch (e) {
       throw _handleError(e);
     }
   }
 
-  // DELETE request
   static Future<Response> deleteData({
     required String url,
     Map<String, dynamic>? data,
@@ -134,29 +146,32 @@ class DioHelper {
     String? priceMode,
   }) async {
     try {
-      if (token != null) setToken(token);
-      if (language != null) setLanguage(language);
-      if (priceMode != null) setPriceMode(priceMode);
-
-      return await dio.delete(url, data: data, queryParameters: query);
+      return await dio.delete(
+        url,
+        data: data,
+        queryParameters: query,
+        options: Options(
+          headers: {
+            if (token != null) 'Authorization': 'Bearer $token',
+            if (language != null) 'Accept-Language': language,
+            if (priceMode != null) 'Price-Mode': priceMode,
+          },
+        ),
+      );
     } on DioException catch (e) {
       throw _handleError(e);
     }
   }
 
-  // 🔥 Custom error handler — أفضل نسخة
   static CustomDioError _handleError(DioException e) {
     String errorMessage = 'حدث خطأ، حاول مرة أخرى';
 
     if (e.response != null && e.response?.data is Map) {
       final data = e.response!.data;
 
-      // 1) لو فيه رسالة مباشرة
       if (data['message'] != null) {
         errorMessage = data['message'];
-      }
-      // 2) لو فيه errors على صورة Map
-      else if (data['errors'] != null) {
+      } else if (data['errors'] != null) {
         final errors = data['errors'] as Map;
         final firstKey = errors.keys.first;
         final firstErrorList = errors[firstKey] as List;
@@ -166,7 +181,6 @@ class DioHelper {
       }
     }
 
-    // Debug log فقط للمطور
     debugPrint('🔴 Dio Error (${e.response?.statusCode}): $errorMessage');
 
     return CustomDioError(
@@ -188,5 +202,5 @@ class CustomDioError implements Exception {
   final DioException originalException;
 
   @override
-  String toString() => 'CustomDioError: $message (status: $statusCode)';
+  String toString() => message;
 }

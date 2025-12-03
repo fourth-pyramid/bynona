@@ -1,0 +1,98 @@
+import 'package:device_preview/device_preview.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../features/onboarding/on_boarding_view.dart';
+import '../../features/setting_profile/view_model/language_cubit/language_cubit.dart';
+import '../../features/setting_profile/view_model/theme_cubit/theme_cubit.dart';
+import '../../features/wholesale_or_retail/wholesale_or_retail_view.dart';
+import '../theme/app_theme.dart';
+
+class AppContent extends StatelessWidget {
+  const AppContent({
+    required this.localizationsDelegates,
+    required this.supportedLocales,
+    required this.initialTokenValid,
+    super.key,
+  });
+
+  final bool initialTokenValid;
+  final Iterable<LocalizationsDelegate<dynamic>> localizationsDelegates;
+  final Iterable<Locale> supportedLocales;
+
+  @override
+  Widget build(BuildContext context) => ScreenUtilInit(
+    designSize: const Size(375, 812),
+    minTextAdapt: true,
+    splitScreenMode: true,
+    builder: (_, _) => BlocBuilder<ThemeCubit, ThemeState>(
+      builder: (context, themeState) {
+        final themeFactory = AppThemeFactory();
+        final lightTheme = themeFactory.lightTheme;
+        final darkTheme = themeFactory.darkTheme;
+
+        return BlocBuilder<LanguageCubit, LanguageState>(
+          builder: (context, languageState) {
+            final Widget homeScreen = initialTokenValid
+                ? const PurchaseTypeView()
+                : const OnboardingView();
+
+            final theme = Theme.of(context);
+            final isDark = theme.brightness == Brightness.dark;
+
+            /// System UI styling
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              SystemChrome.setSystemUIOverlayStyle(
+                SystemUiOverlayStyle(
+                  systemNavigationBarColor: Colors.transparent,
+                  systemNavigationBarDividerColor: Colors.transparent,
+                  systemNavigationBarIconBrightness: isDark
+                      ? Brightness.light
+                      : Brightness.dark,
+                  statusBarColor: Colors.transparent,
+                  statusBarIconBrightness: isDark
+                      ? Brightness.light
+                      : Brightness.dark,
+                  statusBarBrightness: isDark
+                      ? Brightness.dark
+                      : Brightness.light,
+                  systemNavigationBarContrastEnforced: false,
+                  systemStatusBarContrastEnforced: false,
+                ),
+              );
+            });
+
+            return MaterialApp(
+              locale: languageState.locale,
+              builder: (context, widget) {
+                final child = DevicePreview.appBuilder(context, widget);
+
+                return MediaQuery(
+                  data: MediaQuery.of(
+                    context,
+                  ).copyWith(textScaler: const TextScaler.linear(1.0)),
+                  child: child,
+                );
+              },
+              themeAnimationStyle: const AnimationStyle(
+                curve: Curves.easeIn,
+                duration: Duration(milliseconds: 500),
+                reverseCurve: Curves.easeOut,
+                reverseDuration: Duration(milliseconds: 500),
+              ),
+              debugShowCheckedModeBanner: false,
+              themeMode: ThemeMode.light,
+              theme: lightTheme,
+              darkTheme: darkTheme,
+              localizationsDelegates: localizationsDelegates,
+              supportedLocales: supportedLocales,
+              home: homeScreen,
+            );
+          },
+        );
+      },
+    ),
+  );
+}

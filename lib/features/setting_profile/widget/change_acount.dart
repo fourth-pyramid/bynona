@@ -61,7 +61,7 @@ class ChangeAcount extends StatelessWidget {
             // الزرار ثابت في أسفل الشاشة
             Padding(
               padding: const EdgeInsets.only(left: 16, right: 16, bottom: 24),
-              child: CustomButton(text: localizations.save_text, onPressed: () {}),
+              child: CustomButton(text: Text(localizations.save_text), onPressed: () {}),
             ),
           ],
         ),

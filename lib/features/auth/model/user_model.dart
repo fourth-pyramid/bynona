@@ -1,0 +1,38 @@
+class UserModel {
+  UserModel({
+    required this.id,
+    required this.firstName,
+    required this.lastName,
+    required this.userType,
+    required this.email,
+    required this.phone,
+    required this.isVerified,
+    this.createdAt,
+    this.updatedAt,
+  });
+
+  factory UserModel.fromJson(Map<String, dynamic> json) => UserModel(
+    id: json['id'] ?? 0,
+    firstName: json['first_name']?.toString() ?? '',
+    lastName: json['last_name']?.toString() ?? '',
+    userType: json['user_type']?.toString() ?? '',
+    email: json['email']?.toString() ?? '',
+    phone: json['phone']?.toString() ?? '',
+    isVerified: (json['is_verfived'] ?? 0) == 1,
+    createdAt: json['created_at'] != null
+        ? DateTime.tryParse(json['created_at'])
+        : null,
+    updatedAt: json['updated_at'] != null
+        ? DateTime.tryParse(json['updated_at'])
+        : null,
+  );
+  final int id;
+  final String firstName;
+  final String lastName;
+  final String userType;
+  final String email;
+  final String phone;
+  final bool isVerified;
+  final DateTime? createdAt;
+  final DateTime? updatedAt;
+}

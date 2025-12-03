@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../../core/utils/responsive_helper.dart';
 import '../../core/utils/widgets/custom_button.dart';
 import '../../core/utils/widgets/custom_modal_sheet.dart';
 import '../../core/utils/widgets/search_text_field.dart';
-import '../home/widgets/products/product_item.dart';
+import '../../core/utils/widgets/product_item.dart';
 
 class CategoryItemsView extends StatelessWidget {
   const CategoryItemsView({required this.category, super.key});
@@ -20,97 +21,106 @@ class CategoryItemsView extends StatelessWidget {
 المعالج :A17 pro القوي جدا 
 التخزين :256/ 512 جيجا
 ''',
-      'price': '45,000 جنيه',
-      'oldPrice': '50,000 جنيه',
+      'price': '45,000',
+      'oldPrice': '50,000',
       'image': 'assets/products/product1.png',
     },
     {
       'title': 'سماعة بلوتوث عازلة للضوضاء',
       'description': 'بطارية تدوم 20 ساعة وجودة صوت نقية',
-      'price': '32,000 جنيه',
+      'price': '32,000',
       'image': 'assets/products/product1.png',
     },
     {
       'title': 'سماعة بلوتوث عازلة للضوضاء',
       'description': 'بطارية تدوم 20 ساعة وجودة صوت نقية',
-      'price': '8,500 جنيه',
-      'oldPrice': '10,000 جنيه',
+      'price': '8,500',
+      'oldPrice': '10,000',
       'image': 'assets/products/product1.png',
     },
     {
       'title': 'سماعة بلوتوث عازلة للضوضاء',
       'description': 'بطارية تدوم 20 ساعة وجودة صوت نقية',
-      'price': '15,000 جنيه',
+      'price': '15,000',
       'image': 'assets/products/product1.png',
     },
     {
       'title': 'سماعة بلوتوث عازلة للضوضاء',
       'description': 'بطارية تدوم 20 ساعة وجودة صوت نقية',
-      'price': '45,000 جنيه',
-      'oldPrice': '50,000 جنيه',
+      'price': '45,000',
+      'oldPrice': '50,000',
+      'image': 'assets/products/product1.png',
+    },
+    {
+      'title': 'شسيشيشيشيشسيشسيشيسش سماعة بلوتوث عازلة للضوضاء',
+      'description': 'بطارية تدوم 20 ساعة وجودة صوت نقية',
+      'price': '32,000',
       'image': 'assets/products/product1.png',
     },
     {
       'title': 'سماعة بلوتوث عازلة للضوضاء',
       'description': 'بطارية تدوم 20 ساعة وجودة صوت نقية',
-      'price': '32,000 جنيه',
+      'price': '8,500',
+      'oldPrice': '10,000',
       'image': 'assets/products/product1.png',
     },
     {
       'title': 'سماعة بلوتوث عازلة للضوضاء',
       'description': 'بطارية تدوم 20 ساعة وجودة صوت نقية',
-      'price': '8,500 جنيه',
-      'oldPrice': '10,000 جنيه',
+      'price': '15,000',
       'image': 'assets/products/product1.png',
     },
     {
       'title': 'سماعة بلوتوث عازلة للضوضاء',
       'description': 'بطارية تدوم 20 ساعة وجودة صوت نقية',
-      'price': '15,000 جنيه',
+      'price': '15,000',
+      'image': 'assets/products/product1.png',
+    },
+    {
+      'title': 'سماعة بلوتوث عازلة للضوضاء',
+      'description': 'بطارية تدوم 20 ساعة وجودة صوت نقية',
+      'price': '15,000',
+      'image': 'assets/products/product1.png',
+    },
+    {
+      'title': 'سماعة بلوتوث عازلة للضوضاء',
+      'description': 'بطارية تدوم 20 ساعة وجودة صوت نقية',
+      'price': '15,000',
+      'image': 'assets/products/product1.png',
+    },
+    {
+      'title': 'سماعة بلوتوث عازلة للضوضاء',
+      'description': 'بطارية تدوم 20 ساعة وجودة صوت نقية',
+      'price': '15,000',
       'image': 'assets/products/product1.png',
     },
   ];
 
   @override
   Widget build(BuildContext context) {
+    const String image =
+        'https://plus.unsplash.com/premium_photo-1663956066898-282c7609afc9?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D';
+
     final theme = Theme.of(context);
-    final size = MediaQuery.of(context).size;
     return Scaffold(
+      appBar: AppBar(title: Text(category)),
       body: SafeArea(
         child: Column(
           children: [
-            Row(
-              children: [
-                IconButton(
-                  onPressed: () {
-                    Navigator.pop(context);
-                  },
-                  iconSize: 20,
-                  icon: Icon(Icons.arrow_back_ios, color: theme.primaryColor),
-                ),
-                Text(
-                  category,
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    color: Colors.black,
-                  ),
-                ),
-              ],
-            ),
-
             Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 16.0,
-                vertical: 10,
+              padding: EdgeInsets.symmetric(
+                horizontal: 16.toW,
+                vertical: 10.toH,
               ),
               child: Container(
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(12.toR),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withAlpha((0.3 * 255).toInt()),
                       blurRadius: 10,
-                      offset: const Offset(0, 4),
+                      offset: Offset(0, 4.toH),
                     ),
                   ],
                 ),
@@ -118,31 +128,31 @@ class CategoryItemsView extends StatelessWidget {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 40.0,
-                vertical: 10,
+              padding: EdgeInsets.symmetric(
+                horizontal: 40.toW,
+                vertical: 5.toH,
               ),
               child: SizedBox(
-                height: 30,
+                height: 35.toH,
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
                     Material(
                       color: Colors.transparent,
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(12.toR),
                       child: InkWell(
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(12.toR),
                         onTap: () {},
                         child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                          padding: EdgeInsets.symmetric(horizontal: 12.toW),
                           child: Row(
                             children: [
                               Image.asset(
                                 'assets/icons/filter.png',
-                                width: 24,
-                                height: 24,
+                                width: 24.toW,
+                                height: 24.toH,
                               ),
-                              const SizedBox(width: 6),
+                              SizedBox(width: 6.toW),
                               Text('تصفيه', style: theme.textTheme.titleMedium),
                             ],
                           ),
@@ -153,15 +163,18 @@ class CategoryItemsView extends StatelessWidget {
                     VerticalDivider(
                       color: Colors.grey.shade600,
                       thickness: 1,
-                      width: 20,
+                      width: 20.toW,
                     ),
                     Material(
                       color: Colors.transparent,
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(12.toR),
                       child: InkWell(
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(12.toR),
                         onTap: () {
                           showCustomModalBottomSheet(
+                            minChildSize: 0.3,
+                            initialChildSize: 0.5,
+                            maxChildSize: 0.8,
                             isScrollControlled: true,
                             context: context,
                             builder: (context) {
@@ -178,53 +191,49 @@ class CategoryItemsView extends StatelessWidget {
 
                               return StatefulBuilder(
                                 builder: (context, setState) => Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 16.0,
+                                  padding: EdgeInsets.fromLTRB(
+                                    16.toW,
+                                    0,
+                                    16.toW,
+                                    24.toH,
                                   ),
-                                  child: Column(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Row(
-                                        children: [
-                                          Text(
-                                            'ترتيب ب ',
-                                            style: theme.textTheme.titleLarge,
-                                          ),
-                                          const Spacer(),
-                                          IconButton(
-                                            onPressed: () =>
-                                                Navigator.pop(context),
-                                            icon: const Icon(
-                                              Icons.close,
-                                              size: 28,
+                                  child: SingleChildScrollView(
+                                    child: Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Row(
+                                          children: [
+                                            Text(
+                                              'ترتيب ب ',
+                                              style: theme.textTheme.titleLarge,
                                             ),
-                                          ),
-                                        ],
-                                      ),
-                                      const SizedBox(height: 10),
-                                      RadioGroup<int>(
-                                        groupValue: selectedOption,
-                                        onChanged: (value) {
-                                          setState(() {
-                                            selectedOption = value!;
-                                          });
-                                        },
-                                        child: Column(
-                                          children: List.generate(
-                                            options.length,
-                                            (index) => RadioListTile<int>(
-                                              value: index,
-                                              title: Text(options[index]),
+                                          ],
+                                        ),
+
+                                        RadioGroup<int>(
+                                          groupValue: selectedOption,
+                                          onChanged: (value) {
+                                            setState(() {
+                                              selectedOption = value!;
+                                            });
+                                          },
+                                          child: Column(
+                                            children: List.generate(
+                                              options.length,
+                                              (index) => RadioListTile<int>(
+                                                value: index,
+                                                title: Text(options[index]),
+                                              ),
                                             ),
                                           ),
                                         ),
-                                      ),
-                                      const SizedBox(height: 12),
-                                      CustomButton(
-                                        text: 'تطبيق',
-                                        onPressed: () {},
-                                      ),
-                                    ],
+                                        SizedBox(height: 8.toH),
+                                        CustomButton(
+                                          text: const Text('تطبيق'),
+                                          onPressed: () {},
+                                        ),
+                                      ],
+                                    ),
                                   ),
                                 ),
                               );
@@ -232,16 +241,16 @@ class CategoryItemsView extends StatelessWidget {
                           );
                         },
                         child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                          padding: EdgeInsets.symmetric(horizontal: 12.toW),
 
                           child: Row(
                             children: [
                               Image.asset(
                                 'assets/icons/sort_vertical.png',
-                                width: 24,
-                                height: 24,
+                                width: 24.toW,
+                                height: 24.toH,
                               ),
-                              const SizedBox(width: 6),
+                              SizedBox(width: 6.toW),
                               Text(
                                 'ترتيب ب',
                                 style: theme.textTheme.titleMedium?.copyWith(),
@@ -258,26 +267,52 @@ class CategoryItemsView extends StatelessWidget {
 
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: GridView.builder(
-                  itemCount: products.length,
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    mainAxisSpacing: 8,
-                    crossAxisSpacing: 4,
-                    childAspectRatio: 0.55,
-                  ),
-                  itemBuilder: (context, index) => ProductItem(
-                    size: size,
-                    theme: theme,
-                    title: products[index]['title']!,
-                    price: products[index]['price']!,
-                    oldPrice: products[index]['oldPrice'] ?? '',
-                    image: products[index]['image']!,
-                    description: products[index]['description']!,
-                    onTap: () {},
-                    maxLines: 5,
-                  ),
+                padding: EdgeInsets.symmetric(vertical: 5.toH),
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    const crossAxisCount = 2;
+                    final spacing = 8.toW;
+                    final width =
+                        (constraints.maxWidth -
+                            (crossAxisCount - 1) * spacing) /
+                        crossAxisCount;
+
+                    final imageHeight = 80.toH;
+                    final titleHeight = 20.toH;
+                    final descriptionHeight = 30.toH;
+                    final priceHeight = 40.toH;
+                    final buttonHeight = 34.toH;
+                    final verticalPadding = 8.toH * 6;
+                    final gap = 10.toH;
+                    final height =
+                        imageHeight +
+                        titleHeight +
+                        descriptionHeight +
+                        priceHeight +
+                        buttonHeight +
+                        gap +
+                        verticalPadding;
+                    final childAspectRatio = width / height;
+
+                    return GridView.builder(
+                      itemCount: products.length,
+                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: crossAxisCount,
+
+                        childAspectRatio: childAspectRatio,
+                      ),
+                      itemBuilder: (context, index) => ProductItem(
+                        theme: theme,
+                        title: products[index]['title']!,
+                        price: products[index]['price']!,
+                        oldPrice: products[index]['oldPrice'] ?? '',
+                        image: image,
+                        description: products[index]['description']!,
+                        onTap: () {},
+                        maxLines: 5,
+                      ),
+                    );
+                  },
                 ),
               ),
             ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../../core/utils/responsive_helper.dart';
 import '../../../core/utils/widgets/logo.dart';
 import '../../../l10n/app_localizations.dart';
 import 'triangel_printer.dart';
@@ -18,8 +19,6 @@ class AuthHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.of(context).size;
-    final height = size.height;
     final theme = Theme.of(context);
     return Stack(
       children: [
@@ -29,11 +28,11 @@ class AuthHeader extends StatelessWidget {
           child: SafeArea(
             bottom: false,
             child: Padding(
-              padding: EdgeInsets.only(top: height * 0.1, bottom: 20),
+              padding: EdgeInsets.only(top: 70.toH, bottom: 24.toH),
               child: Column(
                 children: [
                   const Logo(),
-                  SizedBox(height: height * 0.1),
+                  SizedBox(height: 60.toH),
                   Row(
                     children: [
                       Expanded(
@@ -74,18 +73,18 @@ class AuthHeader extends StatelessWidget {
           left: 0,
           right: 0,
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 40),
+            padding: EdgeInsets.symmetric(horizontal: 40.toW),
             child: Row(
               children: [
                 Expanded(
                   child: Padding(
-                    padding: const EdgeInsets.only(left: 40.0),
+                    padding: EdgeInsets.only(left: 40.toW),
                     child: Center(
                       child: AnimatedOpacity(
                         opacity: !isLogin ? 1.0 : 0.0,
                         duration: const Duration(milliseconds: 200),
                         child: CustomPaint(
-                          size: const Size(24, 14),
+                          size: Size(24.toW, 14.toH),
                           painter: TrianglePainter(),
                         ),
                       ),
@@ -94,13 +93,13 @@ class AuthHeader extends StatelessWidget {
                 ),
                 Expanded(
                   child: Padding(
-                    padding: const EdgeInsets.only(right: 40.0),
+                    padding: EdgeInsets.only(right: 40.toW),
                     child: Center(
                       child: AnimatedOpacity(
                         opacity: isLogin ? 1.0 : 0.0,
                         duration: const Duration(milliseconds: 200),
                         child: CustomPaint(
-                          size: const Size(24, 14),
+                          size: Size(24.toW, 14.toH),
                           painter: TrianglePainter(),
                         ),
                       ),

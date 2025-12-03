@@ -1,6 +1,8 @@
 import '../../theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
+import '../responsive_helper.dart';
+
 class CustomFadeButton extends StatelessWidget {
   const CustomFadeButton({
     required this.text,
@@ -30,18 +32,18 @@ class CustomFadeButton extends StatelessWidget {
     final theme = Theme.of(context);
 
     return SizedBox(
-      width: width,
-      height: height,
+      width: width.toW,
+      height: height.toH,
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
           backgroundColor: backgroundColor,
           foregroundColor: textColor,
           elevation: 0,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(borderRadius),
+            borderRadius: BorderRadius.circular(borderRadius.toR),
             side: BorderSide(
               color: textColor.withAlpha((0.2 * 255).toInt()),
-              width: 2,
+              width: 2.toW,
             ),
           ),
         ),
@@ -54,21 +56,17 @@ class CustomFadeButton extends StatelessWidget {
         child: icon == null
             ? Text(
                 text,
-                style: theme.textTheme.titleLarge?.copyWith(
-                  color: textColor,
-                  fontSize: 19,
-                ),
+                style: theme.textTheme.titleMedium?.copyWith(color: textColor),
               )
             : Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   icon!,
-                  const SizedBox(width: 8),
+                  SizedBox(width: 8.toW),
                   Text(
                     text,
-                    style: theme.textTheme.titleLarge?.copyWith(
+                    style: theme.textTheme.titleMedium?.copyWith(
                       color: textColor,
-                      fontSize: 19,
                     ),
                   ),
                 ],
