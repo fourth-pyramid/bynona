@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/utils/navigation_helper.dart';
 import '../../../core/utils/responsive_helper.dart';
-import '../../category_items/category_items_view.dart';
+import 'category_items/view/category_items_view.dart';
 
 import '../repo/category_repo.dart';
 import '../service/category_service.dart';
@@ -51,7 +51,11 @@ class CategoriesView extends StatelessWidget {
                           onTap: () {
                             navigateWithTransition(
                               context,
-                              CategoryItemsView(category: category.name),
+                              CategoryItemsView(
+                                categoryName: category.name,
+                                categoryId: category.id,
+                                isRecently: false,
+                              ),
                             );
                           },
                         );

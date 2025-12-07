@@ -13,29 +13,32 @@ class SliderWidget extends StatelessWidget {
   ];
 
   @override
-  Widget build(BuildContext context) => CarouselSlider(
-    options: CarouselOptions(
-      height: 180.toH,
-      autoPlay: true,
-      enlargeCenterPage: true,
-      autoPlayInterval: const Duration(seconds: 3),
-      viewportFraction: 0.83,
-    ),
-    items: images
-        .map(
-          (imagePath) => Builder(
-            builder: (BuildContext context) => Container(
-              margin: EdgeInsets.symmetric(horizontal: 5.toW),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(12.toR),
-                image: DecorationImage(
-                  image: AssetImage(imagePath),
-                  fit: BoxFit.fill,
+  Widget build(BuildContext context) => Padding(
+    padding: EdgeInsets.only(top: 10.0.toH),
+    child: CarouselSlider(
+      options: CarouselOptions(
+        height: 150.toH,
+        autoPlay: true,
+        enlargeCenterPage: true,
+        autoPlayInterval: const Duration(seconds: 3),
+        viewportFraction: 0.84,
+      ),
+      items: images
+          .map(
+            (imagePath) => Builder(
+              builder: (BuildContext context) => Container(
+                margin: EdgeInsets.symmetric(horizontal: 5.toW),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(12.toR),
+                  image: DecorationImage(
+                    image: AssetImage(imagePath),
+                    fit: BoxFit.fill,
+                  ),
                 ),
               ),
             ),
-          ),
-        )
-        .toList(),
+          )
+          .toList(),
+    ),
   );
 }

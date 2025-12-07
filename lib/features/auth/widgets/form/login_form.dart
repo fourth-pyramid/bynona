@@ -9,10 +9,10 @@ import '../../../../core/utils/navigation_helper.dart';
 import '../../../../core/utils/widgets/custom_loading_indicator.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../wholesale_or_retail/wholesale_or_retail_view.dart';
-import '../../forget_password_view.dart';
+import '../forget_password/forget_password_view.dart';
 import '../../view_model/login_cubit/login_cubit.dart';
 import '../../view_model/login_cubit/login_state.dart';
-import '../otp_view.dart';
+import '../forget_password/otp_view.dart';
 import '../sign_with_google.dart';
 
 class LoginForm extends StatefulWidget {
@@ -146,7 +146,13 @@ class _LoginFormState extends State<LoginForm> {
                     Expanded(
                       child: CustomFadeButton(
                         text: localizations.skip_text,
-                        onPressed: () {},
+                        onPressed: () {
+                          navigateWithTransition(
+                            context,
+                            const PurchaseTypeView(),
+                            replace: true,
+                          );
+                        },
                       ),
                     ),
                     SizedBox(width: 12.toW),

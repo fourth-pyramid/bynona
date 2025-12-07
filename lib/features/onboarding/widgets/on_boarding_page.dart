@@ -33,9 +33,9 @@ class OnboardingPage extends StatelessWidget {
     children: [
       // Background image
       SizedBox(
-        height: 500.toH,
+        height: 600.toH,
         width: 500.toW,
-        child: Image.asset(image, fit: BoxFit.cover, cacheHeight: 500),
+        child: Image.asset(image, fit: BoxFit.cover, cacheHeight: 600),
       ),
 
       // Bottom white container
@@ -51,11 +51,10 @@ class OnboardingPage extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              // Indicator يظهر بس لو مش آخر صفحة
               if (!isLastPage)
                 SmoothPageIndicator(
                   controller: controller,
-                  count: 2, // خليها 2 indicators بس
+                  count: 2,
                   effect: WormEffect(
                     dotHeight: 4.toH,
                     dotWidth: 48.toW,

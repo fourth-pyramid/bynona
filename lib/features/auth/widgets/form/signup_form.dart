@@ -10,7 +10,7 @@ import '../../../../core/utils/widgets/custom_loading_indicator.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../view_model/signup_cubit/signup_cubit.dart';
 import '../../view_model/signup_cubit/signup_state.dart';
-import '../otp_view.dart';
+import '../forget_password/otp_view.dart';
 import '../sign_with_google.dart';
 
 class SignupForm extends StatefulWidget {

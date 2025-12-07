@@ -35,4 +35,16 @@ class UserModel {
   final bool isVerified;
   final DateTime? createdAt;
   final DateTime? updatedAt;
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'first_name': firstName,
+    'last_name': lastName,
+    'user_type': userType,
+    'email': email,
+    'phone': phone,
+    'is_verfived': isVerified ? 1 : 0,
+    'created_at': createdAt?.toIso8601String(),
+    'updated_at': updatedAt?.toIso8601String(),
+  };
 }

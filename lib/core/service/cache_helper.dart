@@ -1,7 +1,9 @@
 // ignore_for_file: avoid_classes_with_only_static_members
 
+import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../features/auth/model/user_model.dart';
 import 'dio_helper.dart';
 
 class CacheHelper {
@@ -9,6 +11,18 @@ class CacheHelper {
 
   static Future<void> init() async {
     _prefs = await SharedPreferences.getInstance();
+  }
+
+  // ======== First Open ========
+
+  static Future<bool> setFirstOpenDone() async {
+    if (_prefs == null) return false;
+    return await _prefs!.setBool('is_first_open', false);
+  }
+
+  static bool isFirstOpen() {
+    if (_prefs == null) return true;
+    return _prefs!.getBool('is_first_open') ?? true;
   }
 
   // ======== Access Token ========
@@ -27,7 +41,7 @@ class CacheHelper {
     await _prefs!.remove('access_token');
   }
 
-  // ======== Refresh Token مع صلاحية ========
+  // ======== Refresh Token  ========
   static Future<bool> saveRefreshToken(
     String token, {
     int daysValid = 7,
@@ -65,6 +79,31 @@ class CacheHelper {
   static Future clearAll() async {
     if (_prefs == null) return;
     await _prefs!.clear();
+  }
+
+  // ======== User Data ========
+  static Future<bool> saveUser(UserModel user) async {
+    if (_prefs == null) return false;
+    final userJson = jsonEncode(user.toJson());
+    return _prefs!.setString('user_data', userJson);
+  }
+
+  static UserModel? getUser() {
+    if (_prefs == null) return null;
+    final userString = _prefs!.getString('user_data');
+    if (userString == null) return null;
+    try {
+      final userMap = jsonDecode(userString) as Map<String, dynamic>;
+      return UserModel.fromJson(userMap);
+    } catch (e) {
+      debugPrint('Error decoding user data: $e');
+      return null;
+    }
+  }
+
+  static Future clearUser() async {
+    if (_prefs == null) return;
+    await _prefs!.remove('user_data');
   }
 }
 
