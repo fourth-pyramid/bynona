@@ -3,11 +3,23 @@ import '../model/all_products_model.dart';
 
 class AllProductsService {
   /// Get all products with pagination
-  Future<AllProductsResponse> getProducts({int page = 1}) async {
+  Future<AllProductsResponse> getProducts({
+    int page = 1,
+    int perPage = 10,
+  }) async {
     try {
-      final response = await DioHelper.getData(url: "products?page=$page");
+      final response = await DioHelper.getData(
+        url: "products?page=$page&per_page=$perPage",
+      );
 
-      return AllProductsResponse.fromMap(response.data);
+      final allProducts = AllProductsResponse.fromMap(response.data);
+
+      // Print كل IDs
+      for (var product in allProducts.data) {
+        print("Product ID: ${product.id}");
+      }
+
+      return allProducts;
     } catch (e) {
       rethrow;
     }

@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../core/utils/navigation_helper.dart';
-import '../../core/utils/responsive_helper.dart';
-import '../../core/utils/widgets/custom_button.dart';
-import '../../core/utils/widgets/custom_form_field.dart';
-import '../../core/utils/widgets/custom_loading_indicator.dart';
-import '../../l10n/app_localizations.dart';
-import 'repo/otp_repo.dart';
-import 'service/otp_service.dart';
-import 'view_model/forgot_password_cubit/forgot_password_cubit.dart';
-import 'view_model/forgot_password_cubit/forgot_password_state.dart';
-import 'view_model/otp_cubit/otp_state.dart';
-import 'widgets/otp_view.dart';
+import '../../../../core/utils/navigation_helper.dart';
+import '../../../../core/utils/responsive_helper.dart';
+import '../../../../core/utils/widgets/custom_button.dart';
+import '../../../../core/utils/widgets/custom_form_field.dart';
+import '../../../../core/utils/widgets/custom_loading_indicator.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../repo/otp_repo.dart';
+import '../../service/otp_service.dart';
+import '../../view_model/forgot_password_cubit/forgot_password_cubit.dart';
+import '../../view_model/forgot_password_cubit/forgot_password_state.dart';
+import '../../view_model/otp_cubit/otp_state.dart';
+import 'otp_view.dart';
 
 class ForgetPasswordView extends StatefulWidget {
   const ForgetPasswordView({required this.localizations, super.key});

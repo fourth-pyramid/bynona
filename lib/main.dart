@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/main/app_content.dart';
 import 'core/main/app_initializer.dart';
+import 'core/service/service_locator.dart';
 import 'features/setting_profile/view_model/language_cubit/language_cubit.dart';
 import 'features/setting_profile/view_model/theme_cubit/theme_cubit.dart';
 import 'l10n/app_localizations.dart';
@@ -16,6 +17,9 @@ Future<void> main() async {
     SystemUiMode.edgeToEdge,
     overlays: [SystemUiOverlay.top],
   );
+
+  // Setup service locator
+  await setupServiceLocator();
 
   final prefs = await SharedPreferences.getInstance();
   final initializer = AppInitializer(prefs);

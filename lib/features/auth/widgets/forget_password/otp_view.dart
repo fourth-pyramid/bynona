@@ -4,16 +4,16 @@ import 'package:otp_text_field/otp_field.dart';
 import 'package:otp_text_field/otp_field_style.dart';
 import 'package:otp_text_field/style.dart';
 
-import '../../../core/utils/navigation_helper.dart';
-import '../../../core/utils/responsive_helper.dart';
-import '../../../core/utils/widgets/custom_button.dart';
-import '../../../core/utils/widgets/custom_loading_indicator.dart';
-import '../../../l10n/app_localizations.dart';
+import '../../../../core/utils/navigation_helper.dart';
+import '../../../../core/utils/responsive_helper.dart';
+import '../../../../core/utils/widgets/custom_button.dart';
+import '../../../../core/utils/widgets/custom_loading_indicator.dart';
+import '../../../../l10n/app_localizations.dart';
 
-import '../repo/otp_repo.dart';
-import '../service/otp_service.dart';
-import '../view_model/otp_cubit/otp_cubit.dart';
-import '../view_model/otp_cubit/otp_state.dart';
+import '../../repo/otp_repo.dart';
+import '../../service/otp_service.dart';
+import '../../view_model/otp_cubit/otp_cubit.dart';
+import '../../view_model/otp_cubit/otp_state.dart';
 import 'reset_password_view.dart';
 
 class OtpView extends StatelessWidget {

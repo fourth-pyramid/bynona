@@ -1,5 +1,4 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../model/all_products_model.dart';
 import '../repo/all_products_repo.dart';
 import 'all_products_state.dart';
@@ -9,6 +8,7 @@ class AllProductsCubit extends Cubit<AllProductsState> {
     : super(const AllProductsState());
 
   final AllProductsRepo repository;
+  final int perPage = 10;
 
   Future<void> fetchProducts() async {
     emit(
@@ -20,7 +20,8 @@ class AllProductsCubit extends Cubit<AllProductsState> {
     );
 
     try {
-      final response = await repository.getProducts();
+      final response = await repository.getProducts(perPage: perPage);
+
       emit(
         state.copyWith(
           status: AllProductsStatus.success,
@@ -30,6 +31,7 @@ class AllProductsCubit extends Cubit<AllProductsState> {
           hasReachedMax: response.currentPage >= response.lastPage,
         ),
       );
+      // print(response.data);
     } catch (e) {
       emit(
         state.copyWith(
@@ -48,7 +50,11 @@ class AllProductsCubit extends Cubit<AllProductsState> {
 
     try {
       final nextPage = state.currentPage + 1;
-      final response = await repository.getProducts(page: nextPage);
+
+      final response = await repository.getProducts(
+        page: nextPage,
+        perPage: perPage,
+      );
 
       final updatedProducts = List<AllProducts>.from(state.products)
         ..addAll(response.data);

@@ -2,16 +2,24 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
+import '../../../../core/utils/aspect_ratio_calculator.dart';
 import '../../../../core/utils/responsive_helper.dart';
 import '../../../../core/utils/widgets/product_item.dart';
 import '../view_model/all_products_cubit.dart';
 import '../view_model/all_products_state.dart';
 
 class AllItems extends StatefulWidget {
-  const AllItems({required this.theme, this.scrollController, super.key});
+  const AllItems({
+    required this.state,
+    required this.theme,
+    this.scrollController,
+    super.key,
+  });
 
   final ThemeData theme;
   final ScrollController? scrollController;
+
+  final AllProductsState state;
 
   @override
   State<AllItems> createState() => _AllItemsState();
@@ -54,119 +62,87 @@ class _AllItemsState extends State<AllItems> {
   @override
   Widget build(BuildContext context) => Padding(
     padding: EdgeInsets.fromLTRB(4.toW, 0, 4.toW, 16.toH),
-    child: BlocBuilder<AllProductsCubit, AllProductsState>(
-      builder: (context, state) {
-        const crossAxisCount = 2;
-        final spacing = 8.toW;
+    child: LayoutBuilder(
+      builder: (context, constraints) {
+        final double childAspectRatio = aspectRatioCalculator(constraints);
+        final state = widget.state;
 
-        return LayoutBuilder(
-          builder: (context, constraints) {
-            final width =
-                (constraints.maxWidth - (crossAxisCount - 1) * spacing) /
-                crossAxisCount;
+        if (state.status == AllProductsStatus.loading) {
+          return Skeletonizer(
+            ignoreContainers: true,
+            child: GridView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemCount: 6,
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
 
-            final imageHeight = 80.toH;
-            final titleHeight = 20.toH;
-            final descriptionHeight = 30.toH;
-            final priceHeight = 40.toH;
-            final buttonHeight = 34.toH;
-            final verticalPadding = 8.toH * 6;
-            final gap = 10.toH;
-            final height =
-                imageHeight +
-                titleHeight +
-                descriptionHeight +
-                priceHeight +
-                buttonHeight +
-                gap +
-                verticalPadding;
-            final childAspectRatio = width / height;
+                childAspectRatio: childAspectRatio,
+              ),
+              itemBuilder: (context, index) => ProductItem(
+                theme: widget.theme,
+                title: 'Loading Product Name',
+                price: '99.99',
+                oldPrice: '129.99',
+                image: '',
+                description: 'Loading product description text here',
+                onTap: () {},
+                maxLines: 5,
+                discount: 20,
+                id: 12,
+              ),
+            ),
+          );
+        } else if (state.status == AllProductsStatus.failure) {
+          return Center(child: Text(state.errorMessage ?? 'Error'));
+        } else if (state.status == AllProductsStatus.success) {
+          return GridView.builder(
+            controller: widget.scrollController == null
+                ? _scrollController
+                : null,
+            shrinkWrap: true,
+            physics: widget.scrollController != null
+                ? const NeverScrollableScrollPhysics()
+                : null,
+            itemCount: state.products.length,
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
 
-            if (state.status == AllProductsStatus.loading) {
-              return Skeletonizer(
-                ignoreContainers: true,
-                child: GridView.builder(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  itemCount: 6,
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: crossAxisCount,
+              childAspectRatio: childAspectRatio,
+            ),
+            itemBuilder: (context, index) {
+              final product = state.products[index];
 
-                    childAspectRatio: childAspectRatio,
-                  ),
-                  itemBuilder: (context, index) => ProductItem(
-                    theme: widget.theme,
-                    title: 'Loading Product Name',
-                    price: '99.99',
-                    oldPrice: '129.99',
-                    image: '',
-                    description: 'Loading product description text here',
-                    onTap: () {},
-                    maxLines: 5,
-                    discount: 20,
-                  ),
-                ),
-              );
-            } else if (state.status == AllProductsStatus.failure) {
-              return Center(child: Text(state.errorMessage ?? 'Error'));
-            } else if (state.status == AllProductsStatus.success) {
-              return GridView.builder(
-                controller: widget.scrollController == null
-                    ? _scrollController
-                    : null,
-                shrinkWrap: true,
-                physics: widget.scrollController != null
-                    ? const NeverScrollableScrollPhysics()
-                    : null,
-                itemCount: state.hasReachedMax
-                    ? state.products.length
-                    : state.products.length + 1,
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: crossAxisCount,
+              final double price = double.parse(product.price);
+              double finalPrice = price;
+              String oldPrice = '';
+              int? discount;
+              if (product.offers.isNotEmpty) {
+                final offer = product.offers.first;
+                discount = offer.disscountPrice;
+                oldPrice = price.toStringAsFixed(0);
+                finalPrice = price - (price * discount / 100);
+              }
 
-                  childAspectRatio: childAspectRatio,
-                ),
-                itemBuilder: (context, index) {
-                  if (index >= state.products.length) {
-                    return const Center(
-                      child: Padding(
-                        padding: EdgeInsets.all(8.0),
-                        child: CircularProgressIndicator(),
-                      ),
-                    );
-                  }
-
-                  final product = state.products[index];
-
-                  final double price = double.parse(product.price);
-                  double finalPrice = price;
-                  String oldPrice = '';
-                  int? discount;
-                  if (product.offers.isNotEmpty) {
-                    final offer = product.offers.first;
-                    discount = offer.disscountPrice;
-                    oldPrice = price.toStringAsFixed(2);
-                    finalPrice = price - (price * discount / 100);
-                  }
-
-                  return ProductItem(
-                    theme: widget.theme,
-                    title: product.name,
-                    price: finalPrice.toStringAsFixed(2),
-                    oldPrice: oldPrice,
-                    image: product.imagePath,
-                    description: product.desc,
-                    onTap: () {},
-                    maxLines: 5,
-                    discount: discount,
-                  );
+              return ProductItem(
+                theme: widget.theme,
+                title: product.name,
+                price: finalPrice.toStringAsFixed(0),
+                oldPrice: oldPrice,
+                image: product.imagePath,
+                description: product.desc,
+                onTap: () {
+                  print('Product ID: ${product.id}');
                 },
+                maxLines: 5,
+                discount: discount,
+                id: product.id,
               );
-            }
+            },
+          );
+        }
 
-            return const SizedBox.shrink();
-          },
-        );
+        return const SizedBox.shrink();
       },
     ),
   );

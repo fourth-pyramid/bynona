@@ -1,3 +1,6 @@
+import '../../../core/service/auth_service.dart';
+import '../../../core/service/cache_helper.dart';
+import '../../../core/service/service_locator.dart';
 import '../model/login_response.dart';
 import '../service/login_service.dart';
 
@@ -18,6 +21,13 @@ class LoginRepo {
         accessToken: response.token!,
         refreshToken: response.refreshToken,
       );
+      if (response.user != null) {
+        await CacheHelper.saveUser(response.user!);
+
+        // Update AuthService with new login state
+        final authService = getIt<AuthService>();
+        await authService.login(response.token!, response.user!);
+      }
     }
 
     return response;

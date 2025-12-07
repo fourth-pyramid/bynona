@@ -4,10 +4,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../features/auth/auth_view.dart';
 import '../../features/onboarding/on_boarding_view.dart';
 import '../../features/setting_profile/view_model/language_cubit/language_cubit.dart';
 import '../../features/setting_profile/view_model/theme_cubit/theme_cubit.dart';
 import '../../features/wholesale_or_retail/wholesale_or_retail_view.dart';
+import '../service/cache_helper.dart';
 import '../theme/app_theme.dart';
 
 class AppContent extends StatelessWidget {
@@ -35,9 +37,13 @@ class AppContent extends StatelessWidget {
 
         return BlocBuilder<LanguageCubit, LanguageState>(
           builder: (context, languageState) {
-            final Widget homeScreen = initialTokenValid
-                ? const PurchaseTypeView()
-                : const OnboardingView();
+            final isFirst = CacheHelper.isFirstOpen();
+
+            final Widget homeScreen = isFirst
+                ? const OnboardingView()
+                : (initialTokenValid
+                      ? const PurchaseTypeView()
+                      : const AuthView());
 
             final theme = Theme.of(context);
             final isDark = theme.brightness == Brightness.dark;

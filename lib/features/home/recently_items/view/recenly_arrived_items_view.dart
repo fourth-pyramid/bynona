@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
+import '../../../../core/utils/aspect_ratio_calculator.dart';
 import '../../../../core/utils/responsive_helper.dart';
 import '../../../../core/utils/widgets/product_item.dart';
 import '../view_model/recently_items_cubit.dart';
@@ -13,32 +14,15 @@ class RecentlyArrivedItems extends StatelessWidget {
   final ThemeData theme;
 
   @override
-  Widget build(BuildContext context) {
-    // حساب ارتفاع ProductItem ديناميكي
-    final imageHeight = 80.toH;
-    final titleHeight = 40.toH;
-    final descriptionHeight = 30.toH;
-    final priceHeight = 20.toH;
-    final buttonHeight = 34.toH;
-    final verticalPadding = 16.toH;
-    final gap = 30.toH;
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      final height = itemHeightCalculator(constraints);
 
-    final productItemHeight =
-        imageHeight +
-        titleHeight +
-        descriptionHeight +
-        priceHeight +
-        buttonHeight +
-        verticalPadding +
-        gap;
-
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: 8.toH),
-      child: BlocBuilder<RecentlyItemsCubit, RecentlyItemsState>(
+      return BlocBuilder<RecentlyItemsCubit, RecentlyItemsState>(
         builder: (context, state) {
           if (state.status == RecentlyItemsStatus.loading) {
             return SizedBox(
-              height: productItemHeight,
+              height: height,
               child: Skeletonizer(
                 ignoreContainers: true,
                 child: ListView.builder(
@@ -55,13 +39,14 @@ class RecentlyArrivedItems extends StatelessWidget {
                     onTap: () {},
                     maxLines: 2,
                     discount: 20,
+                    id: 0,
                   ),
                 ),
               ),
             );
           } else if (state.status == RecentlyItemsStatus.success) {
             return SizedBox(
-              height: productItemHeight,
+              height: height,
               child: ListView.builder(
                 scrollDirection: Axis.horizontal,
                 padding: EdgeInsets.symmetric(horizontal: 8.toW),
@@ -74,13 +59,13 @@ class RecentlyArrivedItems extends StatelessWidget {
                   if (product.offers.isNotEmpty) {
                     final offer = product.offers.first;
                     discount = offer.discountPrice;
-                    oldPrice = price.toStringAsFixed(2);
+                    oldPrice = price.toStringAsFixed(0);
                     finalPrice = price - (price * discount / 100);
                   }
 
                   return ProductItem(
                     title: product.name,
-                    price: finalPrice.toStringAsFixed(2),
+                    price: finalPrice.toStringAsFixed(0),
                     oldPrice: oldPrice,
                     description: product.desc,
                     image: product.imagePath,
@@ -88,23 +73,24 @@ class RecentlyArrivedItems extends StatelessWidget {
                     onTap: () {},
                     maxLines: 2,
                     discount: discount,
+                    id: product.id,
                   );
                 },
-                itemCount: state.products.length > 10
-                    ? 10
+                itemCount: state.products.length > 5
+                    ? 5
                     : state.products.length,
               ),
             );
           } else if (state.status == RecentlyItemsStatus.failure) {
             return SizedBox(
-              height: productItemHeight,
+              height: height,
               child: Center(child: Text(state.errorMessage ?? 'Error')),
             );
           }
 
-          return SizedBox(height: productItemHeight);
+          return SizedBox(height: height);
         },
-      ),
-    );
-  }
+      );
+    },
+  );
 }
