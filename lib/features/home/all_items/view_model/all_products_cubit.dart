@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../model/all_products_model.dart';
 import '../repo/all_products_repo.dart';
@@ -31,7 +32,7 @@ class AllProductsCubit extends Cubit<AllProductsState> {
           hasReachedMax: response.currentPage >= response.lastPage,
         ),
       );
-      // print(response.data);
+      // debugPrint(response.data);
     } catch (e) {
       emit(
         state.copyWith(
@@ -39,7 +40,7 @@ class AllProductsCubit extends Cubit<AllProductsState> {
           errorMessage: e.toString(),
         ),
       );
-      print(e);
+      debugPrint(e.toString());
     }
   }
 
@@ -70,7 +71,7 @@ class AllProductsCubit extends Cubit<AllProductsState> {
       );
     } catch (e) {
       emit(state.copyWith(isLoadingMore: false, errorMessage: e.toString()));
-      print(e);
+      debugPrint(e.toString());
     }
   }
 }

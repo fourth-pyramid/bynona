@@ -1,3 +1,5 @@
+// ignore_for_file: avoid_dynamic_calls
+
 import 'package:flutter/rendering.dart';
 
 import '../../../core/service/dio_helper.dart';
@@ -8,8 +10,8 @@ class CategoryService {
     try {
       final response = await DioHelper.getData(url: 'categories');
 
-      if (response.data["success"] == true) {
-        final data = response.data["data"];
+      if (response.data['success'] == true) {
+        final data = response.data['data'];
 
         if (data is List) {
           return data.map((e) => CategoryModel.fromJson(e)).toList();
@@ -18,8 +20,8 @@ class CategoryService {
 
       return [];
     } catch (e) {
-      debugPrint("CategoryService Error: $e");
+      debugPrint('CategoryService Error: $e');
       rethrow;
     }
-  } 
+  }
 }

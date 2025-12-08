@@ -17,152 +17,143 @@ class SearchAndFilters extends StatelessWidget {
       children: [
         // Search Field
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16.toW, vertical: 10.toH),
-          child: Container(
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(12.toR),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withAlpha((0.3 * 255).toInt()),
-                  blurRadius: 10,
-                  offset: Offset(0, 4.toH),
-                ),
-              ],
-            ),
+          padding: EdgeInsets.fromLTRB(16.toW, 12.toH, 16.toW, 0),
+          child: Material(
+            elevation: 3,
+            borderRadius: BorderRadius.circular(12.toR),
+            shadowColor: Colors.black.withAlpha((0.2 * 255).toInt()),
             child: SearchTextField(theme: theme),
           ),
         ),
 
         // Filters & Sort Row
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: 40.toW, vertical: 5.toH),
-          child: SizedBox(
-            height: 35.toH,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                // Filter Button
-                Material(
-                  color: Colors.transparent,
+          padding: EdgeInsets.symmetric(horizontal: 16.toW, vertical: 10.toH),
+          child: Row(
+            children: [
+              // Filter Button
+              Expanded(
+                child: InkWell(
                   borderRadius: BorderRadius.circular(12.toR),
-                  child: InkWell(
-                    borderRadius: BorderRadius.circular(12.toR),
-                    onTap: () {},
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 12.toW),
-                      child: Row(
-                        children: [
-                          Image.asset(
-                            'assets/icons/filter.png',
-                            width: 24.toW,
-                            height: 24.toH,
-                          ),
-                          SizedBox(width: 6.toW),
-                          Text('تصفيه', style: theme.textTheme.titleMedium),
-                        ],
-                      ),
+                  onTap: () {
+                    // TODO: Implement filter functionality
+                  },
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(vertical: 10.toH),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Image.asset(
+                          'assets/icons/filter.png',
+                          width: 20.toW,
+                          height: 20.toH,
+                        ),
+                        SizedBox(width: 6.toW),
+                        Text('تصفيه', style: theme.textTheme.titleMedium),
+                      ],
                     ),
                   ),
                 ),
+              ),
 
-                VerticalDivider(
-                  color: Colors.grey.shade600,
-                  thickness: 1,
-                  width: 20.toW,
-                ),
+              // Vertical Divider
+              Container(
+                width: 1, // thickness of the line
+                height: 28.toH, // height of the line
+                color: Colors.grey.withAlpha((0.5 * 255).toInt()),
+                margin: EdgeInsets.symmetric(horizontal: 8.toW),
+              ),
 
-                // Sort Button
-                Material(
-                  color: Colors.transparent,
+              // Sort Button
+              Expanded(
+                child: InkWell(
                   borderRadius: BorderRadius.circular(12.toR),
-                  child: InkWell(
-                    borderRadius: BorderRadius.circular(12.toR),
-                    onTap: () {
-                      showCustomModalBottomSheet(
-                        minChildSize: 0.3,
-                        initialChildSize: 0.5,
-                        maxChildSize: 0.8,
-                        isScrollControlled: true,
-                        context: context,
-                        builder: (context) {
-                          int selectedOption = 0;
-                          final List<String> options = [
-                            'الأكثر شيوعا',
-                            'أ>ي',
-                            'ي<أ',
-                            'منخفض إلي مرتفع',
-                            'مرتفع إلي منخفض ',
-                            'الأحدث',
-                            'تخفضيات مميزة ',
-                          ];
+                  onTap: () {
+                    showCustomModalBottomSheet(
+                      context: context,
+                      builder: (context) {
+                        int selectedOption = 0;
+                        final List<String> options = [
+                          'الأكثر شيوعا',
+                          'أ>ي',
+                          'ي<أ',
+                          'منخفض إلي مرتفع',
+                          'مرتفع إلي منخفض ',
+                          'الأحدث',
+                          'تخفضيات مميزة ',
+                        ];
 
-                          return StatefulBuilder(
-                            builder: (context, setState) => Padding(
-                              padding: EdgeInsets.fromLTRB(
-                                16.toW,
-                                0,
-                                16.toW,
-                                24.toH,
-                              ),
-                              child: SingleChildScrollView(
-                                child: Column(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Row(
-                                      children: [
-                                        Text(
-                                          'ترتيب ب ',
-                                          style: theme.textTheme.titleLarge,
-                                        ),
-                                      ],
-                                    ),
-                                    Column(
-                                      children: List.generate(
-                                        options.length,
-                                        (index) => RadioListTile<int>(
-                                          value: index,
-                                          groupValue: selectedOption,
-                                          onChanged: (value) {
-                                            setState(() {
-                                              selectedOption = value!;
-                                            });
-                                          },
-                                          title: Text(options[index]),
-                                        ),
-                                      ),
-                                    ),
-                                    SizedBox(height: 8.toH),
-                                    CustomButton(
-                                      text: const Text('تطبيق'),
-                                      onPressed: () {},
-                                    ),
-                                  ],
+                        return StatefulBuilder(
+                          builder: (context, setState) => Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Padding(
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: 12.toW,
+                                ),
+                                child: Text(
+                                  'ترتيب ب',
+                                  style: Theme.of(context).textTheme.titleLarge,
                                 ),
                               ),
-                            ),
-                          );
-                        },
-                      );
-                    },
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 12.toW),
-                      child: Row(
-                        children: [
-                          Image.asset(
-                            'assets/icons/sort_vertical.png',
-                            width: 24.toW,
-                            height: 24.toH,
+
+                              // Radio Options
+                              ...List.generate(
+                                options.length,
+                                (index) => RadioListTile<int>(
+                                  value: index,
+                                  groupValue: selectedOption,
+                                  onChanged: (value) {
+                                    setState(() {
+                                      selectedOption = value!;
+                                    });
+                                  },
+                                  title: Text(options[index]),
+                                ),
+                              ),
+
+                              // Apply Button
+                              Padding(
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: 16.0.toW,
+                                ),
+                                child: CustomButton(
+                                  text: const Text('تطبيق'),
+                                  onPressed: () {
+                                    Navigator.pop(context, selectedOption);
+                                  },
+                                ),
+                              ),
+                            ],
                           ),
-                          SizedBox(width: 6.toW),
-                          Text('ترتيب ب', style: theme.textTheme.titleMedium),
-                        ],
-                      ),
+                        );
+                      },
+                    ).then((selected) {
+                      if (selected != null) {
+                        debugPrint('تم اختيار: $selected');
+                      }
+                    });
+                  },
+
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(vertical: 10.toH),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Image.asset(
+                          'assets/icons/sort_vertical.png',
+                          width: 20.toW,
+                          height: 20.toH,
+                        ),
+                        SizedBox(width: 6.toW),
+                        Text('ترتيب ب', style: theme.textTheme.titleMedium),
+                      ],
                     ),
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ],

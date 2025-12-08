@@ -6,7 +6,6 @@ import '../responsive_helper.dart';
 class ProductItem extends StatelessWidget {
   const ProductItem({
     required this.id,
-    required this.maxLines,
     required this.theme,
     required this.title,
     required this.price,
@@ -25,148 +24,132 @@ class ProductItem extends StatelessWidget {
   final ThemeData theme;
   final String description;
   final VoidCallback onTap;
-  final int maxLines;
   final int? discount;
   final int id;
 
   @override
-  Widget build(BuildContext context) => Card(
-    child: SizedBox(
-      width: 155.toW,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(12.toR),
-        onTap: onTap,
+  Widget build(BuildContext context) => Material(
+    borderRadius: BorderRadius.circular(12.toR),
+    color: Colors.white,
+    shadowColor: Colors.black.withAlpha((0.05 * 255).toInt()),
+    child: InkWell(
+      borderRadius: BorderRadius.circular(12.toR),
+      onTap: onTap,
+      splashColor: theme.primaryColor.withAlpha((0.15 * 255).toInt()),
+      child: SizedBox(
+        width: 165.toW,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Stack(
               children: [
-                SizedBox(
-                  height: 125.toH,
-                  width: double.infinity,
+                ClipRRect(
+                  borderRadius: BorderRadius.vertical(
+                    top: Radius.circular(12.toR),
+                  ),
                   child: CachedNetworkImage(
                     imageUrl: image,
-                    errorWidget: (context, url, error) =>
-                        const Icon(Icons.error),
-                    maxWidthDiskCache: 400,
-                    maxHeightDiskCache: 400,
-                    memCacheHeight: 400,
-                    memCacheWidth: 400,
+                    width: double.infinity,
+                    height: 140.toH,
+                    fit: BoxFit.contain,
+                    errorWidget: (_, _, _) => const Icon(Icons.error),
                   ),
                 ),
-                Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 8.0.toW,
-                    vertical: 4.0.toH,
-                  ),
-                  child: Row(
-                    children: [
-                      if (discount != null)
-                        Container(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 6.0.toW,
-                            vertical: 2.0.toH,
-                          ),
-                          decoration: BoxDecoration(
-                            color: theme.colorScheme.primary,
-                            borderRadius: BorderRadius.circular(6.toR),
-                          ),
-                          child: Text(
-                            'خصم $discount%',
-                            style: theme.textTheme.labelSmall?.copyWith(
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ),
-                      const Spacer(),
-                      InkWell(
-                        borderRadius: BorderRadius.circular(16.toR),
-                        onTap: () {},
-                        child: Icon(Icons.favorite_border, size: 22.toW),
+
+                /// Discount
+                if (discount != null)
+                  Positioned(
+                    top: 8.toH,
+                    right: 8.toW,
+                    child: Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 8.toW,
+                        vertical: 4.toH,
                       ),
-                    ],
+                      decoration: BoxDecoration(
+                        color: theme.primaryColor,
+                        borderRadius: BorderRadius.circular(8.toR),
+                      ),
+                      child: Text(
+                        '%${discount!} خصم',
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ),
+
+                /// Favorite Ripple
+                Positioned(
+                  top: 8.toH,
+                  left: 8.toW,
+                  child: Material(
+                    color: Colors.white.withAlpha((0.9 * 255).toInt()),
+                    shape: const CircleBorder(),
+                    child: InkWell(
+                      customBorder: const CircleBorder(),
+                      splashColor: theme.primaryColor.withAlpha(
+                        (0.2 * 255).toInt(),
+                      ),
+                      onTap: () {
+                        // favorite tap
+                      },
+                      child: Padding(
+                        padding: const EdgeInsets.all(6),
+                        child: Icon(
+                          Icons.favorite_border,
+                          size: 20.toW,
+                          color: Colors.grey.shade700,
+                        ),
+                      ),
+                    ),
                   ),
                 ),
               ],
             ),
 
-            /// باقي التفاصيل + زرار
-            Expanded(
-              child: Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: 8.0.toW,
-                  vertical: 8.0.toH,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        fontWeight: FontWeight.w600,
-                        color: Colors.grey.shade600,
-                        fontSize: 12,
-                      ),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
+            Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: 10.toW,
+                vertical: 2.toH,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      fontWeight: FontWeight.w600,
                     ),
-                    // SizedBox(height: 3.toH),
-                    // Text(
-                    //   description,
-                    //   style: theme.textTheme.labelSmall?.copyWith(
-                    //     fontWeight: FontWeight.w400,
-                    //   ),
-                    //   maxLines: 1,
-                    //   overflow: TextOverflow.ellipsis,
-                    // ),
-                    SizedBox(height: oldPrice.isNotEmpty ? 2.toH : 3.toH),
-                    Text(
-                      '$price جنيه',
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
-                        color: Colors.black,
-                      ),
-                    ),
-                    // oldPrice.isNotEmpty
-                    //     ? Text(
-                    //         '$oldPrice جنيه',
-                    //         style: theme.textTheme.bodySmall?.copyWith(
-                    //           fontWeight: FontWeight.w700,
-                    //           color: Colors.grey.shade600,
-                    //           decoration: TextDecoration.lineThrough,
-                    //           decorationColor: Colors.red,
-                    //           decorationThickness: 1.5,
-                    //         ),
-                    //       )
-                    //     : const SizedBox.shrink(),
-                    // const Spacer(),
+                  ),
 
-                    // SizedBox(
-                    //   height: 34.toH,
-                    //   child: Center(
-                    //     child: ElevatedButton.icon(
-                    //       iconAlignment: IconAlignment.end,
-                    //       onPressed: () {},
-                    //       style: ElevatedButton.styleFrom(
-                    //         backgroundColor: const Color(0xff515457),
-                    //       ),
-                    //       label: Text(
-                    //         'أضف إلى العربة',
-                    //         style: theme.textTheme.labelSmall?.copyWith(
-                    //           color: Colors.white,
-                    //           fontWeight: FontWeight.w400,
-                    //         ),
-                    //       ),
-                    //       icon: Image.asset(
-                    //         'assets/icons/cart_button.png',
-                    //         width: 18.toW,
-                    //         height: 18.toH,
-                    //       ),
-                    //     ),
-                    //   ),
-                    // ),
-                  ],
-                ),
+                  Row(
+                    children: [
+                      Text(
+                        '$price جنيه',
+                        style: theme.textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 14,
+                        ),
+                      ),
+                      if (oldPrice.isNotEmpty) ...[
+                        SizedBox(width: 8.toW),
+                        Text(
+                          '$oldPrice جنيه',
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: Colors.grey,
+                            decoration: TextDecoration.lineThrough,
+                            decorationThickness: 1.5,
+                            decorationColor: Colors.red,
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ],
               ),
             ),
           ],

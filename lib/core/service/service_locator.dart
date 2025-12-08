@@ -1,12 +1,109 @@
+import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
+import '../../features/auth/repo/login_repo.dart';
+import '../../features/auth/repo/otp_repo.dart';
+import '../../features/auth/repo/reset_password_repo.dart';
+import '../../features/auth/repo/signup_repo.dart';
+import '../../features/auth/service/login_service.dart';
+import '../../features/auth/service/otp_service.dart';
+import '../../features/auth/service/reset_password_service.dart';
+import '../../features/auth/service/signup_service.dart';
+import '../../features/auth/view_model/forgot_password_cubit/forgot_password_cubit.dart';
+import '../../features/auth/view_model/login_cubit/login_cubit.dart';
+import '../../features/auth/view_model/otp_cubit/otp_cubit.dart';
+import '../../features/auth/view_model/otp_cubit/otp_state.dart';
+import '../../features/auth/view_model/reset_password_cubit/reset_password_cubit.dart';
+import '../../features/auth/view_model/signup_cubit/signup_cubit.dart';
+import '../../features/categories/repo/category_repo.dart';
+import '../../features/categories/service/category_service.dart';
+import '../../features/categories/view/category_items/repo/category_items_repo.dart';
+import '../../features/categories/view/category_items/service/category_items_service.dart';
+import '../../features/categories/view/category_items/view_model/category_items_cubit.dart';
+import '../../features/categories/view_model/category_cubit.dart';
+import '../../features/home/all_items/repo/all_products_repo.dart';
+import '../../features/home/all_items/service/all_products_service.dart';
+import '../../features/home/all_items/view_model/all_products_cubit.dart';
+import '../../features/home/offer_items/repo/offer_items_repo.dart';
+import '../../features/home/offer_items/service/offer_items_service.dart';
+import '../../features/home/offer_items/view_model/offer_items_cubit.dart';
+import '../../features/home/recently_items/repo/recently_items_repo.dart';
+import '../../features/home/recently_items/service/recently_items_service.dart';
+import '../../features/home/recently_items/view_model/recently_items_cubit.dart';
+import '../../features/setting_profile/view_model/language_cubit/language_cubit.dart';
+import '../../features/setting_profile/view_model/theme_cubit/theme_cubit.dart';
 import 'auth_service.dart';
 
 /// Global service locator instance
 final getIt = GetIt.instance;
 
 /// Setup and register all services with the service locator
-Future<void> setupServiceLocator() async {
-  // Register AuthService as a lazy singleton
-  // It will be created only when first accessed
-  getIt.registerLazySingleton<AuthService>(() => AuthService());
+Future<void> setupServiceLocator({
+  ThemeMode initialThemeMode = ThemeMode.system,
+}) async {
+  // Register Services
+  getIt
+    ..registerLazySingleton<AuthService>(() => AuthService())
+    ..registerLazySingleton<LoginService>(() => LoginService())
+    ..registerLazySingleton<SignupService>(() => SignupService())
+    ..registerLazySingleton<OtpService>(() => OtpService())
+    ..registerLazySingleton<ResetPasswordService>(() => ResetPasswordService())
+    ..registerLazySingleton<CategoryService>(() => CategoryService())
+    ..registerLazySingleton<CategoryItemsService>(() => CategoryItemsService())
+    ..registerLazySingleton<AllProductsService>(() => AllProductsService())
+    ..registerLazySingleton<RecentlyItemsService>(() => RecentlyItemsService())
+    ..registerLazySingleton<OfferItemsService>(() => OfferItemsService())
+    // Register Repositories
+    ..registerLazySingleton<LoginRepo>(() => LoginRepo(loginService: getIt()))
+    ..registerLazySingleton<SignupRepo>(
+      () => SignupRepo(signupService: getIt()),
+    )
+    ..registerLazySingleton<OtpRepo>(() => OtpRepo(otpService: getIt()))
+    ..registerLazySingleton<ResetPasswordRepo>(
+      () => ResetPasswordRepo(resetPasswordService: getIt()),
+    )
+    ..registerLazySingleton<CategoryRepo>(() => CategoryRepo(service: getIt()))
+    ..registerLazySingleton<CategoryItemsRepo>(
+      () => CategoryItemsRepo(service: getIt()),
+    )
+    ..registerLazySingleton<AllProductsRepo>(
+      () => AllProductsRepo(service: getIt()),
+    )
+    ..registerLazySingleton<RecentlyItemsRepo>(
+      () => RecentlyItemsRepo(service: getIt()),
+    )
+    ..registerLazySingleton<OfferItemsRepo>(
+      () => OfferItemsRepo(service: getIt()),
+    )
+    // Register Cubits
+    ..registerFactory<ThemeCubit>(() => ThemeCubit(initialThemeMode))
+    ..registerFactory<LanguageCubit>(() => LanguageCubit())
+    ..registerFactory<LoginCubit>(() => LoginCubit(loginRepo: getIt()))
+    ..registerFactory<SignupCubit>(() => SignupCubit(repository: getIt()))
+    ..registerFactoryParam<OtpCubit, OtpFlowType, void>(
+      (flowType, _) => OtpCubit(otpRepo: getIt(), flowType: flowType),
+    )
+    ..registerFactory<ForgotPasswordCubit>(
+      () => ForgotPasswordCubit(otpRepo: getIt()),
+    )
+    ..registerFactory<ResetPasswordCubit>(
+      () => ResetPasswordCubit(resetPasswordRepo: getIt()),
+    )
+    ..registerFactory<CategoryCubit>(() => CategoryCubit(repository: getIt()))
+    // Important: Register with params. categoryId is optional.
+    ..registerFactoryParam<CategoryItemsCubit, ItemFetchType, int?>(
+      (fetchType, categoryId) => CategoryItemsCubit(
+        repository: getIt(),
+        fetchType: fetchType,
+        categoryId: categoryId,
+      ),
+    )
+    ..registerFactory<AllProductsCubit>(
+      () => AllProductsCubit(repository: getIt()),
+    )
+    ..registerFactory<RecentlyItemsCubit>(
+      () => RecentlyItemsCubit(repository: getIt()),
+    )
+    ..registerFactory<OfferItemsCubit>(
+      () => OfferItemsCubit(repository: getIt()),
+    );
 }

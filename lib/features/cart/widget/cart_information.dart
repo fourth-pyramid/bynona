@@ -46,7 +46,7 @@ class CartInformation extends StatelessWidget {
             child: Row(
               children: [
                 Flexible(
-                  flex: 2,
+                  flex: 3,
                   child: CustomFadeButton(
                     text: 'متابعة التسوق',
                     onPressed: gnToHome ?? () {},
@@ -54,6 +54,7 @@ class CartInformation extends StatelessWidget {
                 ),
                 SizedBox(width: 6.toW),
                 Flexible(
+                  flex: 2,
                   child: CustomButton(
                     text: const Text('الدفع'),
                     onPressed: () {

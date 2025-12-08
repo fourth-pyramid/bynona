@@ -4,14 +4,13 @@ import 'package:otp_text_field/otp_field.dart';
 import 'package:otp_text_field/otp_field_style.dart';
 import 'package:otp_text_field/style.dart';
 
+import '../../../../core/service/service_locator.dart';
 import '../../../../core/utils/navigation_helper.dart';
 import '../../../../core/utils/responsive_helper.dart';
 import '../../../../core/utils/widgets/custom_button.dart';
 import '../../../../core/utils/widgets/custom_loading_indicator.dart';
 import '../../../../l10n/app_localizations.dart';
 
-import '../../repo/otp_repo.dart';
-import '../../service/otp_service.dart';
 import '../../view_model/otp_cubit/otp_cubit.dart';
 import '../../view_model/otp_cubit/otp_state.dart';
 import 'reset_password_view.dart';
@@ -37,10 +36,7 @@ class OtpView extends StatelessWidget {
     final theme = Theme.of(context);
 
     return BlocProvider(
-      create: (_) => OtpCubit(
-        otpRepo: OtpRepo(otpService: OtpService()),
-        flowType: flowType,
-      )..startTimer(),
+      create: (_) => getIt<OtpCubit>(param1: flowType)..startTimer(),
       child: Scaffold(
         backgroundColor: Colors.white,
         body: Padding(

@@ -1,119 +1,95 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../repo/category_items_repo.dart';
+import '../../../../../core/service/service_locator.dart';
+import '../../../../../core/utils/responsive_helper.dart';
+import '../../../../../core/utils/widgets/custom_loading_indicator.dart';
 import '../service/category_items_service.dart';
 import '../view_model/category_items_cubit.dart';
-import 'widgets/products_grid.dart';
+import '../view_model/category_items_state.dart';
+import 'widgets/category_items_grid.dart';
 import 'widgets/search_and_filters.dart';
 
-class CategoryItemsView extends StatelessWidget {
+class CategoryItemsView extends StatefulWidget {
   const CategoryItemsView({
-    required this.isRecently,
-    required this.categoryName,
-    required this.categoryId,
+    required this.fetchType,
+    this.categoryName,
+    this.categoryId,
     super.key,
   });
 
-  final String categoryName;
-  final int categoryId;
-  final bool isRecently;
+  final ItemFetchType fetchType;
+  final String? categoryName;
+  final int? categoryId;
 
   @override
-  Widget build(BuildContext context) => BlocProvider(
-    create: (context) => CategoryItemsCubit(
-      repository: CategoryItemsRepo(service: CategoryItemsService()),
-    ),
-    child: _CategoryItemsContent(
-      categoryName: categoryName,
-      categoryId: categoryId,
-      isRecently: isRecently,
-    ),
-  );
+  State<CategoryItemsView> createState() => _CategoryItemsViewState();
 }
 
-class _CategoryItemsContent extends StatefulWidget {
-  const _CategoryItemsContent({
-    required this.isRecently,
-    required this.categoryName,
-    required this.categoryId,
-  });
-
-  final String categoryName;
-  final int categoryId;
-  final bool isRecently;
-
-  @override
-  State<_CategoryItemsContent> createState() => _CategoryItemsContentState();
-}
-
-class _CategoryItemsContentState extends State<_CategoryItemsContent> {
+class _CategoryItemsViewState extends State<CategoryItemsView> {
   final ScrollController _scrollController = ScrollController();
 
   @override
-  void initState() {
-    super.initState();
-    _scrollController.addListener(_onScroll);
-    initCubit();
-  }
-
-  Future<void> initCubit() async {
-    if (!mounted) return;
-    await context.read<CategoryItemsCubit>().getCategoryItems(
-      categoryId: widget.categoryId,
-      isRecently: widget.isRecently,
-    );
-  }
-
-  @override
   void dispose() {
-    _scrollController
-      ..removeListener(_onScroll)
-      ..dispose();
+    _scrollController.dispose();
     super.dispose();
   }
 
-  void _onScroll() {
-    if (_isBottom) {
-      context.read<CategoryItemsCubit>().loadMore();
-    }
-  }
-
-  bool get _isBottom {
-    if (!_scrollController.hasClients) return false;
-    final maxScroll = _scrollController.position.maxScrollExtent;
-    final currentScroll = _scrollController.offset;
-    return currentScroll >= (maxScroll * 0.9);
-  }
-
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: Text(widget.categoryName)),
-    body: SafeArea(
-      child: RefreshIndicator(
-        onRefresh: () async {
-          await context.read<CategoryItemsCubit>().getCategoryItems(
-            categoryId: widget.categoryId,
-            refresh: true,
-            isRecently: widget.isRecently,
-          );
-        },
-        child: SingleChildScrollView(
-          controller: _scrollController,
-          child: Column(
-            children: [
-              // ==================== Search Field & Filters (extracted) ====================
-              const SearchAndFilters(),
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
 
-              // ==================== Products Grid (extracted) ====================
-              ProductsGrid(
-                scrollController: _scrollController,
-                theme: Theme.of(context),
+    // Determine the title based on fetch type
+    String title;
+    switch (widget.fetchType) {
+      case ItemFetchType.category:
+        title = widget.categoryName ?? 'المنتجات';
+        break;
+      case ItemFetchType.recently:
+        title = 'وصل حديثاً';
+        break;
+      case ItemFetchType.offers:
+        title = 'الخصومات والعروض';
+        break;
+    }
+
+    return BlocProvider(
+      create: (context) => getIt<CategoryItemsCubit>(
+        param1: widget.fetchType,
+        param2: widget.categoryId,
+      )..fetchItems(),
+      child: Scaffold(
+        appBar: AppBar(title: Text(title)),
+        body: BlocBuilder<CategoryItemsCubit, CategoryItemsState>(
+          builder: (context, state) => RefreshIndicator(
+            onRefresh: () async {
+              await context.read<CategoryItemsCubit>().fetchItems();
+            },
+            child: SingleChildScrollView(
+              controller: _scrollController,
+              child: Column(
+                children: [
+                  // ==================== Search Field & Filters ====================
+                  const SearchAndFilters(),
+
+                  // ==================== Products Grid ====================
+                  CategoryItemsGrid(
+                    state: state,
+                    theme: theme,
+                    scrollController: _scrollController,
+                  ),
+                  if (state.status == CategoryItemsStatus.success &&
+                      !state.hasReachedMax)
+                    Padding(
+                      padding: EdgeInsets.symmetric(vertical: 18.toH),
+                      child: CustomLoadingIndicator(color: theme.primaryColor),
+                    ),
+                ],
               ),
-            ],
+            ),
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }

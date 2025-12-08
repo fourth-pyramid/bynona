@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../core/service/service_locator.dart';
 import '../../../core/utils/navigation_helper.dart';
 import '../../../core/utils/responsive_helper.dart';
+import 'category_items/service/category_items_service.dart';
 import 'category_items/view/category_items_view.dart';
-
-import '../repo/category_repo.dart';
-import '../service/category_service.dart';
 import '../view_model/category_cubit.dart';
 import '../view_model/category_state.dart';
 import 'widgets/category_list_item.dart';
@@ -16,9 +15,7 @@ class CategoriesView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => BlocProvider(
-    create: (context) =>
-        CategoryCubit(repository: CategoryRepo(service: CategoryService()))
-          ..getCategories(),
+    create: (context) => getIt<CategoryCubit>()..getCategories(),
     child: Scaffold(
       appBar: AppBar(title: const Center(child: Text('الأقسام'))),
       body: SafeArea(
@@ -52,9 +49,9 @@ class CategoriesView extends StatelessWidget {
                             navigateWithTransition(
                               context,
                               CategoryItemsView(
+                                fetchType: ItemFetchType.category,
                                 categoryName: category.name,
                                 categoryId: category.id,
-                                isRecently: false,
                               ),
                             );
                           },

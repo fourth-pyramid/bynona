@@ -34,20 +34,13 @@ class ThemeCubit extends Cubit<ThemeState> {
   Future<void> setThemeMode(ThemeMode themeMode) async {
     if (themeMode == state.themeMode) return;
 
-    final previousState = state;
     emit(ThemeState(themeMode: themeMode));
 
     try {
-      await _saveTheme(themeMode);
-    } catch (error) {
-      debugPrint('Error saving theme: $error');
-
-      emit(previousState);
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(_themeKey, themeMode.toString());
+    } catch (e) {
+      debugPrint("Error saving theme: $e");
     }
-  }
-
-  Future<void> _saveTheme(ThemeMode themeMode) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_themeKey, themeMode.toString());
   }
 }

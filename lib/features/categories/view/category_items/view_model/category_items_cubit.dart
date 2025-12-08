@@ -1,110 +1,96 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
+import '../model/category_items_response/datum.dart';
 import '../repo/category_items_repo.dart';
+import '../service/category_items_service.dart';
 import 'category_items_state.dart';
 
 class CategoryItemsCubit extends Cubit<CategoryItemsState> {
-  CategoryItemsCubit({required this.repository})
-    : super(const CategoryItemsState());
+  CategoryItemsCubit({
+    required this.repository,
+    required this.fetchType,
+    this.categoryId,
+  }) : super(const CategoryItemsState());
 
   final CategoryItemsRepo repository;
-  int? _categoryId;
-  int? _brandId;
+  final ItemFetchType fetchType;
+  final int? categoryId;
+  final int perPage = 20;
 
-  Future<void> getCategoryItems({
-    int? categoryId,
-    int? brandId,
-    bool refresh = false,
-    bool isRecently = false,
-  }) async {
-    // Store filter parameters for pagination
-    _categoryId = categoryId;
-    _brandId = brandId;
-
-    if (refresh) {
-      emit(const CategoryItemsState());
-    }
-
-    if (state.hasReachedMax && !refresh) return;
-
-    final isFirstFetch = state.status == CategoryItemsStatus.initial;
+  Future<void> fetchItems() async {
     emit(
       state.copyWith(
-        status: isFirstFetch
-            ? CategoryItemsStatus.loading
-            : CategoryItemsStatus.loadingMore,
+        status: CategoryItemsStatus.loading,
+        currentPage: 1,
+        hasReachedMax: false,
       ),
     );
 
     try {
-      final response = await repository.fetchCategoryItems(
+      final response = await repository.getItems(
+        fetchType: fetchType,
         categoryId: categoryId,
-        brandId: brandId,
-        page: refresh ? 1 : state.currentPage,
+        perPage: perPage,
       );
 
-      final products = refresh
-          ? response.data.data
-          : [...state.products, ...response.data.data];
+      final products = response.data?.data ?? [];
+      final currentPage = response.data?.currentPage ?? 1;
+      final lastPage = response.data?.lastPage ?? 1;
 
       emit(
         state.copyWith(
           status: CategoryItemsStatus.success,
           products: products,
-          currentPage: response.data.currentPage,
-          lastPage: response.data.lastPage,
-          total: response.data.total,
-          hasReachedMax: response.data.currentPage >= response.data.lastPage,
+          currentPage: currentPage,
+          lastPage: lastPage,
+          hasReachedMax: currentPage >= lastPage,
         ),
       );
     } catch (e) {
       emit(
         state.copyWith(
-          status: CategoryItemsStatus.error,
+          status: CategoryItemsStatus.failure,
           errorMessage: e.toString(),
         ),
       );
+      debugPrint(e.toString());
     }
   }
 
-  Future<void> loadMore() async {
-    if (state.hasReachedMax ||
-        state.status == CategoryItemsStatus.loadingMore) {
-      return;
-    }
+  Future<void> loadMoreItems() async {
+    if (state.hasReachedMax || state.isLoadingMore) return;
+
+    emit(state.copyWith(isLoadingMore: true));
 
     try {
-      emit(state.copyWith(status: CategoryItemsStatus.loadingMore));
+      final nextPage = state.currentPage + 1;
 
-      final response = await repository.fetchCategoryItems(
-        categoryId: _categoryId,
-        brandId: _brandId,
-        page: state.currentPage + 1,
+      final response = await repository.getItems(
+        fetchType: fetchType,
+        categoryId: categoryId,
+        page: nextPage,
+        perPage: perPage,
       );
 
-      final products = [...state.products, ...response.data.data];
+      final newProducts = response.data?.data ?? [];
+      final updatedProducts = List<Datum>.from(state.products)
+        ..addAll(newProducts);
+
+      final currentPage = response.data?.currentPage ?? nextPage;
+      final lastPage = response.data?.lastPage ?? state.lastPage;
 
       emit(
         state.copyWith(
-          status: CategoryItemsStatus.success,
-          products: products,
-          currentPage: response.data.currentPage,
-          lastPage: response.data.lastPage,
-          total: response.data.total,
-          hasReachedMax: response.data.currentPage >= response.data.lastPage,
+          products: updatedProducts,
+          currentPage: currentPage,
+          lastPage: lastPage,
+          hasReachedMax: currentPage >= lastPage,
+          isLoadingMore: false,
         ),
       );
     } catch (e) {
-      emit(
-        state.copyWith(
-          status: CategoryItemsStatus.error,
-          errorMessage: e.toString(),
-        ),
-      );
+      emit(state.copyWith(isLoadingMore: false, errorMessage: e.toString()));
+      debugPrint(e.toString());
     }
-  }
-
-  void refresh() {
-    getCategoryItems(categoryId: _categoryId, brandId: _brandId, refresh: true);
   }
 }

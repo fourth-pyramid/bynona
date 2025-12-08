@@ -1,4 +1,3 @@
-import 'package:device_preview/device_preview.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -18,25 +17,21 @@ Future<void> main() async {
     overlays: [SystemUiOverlay.top],
   );
 
-  // Setup service locator
-  await setupServiceLocator();
-
   final prefs = await SharedPreferences.getInstance();
+
   final initializer = AppInitializer(prefs);
   final result = await initializer.initialize();
 
   runApp(
-    DevicePreview(
-      builder: (context) => MultiBlocProvider(
-        providers: [
-          BlocProvider(create: (context) => ThemeCubit(result.themeMode)),
-          BlocProvider(create: (context) => LanguageCubit(result.locale)),
-        ],
-        child: AppContent(
-          initialTokenValid: result.tokenValid,
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-        ),
+    MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (context) => getIt<ThemeCubit>()),
+        BlocProvider(create: (context) => getIt<LanguageCubit>()),
+      ],
+      child: AppContent(
+        initialTokenValid: result.tokenValid,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
       ),
     ),
   );

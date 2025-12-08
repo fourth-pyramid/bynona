@@ -12,19 +12,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboarding_title_1 => 'Everything about your phone in one place';
 
   @override
-  String get onboarding_desc_1 => 'From phones to accessories, all the products you need are available easily and with the best quality.';
+  String get onboarding_desc_1 =>
+      'From phones to accessories, all the products you need are available easily and with the best quality.';
 
   @override
-  String get onboarding_title_2 => 'Lots of choices from all your favorite brands';
+  String get onboarding_title_2 =>
+      'Lots of choices from all your favorite brands';
 
   @override
-  String get onboarding_desc_2 => 'Discover the latest models and offers from the most famous global and local brands.';
+  String get onboarding_desc_2 =>
+      'Discover the latest models and offers from the most famous global and local brands.';
 
   @override
   String get onboarding_title_3 => 'Welcome';
 
   @override
-  String get onboarding_desc_3 => 'Log in or create a new account to start shopping easily.';
+  String get onboarding_desc_3 =>
+      'Log in or create a new account to start shopping easily.';
 
   @override
   String get next_button => 'Next';
@@ -84,7 +88,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get email_validation_error => 'Please enter a valid email.';
 
   @override
-  String get password_validation_error => 'Password must be at least 8 characters.';
+  String get password_validation_error =>
+      'Password must be at least 8 characters.';
 
   @override
   String get confirm_password_validation_error => 'Passwords do not match.';
@@ -96,7 +101,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get last_name_validation_error => 'Please enter your last name.';
 
   @override
-  String get phone_number_validation_error => 'Please enter a valid phone number.';
+  String get phone_number_validation_error =>
+      'Please enter a valid phone number.';
 
   @override
   String get select_country_text => 'Select Country';
@@ -171,7 +177,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mail_account_text => 'Email';
 
   @override
-  String get chang_mail_account_one_text => 'Change the email in personal information';
+  String get chang_mail_account_one_text =>
+      'Change the email in personal information';
 
   @override
   String get change_phone_number_text => 'Change Phone';

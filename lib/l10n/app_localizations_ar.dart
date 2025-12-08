@@ -12,19 +12,22 @@ class AppLocalizationsAr extends AppLocalizations {
   String get onboarding_title_1 => 'كل اللي يخص موبايلك في مكان واحد';
 
   @override
-  String get onboarding_desc_1 => 'من الموبايلات للإكسسوارات، كل المنتجات اللي محتاجاها متوفرة بسهولة وبأفضل جودة.';
+  String get onboarding_desc_1 =>
+      'من الموبايلات للإكسسوارات، كل المنتجات اللي محتاجاها متوفرة بسهولة وبأفضل جودة.';
 
   @override
   String get onboarding_title_2 => 'اختيارات كتير من كل الماركات المفضّلة ليك';
 
   @override
-  String get onboarding_desc_2 => 'اكتشف أحدث الموديلات والعروض من أشهر الماركات العالمية والمحلية';
+  String get onboarding_desc_2 =>
+      'اكتشف أحدث الموديلات والعروض من أشهر الماركات العالمية والمحلية';
 
   @override
   String get onboarding_title_3 => 'مرحبًا بك';
 
   @override
-  String get onboarding_desc_3 => 'سجّل دخولك أو أنشئ حسابًا جديدًا لتبدأ التسوّق بسهولة.';
+  String get onboarding_desc_3 =>
+      'سجّل دخولك أو أنشئ حسابًا جديدًا لتبدأ التسوّق بسهولة.';
 
   @override
   String get next_button => 'التالي';
@@ -84,7 +87,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get email_validation_error => 'يرجى إدخال بريد إلكتروني صالح.';
 
   @override
-  String get password_validation_error => 'يجب أن تكون كلمة المرور 8 أحرف على الأقل';
+  String get password_validation_error =>
+      'يجب أن تكون كلمة المرور 8 أحرف على الأقل';
 
   @override
   String get confirm_password_validation_error => 'كلمتا المرور غير متطابقتين.';
@@ -171,7 +175,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mail_account_text => 'البريد الإلكتروني ';
 
   @override
-  String get chang_mail_account_one_text => 'تغير البريد الالكنروني فى المعلومات الشخصية';
+  String get chang_mail_account_one_text =>
+      'تغير البريد الالكنروني فى المعلومات الشخصية';
 
   @override
   String get change_phone_number_text => 'تغيير الهاتف';
