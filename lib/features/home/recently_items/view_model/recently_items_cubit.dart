@@ -1,6 +1,7 @@
+import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../model/recently_items_model.dart';
+import '../model/recently_item_response/datum.dart';
 import '../repo/recently_items_repo.dart';
 import 'recently_items_state.dart';
 
@@ -21,13 +22,17 @@ class RecentlyItemsCubit extends Cubit<RecentlyItemsState> {
 
     try {
       final response = await repository.getRecentlyItems();
+
+      final products = response.data?.data ?? [];
+      final currentPage = response.data?.currentPage ?? 1;
+      final lastPage = response.data?.lastPage ?? 1;
       emit(
         state.copyWith(
           status: RecentlyItemsStatus.success,
-          products: response.data,
-          currentPage: response.currentPage,
-          lastPage: response.lastPage,
-          hasReachedMax: response.currentPage >= response.lastPage,
+          products: products,
+          currentPage: currentPage,
+          lastPage: lastPage,
+          hasReachedMax: currentPage >= lastPage,
         ),
       );
     } catch (e) {
@@ -37,7 +42,7 @@ class RecentlyItemsCubit extends Cubit<RecentlyItemsState> {
           errorMessage: e.toString(),
         ),
       );
-      print(e);
+      debugPrint(e.toString());
     }
   }
 
@@ -48,23 +53,27 @@ class RecentlyItemsCubit extends Cubit<RecentlyItemsState> {
 
     try {
       final nextPage = state.currentPage + 1;
+
       final response = await repository.getRecentlyItems(page: nextPage);
 
-      final updatedProducts = List<RecentlyItem>.from(state.products)
-        ..addAll(response.data);
+      final newProducts = response.data?.data ?? [];
+      final updatedProducts = List<Datum>.from(state.products)
+        ..addAll(newProducts);
 
+      final currentPage = response.data?.currentPage ?? nextPage;
+      final lastPage = response.data?.lastPage ?? state.lastPage;
       emit(
         state.copyWith(
           products: updatedProducts,
-          currentPage: response.currentPage,
-          lastPage: response.lastPage,
-          hasReachedMax: response.currentPage >= response.lastPage,
+          currentPage: currentPage,
+          lastPage: lastPage,
+          hasReachedMax: currentPage >= lastPage,
           isLoadingMore: false,
         ),
       );
     } catch (e) {
       emit(state.copyWith(isLoadingMore: false, errorMessage: e.toString()));
-      print(e);
+      debugPrint(e.toString());
     }
   }
 }

@@ -10,14 +10,23 @@ class LanguageState {
 }
 
 class LanguageCubit extends Cubit<LanguageState> {
-  LanguageCubit(Locale initialLocale) : super(LanguageState(initialLocale));
+  LanguageCubit() : super(const LanguageState(Locale('ar'))) {
+    _loadLocale();
+  }
 
   static const _key = 'appLanguage';
 
-  /// تحميل اللغة المخزنة
+  Future<void> _loadLocale() async {
+    final prefs = await SharedPreferences.getInstance();
+    final langCode = prefs.getString(_key) ?? 'ar';
+    DioHelper.setLanguage(langCode);
+    emit(LanguageState(Locale(langCode)));
+  }
+
+  /// تحميل اللغة المخزنة (Static method kept if needed elsewhere, but internal logic is now in constructor)
   static Future<Locale> getSavedLocale() async {
     final prefs = await SharedPreferences.getInstance();
-    final langCode = prefs.getString(_key) ?? 'en';
+    final langCode = prefs.getString(_key) ?? 'ar';
     DioHelper.setLanguage(langCode);
     return Locale(langCode);
   }

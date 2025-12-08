@@ -1,41 +1,40 @@
-import '../model/product.dart';
+import '../model/category_items_response/datum.dart';
 
-enum CategoryItemsStatus { initial, loading, success, error, loadingMore }
+enum CategoryItemsStatus { initial, loading, success, failure }
 
 class CategoryItemsState {
   const CategoryItemsState({
     this.status = CategoryItemsStatus.initial,
     this.products = const [],
+    this.errorMessage,
     this.currentPage = 1,
     this.lastPage = 1,
-    this.total = 0,
     this.hasReachedMax = false,
-    this.errorMessage,
+    this.isLoadingMore = false,
   });
-
   final CategoryItemsStatus status;
-  final List<Product> products;
+  final List<Datum> products;
+  final String? errorMessage;
   final int currentPage;
   final int lastPage;
-  final int total;
   final bool hasReachedMax;
-  final String? errorMessage;
+  final bool isLoadingMore;
 
   CategoryItemsState copyWith({
     CategoryItemsStatus? status,
-    List<Product>? products,
+    List<Datum>? products,
+    String? errorMessage,
     int? currentPage,
     int? lastPage,
-    int? total,
     bool? hasReachedMax,
-    String? errorMessage,
+    bool? isLoadingMore,
   }) => CategoryItemsState(
     status: status ?? this.status,
     products: products ?? this.products,
+    errorMessage: errorMessage ?? this.errorMessage,
     currentPage: currentPage ?? this.currentPage,
     lastPage: lastPage ?? this.lastPage,
-    total: total ?? this.total,
     hasReachedMax: hasReachedMax ?? this.hasReachedMax,
-    errorMessage: errorMessage ?? this.errorMessage,
+    isLoadingMore: isLoadingMore ?? this.isLoadingMore,
   );
 }

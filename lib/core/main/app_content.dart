@@ -1,4 +1,3 @@
-import 'package:device_preview/device_preview.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -48,7 +47,7 @@ class AppContent extends StatelessWidget {
             final theme = Theme.of(context);
             final isDark = theme.brightness == Brightness.dark;
 
-            /// System UI styling
+            /// System UI Styling
             WidgetsBinding.instance.addPostFrameCallback((_) {
               SystemChrome.setSystemUIOverlayStyle(
                 SystemUiOverlayStyle(
@@ -72,16 +71,12 @@ class AppContent extends StatelessWidget {
 
             return MaterialApp(
               locale: languageState.locale,
-              builder: (context, widget) {
-                final child = DevicePreview.appBuilder(context, widget);
-
-                return MediaQuery(
-                  data: MediaQuery.of(
-                    context,
-                  ).copyWith(textScaler: const TextScaler.linear(1.0)),
-                  child: child,
-                );
-              },
+              builder: (context, widget) => MediaQuery(
+                data: MediaQuery.of(
+                  context,
+                ).copyWith(textScaler: const TextScaler.linear(1.0)),
+                child: widget!,
+              ),
               themeAnimationStyle: const AnimationStyle(
                 curve: Curves.easeIn,
                 duration: Duration(milliseconds: 500),
@@ -89,7 +84,7 @@ class AppContent extends StatelessWidget {
                 reverseDuration: Duration(milliseconds: 500),
               ),
               debugShowCheckedModeBanner: false,
-              themeMode: ThemeMode.light,
+              themeMode: themeState.themeMode,
               theme: lightTheme,
               darkTheme: darkTheme,
               localizationsDelegates: localizationsDelegates,

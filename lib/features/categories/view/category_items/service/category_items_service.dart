@@ -1,45 +1,40 @@
-import 'package:flutter/rendering.dart';
-
 import '../../../../../core/service/dio_helper.dart';
-import '../model/category_items_response.dart';
+import '../model/category_items_response/category_items_response.dart';
+
+enum ItemFetchType { category, recently, offers }
 
 class CategoryItemsService {
-  Future<CategoryItemsResponse> getCategoryItems({
+  /// Get items based on fetch type with pagination
+  Future<CategoryItemsResponse> getItems({
+    required ItemFetchType fetchType,
     int? categoryId,
-    int? brandId,
     int page = 1,
     int perPage = 20,
   }) async {
     try {
-      final queryParameters = <String, dynamic>{
-        'page': page,
-        'per_page': perPage,
-      };
+      String url;
 
-      if (categoryId != null) {
-        queryParameters['category_id'] = categoryId;
-      }
-      if (brandId != null) {
-        queryParameters['brand_id'] = brandId;
-      }
-
-      final response = await DioHelper.getData(
-        url: 'filter/product',
-        query: queryParameters,
-      );
-
-      debugPrint("Response data type: ${response.data.runtimeType}");
-      debugPrint("Response data: ${response.data}");
-
-      if (response.data["success"] == true) {
-        debugPrint("Data field type: ${response.data['data'].runtimeType}");
-        return CategoryItemsResponse.fromMap(response.data);
+      switch (fetchType) {
+        case ItemFetchType.category:
+          if (categoryId == null) {
+            throw ArgumentError(
+              'categoryId is required for category fetch type',
+            );
+          }
+          url =
+              "filter/product?category_id=$categoryId&page=$page&per_page=$perPage";
+          break;
+        case ItemFetchType.recently:
+          url = "latset-product?page=$page";
+          break;
+        case ItemFetchType.offers:
+          url = "filter/product?sort=offers&page=$page";
+          break;
       }
 
-      throw Exception('Failed to fetch category items');
-    } catch (e, stackTrace) {
-      debugPrint("CategoryItemsService Error: $e");
-      debugPrint("Stack trace: $stackTrace");
+      final response = await DioHelper.getData(url: url);
+      return CategoryItemsResponse.fromJson(response.data);
+    } catch (e) {
       rethrow;
     }
   }

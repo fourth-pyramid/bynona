@@ -27,7 +27,6 @@ class SettingItem extends StatelessWidget {
       trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 20),
       title: Text(
         title,
-        textAlign: TextAlign.right,
         style: AppTextStyles().titleSmall.copyWith(
           fontWeight: FontWeight.bold,
           color: Colors.black,
@@ -35,7 +34,6 @@ class SettingItem extends StatelessWidget {
       ),
       subtitle: Text(
         subtitle,
-        textAlign: TextAlign.right,
         style: AppTextStyles().bodySmall.copyWith(color: Colors.grey.shade600),
       ),
       onTap: onTap,

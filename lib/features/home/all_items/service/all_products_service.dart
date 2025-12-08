@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+
 import '../../../../core/service/dio_helper.dart';
 import '../model/all_products_model.dart';
 
@@ -16,7 +18,7 @@ class AllProductsService {
 
       // Print كل IDs
       for (var product in allProducts.data) {
-        print("Product ID: ${product.id}");
+        debugPrint("Product ID: ${product.id}");
       }
 
       return allProducts;

@@ -1,4 +1,4 @@
-import '../model/recently_items_model.dart';
+import '../model/recently_item_response/datum.dart';
 
 enum RecentlyItemsStatus { initial, loading, success, failure }
 
@@ -13,7 +13,7 @@ class RecentlyItemsState {
     this.isLoadingMore = false,
   });
   final RecentlyItemsStatus status;
-  final List<RecentlyItem> products;
+  final List<Datum> products;
   final String? errorMessage;
   final int currentPage;
   final int lastPage;
@@ -22,7 +22,7 @@ class RecentlyItemsState {
 
   RecentlyItemsState copyWith({
     RecentlyItemsStatus? status,
-    List<RecentlyItem>? products,
+    List<Datum>? products,
     String? errorMessage,
     int? currentPage,
     int? lastPage,

@@ -32,14 +32,15 @@ class _ChangePasswordSettingState extends State<ChangePasswordSetting> {
           children: [
             IconButton(
               onPressed: () => Navigator.pop(context),
-              icon: const Icon(Icons.arrow_back_ios_new_outlined,
-                  size: 18, color: Colors.black),
+              icon: const Icon(
+                Icons.arrow_back_ios_new_outlined,
+                size: 18,
+                color: Colors.black,
+              ),
             ),
             Text(
               localizations.edit_password_text,
-              style: AppTextStyles()
-                  .titleSmall
-                  .copyWith(color: Colors.black),
+              style: AppTextStyles().titleSmall.copyWith(color: Colors.black),
             ),
           ],
         ),
@@ -60,9 +61,7 @@ class _ChangePasswordSettingState extends State<ChangePasswordSetting> {
                       theme: theme,
                       suffixIcon: IconButton(
                         icon: Icon(
-                          _obscureOld
-                              ? Icons.visibility_off
-                              : Icons.visibility,
+                          _obscureOld ? Icons.visibility_off : Icons.visibility,
                           color: Colors.grey.shade400,
                         ),
                         onPressed: () {
@@ -80,9 +79,7 @@ class _ChangePasswordSettingState extends State<ChangePasswordSetting> {
                       theme: theme,
                       suffixIcon: IconButton(
                         icon: Icon(
-                          _obscureNew
-                              ? Icons.visibility_off
-                              : Icons.visibility,
+                          _obscureNew ? Icons.visibility_off : Icons.visibility,
                           color: Colors.grey.shade400,
                         ),
                         onPressed: () {
@@ -106,8 +103,7 @@ class _ChangePasswordSettingState extends State<ChangePasswordSetting> {
                           color: Colors.grey.shade400,
                         ),
                         onPressed: () {
-                          setState(
-                              () => _obscureConfirm = !_obscureConfirm);
+                          setState(() => _obscureConfirm = !_obscureConfirm);
                         },
                       ),
                       obscureText: _obscureConfirm,
@@ -119,8 +115,7 @@ class _ChangePasswordSettingState extends State<ChangePasswordSetting> {
 
             /// ثابت تحت
             Padding(
-              padding:
-                  const EdgeInsets.only(left: 16, right: 16, bottom: 24),
+              padding: const EdgeInsets.only(left: 16, right: 16, bottom: 24),
               child: CustomButton(
                 text: Text(localizations.save_text),
                 onPressed: () {},

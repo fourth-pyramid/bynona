@@ -2,11 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:phone_text_field/phone_text_field.dart';
 
 import '../../../core/theme/app_text_style.dart';
+import '../../../core/utils/responsive_helper.dart';
 import '../../../core/utils/widgets/custom_button.dart';
 
 import '../../../l10n/app_localizations.dart';
-
-
 
 class ChangePhoneNumber extends StatelessWidget {
   const ChangePhoneNumber({super.key});
@@ -35,8 +34,9 @@ class ChangePhoneNumber extends StatelessWidget {
                 color: Colors.black,
               ),
             ),
-            Text(localizations.edit_phone_text,
-        
+            Text(
+              localizations.edit_phone_text,
+
               style: AppTextStyles().titleSmall.copyWith(color: Colors.black),
             ),
           ],
@@ -54,28 +54,26 @@ class ChangePhoneNumber extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     PhoneTextField(
-                invalidNumberMessage:
-                    localizations.phone_number_validation_error,
-              
-                
-                dialogTitle: '',
-                initialCountryCode: 'EG',
-                searchTextStyle: theme.textTheme.titleMedium,
-                decoration: InputDecoration(
-                  labelText: localizations.phone_number_text,
-                  labelStyle: theme.textTheme.titleMedium,
-                  border: theme.inputDecorationTheme.border,
-                ),
-                searchFieldInputDecoration: InputDecoration(
-                  hintText: localizations.search_country_text,
-                  border: theme.inputDecorationTheme.border,
-                  suffixIcon: const Icon(Icons.search),
-                ),
-                onChanged: (phoneNumber) {
-                  debugPrint(phoneNumber.completeNumber);
-                },
-              ),
-                    const SizedBox(height: 16),
+                      invalidNumberMessage:
+                          localizations.phone_number_validation_error,
+
+                      dialogTitle: '',
+                      initialCountryCode: 'EG',
+                      searchTextStyle: theme.textTheme.titleMedium,
+                      decoration: InputDecoration(
+                        labelText: localizations.phone_number_text,
+                        labelStyle: theme.textTheme.titleMedium,
+                        border: theme.inputDecorationTheme.border,
+                      ),
+                      searchFieldInputDecoration: InputDecoration(
+                        hintText: localizations.search_country_text,
+                        border: theme.inputDecorationTheme.border,
+                        suffixIcon: const Icon(Icons.search),
+                      ),
+                      onChanged: (phoneNumber) {
+                        debugPrint(phoneNumber.completeNumber);
+                      },
+                    ),
                   ],
                 ),
               ),
@@ -83,8 +81,11 @@ class ChangePhoneNumber extends StatelessWidget {
 
             // الزرار ثابت في أسفل الشاشة
             Padding(
-              padding: const EdgeInsets.only(left: 16, right: 16, bottom: 24),
-              child: CustomButton(text: Text(localizations.save_text), onPressed: () {}),
+              padding: EdgeInsetsDirectional.symmetric(horizontal: 16.toW),
+              child: CustomButton(
+                text: Text(localizations.save_text),
+                onPressed: () {},
+              ),
             ),
           ],
         ),

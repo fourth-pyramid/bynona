@@ -2,14 +2,12 @@ import 'package:circle_nav_bar/circle_nav_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../core/service/service_locator.dart';
 import '../../core/utils/responsive_helper.dart';
 import '../categories/view/categories_view.dart';
-import '../home/all_items/repo/all_products_repo.dart';
-import '../home/all_items/service/all_products_service.dart';
 import '../home/all_items/view_model/all_products_cubit.dart';
 import '../home/home_view.dart';
-import '../home/recently_items/repo/recently_items_repo.dart';
-import '../home/recently_items/service/recently_items_service.dart';
+import '../home/offer_items/view_model/offer_items_cubit.dart';
 import '../home/recently_items/view_model/recently_items_cubit.dart';
 import '../profile/profile_view.dart';
 import '../cart/cart_view.dart';
@@ -37,16 +35,9 @@ class _LayoutViewState extends State<LayoutView> {
       const CategoriesView(),
       MultiBlocProvider(
         providers: [
-          BlocProvider(
-            create: (context) => AllProductsCubit(
-              repository: AllProductsRepo(service: AllProductsService()),
-            ),
-          ),
-          BlocProvider(
-            create: (context) => RecentlyItemsCubit(
-              repository: RecentlyItemsRepo(service: RecentlyItemsService()),
-            ),
-          ),
+          BlocProvider(create: (context) => getIt<AllProductsCubit>()),
+          BlocProvider(create: (context) => getIt<RecentlyItemsCubit>()),
+          BlocProvider(create: (context) => getIt<OfferItemsCubit>()),
         ],
         child: HomeView(
           onShowAllSections: () => setState(() => _currentIndex = 3),

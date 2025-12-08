@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 
 import '../../core/utils/navigation_helper.dart';
 
+import '../../core/utils/responsive_helper.dart';
 import '../../core/utils/widgets/custom_button.dart';
 import '../../core/utils/widgets/custom_form_field.dart';
 import '../../l10n/app_localizations.dart';
-import 'widget/change_acount.dart';
+import 'widget/change_account.dart';
 import 'widget/change_password_setting.dart';
 import 'widget/change_phone_number.dart';
 import 'widget/setting_item.dart';
@@ -19,36 +20,13 @@ class SettingProfileView extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Scaffold(
-      resizeToAvoidBottomInset: false,
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        backgroundColor: Colors.white,
-        title: Row(
-          children: [
-            IconButton(
-              onPressed: () {
-                Navigator.pop(context);
-              },
-              icon: const Icon(
-                Icons.arrow_back_ios_new_outlined,
-                size: 18,
-                color: Colors.black,
-              ),
-            ),
-            Text(
-              localizations.edit_profile_text,
-              style: const TextStyle(color: Colors.black, fontSize: 18),
-            ),
-          ],
-        ),
-      ),
+      appBar: AppBar(title: Text(localizations.edit_profile_text)),
       body: SafeArea(
         child: Column(
           children: [
-            // المحتوى اللي ممكن يعمل scroll
             Expanded(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.all(16),
+                padding: EdgeInsets.all(12.toH),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -112,15 +90,13 @@ class SettingProfileView extends StatelessWidget {
                         );
                       },
                     ),
-                    const SizedBox(height: 20), // مساحة افتراضية أسفل المحتوى
                   ],
                 ),
               ),
             ),
 
-            // الزرار ثابت في أسفل الشاشة
             Padding(
-              padding: const EdgeInsets.only(left: 16, right: 16, bottom: 24),
+              padding: EdgeInsets.symmetric(horizontal: 16.0.toW),
               child: CustomButton(
                 text: Text(localizations.save_text),
                 onPressed: () {},

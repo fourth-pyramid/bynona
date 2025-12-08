@@ -1,10 +1,15 @@
+// ignore_for_file: avoid_dynamic_calls
+
 import 'package:flutter/material.dart';
 import '../../core/service/auth_service.dart';
 import '../../core/service/service_locator.dart';
 import '../../core/utils/navigation_helper.dart';
 import '../../core/utils/responsive_helper.dart';
+import '../../core/utils/widgets/custom_modal_sheet.dart';
 import '../auth/auth_view.dart';
 import '../setting_profile/setting_profile_view.dart';
+import '../setting_profile/widget/language_selection_sheet.dart';
+import '../setting_profile/widget/theme_selection_sheet.dart';
 import 'widget/profile_app_bar.dart';
 
 class ProfileView extends StatelessWidget {
@@ -58,11 +63,19 @@ class ProfileView extends StatelessWidget {
             'title': 'اللغة',
             'subtitle': 'تغيير اللغة',
             'image': 'assets/icons/tran.png',
+            'onTap': () => showCustomModalBottomSheet(
+              context: context,
+              builder: (context) => const LanguageSelectionSheet(),
+            ),
           },
           {
             'title': 'الوضع الليلي',
             'subtitle': 'تمكين الوضع الليلي',
             'icon': Icons.brightness_6,
+            'onTap': () => showCustomModalBottomSheet(
+              context: context,
+              builder: (context) => const ThemeSelectionSheet(),
+            ),
           },
         ],
       },
@@ -116,7 +129,6 @@ class ProfileView extends StatelessWidget {
                         vertical: 14.toH,
                       ),
                       child: Row(
-                        textDirection: TextDirection.rtl,
                         children: [
                           CircleAvatar(
                             radius: 22.toR,

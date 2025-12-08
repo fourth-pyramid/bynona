@@ -28,8 +28,8 @@ class AppInitializer {
     DioHelper.init();
     final themeMode = getInitialThemeMode();
     final locale = getInitialLanguage();
+    await setupServiceLocator(initialThemeMode: themeMode);
 
-    // Get AuthService from service locator
     final authService = getIt<AuthService>();
 
     final accessToken = CacheHelper.getToken();
@@ -42,7 +42,6 @@ class AppInitializer {
     } else if (refreshToken != null) {
       tokenValid = await refreshAccessToken();
       if (tokenValid) {
-        // Token was refreshed, update AuthService
         final newToken = CacheHelper.getToken();
         if (newToken != null) {
           authService.updateToken(newToken);
@@ -50,7 +49,6 @@ class AppInitializer {
       }
     }
 
-    // Ensure AuthService is in sync with current state
     authService.refresh();
 
     return InitializationResult(
