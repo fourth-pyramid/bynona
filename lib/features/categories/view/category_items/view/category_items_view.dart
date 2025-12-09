@@ -81,7 +81,9 @@ class _CategoryItemsViewState extends State<CategoryItemsView> {
                   if (state.status == CategoryItemsStatus.success &&
                       !state.hasReachedMax)
                     Padding(
-                      padding: EdgeInsets.symmetric(vertical: 18.toH),
+                      padding: EdgeInsetsDirectional.symmetric(
+                        vertical: 18.toH,
+                      ),
                       child: CustomLoadingIndicator(color: theme.primaryColor),
                     ),
                 ],

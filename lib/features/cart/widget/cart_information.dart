@@ -5,7 +5,6 @@ import '../../../core/utils/responsive_helper.dart';
 import '../../../core/utils/widgets/custom_button.dart';
 import '../../../core/utils/widgets/custom_faded_button.dart';
 import '../../../core/utils/widgets/custom_modal_sheet.dart';
-import '../../../core/utils/widgets/divider.dart';
 import 'payment_view.dart';
 
 class CartInformation extends StatelessWidget {
@@ -16,10 +15,13 @@ class CartInformation extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 16.toW, vertical: 8.toH),
+      padding: EdgeInsetsDirectional.symmetric(
+        horizontal: 16.toW,
+        vertical: 8.toH,
+      ),
       height: 145.toH,
       width: double.infinity,
-      decoration: const BoxDecoration(color: Colors.white),
+      // decoration: const BoxDecoration(color: Colors.white),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -34,7 +36,7 @@ class CartInformation extends StatelessWidget {
             ],
           ),
           Padding(
-            padding: EdgeInsets.symmetric(vertical: 6.toH),
+            padding: EdgeInsetsDirectional.symmetric(vertical: 6.toH),
             child: Text(
               'مصاريف التوصيل سيتم حسابها عند صفحة الدفع',
               style: theme.textTheme.bodyMedium,
@@ -42,7 +44,7 @@ class CartInformation extends StatelessWidget {
           ),
 
           Padding(
-            padding: EdgeInsets.only(top: 8.toH),
+            padding: EdgeInsetsDirectional.only(top: 8.toH),
             child: Row(
               children: [
                 Flexible(
@@ -61,7 +63,9 @@ class CartInformation extends StatelessWidget {
                       showCustomModalBottomSheet(
                         context: context,
                         builder: (context) => Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 10.toW),
+                          padding: EdgeInsetsDirectional.symmetric(
+                            horizontal: 10.toW,
+                          ),
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -70,29 +74,34 @@ class CartInformation extends StatelessWidget {
                                 'الدفع ب',
                                 style: theme.textTheme.titleLarge,
                               ),
+                              SizedBox(height: 8.toH),
 
                               ListTile(
                                 leading: Image.asset(
                                   'assets/images/visa.png',
                                   height: 35.toH,
                                   width: 35.toW,
+                                  color: theme.colorScheme.onSurface,
                                 ),
                                 title: const Text('6587************'),
 
                                 onTap: () {},
                               ),
-                              const CustomDivier(),
+                              Divider(color: theme.colorScheme.onSurface),
                               ListTile(
                                 leading: Image.asset(
                                   'assets/images/wallet.png',
                                   width: 25.toW,
                                   height: 25.toH,
+                                  color: theme.colorScheme.onSurface,
                                 ),
                                 title: const Text('الدفع عند الوصول'),
                                 onTap: () {},
                               ),
                               Padding(
-                                padding: EdgeInsets.symmetric(vertical: 12.toH),
+                                padding: EdgeInsetsDirectional.symmetric(
+                                  vertical: 12.toH,
+                                ),
                                 child: CustomButton(
                                   text: const Text('ادفع'),
                                   onPressed: () {

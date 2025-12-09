@@ -18,23 +18,26 @@ Future<T?> showCustomModalBottomSheet<T>({
 
     return Material(
       color: Colors.transparent,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (showDragHandle)
-            Padding(
-              padding: EdgeInsets.symmetric(vertical: 10.toH),
-              child: Container(
-                width: 40.toW,
-                height: 4.toH,
-                decoration: BoxDecoration(
-                  color: Colors.grey.shade400,
-                  borderRadius: BorderRadius.circular(2.toR),
+      child: Padding(
+        padding: EdgeInsetsDirectional.only(bottom: 10.toH),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (showDragHandle)
+              Padding(
+                padding: EdgeInsetsDirectional.symmetric(vertical: 10.toH),
+                child: Container(
+                  width: 40.toW,
+                  height: 4.toH,
+                  decoration: BoxDecoration(
+                    color: Colors.grey.shade400,
+                    borderRadius: BorderRadius.circular(2.toR),
+                  ),
                 ),
               ),
-            ),
-          if (useSafeArea) SafeArea(child: content) else content,
-        ],
+            if (useSafeArea) SafeArea(child: content) else content,
+          ],
+        ),
       ),
     );
   },

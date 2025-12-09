@@ -14,7 +14,7 @@ class SliderWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: EdgeInsets.only(top: 10.0.toH),
+    padding: EdgeInsetsDirectional.only(top: 10.0.toH),
     child: CarouselSlider(
       options: CarouselOptions(
         height: 150.toH,
@@ -27,7 +27,7 @@ class SliderWidget extends StatelessWidget {
           .map(
             (imagePath) => Builder(
               builder: (BuildContext context) => Container(
-                margin: EdgeInsets.symmetric(horizontal: 5.toW),
+                margin: EdgeInsetsDirectional.symmetric(horizontal: 5.toW),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(12.toR),
                   image: DecorationImage(

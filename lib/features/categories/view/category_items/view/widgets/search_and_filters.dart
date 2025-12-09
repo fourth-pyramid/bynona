@@ -17,7 +17,7 @@ class SearchAndFilters extends StatelessWidget {
       children: [
         // Search Field
         Padding(
-          padding: EdgeInsets.fromLTRB(16.toW, 12.toH, 16.toW, 0),
+          padding: EdgeInsetsDirectional.fromSTEB(16.toW, 12.toH, 16.toW, 0),
           child: Material(
             elevation: 3,
             borderRadius: BorderRadius.circular(12.toR),
@@ -28,7 +28,10 @@ class SearchAndFilters extends StatelessWidget {
 
         // Filters & Sort Row
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16.toW, vertical: 10.toH),
+          padding: EdgeInsetsDirectional.symmetric(
+            horizontal: 16.toW,
+            vertical: 10.toH,
+          ),
           child: Row(
             children: [
               // Filter Button
@@ -39,7 +42,7 @@ class SearchAndFilters extends StatelessWidget {
                     // TODO: Implement filter functionality
                   },
                   child: Padding(
-                    padding: EdgeInsets.symmetric(vertical: 10.toH),
+                    padding: EdgeInsetsDirectional.symmetric(vertical: 10.toH),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
@@ -47,6 +50,7 @@ class SearchAndFilters extends StatelessWidget {
                           'assets/icons/filter.png',
                           width: 20.toW,
                           height: 20.toH,
+                          color: theme.colorScheme.onPrimary,
                         ),
                         SizedBox(width: 6.toW),
                         Text('تصفيه', style: theme.textTheme.titleMedium),
@@ -61,7 +65,7 @@ class SearchAndFilters extends StatelessWidget {
                 width: 1, // thickness of the line
                 height: 28.toH, // height of the line
                 color: Colors.grey.withAlpha((0.5 * 255).toInt()),
-                margin: EdgeInsets.symmetric(horizontal: 8.toW),
+                margin: EdgeInsetsDirectional.symmetric(horizontal: 8.toW),
               ),
 
               // Sort Button
@@ -89,7 +93,7 @@ class SearchAndFilters extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Padding(
-                                padding: EdgeInsets.symmetric(
+                                padding: EdgeInsetsDirectional.symmetric(
                                   horizontal: 12.toW,
                                 ),
                                 child: Text(
@@ -115,7 +119,7 @@ class SearchAndFilters extends StatelessWidget {
 
                               // Apply Button
                               Padding(
-                                padding: EdgeInsets.symmetric(
+                                padding: EdgeInsetsDirectional.symmetric(
                                   horizontal: 16.0.toW,
                                 ),
                                 child: CustomButton(
@@ -137,7 +141,7 @@ class SearchAndFilters extends StatelessWidget {
                   },
 
                   child: Padding(
-                    padding: EdgeInsets.symmetric(vertical: 10.toH),
+                    padding: EdgeInsetsDirectional.symmetric(vertical: 10.toH),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
@@ -145,6 +149,7 @@ class SearchAndFilters extends StatelessWidget {
                           'assets/icons/sort_vertical.png',
                           width: 20.toW,
                           height: 20.toH,
+                          color: theme.colorScheme.onPrimary,
                         ),
                         SizedBox(width: 6.toW),
                         Text('ترتيب ب', style: theme.textTheme.titleMedium),

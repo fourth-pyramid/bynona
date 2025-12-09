@@ -9,7 +9,7 @@ class CustomDivier extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     color: Colors.white,
     child: Padding(
-      padding: EdgeInsets.symmetric(horizontal: 16.toW),
+      padding: EdgeInsetsDirectional.symmetric(horizontal: 16.toW),
       child: Divider(thickness: 1, color: Colors.grey.shade300),
     ),
   );

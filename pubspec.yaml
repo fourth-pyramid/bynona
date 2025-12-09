@@ -30,6 +30,8 @@ dependencies:
   flutter_screenutil: ^5.9.3
   flutter_credit_card: ^4.1.0
   get_it: ^8.0.2
+  connectivity_plus: ^7.0.0
+  fluttertoast: ^9.0.0
 
 dev_dependencies:
   flutter_test:
@@ -45,8 +47,6 @@ flutter:
     - assets/images/
     - assets/icons/
     - assets/slider/
-    - assets/offers/
-    - assets/products/
 
   # # لو عندك خطوط مخصصة
   # fonts:

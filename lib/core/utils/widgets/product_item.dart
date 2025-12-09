@@ -30,7 +30,7 @@ class ProductItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Material(
     borderRadius: BorderRadius.circular(12.toR),
-    color: Colors.white,
+    // color: Colors.white,
     shadowColor: Colors.black.withAlpha((0.05 * 255).toInt()),
     child: InkWell(
       borderRadius: BorderRadius.circular(12.toR),
@@ -51,7 +51,7 @@ class ProductItem extends StatelessWidget {
                     imageUrl: image,
                     width: double.infinity,
                     height: 140.toH,
-                    fit: BoxFit.contain,
+                    fit: BoxFit.fitHeight,
                     errorWidget: (_, _, _) => const Icon(Icons.error),
                   ),
                 ),
@@ -62,7 +62,7 @@ class ProductItem extends StatelessWidget {
                     top: 8.toH,
                     right: 8.toW,
                     child: Container(
-                      padding: EdgeInsets.symmetric(
+                      padding: EdgeInsetsDirectional.symmetric(
                         horizontal: 8.toW,
                         vertical: 4.toH,
                       ),
@@ -85,7 +85,7 @@ class ProductItem extends StatelessWidget {
                   top: 8.toH,
                   left: 8.toW,
                   child: Material(
-                    color: Colors.white.withAlpha((0.9 * 255).toInt()),
+                    // color: Colors.white.withAlpha((0.9 * 255).toInt()),
                     shape: const CircleBorder(),
                     child: InkWell(
                       customBorder: const CircleBorder(),
@@ -96,11 +96,11 @@ class ProductItem extends StatelessWidget {
                         // favorite tap
                       },
                       child: Padding(
-                        padding: const EdgeInsets.all(6),
+                        padding: EdgeInsetsDirectional.all(6.toW),
                         child: Icon(
                           Icons.favorite_border,
                           size: 20.toW,
-                          color: Colors.grey.shade700,
+                          // color: Colors.grey.shade700,
                         ),
                       ),
                     ),
@@ -110,7 +110,7 @@ class ProductItem extends StatelessWidget {
             ),
 
             Padding(
-              padding: EdgeInsets.symmetric(
+              padding: EdgeInsetsDirectional.symmetric(
                 horizontal: 10.toW,
                 vertical: 2.toH,
               ),

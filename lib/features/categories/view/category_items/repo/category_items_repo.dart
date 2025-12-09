@@ -10,16 +10,10 @@ class CategoryItemsRepo {
     int? categoryId,
     int page = 1,
     int perPage = 20,
-  }) async {
-    try {
-      return await service.getItems(
-        fetchType: fetchType,
-        categoryId: categoryId,
-        page: page,
-        perPage: perPage,
-      );
-    } catch (e) {
-      rethrow;
-    }
-  }
+  }) async => await service.getItems(
+    fetchType: fetchType,
+    categoryId: categoryId,
+    page: page,
+    perPage: perPage,
+  );
 }

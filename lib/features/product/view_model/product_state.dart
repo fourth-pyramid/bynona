@@ -1,0 +1,25 @@
+import '../model/product_model/product_model.dart';
+
+enum ProductStatus { initial, loading, success, failure }
+
+class ProductState {
+  const ProductState({
+    this.status = ProductStatus.initial,
+    this.product,
+    this.errorMessage,
+  });
+
+  final ProductStatus status;
+  final ProductModel? product;
+  final String? errorMessage;
+
+  ProductState copyWith({
+    ProductStatus? status,
+    ProductModel? product,
+    String? errorMessage,
+  }) => ProductState(
+    status: status ?? this.status,
+    product: product ?? this.product,
+    errorMessage: errorMessage ?? this.errorMessage,
+  );
+}

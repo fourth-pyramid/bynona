@@ -15,10 +15,9 @@ class SearchTextField extends StatelessWidget {
       decoration: InputDecoration(
         hintText: 'البحث في Bynona',
         hintStyle: theme.textTheme.bodyLarge,
-        prefixIcon: Icon(Icons.search, color: Colors.black87, size: 25.toW),
-        fillColor: const Color(0xffFFFFFF),
+        prefixIcon: Icon(Icons.search, size: 25.toW),
         filled: true,
-        contentPadding: EdgeInsets.symmetric(horizontal: 25.toW),
+        contentPadding: EdgeInsetsDirectional.symmetric(horizontal: 25.toW),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12.toR),
           borderSide: BorderSide.none,

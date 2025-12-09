@@ -1,5 +1,8 @@
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
+import '../cubit/internet_connection_cubit.dart';
+import '../networking/network_info.dart';
 import '../../features/auth/repo/login_repo.dart';
 import '../../features/auth/repo/otp_repo.dart';
 import '../../features/auth/repo/reset_password_repo.dart';
@@ -29,6 +32,9 @@ import '../../features/home/offer_items/view_model/offer_items_cubit.dart';
 import '../../features/home/recently_items/repo/recently_items_repo.dart';
 import '../../features/home/recently_items/service/recently_items_service.dart';
 import '../../features/home/recently_items/view_model/recently_items_cubit.dart';
+import '../../features/product/repo/product_repo.dart';
+import '../../features/product/service/product_service.dart';
+import '../../features/product/view_model/product_cubit.dart';
 import '../../features/setting_profile/view_model/language_cubit/language_cubit.dart';
 import '../../features/setting_profile/view_model/theme_cubit/theme_cubit.dart';
 import 'auth_service.dart';
@@ -42,6 +48,7 @@ Future<void> setupServiceLocator({
 }) async {
   // Register Services
   getIt
+    ..registerLazySingleton<NetworkInfo>(() => NetworkInfoImpl(Connectivity()))
     ..registerLazySingleton<AuthService>(() => AuthService())
     ..registerLazySingleton<LoginService>(() => LoginService())
     ..registerLazySingleton<SignupService>(() => SignupService())
@@ -52,6 +59,7 @@ Future<void> setupServiceLocator({
     ..registerLazySingleton<AllProductsService>(() => AllProductsService())
     ..registerLazySingleton<RecentlyItemsService>(() => RecentlyItemsService())
     ..registerLazySingleton<OfferItemsService>(() => OfferItemsService())
+    ..registerLazySingleton<ProductService>(() => ProductService())
     // Register Repositories
     ..registerLazySingleton<LoginRepo>(() => LoginRepo(loginService: getIt()))
     ..registerLazySingleton<SignupRepo>(
@@ -74,7 +82,11 @@ Future<void> setupServiceLocator({
     ..registerLazySingleton<OfferItemsRepo>(
       () => OfferItemsRepo(service: getIt()),
     )
+    ..registerLazySingleton<ProductRepo>(() => ProductRepo(service: getIt()))
     // Register Cubits
+    ..registerFactory<InternetConnectionCubit>(
+      () => InternetConnectionCubit(getIt()),
+    )
     ..registerFactory<ThemeCubit>(() => ThemeCubit(initialThemeMode))
     ..registerFactory<LanguageCubit>(() => LanguageCubit())
     ..registerFactory<LoginCubit>(() => LoginCubit(loginRepo: getIt()))
@@ -88,22 +100,28 @@ Future<void> setupServiceLocator({
     ..registerFactory<ResetPasswordCubit>(
       () => ResetPasswordCubit(resetPasswordRepo: getIt()),
     )
-    ..registerFactory<CategoryCubit>(() => CategoryCubit(repository: getIt()))
+    ..registerFactory<CategoryCubit>(
+      () => CategoryCubit(repository: getIt(), networkInfo: getIt()),
+    )
     // Important: Register with params. categoryId is optional.
     ..registerFactoryParam<CategoryItemsCubit, ItemFetchType, int?>(
       (fetchType, categoryId) => CategoryItemsCubit(
         repository: getIt(),
+        networkInfo: getIt(),
         fetchType: fetchType,
         categoryId: categoryId,
       ),
     )
     ..registerFactory<AllProductsCubit>(
-      () => AllProductsCubit(repository: getIt()),
+      () => AllProductsCubit(repository: getIt(), networkInfo: getIt()),
     )
     ..registerFactory<RecentlyItemsCubit>(
-      () => RecentlyItemsCubit(repository: getIt()),
+      () => RecentlyItemsCubit(repository: getIt(), networkInfo: getIt()),
     )
     ..registerFactory<OfferItemsCubit>(
-      () => OfferItemsCubit(repository: getIt()),
+      () => OfferItemsCubit(repository: getIt(), networkInfo: getIt()),
+    )
+    ..registerFactory<ProductCubit>(
+      () => ProductCubit(repository: getIt(), networkInfo: getIt()),
     );
 }

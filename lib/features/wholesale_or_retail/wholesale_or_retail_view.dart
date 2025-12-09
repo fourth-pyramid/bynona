@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../core/service/dio_helper.dart';
-import '../../core/theme/app_colors.dart';
 import '../../core/utils/responsive_helper.dart';
 import '../../core/utils/widgets/custom_button.dart';
-import '../../core/utils/widgets/custom_faded_button.dart';
 import '../../core/utils/navigation_helper.dart';
 import '../layout/layout_view.dart';
 
@@ -23,65 +21,88 @@ class _PurchaseTypeViewState extends State<PurchaseTypeView> {
     final theme = Theme.of(context);
 
     return Scaffold(
+      backgroundColor: theme.colorScheme.surface,
       body: SafeArea(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 24.0.toH),
+          padding: EdgeInsetsDirectional.symmetric(horizontal: 24.0.toH),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Image.asset('assets/images/logo.jpg', width: 150.toW),
+
               SizedBox(height: 50.toH),
+
               Text(
                 'اختار نوع التسوق الخاص بك',
-                style: theme.textTheme.titleLarge,
+                style: theme.textTheme.titleLarge?.copyWith(
+                  color: theme.colorScheme.onSurface,
+                ),
               ),
+
               SizedBox(height: 20.toH),
+
               Text(
                 'هل ترغب بالشراء بالجملة أم\n بالتجزئة؟',
                 textAlign: TextAlign.center,
                 style: theme.textTheme.titleMedium?.copyWith(
-                  color: const Color(0xff2C3E50),
+                  color: theme.colorScheme.onSurface.withOpacity(0.8),
                 ),
               ),
+
               SizedBox(height: 24.toH),
 
-              CustomFadeButton(
+              /// 🔵 زر الجملة
+              CustomButton(
                 borderRadius: 20,
                 textColor: selectedType == 'wholesale'
-                    ? Colors.white
-                    : AppColors.black87,
+                    ? theme.primaryColor
+                    : theme.colorScheme.onSurface,
                 backgroundColor: selectedType == 'wholesale'
-                    ? AppColors.primary
-                    : Colors.white,
+                    ? theme.primaryColor
+                    : theme.colorScheme.surface,
                 onPressed: () {
-                  setState(() {
-                    selectedType = 'wholesale';
-                  });
+                  setState(() => selectedType = 'wholesale');
                 },
-                text: 'جمله',
+                text: Text(
+                  'جمله',
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    color: selectedType == 'wholesale'
+                        ? theme.colorScheme.onPrimary
+                        : theme.colorScheme.onSurface,
+                  ),
+                ),
               ),
+
               SizedBox(height: 24.toH),
 
-              CustomFadeButton(
+              /// 🟢 زر التجزئة
+              CustomButton(
                 borderRadius: 20,
                 textColor: selectedType == 'retail'
-                    ? Colors.white
-                    : AppColors.black87,
+                    ? theme.primaryColor
+                    : theme.colorScheme.onSurface,
                 backgroundColor: selectedType == 'retail'
-                    ? AppColors.primary
-                    : Colors.white,
+                    ? theme.primaryColor
+                    : theme.colorScheme.surface,
                 onPressed: () {
-                  setState(() {
-                    selectedType = 'retail';
-                  });
+                  setState(() => selectedType = 'retail');
                 },
-                text: 'قطاعي',
+                text: Text(
+                  'قطاعي',
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    color: selectedType == 'retail'
+                        ? theme.colorScheme.onPrimary
+                        : theme.colorScheme.onSurface,
+                  ),
+                ),
               ),
+
               SizedBox(height: 50.toH),
+
+              /// زر استمرار
               CustomButton(
                 onPressed: selectedType != null
                     ? () {
-                        debugPrint('اختار المستخدم: $selectedType');
                         DioHelper.setPriceMode(
                           selectedType!.trim().toLowerCase(),
                         );

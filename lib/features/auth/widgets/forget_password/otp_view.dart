@@ -40,7 +40,10 @@ class OtpView extends StatelessWidget {
       child: Scaffold(
         backgroundColor: Colors.white,
         body: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 24.toW, vertical: 24.toH),
+          padding: EdgeInsetsDirectional.symmetric(
+            horizontal: 24.toW,
+            vertical: 24.toH,
+          ),
           child: BlocConsumer<OtpCubit, OtpState>(
             listenWhen: (previous, current) =>
                 previous.status != current.status,

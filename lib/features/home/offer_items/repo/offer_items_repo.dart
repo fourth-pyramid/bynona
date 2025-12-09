@@ -5,11 +5,6 @@ class OfferItemsRepo {
   OfferItemsRepo({required this.service});
   final OfferItemsService service;
 
-  Future<RecentlyItemResponse> getOfferItems({int page = 1}) async {
-    try {
-      return await service.getOfferItems(page: page);
-    } catch (e) {
-      rethrow;
-    }
-  }
+  Future<RecentlyItemResponse> getOfferItems({int page = 1}) async =>
+      await service.getOfferItems(page: page);
 }

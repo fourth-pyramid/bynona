@@ -69,7 +69,7 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
               return Column(
                 children: [
                   SingleChildScrollView(
-                    padding: EdgeInsets.symmetric(
+                    padding: EdgeInsetsDirectional.symmetric(
                       horizontal: 16.toW,
                       vertical: 16.toH,
                     ),
@@ -144,9 +144,9 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
 
                   /// Save Button
                   Padding(
-                    padding: EdgeInsets.only(
-                      left: 16.toW,
-                      right: 16.toW,
+                    padding: EdgeInsetsDirectional.only(
+                      start: 16.toW,
+                      end: 16.toW,
                       top: 18.toH,
                     ),
                     child: CustomButton(

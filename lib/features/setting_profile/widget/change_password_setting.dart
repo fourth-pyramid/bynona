@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/theme/app_text_style.dart';
+import '../../../core/utils/responsive_helper.dart';
 import '../../../core/utils/widgets/custom_button.dart';
 import '../../../core/utils/widgets/custom_form_field.dart';
 import '../../../l10n/app_localizations.dart';
@@ -23,35 +23,14 @@ class _ChangePasswordSettingState extends State<ChangePasswordSetting> {
     final theme = Theme.of(context);
 
     return Scaffold(
-      backgroundColor: Colors.white,
-      resizeToAvoidBottomInset: false, // الزرار لا يتحرك مع الكيبورد
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        backgroundColor: Colors.white,
-        title: Row(
-          children: [
-            IconButton(
-              onPressed: () => Navigator.pop(context),
-              icon: const Icon(
-                Icons.arrow_back_ios_new_outlined,
-                size: 18,
-                color: Colors.black,
-              ),
-            ),
-            Text(
-              localizations.edit_password_text,
-              style: AppTextStyles().titleSmall.copyWith(color: Colors.black),
-            ),
-          ],
-        ),
-      ),
+      appBar: AppBar(title: Text(localizations.edit_password_text)),
 
       body: SafeArea(
         child: Column(
           children: [
             Expanded(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.all(16),
+                padding: EdgeInsetsDirectional.all(16.toW),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -115,7 +94,7 @@ class _ChangePasswordSettingState extends State<ChangePasswordSetting> {
 
             /// ثابت تحت
             Padding(
-              padding: const EdgeInsets.only(left: 16, right: 16, bottom: 24),
+              padding: EdgeInsetsDirectional.only(end: 16.toW, start: 16.toW),
               child: CustomButton(
                 text: Text(localizations.save_text),
                 onPressed: () {},

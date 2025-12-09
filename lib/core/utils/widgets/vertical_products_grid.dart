@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 import '../aspect_ratio_calculator.dart';
+import '../responsive_helper.dart';
 import 'product_data_model.dart';
 import 'product_item.dart';
 
@@ -63,7 +64,38 @@ class VerticalProductsGrid<T> extends StatelessWidget {
       } else if (isError) {
         return Center(child: Text(errorMessage ?? 'Error'));
       } else if (products.isEmpty) {
-        return const SizedBox.shrink();
+        return Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                Icons.search_off,
+                size: 80.toW,
+                color: theme.colorScheme.primary.withAlpha((0.5 * 255).toInt()),
+              ),
+              SizedBox(height: 16.toH),
+              Text(
+                'لا يوجد منتجات في هذا القسم حالياً',
+                style: theme.textTheme.titleMedium!.copyWith(
+                  color: theme.colorScheme.onSurface.withAlpha(
+                    (0.7 * 255).toInt(),
+                  ),
+                ),
+                textAlign: TextAlign.center,
+              ),
+              SizedBox(height: 10.toH),
+              Text(
+                'تصفّح الأقسام الأخرى للعثور على ما تحتاجه',
+                style: theme.textTheme.bodyMedium!.copyWith(
+                  color: theme.colorScheme.onSurface.withAlpha(
+                    (0.5 * 255).toInt(),
+                  ),
+                ),
+                textAlign: TextAlign.center,
+              ),
+            ],
+          ),
+        );
       }
 
       return GridView.builder(

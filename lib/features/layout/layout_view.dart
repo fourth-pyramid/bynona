@@ -47,46 +47,71 @@ class _LayoutViewState extends State<LayoutView> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    body: Stack(
-      children: List.generate(
-        _screens.length,
-        (index) => Offstage(
-          offstage: _currentIndex != index,
-          child: TickerMode(
-            enabled: _currentIndex == index,
-            child: _screens[index],
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
+    return Scaffold(
+      body: Stack(
+        children: List.generate(
+          _screens.length,
+          (index) => Offstage(
+            offstage: _currentIndex != index,
+            child: TickerMode(
+              enabled: _currentIndex == index,
+              child: _screens[index],
+            ),
           ),
         ),
       ),
-    ),
-    bottomNavigationBar: Directionality(
-      textDirection: TextDirection.ltr,
-      child: CircleNavBar(
-        activeIcons: const [
-          Icon(Icons.menu, color: Colors.white),
-          Icon(Icons.favorite_border, color: Colors.white),
-          Icon(Icons.shopping_cart_outlined, color: Colors.white),
-          Icon(Icons.grid_view, color: Colors.white),
-          Icon(Icons.home_outlined, color: Colors.white),
-        ],
-        inactiveIcons: const [
-          Icon(Icons.menu, color: Color(0xff8B8B8B)),
-          Icon(Icons.favorite_border, color: Color(0xff8B8B8B)),
-          Icon(Icons.shopping_cart_outlined, color: Color(0xff8B8B8B)),
-          Icon(Icons.grid_view, color: Color(0xff8B8B8B)),
-          Icon(Icons.home_outlined, color: Color(0xff8B8B8B)),
-        ],
-        color: Colors.white,
-        circleColor: Theme.of(context).primaryColor,
-        height: 70.toH,
-        activeIndex: _currentIndex,
-        onTap: (index) => setState(() => _currentIndex = index),
-        cornerRadius: BorderRadius.only(
-          bottomRight: Radius.circular(24.toR),
-          bottomLeft: Radius.circular(24.toR),
+      bottomNavigationBar: Directionality(
+        textDirection: TextDirection.ltr,
+        child: CircleNavBar(
+          activeIcons: [
+            Icon(Icons.menu, color: theme.colorScheme.onPrimary),
+            Icon(Icons.favorite_border, color: theme.colorScheme.onPrimary),
+            Icon(
+              Icons.shopping_cart_outlined,
+              color: theme.colorScheme.onPrimary,
+            ),
+            Icon(Icons.grid_view, color: theme.colorScheme.onPrimary),
+            Icon(Icons.home_outlined, color: theme.colorScheme.onPrimary),
+          ],
+          inactiveIcons: [
+            Icon(
+              Icons.menu,
+              color: theme.iconTheme.color?.withAlpha((0.6 * 255).toInt()),
+            ),
+            Icon(
+              Icons.favorite_border,
+              color: theme.iconTheme.color?.withAlpha((0.6 * 255).toInt()),
+            ),
+            Icon(
+              Icons.shopping_cart_outlined,
+              color: theme.iconTheme.color?.withAlpha((0.6 * 255).toInt()),
+            ),
+            Icon(
+              Icons.grid_view,
+              color: theme.iconTheme.color?.withAlpha((0.6 * 255).toInt()),
+            ),
+            Icon(
+              Icons.home_outlined,
+              color: theme.iconTheme.color?.withAlpha((0.6 * 255).toInt()),
+            ),
+          ],
+
+          color: isDark ? const Color(0xff1E1E1E) : Colors.white,
+          circleColor: theme.primaryColor,
+
+          height: 70.toH,
+          activeIndex: _currentIndex,
+          onTap: (index) => setState(() => _currentIndex = index),
+          cornerRadius: BorderRadius.only(
+            bottomRight: Radius.circular(24.toR),
+            bottomLeft: Radius.circular(24.toR),
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }

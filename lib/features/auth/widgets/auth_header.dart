@@ -28,7 +28,7 @@ class AuthHeader extends StatelessWidget {
           child: SafeArea(
             bottom: false,
             child: Padding(
-              padding: EdgeInsets.only(top: 70.toH, bottom: 24.toH),
+              padding: EdgeInsetsDirectional.only(top: 70.toH, bottom: 25.toH),
               child: Column(
                 children: [
                   const Logo(),
@@ -72,42 +72,33 @@ class AuthHeader extends StatelessWidget {
           bottom: 0,
           left: 0,
           right: 0,
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 40.toW),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Padding(
-                    padding: EdgeInsets.only(left: 40.toW),
-                    child: Center(
-                      child: AnimatedOpacity(
-                        opacity: !isLogin ? 1.0 : 0.0,
-                        duration: const Duration(milliseconds: 200),
-                        child: CustomPaint(
-                          size: Size(24.toW, 14.toH),
-                          painter: TrianglePainter(),
-                        ),
-                      ),
+          child: Row(
+            children: [
+              Expanded(
+                child: Center(
+                  child: AnimatedOpacity(
+                    opacity: !isLogin ? 1.0 : 0.0,
+                    duration: const Duration(milliseconds: 200),
+                    child: CustomPaint(
+                      size: Size(24.toW, 14.toH),
+                      painter: TrianglePainter(color: theme.cardColor),
                     ),
                   ),
                 ),
-                Expanded(
-                  child: Padding(
-                    padding: EdgeInsets.only(right: 40.toW),
-                    child: Center(
-                      child: AnimatedOpacity(
-                        opacity: isLogin ? 1.0 : 0.0,
-                        duration: const Duration(milliseconds: 200),
-                        child: CustomPaint(
-                          size: Size(24.toW, 14.toH),
-                          painter: TrianglePainter(),
-                        ),
-                      ),
+              ),
+              Expanded(
+                child: Center(
+                  child: AnimatedOpacity(
+                    opacity: isLogin ? 1.0 : 0.0,
+                    duration: const Duration(milliseconds: 200),
+                    child: CustomPaint(
+                      size: Size(24.toW, 14.toH),
+                      painter: TrianglePainter(color: theme.cardColor),
                     ),
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ],

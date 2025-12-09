@@ -54,10 +54,7 @@ class _HomeViewState extends State<HomeView> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(
-        toolbarHeight: 50.toH,
-        title: SearchTextField(theme: theme),
-      ),
+      appBar: AppBar(title: SearchTextField(theme: theme)),
       body: SafeArea(
         child: RefreshIndicator(
           onRefresh: () => Future.wait([
@@ -72,43 +69,37 @@ class _HomeViewState extends State<HomeView> {
               children: [
                 const SliderWidget(),
                 Padding(
-                  padding: EdgeInsets.symmetric(vertical: 5.0.toH),
+                  padding: EdgeInsetsDirectional.symmetric(vertical: 5.0.toH),
                   child: BlocBuilder<RecentlyItemsCubit, RecentlyItemsState>(
                     builder: (context, state) => Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        ColoredBox(
-                          color: Colors.white,
-                          child: Padding(
-                            padding: EdgeInsetsDirectional.only(
-                              start: 16.0.toW,
-                              end: 10.0.toW,
-                            ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  'وصل حديثاً',
-                                  style: theme.textTheme.titleSmall?.copyWith(
-                                    fontWeight: FontWeight.w900,
-                                  ),
+                        Padding(
+                          padding: EdgeInsetsDirectional.only(
+                            start: 16.0.toW,
+                            end: 10.0.toW,
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                'وصل حديثاً',
+                                style: theme.textTheme.titleSmall?.copyWith(
+                                  fontWeight: FontWeight.w900,
                                 ),
-                                IconButton(
-                                  onPressed: () {
-                                    navigateWithTransition(
-                                      context,
-                                      const CategoryItemsView(
-                                        fetchType: ItemFetchType.recently,
-                                      ),
-                                    );
-                                  },
-                                  icon: const Icon(
-                                    Icons.arrow_forward,
-                                    size: 30,
-                                  ),
-                                ),
-                              ],
-                            ),
+                              ),
+                              IconButton(
+                                onPressed: () {
+                                  navigateWithTransition(
+                                    context,
+                                    const CategoryItemsView(
+                                      fetchType: ItemFetchType.recently,
+                                    ),
+                                  );
+                                },
+                                icon: const Icon(Icons.arrow_forward, size: 30),
+                              ),
+                            ],
                           ),
                         ),
                         HorizontalProductsList<Datum>(
@@ -142,35 +133,32 @@ class _HomeViewState extends State<HomeView> {
                   builder: (context, state) => Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      ColoredBox(
-                        color: Colors.white,
-                        child: Padding(
-                          padding: EdgeInsetsDirectional.only(
-                            start: 16.0.toW,
-                            end: 10.0.toW,
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                'الخصومات والعروض',
-                                style: theme.textTheme.titleSmall?.copyWith(
-                                  fontWeight: FontWeight.w900,
-                                ),
+                      Padding(
+                        padding: EdgeInsetsDirectional.only(
+                          start: 16.0.toW,
+                          end: 10.0.toW,
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              'الخصومات والعروض',
+                              style: theme.textTheme.titleSmall?.copyWith(
+                                fontWeight: FontWeight.w900,
                               ),
-                              IconButton(
-                                onPressed: () {
-                                  navigateWithTransition(
-                                    context,
-                                    const CategoryItemsView(
-                                      fetchType: ItemFetchType.offers,
-                                    ),
-                                  );
-                                },
-                                icon: const Icon(Icons.arrow_forward, size: 30),
-                              ),
-                            ],
-                          ),
+                            ),
+                            IconButton(
+                              onPressed: () {
+                                navigateWithTransition(
+                                  context,
+                                  const CategoryItemsView(
+                                    fetchType: ItemFetchType.offers,
+                                  ),
+                                );
+                              },
+                              icon: const Icon(Icons.arrow_forward, size: 30),
+                            ),
+                          ],
                         ),
                       ),
                       HorizontalProductsList<Datum>(
@@ -202,26 +190,23 @@ class _HomeViewState extends State<HomeView> {
                 BlocBuilder<AllProductsCubit, AllProductsState>(
                   builder: (context, state) => Column(
                     children: [
-                      ColoredBox(
-                        color: Colors.white,
-                        child: Padding(
-                          padding: EdgeInsetsDirectional.only(
-                            start: 16.0.toW,
-                            end: 10.0.toW,
-                            bottom: 7.toH,
-                            top: 7.toH,
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                'كل المنتجات',
-                                style: theme.textTheme.titleSmall?.copyWith(
-                                  fontWeight: FontWeight.w900,
-                                ),
+                      Padding(
+                        padding: EdgeInsetsDirectional.only(
+                          start: 16.0.toW,
+                          end: 10.0.toW,
+                          bottom: 7.toH,
+                          top: 7.toH,
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              'كل المنتجات',
+                              style: theme.textTheme.titleSmall?.copyWith(
+                                fontWeight: FontWeight.w900,
                               ),
-                            ],
-                          ),
+                            ),
+                          ],
                         ),
                       ),
                       AllItems(
@@ -233,7 +218,9 @@ class _HomeViewState extends State<HomeView> {
                       if (state.status == AllProductsStatus.success &&
                           !state.hasReachedMax)
                         Padding(
-                          padding: EdgeInsets.symmetric(vertical: 18.toH),
+                          padding: EdgeInsetsDirectional.symmetric(
+                            vertical: 18.toH,
+                          ),
                           child: CustomLoadingIndicator(
                             color: theme.primaryColor,
                           ),

@@ -16,7 +16,7 @@ class ShowAllItemsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(horizontal: 15.0),
+    padding: const EdgeInsetsDirectional.symmetric(horizontal: 15.0),
     child: Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [

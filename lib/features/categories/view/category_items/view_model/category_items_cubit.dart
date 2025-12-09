@@ -1,21 +1,35 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../../../core/networking/connectivity_mixin.dart';
+import '../../../../../core/networking/network_info.dart';
 import '../model/category_items_response/datum.dart';
 import '../repo/category_items_repo.dart';
 import '../service/category_items_service.dart';
 import 'category_items_state.dart';
 
-class CategoryItemsCubit extends Cubit<CategoryItemsState> {
+class CategoryItemsCubit extends Cubit<CategoryItemsState>
+    with ConnectivityMixin<CategoryItemsState> {
   CategoryItemsCubit({
     required this.repository,
+    required this.networkInfo,
     required this.fetchType,
     this.categoryId,
-  }) : super(const CategoryItemsState());
+  }) : super(const CategoryItemsState()) {
+    initConnectivityMonitoring();
+  }
 
   final CategoryItemsRepo repository;
+  @override
+  final NetworkInfo networkInfo;
   final ItemFetchType fetchType;
   final int? categoryId;
   final int perPage = 20;
+
+  @override
+  void refreshData() => fetchItems();
 
   Future<void> fetchItems() async {
     emit(
@@ -92,5 +106,11 @@ class CategoryItemsCubit extends Cubit<CategoryItemsState> {
       emit(state.copyWith(isLoadingMore: false, errorMessage: e.toString()));
       debugPrint(e.toString());
     }
+  }
+
+  @override
+  Future<void> close() {
+    disposeConnectivityMonitoring();
+    return super.close();
   }
 }

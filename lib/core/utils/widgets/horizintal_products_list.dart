@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 import '../aspect_ratio_calculator.dart';
+import '../navigation_helper.dart';
 import '../responsive_helper.dart';
+import '../../../features/product/view/product_details_view.dart';
 import 'product_data_model.dart';
 import 'product_item.dart';
 
@@ -38,7 +40,7 @@ class HorizontalProductsList<T> extends StatelessWidget {
             ignoreContainers: true,
             child: ListView.builder(
               scrollDirection: Axis.horizontal,
-              padding: EdgeInsets.symmetric(horizontal: 8.toW),
+              padding: EdgeInsetsDirectional.symmetric(horizontal: 8.toW),
               itemCount: 4,
               itemBuilder: (context, index) => ProductItem(
                 title: 'Loading Product Name',
@@ -95,7 +97,12 @@ class HorizontalProductsList<T> extends StatelessWidget {
               description: productData.description,
               image: productData.imagePath,
               theme: theme,
-              onTap: () {},
+              onTap: () {
+                navigateWithTransition(
+                  context,
+                  ProductDetailsView(productId: productData.id),
+                );
+              },
               discount: discount,
               id: productData.id,
             );

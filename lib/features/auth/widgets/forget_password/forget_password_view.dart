@@ -42,7 +42,10 @@ class _ForgetPasswordViewState extends State<ForgetPasswordView> {
         appBar: AppBar(title: Text(localizations.reset_password_text)),
         body: SafeArea(
           child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 25.toW, vertical: 20.toH),
+            padding: EdgeInsetsDirectional.symmetric(
+              horizontal: 25.toW,
+              vertical: 20.toH,
+            ),
             child: BlocConsumer<ForgotPasswordCubit, ForgotPasswordState>(
               listener: (context, state) {
                 if (state.status == ForgotPasswordStatus.success) {
