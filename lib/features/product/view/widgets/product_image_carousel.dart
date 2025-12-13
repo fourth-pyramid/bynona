@@ -29,11 +29,12 @@ class _ProductImageCarouselState extends State<ProductImageCarousel> {
       );
     }
 
-    return Stack(
+    return Column(
       children: [
+        // Action buttons (Favorite and Share)
         CarouselSlider(
           options: CarouselOptions(
-            height: 350.toH,
+            height: 300.toH,
             viewportFraction: 1.0,
             enableInfiniteScroll: widget.images.length > 1,
             onPageChanged: (index, reason) {
@@ -47,7 +48,7 @@ class _ProductImageCarouselState extends State<ProductImageCarousel> {
                 (imageUrl) => CachedNetworkImage(
                   imageUrl: imageUrl,
                   width: double.infinity,
-                  fit: BoxFit.cover,
+                  fit: BoxFit.contain,
                   placeholder: (context, url) => Center(
                     child: CustomLoadingIndicator(color: theme.primaryColor),
                   ),
@@ -58,10 +59,8 @@ class _ProductImageCarouselState extends State<ProductImageCarousel> {
               .toList(),
         ),
         if (widget.images.length > 1)
-          Positioned(
-            bottom: 16.toH,
-            left: 0,
-            right: 0,
+          Padding(
+            padding: EdgeInsets.only(top: 16.toH),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: widget.images
@@ -69,14 +68,14 @@ class _ProductImageCarouselState extends State<ProductImageCarousel> {
                   .entries
                   .map(
                     (entry) => Container(
-                      width: 8.toW,
-                      height: 8.toH,
+                      width: 10.toW,
+                      height: 10.toH,
                       margin: EdgeInsets.symmetric(horizontal: 4.toW),
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         color: _currentImageIndex == entry.key
                             ? theme.primaryColor
-                            : theme.primaryColor.withOpacity(0.2),
+                            : Colors.grey.shade800,
                       ),
                     ),
                   )

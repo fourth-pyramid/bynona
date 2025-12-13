@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'core/cubit/internet_connection_cubit.dart';
+import 'core/cubit/internet_cubit/internet_connection_cubit.dart';
 import 'core/main/app_content.dart';
 import 'core/main/app_initializer.dart';
 import 'core/service/service_locator.dart';

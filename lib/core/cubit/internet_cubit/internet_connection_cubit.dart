@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../networking/network_info.dart';
+import '../../networking/network_info.dart';
 
 part 'internet_connection_state.dart';
 

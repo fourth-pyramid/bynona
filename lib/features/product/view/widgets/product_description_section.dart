@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/utils/responsive_helper.dart';
 
 class ProductDescriptionSection extends StatelessWidget {
   const ProductDescriptionSection({required this.description, super.key});
@@ -16,11 +15,10 @@ class ProductDescriptionSection extends StatelessWidget {
       children: [
         Text(
           'الوصف',
-          style: theme.textTheme.titleLarge?.copyWith(
+          style: theme.textTheme.titleMedium?.copyWith(
             fontWeight: FontWeight.bold,
           ),
         ),
-        SizedBox(height: 8.toH),
         Text(
           description,
           style: theme.textTheme.bodyLarge?.copyWith(

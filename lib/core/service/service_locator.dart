@@ -1,7 +1,7 @@
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
-import '../cubit/internet_connection_cubit.dart';
+import '../cubit/internet_cubit/internet_connection_cubit.dart';
 import '../networking/network_info.dart';
 import '../../features/auth/repo/login_repo.dart';
 import '../../features/auth/repo/otp_repo.dart';
@@ -37,6 +37,7 @@ import '../../features/product/service/product_service.dart';
 import '../../features/product/view_model/product_cubit.dart';
 import '../../features/setting_profile/view_model/language_cubit/language_cubit.dart';
 import '../../features/setting_profile/view_model/theme_cubit/theme_cubit.dart';
+import '../cubit/favorite_cubit/favorite_cubit.dart';
 import 'auth_service.dart';
 
 /// Global service locator instance
@@ -123,5 +124,6 @@ Future<void> setupServiceLocator({
     )
     ..registerFactory<ProductCubit>(
       () => ProductCubit(repository: getIt(), networkInfo: getIt()),
-    );
+    )
+    ..registerLazySingleton<FavoriteCubit>(() => FavoriteCubit(getIt()));
 }

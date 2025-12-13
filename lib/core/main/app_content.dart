@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
-import '../../core/cubit/internet_connection_cubit.dart';
+import '../cubit/internet_cubit/internet_connection_cubit.dart';
 import '../../features/auth/auth_view.dart';
 import '../../features/onboarding/on_boarding_view.dart';
 import '../../features/setting_profile/view_model/language_cubit/language_cubit.dart';

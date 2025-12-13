@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
+import '../../cubit/favorite_cubit/favorite_cubit.dart';
+import '../../service/service_locator.dart';
 import '../aspect_ratio_calculator.dart';
 import '../navigation_helper.dart';
 import '../responsive_helper.dart';
@@ -52,6 +55,7 @@ class HorizontalProductsList<T> extends StatelessWidget {
                 onTap: () {},
                 discount: 20,
                 id: 0,
+                favoriteTap: () {},
               ),
             ),
           ),
@@ -90,21 +94,33 @@ class HorizontalProductsList<T> extends StatelessWidget {
               finalPrice = price - (price * discount / 100);
             }
 
-            return ProductItem(
-              title: productData.name,
-              price: finalPrice.toStringAsFixed(0),
-              oldPrice: oldPrice,
-              description: productData.description,
-              image: productData.imagePath,
-              theme: theme,
-              onTap: () {
-                navigateWithTransition(
-                  context,
-                  ProductDetailsView(productId: productData.id),
+            return BlocBuilder<FavoriteCubit, FavoriteState>(
+              bloc: getIt<FavoriteCubit>(),
+              builder: (context, state) {
+                final isFav = getIt<FavoriteCubit>().isFavorite(productData.id);
+                return ProductItem(
+                  title: productData.name,
+                  price: finalPrice.toStringAsFixed(0),
+                  oldPrice: oldPrice,
+                  description: productData.description,
+                  image: productData.imagePath,
+                  theme: theme,
+                  onTap: () {
+                    navigateWithTransition(
+                      context,
+                      ProductDetailsView(productId: productData.id),
+                    );
+                  },
+                  discount: discount,
+                  id: productData.id,
+                  isFavorite: isFav,
+                  favoriteTap: () {
+                    getIt<FavoriteCubit>().addFavorite(
+                      productId: productData.id,
+                    );
+                  },
                 );
               },
-              discount: discount,
-              id: productData.id,
             );
           },
           itemCount: products.length > maxItems ? maxItems : products.length,

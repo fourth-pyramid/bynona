@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
+import '../../service/service_locator.dart';
+import '../../cubit/favorite_cubit/favorite_cubit.dart';
 import '../aspect_ratio_calculator.dart';
 import '../responsive_helper.dart';
 import 'product_data_model.dart';
@@ -58,6 +61,7 @@ class VerticalProductsGrid<T> extends StatelessWidget {
               onTap: () {},
               discount: 20,
               id: 0,
+              favoriteTap: () {},
             ),
           ),
         );
@@ -124,16 +128,26 @@ class VerticalProductsGrid<T> extends StatelessWidget {
             finalPrice = price - (price * discount / 100);
           }
 
-          return ProductItem(
-            theme: theme,
-            title: productData.name,
-            price: finalPrice.toStringAsFixed(0),
-            oldPrice: oldPrice,
-            image: productData.imagePath,
-            description: productData.description,
-            onTap: () => onProductTap(product),
-            discount: discount,
-            id: productData.id,
+          return BlocBuilder<FavoriteCubit, FavoriteState>(
+            bloc: getIt<FavoriteCubit>(),
+            builder: (context, state) {
+              final isFav = getIt<FavoriteCubit>().isFavorite(productData.id);
+              return ProductItem(
+                theme: theme,
+                title: productData.name,
+                price: finalPrice.toStringAsFixed(0),
+                oldPrice: oldPrice,
+                image: productData.imagePath,
+                description: productData.description,
+                onTap: () => onProductTap(product),
+                discount: discount,
+                id: productData.id,
+                isFavorite: isFav,
+                favoriteTap: () {
+                  getIt<FavoriteCubit>().addFavorite(productId: productData.id);
+                },
+              );
+            },
           );
         },
       );

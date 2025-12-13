@@ -13,7 +13,9 @@ class ProductItem extends StatelessWidget {
     required this.image,
     required this.description,
     required this.onTap,
+    required this.favoriteTap,
     this.discount,
+    this.isFavorite = false,
     super.key,
   });
 
@@ -24,8 +26,10 @@ class ProductItem extends StatelessWidget {
   final ThemeData theme;
   final String description;
   final VoidCallback onTap;
+  final void Function() favoriteTap;
   final int? discount;
   final int id;
+  final bool isFavorite;
 
   @override
   Widget build(BuildContext context) => Material(
@@ -92,15 +96,13 @@ class ProductItem extends StatelessWidget {
                       splashColor: theme.primaryColor.withAlpha(
                         (0.2 * 255).toInt(),
                       ),
-                      onTap: () {
-                        // favorite tap
-                      },
+                      onTap: favoriteTap,
                       child: Padding(
                         padding: EdgeInsetsDirectional.all(6.toW),
                         child: Icon(
-                          Icons.favorite_border,
+                          isFavorite ? Icons.favorite : Icons.favorite_border,
                           size: 20.toW,
-                          // color: Colors.grey.shade700,
+                          color: isFavorite ? Colors.red : null,
                         ),
                       ),
                     ),
