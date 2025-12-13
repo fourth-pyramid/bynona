@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/utils/navigation_helper.dart';
 import '../../../../core/utils/responsive_helper.dart';
 import '../../../../core/utils/widgets/vertical_products_grid.dart';
 import '../../../../core/utils/widgets/product_data_model.dart';
+import '../../../product/view/product_details_view.dart';
 import '../model/all_products_model.dart';
 import '../view_model/all_products_cubit.dart';
 import '../view_model/all_products_state.dart';
@@ -60,7 +62,7 @@ class _AllItemsState extends State<AllItems> {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: EdgeInsets.only(bottom: 16.0.toH),
+    padding: EdgeInsetsDirectional.only(bottom: 16.0.toH),
     child: VerticalProductsGrid<AllProducts>(
       theme: widget.theme,
       products: widget.state.products,
@@ -84,7 +86,10 @@ class _AllItemsState extends State<AllItems> {
             .toList(),
       ),
       onProductTap: (product) {
-        debugPrint('Product ID: ${product.id}');
+        navigateWithTransition(
+          context,
+          ProductDetailsView(productId: product.id),
+        );
       },
     ),
   );

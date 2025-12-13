@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/theme/app_colors.dart';
-
 class TrianglePainter extends CustomPainter {
-  TrianglePainter({this.color = AppColors.white});
+  TrianglePainter({this.color = Colors.white});
   final Color color;
 
   @override

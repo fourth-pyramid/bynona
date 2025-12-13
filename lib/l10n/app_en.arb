@@ -1,38 +1,28 @@
 {
   "onboarding_title_1": "Everything about your phone in one place",
   "onboarding_desc_1": "From phones to accessories, all the products you need are available easily and with the best quality.",
-
   "onboarding_title_2": "Lots of choices from all your favorite brands",
   "onboarding_desc_2": "Discover the latest models and offers from the most famous global and local brands.",
-
   "onboarding_title_3": "Welcome",
   "onboarding_desc_3": "Log in or create a new account to start shopping easily.",
-
   "next_button": "Next",
   "send_button": "Send",
   "get_started_button": "Get Started",
-
   "login_button": "Log In",
   "sign_up_button": "Sign Up",
-
   "auth_register": "Register",
   "auth_login": "Log In",
-  
   "welcome_back_text": "Welcome back!",
   "welcome_start_text": "Start shopping now",
-
   "email_text": "Email",
   "password_text": "Password",
   "confirm_password_text": "Confirm Password",
-  
   "forgot_password_text": "Forgot your password?",
   "skip_text": "Skip",
-
   "or_sign_in_with_text": "Or sign in with",
   "first_name_text": "First Name",
   "last_name_text": "Last Name",
   "phone_number_text": "Phone Number",
-
   "email_validation_error": "Please enter a valid email.",
   "password_validation_error": "Password must be at least 8 characters.",
   "confirm_password_validation_error": "Passwords do not match.",
@@ -42,7 +32,6 @@
   "select_country_text": "Select Country",
   "search_country_text": "Search for a country",
   "reset_password_text": "Reset Password",
-
   "login_your_account": "Log in to your account",
   "account_text": "Account",
   "personal_info_text": "Profile",
@@ -64,36 +53,31 @@
   "enable_dark_mode_text": "Enable Dark Mode",
   "call_us_text": "Call Us",
   "contact_us_text": "Contact Us",
-
-
   "edit_profile_text": "Edit Profile",
-    "change_account_mill_text": "Change Email",
-    "mail_account_text": "Email",
-    "chang_mail_account_one_text":  "Change the email in personal information",
-    "change_phone_number_text": "Change Phone",
-    "edit_phone_text": "Edit Phone",
-    "change_phone_persnol_text": "Change your personal phone",
-    "change_password_text": "Change Password",
-     "edit_password_text": "Edit Password",
-    "change_your_password_text": "Change your password",
-    "password_old_text": "Current Password",
-    "password_new_text": "New Password",
-    "password_confirm_text": "Confirm New Password",
-    "save_text": "Save",
-
-
-    "cheack_language_text": " choose language ",
-    "arabic_text": "arabic",
-    "select_dark_mode_text": "Select Mode",
-    "light_mode_text": " Light",
-    "dark_mode_text": "Dark",
-    "system_mode_text": "System Mode",
-
+  "change_account_mill_text": "Change Email",
+  "mail_account_text": "Email",
+  "chang_mail_account_one_text": "Change the email in personal information",
+  "change_phone_number_text": "Change Phone",
+  "edit_phone_text": "Edit Phone",
+  "change_phone_persnol_text": "Change your personal phone",
+  "change_password_text": "Change Password",
+  "edit_password_text": "Edit Password",
+  "change_your_password_text": "Change your password",
+  "password_old_text": "Current Password",
+  "password_new_text": "New Password",
+  "password_confirm_text": "Confirm New Password",
+  "save_text": "Save",
+  "cheack_language_text": " choose language ",
+  "arabic_text": "arabic",
+  "select_dark_mode_text": "Select Mode",
+  "light_mode_text": " Light",
+  "dark_mode_text": "Dark",
+  "system_mode_text": "System Mode",
   "otp_verification": "OTP Verification",
   "enter_otp": "Enter the code sent to your phone",
   "verify": "Verify",
   "resend_code": "Resend Code",
   "otp_sent_to": "Code sent to",
-  "code_sent_successfully" : "Code sent successfully",
-  "resend_after" : "Resend after"
+  "code_sent_successfully": "Code sent successfully",
+  "resend_after": "Resend after"
 }

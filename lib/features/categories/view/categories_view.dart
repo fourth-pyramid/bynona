@@ -17,7 +17,7 @@ class CategoriesView extends StatelessWidget {
   Widget build(BuildContext context) => BlocProvider(
     create: (context) => getIt<CategoryCubit>()..getCategories(),
     child: Scaffold(
-      appBar: AppBar(title: const Center(child: Text('الأقسام'))),
+      appBar: AppBar(title: const Text('الأقسام')),
       body: SafeArea(
         child: Column(
           children: [
@@ -37,7 +37,10 @@ class CategoriesView extends StatelessWidget {
                   }
 
                   return Padding(
-                    padding: EdgeInsets.only(top: 6.0.toH, bottom: 12.0.toH),
+                    padding: EdgeInsetsDirectional.only(
+                      top: 6.0.toH,
+                      bottom: 12.0.toH,
+                    ),
                     child: ListView.builder(
                       itemCount: state.categories.length,
                       itemBuilder: (context, index) {

@@ -20,18 +20,19 @@ class CategoryListItem extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 16.toW, vertical: 4.toH),
+      padding: EdgeInsetsDirectional.symmetric(
+        horizontal: 8.toW,
+        vertical: 4.toH,
+      ),
       child: Material(
-        color: Colors.white,
         borderRadius: BorderRadius.circular(12.toR),
         child: InkWell(
           onTap: onTap,
           borderRadius: BorderRadius.circular(12.toR),
           child: Container(
-            padding: EdgeInsets.all(12.toW),
+            padding: EdgeInsetsDirectional.all(12.toW),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(12.toR),
-              border: Border.all(color: Colors.grey.shade300),
             ),
             child: Row(
               children: [
@@ -43,10 +44,10 @@ class CategoryListItem extends StatelessWidget {
                         const Center(child: CircularProgressIndicator()),
                     imageUrl: image,
                     errorWidget: (context, url, error) =>
-                        const Icon(Icons.error),
+                        Icon(Icons.error, color: theme.colorScheme.error),
                     height: 42.toH,
                     width: 42.toW,
-                    fit: BoxFit.contain,
+                    fit: BoxFit.fitHeight,
                     memCacheHeight: 200,
                     memCacheWidth: 200,
                   ),
@@ -59,11 +60,7 @@ class CategoryListItem extends StatelessWidget {
                   ),
                 ),
                 const Spacer(),
-                Icon(
-                  Icons.arrow_forward_ios,
-                  size: 20.toW,
-                  color: theme.primaryColor,
-                ),
+                Icon(Icons.arrow_forward_ios, size: 20.toW),
               ],
             ),
           ),

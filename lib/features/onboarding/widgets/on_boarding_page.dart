@@ -43,7 +43,10 @@ class OnboardingPage extends StatelessWidget {
         alignment: Alignment.bottomCenter,
         child: Container(
           width: double.infinity,
-          padding: EdgeInsets.symmetric(horizontal: 26.toW, vertical: 26.toH),
+          padding: EdgeInsetsDirectional.symmetric(
+            horizontal: 26.toW,
+            vertical: 26.toH,
+          ),
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.vertical(top: Radius.circular(16.toR)),

@@ -74,7 +74,10 @@ class _SignupFormState extends State<SignupForm> {
         return Form(
           key: _formKey,
           child: SingleChildScrollView(
-            padding: EdgeInsets.symmetric(horizontal: 24.toW, vertical: 16.toH),
+            padding: EdgeInsetsDirectional.symmetric(
+              horizontal: 24.toW,
+              vertical: 16.toH,
+            ),
             child: Column(
               children: [
                 Text(

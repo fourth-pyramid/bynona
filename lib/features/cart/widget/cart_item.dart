@@ -26,7 +26,10 @@ class _CartItemState extends State<CartItem> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 6.0.toW, vertical: 10.toH),
+      padding: EdgeInsetsDirectional.symmetric(
+        horizontal: 6.0.toW,
+        vertical: 10.toH,
+      ),
       child: Row(
         children: [
           ClipRRect(
@@ -38,14 +41,14 @@ class _CartItemState extends State<CartItem> {
               fit: BoxFit.cover,
             ),
           ),
-          SizedBox(width: 10.toW),
+          SizedBox(width: 15.toW),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(widget.name, style: theme.textTheme.titleMedium),
 
               Padding(
-                padding: EdgeInsets.symmetric(vertical: 6.0.toH),
+                padding: EdgeInsetsDirectional.symmetric(vertical: 6.0.toH),
                 child: Text(widget.specs, style: theme.textTheme.bodySmall),
               ),
 
@@ -81,7 +84,7 @@ class _CartItemState extends State<CartItem> {
               ),
 
               Padding(
-                padding: EdgeInsets.only(top: 8.0.toH),
+                padding: EdgeInsetsDirectional.only(top: 8.0.toH),
                 child: Text(
                   '${widget.price} جنية',
                   style: theme.textTheme.titleLarge?.copyWith(

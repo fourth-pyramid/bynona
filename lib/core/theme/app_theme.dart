@@ -19,11 +19,16 @@ class AppThemeFactory {
       scaffoldBackgroundColor: AppColors.scaffoldColor,
       fontFamily: GoogleFonts.cairo().fontFamily,
       appBarTheme: AppBarTheme(
+        toolbarHeight: 60.toH,
+        surfaceTintColor: Colors.transparent,
         backgroundColor: Colors.black,
         foregroundColor: AppColors.white,
         elevation: 0,
         centerTitle: true,
-        titleTextStyle: textStyles.titleMedium.copyWith(color: AppColors.white),
+        titleTextStyle: textStyles.bodySmall.copyWith(
+          color: Colors.white,
+          fontSize: 20,
+        ),
       ),
       tabBarTheme: _lightTabBarTheme(textStyles),
       colorScheme: const ColorScheme.light(
@@ -52,11 +57,16 @@ class AppThemeFactory {
       scaffoldBackgroundColor: AppColors.darkBackground,
       fontFamily: GoogleFonts.cairo().fontFamily,
       appBarTheme: AppBarTheme(
-        backgroundColor: AppColors.darkSurface,
+        surfaceTintColor: Colors.transparent,
+        toolbarHeight: 60.toH,
+        backgroundColor: Colors.black,
         foregroundColor: AppColors.white,
         elevation: 0,
         centerTitle: true,
-        titleTextStyle: textStyles.title.copyWith(color: AppColors.white),
+        titleTextStyle: textStyles.bodySmall.copyWith(
+          color: Colors.white,
+          fontSize: 20,
+        ),
       ),
       tabBarTheme: _darkTabBarTheme(textStyles),
       colorScheme: const ColorScheme.dark(

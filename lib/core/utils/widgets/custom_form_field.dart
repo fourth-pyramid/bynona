@@ -57,10 +57,10 @@ class CustomFormField extends StatelessWidget {
       labelText: label,
       hintText: hint,
       filled: true,
-      fillColor: Colors.grey.shade100,
+      // fillColor: Colors.grey.shade100,
       prefixIcon: prefixIcon,
       suffixIcon: suffixIcon,
-      contentPadding: EdgeInsets.symmetric(
+      contentPadding: EdgeInsetsDirectional.symmetric(
         horizontal: 16.toW,
         vertical: 14.toH,
       ),

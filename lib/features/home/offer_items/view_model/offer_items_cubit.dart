@@ -1,14 +1,27 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/networking/connectivity_mixin.dart';
+import '../../../../core/networking/network_info.dart';
 import '../../recently_items/model/recently_item_response/datum.dart';
 import '../repo/offer_items_repo.dart';
 import 'offer_items_state.dart';
 
-class OfferItemsCubit extends Cubit<OfferItemsState> {
-  OfferItemsCubit({required this.repository}) : super(const OfferItemsState());
+class OfferItemsCubit extends Cubit<OfferItemsState>
+    with ConnectivityMixin<OfferItemsState> {
+  OfferItemsCubit({required this.repository, required this.networkInfo})
+    : super(const OfferItemsState()) {
+    initConnectivityMonitoring();
+  }
 
   final OfferItemsRepo repository;
+  @override
+  final NetworkInfo networkInfo;
+
+  @override
+  void refreshData() => fetchOfferItems();
 
   Future<void> fetchOfferItems() async {
     emit(
@@ -74,5 +87,11 @@ class OfferItemsCubit extends Cubit<OfferItemsState> {
       emit(state.copyWith(isLoadingMore: false, errorMessage: e.toString()));
       debugPrint(e.toString());
     }
+  }
+
+  @override
+  Future<void> close() {
+    disposeConnectivityMonitoring();
+    return super.close();
   }
 }

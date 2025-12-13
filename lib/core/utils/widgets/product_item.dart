@@ -13,7 +13,9 @@ class ProductItem extends StatelessWidget {
     required this.image,
     required this.description,
     required this.onTap,
+    required this.favoriteTap,
     this.discount,
+    this.isFavorite = false,
     super.key,
   });
 
@@ -24,13 +26,15 @@ class ProductItem extends StatelessWidget {
   final ThemeData theme;
   final String description;
   final VoidCallback onTap;
+  final void Function() favoriteTap;
   final int? discount;
   final int id;
+  final bool isFavorite;
 
   @override
   Widget build(BuildContext context) => Material(
     borderRadius: BorderRadius.circular(12.toR),
-    color: Colors.white,
+    // color: Colors.white,
     shadowColor: Colors.black.withAlpha((0.05 * 255).toInt()),
     child: InkWell(
       borderRadius: BorderRadius.circular(12.toR),
@@ -51,7 +55,7 @@ class ProductItem extends StatelessWidget {
                     imageUrl: image,
                     width: double.infinity,
                     height: 140.toH,
-                    fit: BoxFit.contain,
+                    fit: BoxFit.fitHeight,
                     errorWidget: (_, _, _) => const Icon(Icons.error),
                   ),
                 ),
@@ -62,7 +66,7 @@ class ProductItem extends StatelessWidget {
                     top: 8.toH,
                     right: 8.toW,
                     child: Container(
-                      padding: EdgeInsets.symmetric(
+                      padding: EdgeInsetsDirectional.symmetric(
                         horizontal: 8.toW,
                         vertical: 4.toH,
                       ),
@@ -85,22 +89,20 @@ class ProductItem extends StatelessWidget {
                   top: 8.toH,
                   left: 8.toW,
                   child: Material(
-                    color: Colors.white.withAlpha((0.9 * 255).toInt()),
+                    // color: Colors.white.withAlpha((0.9 * 255).toInt()),
                     shape: const CircleBorder(),
                     child: InkWell(
                       customBorder: const CircleBorder(),
                       splashColor: theme.primaryColor.withAlpha(
                         (0.2 * 255).toInt(),
                       ),
-                      onTap: () {
-                        // favorite tap
-                      },
+                      onTap: favoriteTap,
                       child: Padding(
-                        padding: const EdgeInsets.all(6),
+                        padding: EdgeInsetsDirectional.all(6.toW),
                         child: Icon(
-                          Icons.favorite_border,
+                          isFavorite ? Icons.favorite : Icons.favorite_border,
                           size: 20.toW,
-                          color: Colors.grey.shade700,
+                          color: isFavorite ? Colors.red : null,
                         ),
                       ),
                     ),
@@ -110,7 +112,7 @@ class ProductItem extends StatelessWidget {
             ),
 
             Padding(
-              padding: EdgeInsets.symmetric(
+              padding: EdgeInsetsDirectional.symmetric(
                 horizontal: 10.toW,
                 vertical: 2.toH,
               ),

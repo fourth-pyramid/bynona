@@ -23,7 +23,10 @@ class Logo extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            padding: EdgeInsets.symmetric(horizontal: 16.toW, vertical: 10.toH),
+            padding: EdgeInsetsDirectional.symmetric(
+              horizontal: 16.toW,
+              vertical: 10.toH,
+            ),
             decoration: BoxDecoration(
               color: Colors.black,
               borderRadius: BorderRadius.horizontal(
@@ -48,7 +51,10 @@ class Logo extends StatelessWidget {
             ),
           ),
           Container(
-            padding: EdgeInsets.symmetric(horizontal: 16.toW, vertical: 10.toH),
+            padding: EdgeInsetsDirectional.symmetric(
+              horizontal: 16.toW,
+              vertical: 10.toH,
+            ),
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.horizontal(

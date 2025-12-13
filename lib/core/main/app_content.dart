@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 
+import '../cubit/internet_cubit/internet_connection_cubit.dart';
 import '../../features/auth/auth_view.dart';
 import '../../features/onboarding/on_boarding_view.dart';
 import '../../features/setting_profile/view_model/language_cubit/language_cubit.dart';
@@ -47,7 +49,6 @@ class AppContent extends StatelessWidget {
             final theme = Theme.of(context);
             final isDark = theme.brightness == Brightness.dark;
 
-            /// System UI Styling
             WidgetsBinding.instance.addPostFrameCallback((_) {
               SystemChrome.setSystemUIOverlayStyle(
                 SystemUiOverlayStyle(
@@ -75,7 +76,34 @@ class AppContent extends StatelessWidget {
                 data: MediaQuery.of(
                   context,
                 ).copyWith(textScaler: const TextScaler.linear(1.0)),
-                child: widget!,
+                child:
+                    BlocListener<
+                      InternetConnectionCubit,
+                      InternetConnectionState
+                    >(
+                      listener: (context, state) {
+                        if (state is InternetDisconnected) {
+                          Fluttertoast.showToast(
+                            msg: "No Internet Connection",
+                            toastLength: Toast.LENGTH_LONG,
+                            gravity: ToastGravity.BOTTOM,
+                            backgroundColor: Colors.red,
+                            textColor: Colors.white,
+                            fontSize: 16.0,
+                          );
+                        } else if (state is InternetConnected) {
+                          Fluttertoast.showToast(
+                            msg: "Back Online",
+                            toastLength: Toast.LENGTH_SHORT,
+                            gravity: ToastGravity.BOTTOM,
+                            backgroundColor: Colors.green,
+                            textColor: Colors.white,
+                            fontSize: 16.0,
+                          );
+                        }
+                      },
+                      child: widget,
+                    ),
               ),
               themeAnimationStyle: const AnimationStyle(
                 curve: Curves.easeIn,

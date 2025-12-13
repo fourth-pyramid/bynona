@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
+import '../../service/service_locator.dart';
+import '../../cubit/favorite_cubit/favorite_cubit.dart';
 import '../aspect_ratio_calculator.dart';
+import '../responsive_helper.dart';
 import 'product_data_model.dart';
 import 'product_item.dart';
 
@@ -57,13 +61,45 @@ class VerticalProductsGrid<T> extends StatelessWidget {
               onTap: () {},
               discount: 20,
               id: 0,
+              favoriteTap: () {},
             ),
           ),
         );
       } else if (isError) {
         return Center(child: Text(errorMessage ?? 'Error'));
       } else if (products.isEmpty) {
-        return const SizedBox.shrink();
+        return Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                Icons.search_off,
+                size: 80.toW,
+                color: theme.colorScheme.primary.withAlpha((0.5 * 255).toInt()),
+              ),
+              SizedBox(height: 16.toH),
+              Text(
+                'لا يوجد منتجات في هذا القسم حالياً',
+                style: theme.textTheme.titleMedium!.copyWith(
+                  color: theme.colorScheme.onSurface.withAlpha(
+                    (0.7 * 255).toInt(),
+                  ),
+                ),
+                textAlign: TextAlign.center,
+              ),
+              SizedBox(height: 10.toH),
+              Text(
+                'تصفّح الأقسام الأخرى للعثور على ما تحتاجه',
+                style: theme.textTheme.bodyMedium!.copyWith(
+                  color: theme.colorScheme.onSurface.withAlpha(
+                    (0.5 * 255).toInt(),
+                  ),
+                ),
+                textAlign: TextAlign.center,
+              ),
+            ],
+          ),
+        );
       }
 
       return GridView.builder(
@@ -92,16 +128,26 @@ class VerticalProductsGrid<T> extends StatelessWidget {
             finalPrice = price - (price * discount / 100);
           }
 
-          return ProductItem(
-            theme: theme,
-            title: productData.name,
-            price: finalPrice.toStringAsFixed(0),
-            oldPrice: oldPrice,
-            image: productData.imagePath,
-            description: productData.description,
-            onTap: () => onProductTap(product),
-            discount: discount,
-            id: productData.id,
+          return BlocBuilder<FavoriteCubit, FavoriteState>(
+            bloc: getIt<FavoriteCubit>(),
+            builder: (context, state) {
+              final isFav = getIt<FavoriteCubit>().isFavorite(productData.id);
+              return ProductItem(
+                theme: theme,
+                title: productData.name,
+                price: finalPrice.toStringAsFixed(0),
+                oldPrice: oldPrice,
+                image: productData.imagePath,
+                description: productData.description,
+                onTap: () => onProductTap(product),
+                discount: discount,
+                id: productData.id,
+                isFavorite: isFav,
+                favoriteTap: () {
+                  getIt<FavoriteCubit>().addFavorite(productId: productData.id);
+                },
+              );
+            },
           );
         },
       );

@@ -26,7 +26,7 @@ class SettingProfileView extends StatelessWidget {
           children: [
             Expanded(
               child: SingleChildScrollView(
-                padding: EdgeInsets.all(12.toH),
+                padding: EdgeInsetsDirectional.all(12.toH),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -64,11 +64,8 @@ class SettingProfileView extends StatelessWidget {
                     SettingItem(
                       title: localizations.change_phone_number_text,
                       subtitle: localizations.change_phone_persnol_text,
-                      image: Image.asset(
-                        'assets/icons/call2.png',
-                        width: 24,
-                        height: 24,
-                      ),
+                      icon: Icons.phone,
+
                       onTap: () {
                         navigateWithTransition(
                           context,
@@ -96,7 +93,7 @@ class SettingProfileView extends StatelessWidget {
             ),
 
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16.0.toW),
+              padding: EdgeInsetsDirectional.symmetric(horizontal: 16.0.toW),
               child: CustomButton(
                 text: Text(localizations.save_text),
                 onPressed: () {},

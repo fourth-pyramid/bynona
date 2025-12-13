@@ -1,38 +1,28 @@
 {
   "onboarding_title_1": "كل اللي يخص موبايلك في مكان واحد",
   "onboarding_desc_1": "من الموبايلات للإكسسوارات، كل المنتجات اللي محتاجاها متوفرة بسهولة وبأفضل جودة.",
-
   "onboarding_title_2": "اختيارات كتير من كل الماركات المفضّلة ليك",
   "onboarding_desc_2": "اكتشف أحدث الموديلات والعروض من أشهر الماركات العالمية والمحلية",
-
   "onboarding_title_3": "مرحبًا بك",
   "onboarding_desc_3": "سجّل دخولك أو أنشئ حسابًا جديدًا لتبدأ التسوّق بسهولة.",
-
   "next_button": "التالي",
   "send_button": "إرسال",
-  "get_started_button": "ابدأ الآن", 
-
+  "get_started_button": "ابدأ الآن",
   "login_button": "تسجيل الدخول",
   "sign_up_button": "إنشاء حساب",
-
-  "auth_register":"قم بالتسجيل",
-  "auth_login":"تسجيل الدخول",
-  
-  "welcome_back_text" : "مرحبا بك مرة أخرى!",
-  "welcome_start_text":"ابدأ التسويق الأن",
-
-  "email_text" : "البريد الإلكتروني",
-  "password_text" : "كلمة المرور",
-  "confirm_password_text" : "تأكيد كلمة المرور",
-  
-  "forgot_password_text" : "هل نسيت كلمة المرور؟",
+  "auth_register": "قم بالتسجيل",
+  "auth_login": "تسجيل الدخول",
+  "welcome_back_text": "مرحبا بك مرة أخرى!",
+  "welcome_start_text": "ابدأ التسويق الأن",
+  "email_text": "البريد الإلكتروني",
+  "password_text": "كلمة المرور",
+  "confirm_password_text": "تأكيد كلمة المرور",
+  "forgot_password_text": "هل نسيت كلمة المرور؟",
   "skip_text": "تخطى",
-
   "or_sign_in_with_text": "أو سجّل الدخول بأستخدام",
   "first_name_text": "الاسم الأول",
   "last_name_text": "الاسم الأخير",
   "phone_number_text": "رقم الهاتف",
-
   "email_validation_error": "يرجى إدخال بريد إلكتروني صالح.",
   "password_validation_error": "يجب أن تكون كلمة المرور 8 أحرف على الأقل",
   "confirm_password_validation_error": "كلمتا المرور غير متطابقتين.",
@@ -42,9 +32,8 @@
   "select_country_text": "اختر الدولة",
   "search_country_text": "بحث عن دولة",
   "reset_password_text": "تغيير كلمة المرور",
-
   "login_your_account": "ادخل إلى حسابك",
-  "account_text": "الحساب" ,
+  "account_text": "الحساب",
   "personal_info_text": " الملف الشخصي",
   "change_personal_info_text": "تغيير الملف الشخصي",
   "fevorite_text": "المفضله",
@@ -59,49 +48,32 @@
   "mode_text": "المظهر ",
   "enable_dark_mode_text": "تفعير المظهر  ",
   "call_us_text": "اتصل بنا",
-    "contact_us_text": "تواصل معنا",
-
-    "edit_profile_text": "تعديل الملف الشخصي",
-    "change_account_mill_text": "تغيير البريد الإلكتروني",
-    "mail_account_text": "البريد الإلكتروني ",
-    "chang_mail_account_one_text":  "تغير البريد الالكنروني فى المعلومات الشخصية",
-    "change_phone_number_text": "تغيير الهاتف",
-    "edit_phone_text": "تعديل الهاتف",
-    "change_phone_persnol_text": "تغيير الهاتف الشخصي الخاص بك ",
-    "change_password_text": "تغيير كلمة المرور",
-    "edit_password_text": "تعديل كلمة المرور",
-    "change_your_password_text": "تغيير كلمه السر   ",
-    "password_old_text": "كلمة المرور الحالية",
-    "password_new_text": "كلمة المرور الجديدة",
-    "password_confirm_text": "تأكيد كلمة المرور الجديدة",
-    "save_text": "حفظ",
-
-    "cheack_language_text": "  اختر اللغه",
-    "arabic_text": "العربية",
-    "select_dark_mode_text": "اختر المظهر",
-    "light_mode_text": " الفاتح",
-    "dark_mode_text": "الداكن",
-    "system_mode_text": "وضع النظام",
-
-
-
-
-
-
+  "contact_us_text": "تواصل معنا",
+  "edit_profile_text": "تعديل الملف الشخصي",
+  "change_account_mill_text": "تغيير البريد الإلكتروني",
+  "mail_account_text": "البريد الإلكتروني ",
+  "chang_mail_account_one_text": "تغير البريد الالكنروني فى المعلومات الشخصية",
+  "change_phone_number_text": "تغيير الهاتف",
+  "edit_phone_text": "تعديل الهاتف",
+  "change_phone_persnol_text": "تغيير الهاتف الشخصي الخاص بك ",
+  "change_password_text": "تغيير كلمة المرور",
+  "edit_password_text": "تعديل كلمة المرور",
+  "change_your_password_text": "تغيير كلمه السر   ",
+  "password_old_text": "كلمة المرور الحالية",
+  "password_new_text": "كلمة المرور الجديدة",
+  "password_confirm_text": "تأكيد كلمة المرور الجديدة",
+  "save_text": "حفظ",
+  "cheack_language_text": "  اختر اللغه",
+  "arabic_text": "العربية",
+  "select_dark_mode_text": "اختر المظهر",
+  "light_mode_text": " الفاتح",
+  "dark_mode_text": "الداكن",
+  "system_mode_text": "وضع النظام",
   "otp_verification": "التحقق من الرمز",
   "enter_otp": "أدخل الرمز المرسل إلى هاتفك",
   "verify": "تحقق",
   "resend_code": "إعادة إرسال الرمز",
   "otp_sent_to": "تم إرسال الرمز إلى",
-  "code_sent_successfully" : "تم إرسال الكود بنجاح",
-  "resend_after" : "إعادة الإرسال بعد"
-
-
-
-
-  
-
-  
-  
-
+  "code_sent_successfully": "تم إرسال الكود بنجاح",
+  "resend_after": "إعادة الإرسال بعد"
 }

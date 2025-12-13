@@ -166,6 +166,18 @@ class DioHelper {
   static CustomDioError _handleError(DioException e) {
     String errorMessage = 'حدث خطأ، حاول مرة أخرى';
 
+    // Handle connection errors
+    if (e.type == DioExceptionType.connectionTimeout ||
+        e.type == DioExceptionType.sendTimeout ||
+        e.type == DioExceptionType.receiveTimeout ||
+        e.type == DioExceptionType.connectionError) {
+      errorMessage = 'No Internet Connection';
+    } else if (e.type == DioExceptionType.unknown &&
+        e.message != null &&
+        e.message!.contains('SocketException')) {
+      errorMessage = 'No Internet Connection';
+    }
+
     if (e.response != null && e.response?.data is Map) {
       final data = e.response!.data;
 

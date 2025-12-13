@@ -44,7 +44,10 @@ class _LoginFormState extends State<LoginForm> {
     return Form(
       key: _formKey,
       child: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: 24.toW, vertical: 16.toH),
+        padding: EdgeInsetsDirectional.symmetric(
+          horizontal: 24.toW,
+          vertical: 16.toH,
+        ),
         child: BlocConsumer<LoginCubit, LoginState>(
           listener: (context, state) {
             if (state.status == LoginStatus.success) {

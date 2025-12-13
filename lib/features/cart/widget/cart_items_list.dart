@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/utils/widgets/divider.dart';
+import '../../../core/utils/responsive_helper.dart';
 import 'cart_item.dart';
 
 class CartItemsList extends StatelessWidget {
@@ -67,14 +67,11 @@ class CartItemsList extends StatelessWidget {
       },
     ];
 
-    return ListView.builder(
-      itemCount: cartItemsData.length * 2 - 1,
+    return ListView.separated(
+      separatorBuilder: (context, index) => SizedBox(height: 6.toH),
+      itemCount: cartItemsData.length,
       itemBuilder: (context, index) {
-        if (index.isOdd) {
-          return const CustomDivier();
-        }
-        final itemIndex = index ~/ 2;
-        final item = cartItemsData[itemIndex];
+        final item = cartItemsData[index];
         return CartItem(
           name: item["name"],
           specs: item["specs"],

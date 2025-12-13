@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../../../core/utils/navigation_helper.dart';
 import '../../../../../../core/utils/widgets/vertical_products_grid.dart';
 import '../../../../../../core/utils/widgets/product_data_model.dart';
+import '../../../../../product/view/product_details_view.dart';
 import '../../model/category_items_response/datum.dart';
 import '../../view_model/category_items_cubit.dart';
 import '../../view_model/category_items_state.dart';
@@ -75,7 +77,10 @@ class _CategoryItemsGridState extends State<CategoryItemsGrid> {
           [],
     ),
     onProductTap: (product) {
-      debugPrint('Product ID: ${product.id}');
+      navigateWithTransition(
+        context,
+        ProductDetailsView(productId: product.id ?? 0),
+      );
     },
   );
 }
