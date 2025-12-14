@@ -9,11 +9,12 @@ import '../../core/utils/responsive_helper.dart';
 import '../../core/utils/widgets/custom_modal_sheet.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_view.dart';
-import '../setting_profile/setting_profile_view.dart';
-import '../setting_profile/view_model/language_cubit/language_cubit.dart';
-import '../setting_profile/view_model/theme_cubit/theme_cubit.dart';
-import '../setting_profile/widget/language_selection_sheet.dart';
-import '../setting_profile/widget/theme_selection_sheet.dart';
+import '../profile_setting/view/setting_profile_view.dart';
+import '../profile_setting/view_model/language_cubit/language_cubit.dart';
+import '../profile_setting/view_model/theme_cubit/theme_cubit.dart';
+import '../profile_setting/view/widget/language_selection_sheet.dart';
+import '../profile_setting/view/widget/theme_selection_sheet.dart';
+import '../../core/utils/favorite/cubit/favorite_cubit.dart';
 import 'widget/profile_app_bar.dart';
 
 class ProfileView extends StatelessWidget {
@@ -238,6 +239,7 @@ class ProfileView extends StatelessWidget {
             style: TextButton.styleFrom(foregroundColor: Colors.red),
             onPressed: () async {
               await authService.logout();
+              getIt<FavoriteCubit>().reset();
 
               if (!context.mounted) return;
 

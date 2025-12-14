@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import '../../../features/auth/model/user_model.dart';
 import 'cache_helper.dart';
+import 'dio_helper.dart';
 
 class AuthService extends ChangeNotifier {
   AuthService() {
@@ -57,6 +58,7 @@ class AuthService extends ChangeNotifier {
     _isLoggedIn = false;
 
     await CacheHelper.clearAll();
+    DioHelper.setToken('');
     notifyListeners();
   }
 

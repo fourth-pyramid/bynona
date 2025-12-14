@@ -1,7 +1,11 @@
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
-import '../cubit/internet_cubit/internet_connection_cubit.dart';
+
+import '../../features/category_items/repo/category_items_repo.dart';
+import '../../features/category_items/service/category_items_service.dart';
+import '../../features/category_items/view_model/category_items_cubit.dart';
+import '../utils/internet_cubit/internet_connection_cubit.dart';
 import '../networking/network_info.dart';
 import '../../features/auth/repo/login_repo.dart';
 import '../../features/auth/repo/otp_repo.dart';
@@ -19,25 +23,25 @@ import '../../features/auth/view_model/reset_password_cubit/reset_password_cubit
 import '../../features/auth/view_model/signup_cubit/signup_cubit.dart';
 import '../../features/categories/repo/category_repo.dart';
 import '../../features/categories/service/category_service.dart';
-import '../../features/categories/view/category_items/repo/category_items_repo.dart';
-import '../../features/categories/view/category_items/service/category_items_service.dart';
-import '../../features/categories/view/category_items/view_model/category_items_cubit.dart';
+
 import '../../features/categories/view_model/category_cubit.dart';
-import '../../features/home/all_items/repo/all_products_repo.dart';
-import '../../features/home/all_items/service/all_products_service.dart';
-import '../../features/home/all_items/view_model/all_products_cubit.dart';
-import '../../features/home/offer_items/repo/offer_items_repo.dart';
-import '../../features/home/offer_items/service/offer_items_service.dart';
-import '../../features/home/offer_items/view_model/offer_items_cubit.dart';
-import '../../features/home/recently_items/repo/recently_items_repo.dart';
-import '../../features/home/recently_items/service/recently_items_service.dart';
-import '../../features/home/recently_items/view_model/recently_items_cubit.dart';
+import '../../features/home/all_products/repo/all_products_repo.dart';
+import '../../features/home/all_products/service/all_products_service.dart';
+import '../../features/home/all_products/view_model/all_products_cubit.dart';
+import '../../features/home/offer_products/repo/offer_items_repo.dart';
+import '../../features/home/offer_products/service/offer_items_service.dart';
+import '../../features/home/offer_products/view_model/offer_items_cubit.dart';
+import '../../features/home/recently_products/repo/recently_items_repo.dart';
+import '../../features/home/recently_products/service/recently_items_service.dart';
+import '../../features/home/recently_products/view_model/recently_items_cubit.dart';
 import '../../features/product/repo/product_repo.dart';
 import '../../features/product/service/product_service.dart';
 import '../../features/product/view_model/product_cubit.dart';
-import '../../features/setting_profile/view_model/language_cubit/language_cubit.dart';
-import '../../features/setting_profile/view_model/theme_cubit/theme_cubit.dart';
-import '../cubit/favorite_cubit/favorite_cubit.dart';
+import '../../features/profile_setting/view_model/language_cubit/language_cubit.dart';
+import '../../features/profile_setting/view_model/theme_cubit/theme_cubit.dart';
+import '../utils/favorite/cubit/favorite_cubit.dart';
+import '../utils/favorite/repo/favorite_repo.dart';
+import '../utils/favorite/service/favorite_service.dart';
 import 'auth_service.dart';
 
 /// Global service locator instance
@@ -61,6 +65,7 @@ Future<void> setupServiceLocator({
     ..registerLazySingleton<RecentlyItemsService>(() => RecentlyItemsService())
     ..registerLazySingleton<OfferItemsService>(() => OfferItemsService())
     ..registerLazySingleton<ProductService>(() => ProductService())
+    ..registerLazySingleton<FavoriteService>(() => FavoriteService())
     // Register Repositories
     ..registerLazySingleton<LoginRepo>(() => LoginRepo(loginService: getIt()))
     ..registerLazySingleton<SignupRepo>(
@@ -84,6 +89,7 @@ Future<void> setupServiceLocator({
       () => OfferItemsRepo(service: getIt()),
     )
     ..registerLazySingleton<ProductRepo>(() => ProductRepo(service: getIt()))
+    ..registerLazySingleton<FavoriteRepo>(() => FavoriteRepo(service: getIt()))
     // Register Cubits
     ..registerFactory<InternetConnectionCubit>(
       () => InternetConnectionCubit(getIt()),

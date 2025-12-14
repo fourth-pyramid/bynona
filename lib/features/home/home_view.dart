@@ -3,20 +3,22 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../core/utils/responsive_helper.dart';
 import '../../core/utils/widgets/custom_loading_indicator.dart';
-import 'all_items/view_model/all_products_cubit.dart';
+import '../../core/utils/widgets/vertical_products_grid.dart';
+
+import '../category_items/service/category_items_service.dart';
+import '../category_items/view/category_items_view.dart';
+import '../product/view/product_details_view.dart';
+import 'all_products/view_model/all_products_cubit.dart';
 import '../../core/utils/widgets/search_text_field.dart';
-import 'all_items/view/all_items_grid_view.dart';
-import 'all_items/view_model/all_products_state.dart';
+import 'all_products/view_model/all_products_state.dart';
 import '../../core/utils/widgets/horizintal_products_list.dart';
-import 'offer_items/view_model/offer_items_cubit.dart';
-import 'offer_items/view_model/offer_items_state.dart';
-import 'recently_items/model/recently_item_response/datum.dart';
-import 'recently_items/view_model/recently_items_cubit.dart';
-import 'recently_items/view_model/recently_items_state.dart';
+import 'offer_products/view_model/offer_items_cubit.dart';
+import 'offer_products/view_model/offer_items_state.dart';
+import '../../core/models/product.dart';
+import 'recently_products/view_model/recently_items_cubit.dart';
+import 'recently_products/view_model/recently_items_state.dart';
 import '../../core/utils/navigation_helper.dart';
 import '../../core/utils/widgets/product_data_model.dart';
-import '../categories/view/category_items/service/category_items_service.dart';
-import '../categories/view/category_items/view/category_items_view.dart';
 import 'widgets/slider_widget.dart';
 
 class HomeView extends StatefulWidget {
@@ -32,7 +34,10 @@ class _HomeViewState extends State<HomeView> {
 
   @override
   void dispose() {
-    _scrollController.dispose();
+    _scrollController
+      ..dispose()
+      ..removeListener(_onScroll);
+
     super.dispose();
   }
 
@@ -40,6 +45,20 @@ class _HomeViewState extends State<HomeView> {
   void initState() {
     super.initState();
     initCubit();
+    _scrollController.addListener(_onScroll);
+  }
+
+  void _onScroll() {
+    if (_isBottom) {
+      context.read<AllProductsCubit>().loadMoreProducts();
+    }
+  }
+
+  bool get _isBottom {
+    if (!_scrollController.hasClients) return false;
+    final maxScroll = _scrollController.position.maxScrollExtent;
+    final currentScroll = _scrollController.offset;
+    return currentScroll >= (maxScroll * 0.9);
   }
 
   Future<void> initCubit() async {
@@ -68,166 +87,9 @@ class _HomeViewState extends State<HomeView> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const SliderWidget(),
-                Padding(
-                  padding: EdgeInsetsDirectional.symmetric(vertical: 5.0.toH),
-                  child: BlocBuilder<RecentlyItemsCubit, RecentlyItemsState>(
-                    builder: (context, state) => Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Padding(
-                          padding: EdgeInsetsDirectional.only(
-                            start: 16.0.toW,
-                            end: 10.0.toW,
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                'وصل حديثاً',
-                                style: theme.textTheme.titleSmall?.copyWith(
-                                  fontWeight: FontWeight.w900,
-                                ),
-                              ),
-                              IconButton(
-                                onPressed: () {
-                                  navigateWithTransition(
-                                    context,
-                                    const CategoryItemsView(
-                                      fetchType: ItemFetchType.recently,
-                                    ),
-                                  );
-                                },
-                                icon: const Icon(Icons.arrow_forward, size: 30),
-                              ),
-                            ],
-                          ),
-                        ),
-                        HorizontalProductsList<Datum>(
-                          theme: theme,
-                          products: state.products,
-                          isLoading:
-                              state.status == RecentlyItemsStatus.loading,
-                          isError: state.status == RecentlyItemsStatus.failure,
-                          errorMessage: state.errorMessage,
-                          extractProductData: (product) => ProductData(
-                            id: product.id ?? 0,
-                            name: product.name ?? '',
-                            price: product.price ?? '',
-                            description: product.desc ?? '',
-                            imagePath: product.imagePath ?? '',
-                            offers: product.offers!
-                                .map(
-                                  (offer) => ProductOffer(
-                                    discountPrice: offer.disscountPrice ?? 0,
-                                  ),
-                                )
-                                .toList(),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-
-                BlocBuilder<OfferItemsCubit, OfferItemsState>(
-                  builder: (context, state) => Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Padding(
-                        padding: EdgeInsetsDirectional.only(
-                          start: 16.0.toW,
-                          end: 10.0.toW,
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              'الخصومات والعروض',
-                              style: theme.textTheme.titleSmall?.copyWith(
-                                fontWeight: FontWeight.w900,
-                              ),
-                            ),
-                            IconButton(
-                              onPressed: () {
-                                navigateWithTransition(
-                                  context,
-                                  const CategoryItemsView(
-                                    fetchType: ItemFetchType.offers,
-                                  ),
-                                );
-                              },
-                              icon: const Icon(Icons.arrow_forward, size: 30),
-                            ),
-                          ],
-                        ),
-                      ),
-                      HorizontalProductsList<Datum>(
-                        theme: theme,
-                        products: state.products,
-                        isLoading: state.status == OfferItemsStatus.loading,
-                        isError: state.status == OfferItemsStatus.failure,
-                        errorMessage: state.errorMessage,
-                        extractProductData: (product) => ProductData(
-                          id: product.id ?? 0,
-                          name: product.name ?? '',
-                          price: product.price ?? '',
-                          description: product.desc ?? '',
-                          imagePath: product.imagePath ?? '',
-                          offers: product.offers!
-                              .map(
-                                (offer) => ProductOffer(
-                                  discountPrice: offer.disscountPrice ?? 0,
-                                ),
-                              )
-                              .toList(),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                SizedBox(height: 5.toH),
-
-                BlocBuilder<AllProductsCubit, AllProductsState>(
-                  builder: (context, state) => Column(
-                    children: [
-                      Padding(
-                        padding: EdgeInsetsDirectional.only(
-                          start: 16.0.toW,
-                          end: 10.0.toW,
-                          bottom: 7.toH,
-                          top: 7.toH,
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              'كل المنتجات',
-                              style: theme.textTheme.titleSmall?.copyWith(
-                                fontWeight: FontWeight.w900,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      AllItems(
-                        theme: theme,
-                        scrollController: _scrollController,
-                        state: state,
-                      ),
-
-                      if (state.status == AllProductsStatus.success &&
-                          !state.hasReachedMax)
-                        Padding(
-                          padding: EdgeInsetsDirectional.symmetric(
-                            vertical: 18.toH,
-                          ),
-                          child: CustomLoadingIndicator(
-                            color: theme.primaryColor,
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
+                _buildRecentlyItemsSection(),
+                _buildOffersSection(),
+                _buildAllProductsSection(),
               ],
             ),
           ),
@@ -235,4 +97,137 @@ class _HomeViewState extends State<HomeView> {
       ),
     );
   }
+
+  Widget _buildRecentlyItemsSection() => Padding(
+    padding: EdgeInsetsDirectional.symmetric(vertical: 5.0.toH),
+    child: BlocBuilder<RecentlyItemsCubit, RecentlyItemsState>(
+      builder: (context, state) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _buildSectionHeader(
+            title: 'وصل حديثاً',
+            onTap: () => navigateWithTransition(
+              context,
+              const CategoryItemsView(fetchType: ItemFetchType.recently),
+            ),
+          ),
+          HorizontalProductsList<Product>(
+            theme: Theme.of(context),
+            products: state.products,
+            isLoading: state.status == RecentlyItemsStatus.loading,
+            isError: state.status == RecentlyItemsStatus.failure,
+            errorMessage: state.errorMessage,
+            extractProductData: _extractProductData,
+          ),
+        ],
+      ),
+    ),
+  );
+
+  Widget _buildOffersSection() => BlocBuilder<OfferItemsCubit, OfferItemsState>(
+    builder: (context, state) => Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildSectionHeader(
+          title: 'الخصومات والعروض',
+          onTap: () => navigateWithTransition(
+            context,
+            const CategoryItemsView(fetchType: ItemFetchType.offers),
+          ),
+        ),
+        HorizontalProductsList<Product>(
+          theme: Theme.of(context),
+          products: state.products,
+          isLoading: state.status == OfferItemsStatus.loading,
+          isError: state.status == OfferItemsStatus.failure,
+          errorMessage: state.errorMessage,
+          extractProductData: _extractProductData,
+        ),
+      ],
+    ),
+  );
+
+  Widget _buildAllProductsSection() =>
+      BlocBuilder<AllProductsCubit, AllProductsState>(
+        builder: (context, state) => Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: EdgeInsetsDirectional.only(
+                start: 16.0.toW,
+                end: 10.0.toW,
+                bottom: 7.toH,
+                top: 7.toH,
+              ),
+              child: Text(
+                'كل المنتجات',
+                style: Theme.of(
+                  context,
+                ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w900),
+              ),
+            ),
+            Padding(
+              padding: EdgeInsetsDirectional.only(bottom: 16.0.toH),
+              child: VerticalProductsGrid<Product>(
+                theme: Theme.of(context),
+                products: state.products,
+                isLoading: state.status == AllProductsStatus.loading,
+                isError: state.status == AllProductsStatus.failure,
+                errorMessage: state.errorMessage,
+                physics: const NeverScrollableScrollPhysics(),
+                extractProductData: _extractProductData,
+                onProductTap: (product) {
+                  navigateWithTransition(
+                    context,
+                    ProductDetailsView(productId: product.id),
+                  );
+                },
+              ),
+            ),
+            if (state.status == AllProductsStatus.success &&
+                !state.hasReachedMax)
+              Padding(
+                padding: EdgeInsetsDirectional.symmetric(vertical: 18.toH),
+                child: CustomLoadingIndicator(
+                  color: Theme.of(context).primaryColor,
+                ),
+              ),
+          ],
+        ),
+      );
+
+  Widget _buildSectionHeader({
+    required String title,
+    required VoidCallback onTap,
+  }) => Padding(
+    padding: EdgeInsetsDirectional.only(start: 16.0.toW, end: 10.0.toW),
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(
+          title,
+          style: Theme.of(
+            context,
+          ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w900),
+        ),
+        IconButton(
+          onPressed: onTap,
+          icon: const Icon(Icons.arrow_forward, size: 30),
+        ),
+      ],
+    ),
+  );
+
+  ProductData _extractProductData(Product product) => ProductData(
+    id: product.id,
+    name: product.name,
+    price: product.price,
+    description: product.desc,
+    imagePath: product.imagePath,
+    offers: (product.offers ?? [])
+        .map(
+          (offer) => ProductOffer(discountPrice: offer.discountPrice.toInt()),
+        )
+        .toList(),
+  );
 }

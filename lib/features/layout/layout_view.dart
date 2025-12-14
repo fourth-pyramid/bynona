@@ -5,11 +5,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../core/service/service_locator.dart';
 import '../../core/utils/responsive_helper.dart';
 import '../categories/view/categories_view.dart';
-import '../home/all_items/view_model/all_products_cubit.dart';
+import '../home/all_products/view_model/all_products_cubit.dart';
 import '../home/home_view.dart';
-import '../home/offer_items/view_model/offer_items_cubit.dart';
-import '../home/recently_items/view_model/recently_items_cubit.dart';
+import '../home/offer_products/view_model/offer_items_cubit.dart';
+import '../home/recently_products/view_model/recently_items_cubit.dart';
 import '../profile/profile_view.dart';
+import '../favorites/favorites_view.dart';
 import '../cart/cart_view.dart';
 
 class LayoutView extends StatefulWidget {
@@ -30,7 +31,7 @@ class _LayoutViewState extends State<LayoutView> {
 
     _screens = [
       ProfileView(goToFavourte: () => setState(() => _currentIndex = 1)),
-      const Center(child: Text('Wishlist Screen')),
+      const FavoritesView(),
       ProductsCart(gnToHome: () => setState(() => _currentIndex = 4)),
       const CategoriesView(),
       MultiBlocProvider(
