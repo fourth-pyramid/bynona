@@ -2,7 +2,10 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../core/utils/favorite/cubit/favorite_cubit.dart';
+import '../../../core/service/auth_service.dart';
 import '../../../core/service/service_locator.dart';
+import '../../../core/utils/functions/show_login_dialog.dart';
 import '../../../core/utils/responsive_helper.dart';
 import '../../../core/utils/widgets/custom_button.dart';
 import '../../../core/utils/widgets/custom_loading_indicator.dart';
@@ -12,6 +15,8 @@ import '../view_model/product_state.dart';
 import 'widgets/product_color_section.dart';
 import 'widgets/product_description_section.dart';
 import 'widgets/product_image_carousel.dart';
+import '../../../core/models/product.dart' as core_product;
+import '../../../core/models/offer.dart' as core_offer;
 
 class ProductDetailsView extends StatelessWidget {
   const ProductDetailsView({required this.productId, super.key});
@@ -35,7 +40,6 @@ class _ProductDetailsContent extends StatefulWidget {
 
 class _ProductDetailsContentState extends State<_ProductDetailsContent> {
   String? _selectedColor;
-  bool _isFavorite = false;
 
   @override
   Widget build(BuildContext context) {
@@ -161,7 +165,7 @@ class _ProductDetailsContentState extends State<_ProductDetailsContent> {
                                   borderRadius: BorderRadius.circular(4.toR),
                                 ),
                                 child: Text(
-                                  '${activeOffer!.disscountPrice}% خصم',
+                                  '${activeOffer!.disscountPrice.toInt()}% خصم',
                                   style: theme.textTheme.titleSmall?.copyWith(
                                     fontWeight: FontWeight.bold,
                                   ),
@@ -184,19 +188,60 @@ class _ProductDetailsContentState extends State<_ProductDetailsContent> {
                             SizedBox(width: 8.toW),
 
                             /// Favorite Button
-                            CircleAvatar(
-                              backgroundColor: theme.cardColor,
-                              child: IconButton(
-                                icon: Icon(
-                                  _isFavorite
-                                      ? Icons.favorite
-                                      : Icons.favorite_border,
-                                  color: theme.primaryColor,
-                                ),
-                                onPressed: () {
-                                  setState(() => _isFavorite = !_isFavorite);
-                                },
-                              ),
+                            BlocBuilder<FavoriteCubit, FavoriteState>(
+                              bloc: getIt<FavoriteCubit>(),
+                              builder: (context, state) {
+                                final isFavorite = getIt<FavoriteCubit>()
+                                    .isFavorite(product.id);
+                                return CircleAvatar(
+                                  backgroundColor: theme.cardColor,
+                                  child: IconButton(
+                                    icon: Icon(
+                                      isFavorite
+                                          ? Icons.favorite
+                                          : Icons.favorite_border,
+                                      color: isFavorite
+                                          ? Colors.red
+                                          : theme.primaryColor,
+                                    ),
+                                    onPressed: () {
+                                      if (getIt<AuthService>().isLoggedIn) {
+                                        final coreProduct =
+                                            core_product.Product(
+                                              id: product.id,
+                                              name: product.name,
+                                              desc: product.desc,
+                                              price: product.price,
+                                              imagePath: product.imagePath,
+                                              imagesPath: product.imagesPath,
+                                              offers: product.offers
+                                                  .map(
+                                                    (o) => core_offer.Offer(
+                                                      id: o.id,
+                                                      start: o.start,
+                                                      end: o.end,
+                                                      productId: o.productId,
+                                                      createdAt: o.createdAt,
+                                                      updatedAt: o.updatedAt,
+                                                      title: o.title,
+                                                      desc: o.desc,
+                                                      discountPrice:
+                                                          o.disscountPrice,
+                                                    ),
+                                                  )
+                                                  .toList(),
+                                            );
+                                        getIt<FavoriteCubit>().addFavorite(
+                                          productId: product.id,
+                                          product: coreProduct,
+                                        );
+                                      } else {
+                                        showLoginDialog(context);
+                                      }
+                                    },
+                                  ),
+                                );
+                              },
                             ),
                           ],
                         ),

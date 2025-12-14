@@ -1,6 +1,6 @@
+import '../../../../core/models/offer.dart';
 import 'brand.dart';
 import 'category.dart';
-import 'offer.dart';
 
 class Datum {
   Datum({

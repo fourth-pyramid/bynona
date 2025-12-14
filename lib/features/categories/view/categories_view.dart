@@ -4,10 +4,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../core/service/service_locator.dart';
 import '../../../core/utils/navigation_helper.dart';
 import '../../../core/utils/responsive_helper.dart';
-import 'category_items/service/category_items_service.dart';
-import 'category_items/view/category_items_view.dart';
+import '../../category_items/service/category_items_service.dart';
+import '../../category_items/view/category_items_view.dart';
 import '../view_model/category_cubit.dart';
 import '../view_model/category_state.dart';
+
 import 'widgets/category_list_item.dart';
 
 class CategoriesView extends StatelessWidget {

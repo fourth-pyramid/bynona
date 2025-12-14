@@ -2,13 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
-import '../../cubit/favorite_cubit/favorite_cubit.dart';
+import '../../service/auth_service.dart';
+import '../favorite/cubit/favorite_cubit.dart';
 import '../../service/service_locator.dart';
+import '../functions/show_login_dialog.dart';
 import '../aspect_ratio_calculator.dart';
 import '../navigation_helper.dart';
 import '../responsive_helper.dart';
 import '../../../features/product/view/product_details_view.dart';
 import 'product_data_model.dart';
+import '../../models/product.dart';
+import '../../models/offer.dart';
 import 'product_item.dart';
 
 class HorizontalProductsList<T> extends StatelessWidget {
@@ -115,9 +119,42 @@ class HorizontalProductsList<T> extends StatelessWidget {
                   id: productData.id,
                   isFavorite: isFav,
                   favoriteTap: () {
-                    getIt<FavoriteCubit>().addFavorite(
-                      productId: productData.id,
-                    );
+                    if (getIt<AuthService>().isLoggedIn) {
+                      getIt<FavoriteCubit>().addFavorite(
+                        productId: productData.id,
+                        product: Product(
+                          id: productData.id,
+                          name: productData.name,
+                          desc: productData.description,
+                          price: productData.price,
+                          imagePath: productData.imagePath,
+                          imagesPath: [],
+                          offers: productData.offers
+                              .map(
+                                (o) => Offer(
+                                  id: 0,
+                                  start: '',
+                                  end: '',
+                                  productId: productData.id,
+                                  createdAt: '',
+                                  updatedAt: '',
+                                  title: '',
+                                  desc: '',
+                                  discountPrice: o.discountPrice.toDouble(),
+                                ),
+                              )
+                              .toList(),
+                        ),
+                      );
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(getIt<FavoriteCubit>().successMessage),
+                          duration: const Duration(seconds: 2),
+                        ),
+                      );
+                    } else {
+                      showLoginDialog(context);
+                    }
                   },
                 );
               },

@@ -3,11 +3,15 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../service/service_locator.dart';
-import '../../cubit/favorite_cubit/favorite_cubit.dart';
+import '../../service/auth_service.dart';
+import '../../theme/app_colors.dart';
+import '../favorite/cubit/favorite_cubit.dart';
+import '../functions/show_login_dialog.dart';
 import '../aspect_ratio_calculator.dart';
-import '../responsive_helper.dart';
 import 'product_data_model.dart';
 import 'product_item.dart';
+import '../../models/product.dart';
+import '../../models/offer.dart';
 
 class VerticalProductsGrid<T> extends StatelessWidget {
   const VerticalProductsGrid({
@@ -21,6 +25,7 @@ class VerticalProductsGrid<T> extends StatelessWidget {
     this.scrollController,
     this.physics,
     super.key,
+    this.emptyWidget = const EmptyWidget(),
   });
 
   final ThemeData theme;
@@ -32,6 +37,7 @@ class VerticalProductsGrid<T> extends StatelessWidget {
   final ProductData Function(T) extractProductData;
   final void Function(T) onProductTap;
   final ScrollPhysics? physics;
+  final Widget? emptyWidget;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
@@ -68,38 +74,7 @@ class VerticalProductsGrid<T> extends StatelessWidget {
       } else if (isError) {
         return Center(child: Text(errorMessage ?? 'Error'));
       } else if (products.isEmpty) {
-        return Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                Icons.search_off,
-                size: 80.toW,
-                color: theme.colorScheme.primary.withAlpha((0.5 * 255).toInt()),
-              ),
-              SizedBox(height: 16.toH),
-              Text(
-                'لا يوجد منتجات في هذا القسم حالياً',
-                style: theme.textTheme.titleMedium!.copyWith(
-                  color: theme.colorScheme.onSurface.withAlpha(
-                    (0.7 * 255).toInt(),
-                  ),
-                ),
-                textAlign: TextAlign.center,
-              ),
-              SizedBox(height: 10.toH),
-              Text(
-                'تصفّح الأقسام الأخرى للعثور على ما تحتاجه',
-                style: theme.textTheme.bodyMedium!.copyWith(
-                  color: theme.colorScheme.onSurface.withAlpha(
-                    (0.5 * 255).toInt(),
-                  ),
-                ),
-                textAlign: TextAlign.center,
-              ),
-            ],
-          ),
-        );
+        return emptyWidget!;
       }
 
       return GridView.builder(
@@ -144,7 +119,45 @@ class VerticalProductsGrid<T> extends StatelessWidget {
                 id: productData.id,
                 isFavorite: isFav,
                 favoriteTap: () {
-                  getIt<FavoriteCubit>().addFavorite(productId: productData.id);
+                  if (getIt<AuthService>().isLoggedIn) {
+                    final currentProduct = products[index];
+                    getIt<FavoriteCubit>().addFavorite(
+                      productId: productData.id,
+                      product: currentProduct is Product
+                          ? currentProduct
+                          : Product(
+                              id: productData.id,
+                              name: productData.name,
+                              desc: productData.description,
+                              price: productData.price,
+                              imagePath: productData.imagePath,
+                              imagesPath: [],
+                              offers: productData.offers
+                                  .map(
+                                    (o) => Offer(
+                                      id: 0,
+                                      start: '',
+                                      end: '',
+                                      productId: productData.id,
+                                      createdAt: '',
+                                      updatedAt: '',
+                                      title: '',
+                                      desc: '',
+                                      discountPrice: o.discountPrice.toDouble(),
+                                    ),
+                                  )
+                                  .toList(),
+                            ),
+                    );
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text(getIt<FavoriteCubit>().successMessage),
+                        duration: const Duration(seconds: 2),
+                      ),
+                    );
+                  } else {
+                    showLoginDialog(context);
+                  }
                 },
               );
             },
@@ -152,5 +165,32 @@ class VerticalProductsGrid<T> extends StatelessWidget {
         },
       );
     },
+  );
+}
+
+class EmptyWidget extends StatelessWidget {
+  const EmptyWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) => const Center(
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(Icons.search_off, size: 80, color: AppColors.primary),
+        SizedBox(height: 16),
+        Text(
+          'لا يوجد منتجات في هذا القسم حالياً',
+          style: TextStyle(fontSize: 20, color: AppColors.primary),
+
+          textAlign: TextAlign.center,
+        ),
+        SizedBox(height: 10),
+        Text(
+          'تصفّح الأقسام الأخرى للعثور على ما تحتاجه',
+          style: TextStyle(fontSize: 16),
+          textAlign: TextAlign.center,
+        ),
+      ],
+    ),
   );
 }

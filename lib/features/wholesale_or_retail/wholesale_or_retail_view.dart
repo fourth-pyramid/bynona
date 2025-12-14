@@ -5,6 +5,8 @@ import '../../core/utils/responsive_helper.dart';
 import '../../core/utils/widgets/custom_button.dart';
 import '../../core/utils/navigation_helper.dart';
 import '../layout/layout_view.dart';
+import '../../core/service/service_locator.dart';
+import '../../core/utils/favorite/cubit/favorite_cubit.dart';
 
 class PurchaseTypeView extends StatefulWidget {
   const PurchaseTypeView({super.key});
@@ -106,6 +108,7 @@ class _PurchaseTypeViewState extends State<PurchaseTypeView> {
                         DioHelper.setPriceMode(
                           selectedType!.trim().toLowerCase(),
                         );
+                        getIt<FavoriteCubit>().getFavorites();
                         navigateWithTransition(
                           context,
                           const LayoutView(),
