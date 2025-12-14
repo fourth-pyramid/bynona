@@ -4,11 +4,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
+import '../../features/setting_profile/view_model/language_cubit/language_cubit.dart';
+import '../../features/setting_profile/view_model/theme_cubit/theme_cubit.dart';
 import '../utils/internet_cubit/internet_connection_cubit.dart';
 import '../../features/auth/auth_view.dart';
 import '../../features/onboarding/on_boarding_view.dart';
-import '../../features/profile_setting/view_model/language_cubit/language_cubit.dart';
-import '../../features/profile_setting/view_model/theme_cubit/theme_cubit.dart';
+
+
 import '../../features/wholesale_or_retail/wholesale_or_retail_view.dart';
 import '../service/cache_helper.dart';
 import '../theme/app_theme.dart';

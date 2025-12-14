@@ -328,26 +328,14 @@ class _ProductDetailsContentState extends State<_ProductDetailsContent> {
       bottomNavigationBar: BlocBuilder<ProductCubit, ProductState>(
         builder: (context, state) {
           if (state.status == ProductStatus.success && state.product != null) {
-            return Container(
-              padding: EdgeInsets.symmetric(
+            return Padding(
+            padding:   EdgeInsets.symmetric(
                 horizontal: 16.toW,
                 vertical: 8.toH,
               ),
-              decoration: BoxDecoration(
-                color: theme.scaffoldBackgroundColor,
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withAlpha((0.1 * 255).toInt()),
-                    blurRadius: 10,
-                    offset: const Offset(0, -2),
-                  ),
-                ],
-              ),
-              child: SafeArea(
-                child: CustomButton(
-                  text: const Text('إضافة إلى السلة'),
-                  onPressed: () {},
-                ),
+              child: CustomButton(
+                text: const Text('إضافة إلى السلة'),
+                onPressed: () {},
               ),
             );
           }

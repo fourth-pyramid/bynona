@@ -38,7 +38,6 @@ class OtpView extends StatelessWidget {
     return BlocProvider(
       create: (_) => getIt<OtpCubit>(param1: flowType)..startTimer(),
       child: Scaffold(
-        backgroundColor: Colors.white,
         body: Padding(
           padding: EdgeInsetsDirectional.symmetric(
             horizontal: 24.toW,
@@ -96,10 +95,7 @@ class OtpView extends StatelessWidget {
                       style: theme.textTheme.titleMedium!,
                       textFieldAlignment: MainAxisAlignment.spaceAround,
                       fieldStyle: FieldStyle.box,
-                      otpFieldStyle: OtpFieldStyle(
-                        borderColor: theme.colorScheme.primary,
-                        focusBorderColor: theme.colorScheme.primary,
-                      ),
+                      otpFieldStyle: OtpFieldStyle(),
 
                       onChanged: cubit.setOtpCode,
                       onCompleted: cubit.setOtpCode,

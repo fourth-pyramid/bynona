@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../theme/app_colors.dart';
 import '../responsive_helper.dart';
 
 class CustomFormField extends StatelessWidget {
@@ -52,7 +51,7 @@ class CustomFormField extends StatelessWidget {
           return null;
         }),
 
-    style: theme.textTheme.titleMedium?.copyWith(color: AppColors.black54),
+    style: theme.textTheme.titleMedium,
     decoration: InputDecoration(
       labelText: label,
       hintText: hint,
