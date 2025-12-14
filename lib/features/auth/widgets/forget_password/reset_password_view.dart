@@ -45,28 +45,27 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
 
     return BlocProvider(
       create: (_) => getIt<ResetPasswordCubit>(),
-      child: Scaffold(
-        backgroundColor: Colors.white,
-        appBar: AppBar(title: Text(localizations.edit_password_text)),
-        body: SafeArea(
-          child: BlocConsumer<ResetPasswordCubit, ResetPasswordState>(
-            listener: (context, state) {
-              if (state.status == ResetPasswordStatus.success) {
-                ScaffoldMessenger.of(
-                  context,
-                ).showSnackBar(SnackBar(content: Text(state.message)));
-                // Navigate back to login screen
-                Navigator.of(context).popUntil((route) => route.isFirst);
-              } else if (state.status == ResetPasswordStatus.failure) {
-                ScaffoldMessenger.of(
-                  context,
-                ).showSnackBar(SnackBar(content: Text(state.message)));
-              }
-            },
-            builder: (context, state) {
-              final cubit = context.read<ResetPasswordCubit>();
+      child: BlocConsumer<ResetPasswordCubit, ResetPasswordState>(
+        listener: (context, state) {
+          if (state.status == ResetPasswordStatus.success) {
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(SnackBar(content: Text(state.message)));
+            // Navigate back to login screen
+            Navigator.of(context).popUntil((route) => route.isFirst);
+          } else if (state.status == ResetPasswordStatus.failure) {
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(SnackBar(content: Text(state.message)));
+          }
+        },
+        builder: (context, state) {
+          final cubit = context.read<ResetPasswordCubit>();
 
-              return Column(
+          return Scaffold(
+            appBar: AppBar(title: Text(localizations.edit_password_text)),
+            body: SafeArea(
+              child: Column(
                 children: [
                   SingleChildScrollView(
                     padding: EdgeInsetsDirectional.symmetric(
@@ -143,33 +142,29 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
                   ),
 
                   /// Save Button
-                  Padding(
-                    padding: EdgeInsetsDirectional.only(
-                      start: 16.toW,
-                      end: 16.toW,
-                      top: 18.toH,
-                    ),
-                    child: CustomButton(
-                      text: state.status == ResetPasswordStatus.loading
-                          ? const CustomLoadingIndicator()
-                          : Text(localizations.save_text),
-                      onPressed: () {
-                        if (_formKey.currentState!.validate()) {
-                          cubit.resetPassword(
-                            email: widget.email,
-                            newPassword: _newPasswordController.text,
-                            confirmPassword: _confirmPasswordController.text,
-                            resetToken: widget.resetToken,
-                          );
-                        }
-                      },
-                    ),
-                  ),
                 ],
-              );
-            },
-          ),
-        ),
+              ),
+            ),
+            bottomNavigationBar: Padding(
+              padding: EdgeInsetsDirectional.symmetric(horizontal: 16.toW),
+              child: CustomButton(
+                text: state.status == ResetPasswordStatus.loading
+                    ? const CustomLoadingIndicator()
+                    : Text(localizations.save_text),
+                onPressed: () {
+                  if (_formKey.currentState!.validate()) {
+                    cubit.resetPassword(
+                      email: widget.email,
+                      newPassword: _newPasswordController.text,
+                      confirmPassword: _confirmPasswordController.text,
+                      resetToken: widget.resetToken,
+                    );
+                  }
+                },
+              ),
+            ),
+          );
+        },
       ),
     );
   }

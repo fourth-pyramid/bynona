@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../../l10n/app_localizations.dart';
-import '../../view_model/theme_cubit/theme_cubit.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../setting_profile/view_model/theme_cubit/theme_cubit.dart';
 
 class ThemeSelectionSheet extends StatelessWidget {
   const ThemeSelectionSheet({super.key});

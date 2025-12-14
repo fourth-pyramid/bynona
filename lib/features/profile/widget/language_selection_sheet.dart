@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../../l10n/app_localizations.dart';
-import '../../view_model/language_cubit/language_cubit.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../setting_profile/view_model/language_cubit/language_cubit.dart';
 
 class LanguageSelectionSheet extends StatelessWidget {
   const LanguageSelectionSheet({super.key});

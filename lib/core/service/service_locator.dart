@@ -5,6 +5,8 @@ import 'package:get_it/get_it.dart';
 import '../../features/category_items/repo/category_items_repo.dart';
 import '../../features/category_items/service/category_items_service.dart';
 import '../../features/category_items/view_model/category_items_cubit.dart';
+import '../../features/setting_profile/view_model/language_cubit/language_cubit.dart';
+import '../../features/setting_profile/view_model/theme_cubit/theme_cubit.dart';
 import '../utils/internet_cubit/internet_connection_cubit.dart';
 import '../networking/network_info.dart';
 import '../../features/auth/repo/login_repo.dart';
@@ -37,8 +39,8 @@ import '../../features/home/recently_products/view_model/recently_items_cubit.da
 import '../../features/product/repo/product_repo.dart';
 import '../../features/product/service/product_service.dart';
 import '../../features/product/view_model/product_cubit.dart';
-import '../../features/profile_setting/view_model/language_cubit/language_cubit.dart';
-import '../../features/profile_setting/view_model/theme_cubit/theme_cubit.dart';
+
+
 import '../utils/favorite/cubit/favorite_cubit.dart';
 import '../utils/favorite/repo/favorite_repo.dart';
 import '../utils/favorite/service/favorite_service.dart';
