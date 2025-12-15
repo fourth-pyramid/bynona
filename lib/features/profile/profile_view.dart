@@ -10,7 +10,6 @@ import '../../core/utils/widgets/custom_modal_sheet.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_view.dart';
 
-
 import '../../core/utils/favorite/cubit/favorite_cubit.dart';
 import '../setting_profile/setting_profile_view.dart';
 import '../setting_profile/view_model/language_cubit/language_cubit.dart';
@@ -60,18 +59,19 @@ class ProfileView extends StatelessWidget {
                   {
                     'title': 'الحساب',
                     'items': [
-                      {
-                        'title': 'المعلومات الشخصية',
-                        'subtitle': 'تغيير المعلومات الشخصية',
-                        'image': 'assets/icons/personal.png',
-                        'onTap': () {
-                          navigateWithTransition(
-                            context,
-                            const SettingProfileView(),
-                            type: TransitionType.fade,
-                          );
+                      if (isLoggedIn)
+                        {
+                          'title': 'المعلومات الشخصية',
+                          'subtitle': 'تغيير المعلومات الشخصية',
+                          'image': 'assets/icons/personal.png',
+                          'onTap': () {
+                            navigateWithTransition(
+                              context,
+                              const SettingProfileView(),
+                              type: TransitionType.fade,
+                            );
+                          },
                         },
-                      },
                       {
                         'title': 'المفضلة',
                         'subtitle': 'الطلبات المفضلة',

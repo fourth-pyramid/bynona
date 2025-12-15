@@ -59,119 +59,117 @@ class _ChangePasswordSettingState extends State<ChangePasswordSetting> {
 
         return Scaffold(
           appBar: AppBar(title: Text(localizations.edit_password_text)),
-          body: SafeArea(
-            child: Form(
-              key: _formKey,
-              child: SingleChildScrollView(
-                padding: EdgeInsets.symmetric(
-                  horizontal: 16.toW,
-                  vertical: 10.toH,
-                ),
-                child: Column(
-                  children: [
-                    Column(
-                      children: [
-                        /// Old Password
-                        CustomFormField(
-                          controller: _oldPasswordController,
-                          hint: localizations.password_old_text,
-                          theme: theme,
-                          suffixIcon: IconButton(
-                            icon: Icon(
-                              _obscureOld
-                                  ? Icons.visibility_off
-                                  : Icons.visibility,
-                              color: Colors.grey.shade400,
-                            ),
-                            onPressed: () {
-                              setState(() => _obscureOld = !_obscureOld);
-                            },
+          body: Form(
+            key: _formKey,
+            child: SingleChildScrollView(
+              padding: EdgeInsets.symmetric(
+                horizontal: 16.toW,
+                vertical: 10.toH,
+              ),
+              child: Column(
+                children: [
+                  Column(
+                    children: [
+                      /// Old Password
+                      CustomFormField(
+                        controller: _oldPasswordController,
+                        hint: localizations.password_old_text,
+                        theme: theme,
+                        suffixIcon: IconButton(
+                          icon: Icon(
+                            _obscureOld
+                                ? Icons.visibility_off
+                                : Icons.visibility,
+                            color: Colors.grey.shade400,
                           ),
-                          obscureText: _obscureOld,
-                        ),
-
-                        SizedBox(height: 16.toH),
-
-                        /// New Password
-                        CustomFormField(
-                          controller: _newPasswordController,
-                          hint: localizations.password_new_text,
-                          theme: theme,
-                          suffixIcon: IconButton(
-                            icon: Icon(
-                              _obscureNew
-                                  ? Icons.visibility_off
-                                  : Icons.visibility,
-                              color: Colors.grey.shade400,
-                            ),
-                            onPressed: () {
-                              setState(() => _obscureNew = !_obscureNew);
-                            },
-                          ),
-                          obscureText: _obscureNew,
-                          validator: (value) {
-                            if (value == null || value.isEmpty) {
-                              return localizations.password_new_text;
-                            }
-                            if (value.length < 8) {
-                              return 'كلمة المرور يجب أن تكون على الأقل 8 حروف';
-                            }
-                            return null;
+                          onPressed: () {
+                            setState(() => _obscureOld = !_obscureOld);
                           },
                         ),
+                        obscureText: _obscureOld,
+                      ),
 
-                        SizedBox(height: 16.toH),
+                      SizedBox(height: 16.toH),
 
-                        /// Confirm Password
-                        CustomFormField(
-                          controller: _confirmPasswordController,
-                          hint: localizations.password_confirm_text,
-                          theme: theme,
-                          suffixIcon: IconButton(
-                            icon: Icon(
-                              _obscureConfirm
-                                  ? Icons.visibility_off
-                                  : Icons.visibility,
-                              color: Colors.grey.shade400,
-                            ),
-                            onPressed: () {
-                              setState(
-                                () => _obscureConfirm = !_obscureConfirm,
-                              );
-                            },
+                      /// New Password
+                      CustomFormField(
+                        controller: _newPasswordController,
+                        hint: localizations.password_new_text,
+                        theme: theme,
+                        suffixIcon: IconButton(
+                          icon: Icon(
+                            _obscureNew
+                                ? Icons.visibility_off
+                                : Icons.visibility,
+                            color: Colors.grey.shade400,
                           ),
-                          obscureText: _obscureConfirm,
-                          validator: (value) {
-                            if (value != _newPasswordController.text) {
-                              return 'كلمتا المرور غير متطابقة';
-                            }
-                            return null;
+                          onPressed: () {
+                            setState(() => _obscureNew = !_obscureNew);
                           },
                         ),
-                      ],
-                    ),
-                  ],
-                ),
+                        obscureText: _obscureNew,
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return localizations.password_new_text;
+                          }
+                          if (value.length < 8) {
+                            return 'كلمة المرور يجب أن تكون على الأقل 8 حروف';
+                          }
+                          return null;
+                        },
+                      ),
+
+                      SizedBox(height: 16.toH),
+
+                      /// Confirm Password
+                      CustomFormField(
+                        controller: _confirmPasswordController,
+                        hint: localizations.password_confirm_text,
+                        theme: theme,
+                        suffixIcon: IconButton(
+                          icon: Icon(
+                            _obscureConfirm
+                                ? Icons.visibility_off
+                                : Icons.visibility,
+                            color: Colors.grey.shade400,
+                          ),
+                          onPressed: () {
+                            setState(() => _obscureConfirm = !_obscureConfirm);
+                          },
+                        ),
+                        obscureText: _obscureConfirm,
+                        validator: (value) {
+                          if (value != _newPasswordController.text) {
+                            return 'كلمتا المرور غير متطابقة';
+                          }
+                          return null;
+                        },
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ),
           ),
-          bottomNavigationBar: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.toW),
-            child: CustomButton(
-              text: isLoading
-                  ? const CustomLoadingIndicator()
-                  : Text(localizations.save_text),
-              onPressed: isLoading
-                  ? null
-                  : () {
-                      if (_formKey.currentState!.validate()) {
-                        context.read<ProfileCubit>().changePassword(
-                          oldPassword: _oldPasswordController.text,
-                          password: _newPasswordController.text,
-                          confirmPassword: _confirmPasswordController.text,
-                        );
-                      }
-                    },
+          bottomNavigationBar: SafeArea(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.toW),
+              child: CustomButton(
+                text: isLoading
+                    ? const CustomLoadingIndicator()
+                    : Text(localizations.save_text),
+                onPressed: isLoading
+                    ? null
+                    : () {
+                        if (_formKey.currentState!.validate()) {
+                          context.read<ProfileCubit>().changePassword(
+                            oldPassword: _oldPasswordController.text,
+                            password: _newPasswordController.text,
+                            confirmPassword: _confirmPasswordController.text,
+                          );
+                        }
+                      },
+              ),
             ),
           ),
         );

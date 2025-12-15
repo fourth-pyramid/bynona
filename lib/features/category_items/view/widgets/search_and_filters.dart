@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/utils/responsive_helper.dart';
 import '../../../../core/utils/widgets/custom_button.dart';
 import '../../../../core/utils/widgets/custom_modal_sheet.dart';
-import '../../../../core/utils/widgets/search_text_field.dart';
+import '../../../home/search/view/widets/search_text_field.dart';
 
 class SearchAndFilters extends StatelessWidget {
   const SearchAndFilters({super.key});
@@ -88,48 +88,52 @@ class SearchAndFilters extends StatelessWidget {
                         ];
 
                         return StatefulBuilder(
-                          builder: (context, setState) => Column(
-                            mainAxisSize: MainAxisSize.min,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Padding(
-                                padding: EdgeInsetsDirectional.symmetric(
-                                  horizontal: 12.toW,
+                          builder: (context, setState) => RadioGroup<int>(
+                            groupValue: selectedOption,
+                            onChanged: (value) {
+                              setState(() {
+                                selectedOption = value!;
+                              });
+                            },
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Padding(
+                                  padding: EdgeInsetsDirectional.symmetric(
+                                    horizontal: 12.toW,
+                                  ),
+                                  child: Text(
+                                    'ترتيب ب',
+                                    style: Theme.of(
+                                      context,
+                                    ).textTheme.titleLarge,
+                                  ),
                                 ),
-                                child: Text(
-                                  'ترتيب ب',
-                                  style: Theme.of(context).textTheme.titleLarge,
-                                ),
-                              ),
 
-                              // Radio Options
-                              ...List.generate(
-                                options.length,
-                                (index) => RadioListTile<int>(
-                                  value: index,
-                                  groupValue: selectedOption,
-                                  onChanged: (value) {
-                                    setState(() {
-                                      selectedOption = value!;
-                                    });
-                                  },
-                                  title: Text(options[index]),
+                                // Radio Options
+                                ...List.generate(
+                                  options.length,
+                                  (index) => RadioListTile<int>(
+                                    value: index,
+                                    title: Text(options[index]),
+                                  ),
                                 ),
-                              ),
 
-                              // Apply Button
-                              Padding(
-                                padding: EdgeInsetsDirectional.symmetric(
-                                  horizontal: 16.0.toW,
+                                // Apply Button
+                                Padding(
+                                  padding: EdgeInsetsDirectional.symmetric(
+                                    horizontal: 16.0.toW,
+                                  ),
+                                  child: CustomButton(
+                                    text: const Text('تطبيق'),
+                                    onPressed: () {
+                                      Navigator.pop(context, selectedOption);
+                                    },
+                                  ),
                                 ),
-                                child: CustomButton(
-                                  text: const Text('تطبيق'),
-                                  onPressed: () {
-                                    Navigator.pop(context, selectedOption);
-                                  },
-                                ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
                         );
                       },

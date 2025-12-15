@@ -47,7 +47,7 @@ class _PurchaseTypeViewState extends State<PurchaseTypeView> {
                 'هل ترغب بالشراء بالجملة أم\n بالتجزئة؟',
                 textAlign: TextAlign.center,
                 style: theme.textTheme.titleMedium?.copyWith(
-                  color: theme.colorScheme.onSurface.withOpacity(0.8),
+                  color: theme.colorScheme.onSurface.withValues(alpha: 0.8),
                 ),
               ),
 
