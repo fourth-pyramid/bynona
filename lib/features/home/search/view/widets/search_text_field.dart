@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../responsive_helper.dart';
+import '../../view_model/search_cubit.dart';
+import '../search_view.dart';
+import '../../../../../core/service/service_locator.dart';
+import '../../../../../core/utils/navigation_helper.dart';
+import '../../../../../core/utils/responsive_helper.dart';
 
 class SearchTextField extends StatelessWidget {
   const SearchTextField({required this.theme, super.key});
@@ -11,7 +16,14 @@ class SearchTextField extends StatelessWidget {
   Widget build(BuildContext context) => SizedBox(
     height: 38.toH,
     child: TextField(
-      onTapOutside: (event) => FocusScope.of(context).unfocus(),
+      readOnly: true,
+      onTap: () => navigateWithTransition(
+        context,
+        BlocProvider(
+          create: (context) => getIt<SearchCubit>(),
+          child: const SearchView(),
+        ),
+      ),
       decoration: InputDecoration(
         hintText: 'البحث في Bynona',
         hintStyle: theme.textTheme.bodyLarge,

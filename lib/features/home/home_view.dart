@@ -9,7 +9,7 @@ import '../category_items/service/category_items_service.dart';
 import '../category_items/view/category_items_view.dart';
 import '../product/view/product_details_view.dart';
 import 'all_products/view_model/all_products_cubit.dart';
-import '../../core/utils/widgets/search_text_field.dart';
+import 'search/view/widets/search_text_field.dart';
 import 'all_products/view_model/all_products_state.dart';
 import '../../core/utils/widgets/horizintal_products_list.dart';
 import 'offer_products/view_model/offer_items_cubit.dart';

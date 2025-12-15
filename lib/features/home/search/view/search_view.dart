@@ -1,0 +1,171 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'dart:async';
+
+import '../../../../core/models/product.dart';
+import '../../../../core/utils/responsive_helper.dart';
+import '../../../../core/utils/widgets/custom_loading_indicator.dart';
+import '../../../../core/utils/widgets/vertical_products_grid.dart';
+import '../../../../core/utils/navigation_helper.dart';
+import '../../../../core/utils/widgets/product_data_model.dart';
+import '../../../product/view/product_details_view.dart';
+import '../view_model/search_cubit.dart';
+import '../view_model/search_state.dart';
+
+class SearchView extends StatefulWidget {
+  const SearchView({super.key});
+
+  @override
+  State<SearchView> createState() => _SearchViewState();
+}
+
+class _SearchViewState extends State<SearchView> {
+  Timer? _debounceTimer;
+  final TextEditingController _searchController = TextEditingController();
+  final FocusNode _focusNode = FocusNode();
+
+  @override
+  void initState() {
+    super.initState();
+    // Auto-focus the search field when view opens
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _focusNode.requestFocus();
+    });
+  }
+
+  @override
+  void dispose() {
+    _debounceTimer?.cancel();
+    _searchController.dispose();
+    _focusNode.dispose();
+    super.dispose();
+  }
+
+  void _onSearchChanged(String query) {
+    _debounceTimer?.cancel();
+    _debounceTimer = Timer(const Duration(milliseconds: 500), () {
+      context.read<SearchCubit>().search(query);
+    });
+  }
+
+  ProductData _extractProductData(Product product) => ProductData(
+    id: product.id,
+    name: product.name,
+    price: product.price,
+    description: product.desc,
+    imagePath: product.imagePath,
+    offers: (product.offers ?? [])
+        .map(
+          (offer) => ProductOffer(discountPrice: offer.discountPrice.toInt()),
+        )
+        .toList(),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Scaffold(
+      appBar: AppBar(
+        title: TextField(
+          controller: _searchController,
+          focusNode: _focusNode,
+          onChanged: _onSearchChanged,
+          decoration: InputDecoration(
+            hintText: 'البحث في Bynona',
+            hintStyle: theme.textTheme.bodyLarge,
+            prefixIcon: Icon(Icons.search, size: 25.toW),
+            suffixIcon: _searchController.text.isNotEmpty
+                ? IconButton(
+                    icon: const Icon(Icons.clear),
+                    onPressed: () {
+                      _searchController.clear();
+                      context.read<SearchCubit>().clearSearch();
+                    },
+                  )
+                : null,
+            filled: true,
+            contentPadding: EdgeInsetsDirectional.symmetric(horizontal: 25.toW),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12.toR),
+              borderSide: BorderSide.none,
+            ),
+          ),
+        ),
+      ),
+      body: SafeArea(
+        child: BlocBuilder<SearchCubit, SearchState>(
+          builder: (context, searchState) {
+            if (searchState is SearchLoading) {
+              return Center(
+                child: CustomLoadingIndicator(color: theme.primaryColor),
+              );
+            }
+
+            if (searchState is SearchSuccess) {
+              return SingleChildScrollView(
+                child: Padding(
+                  padding: EdgeInsetsDirectional.all(16.0.toW),
+                  child: VerticalProductsGrid<Product>(
+                    theme: theme,
+                    products: searchState.products,
+                    isLoading: false,
+                    isError: false,
+                    extractProductData: _extractProductData,
+                    onProductTap: (product) {
+                      navigateWithTransition(
+                        context,
+                        ProductDetailsView(productId: product.id),
+                      );
+                    },
+                  ),
+                ),
+              );
+            }
+
+            if (searchState is SearchEmpty) {
+              return Center(
+                child: Text(
+                  'لا توجد نتائج',
+                  style: theme.textTheme.titleMedium,
+                ),
+              );
+            }
+
+            if (searchState is SearchFailure) {
+              return Center(
+                child: Text(
+                  searchState.errorMessage,
+                  style: theme.textTheme.titleMedium,
+                ),
+              );
+            }
+
+            // SearchInitial - show search suggestions or empty state
+            return Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    Icons.search,
+                    size: 80.toW,
+                    color: theme.iconTheme.color?.withValues(alpha: 0.3),
+                  ),
+                  SizedBox(height: 16.toH),
+                  Text(
+                    'ابحث عن المنتجات',
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      color: theme.textTheme.bodyMedium?.color?.withValues(
+                        alpha: 0.6,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}

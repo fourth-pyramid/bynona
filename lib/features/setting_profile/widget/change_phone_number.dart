@@ -53,69 +53,69 @@ class _ChangePhoneNumberBodyState extends State<_ChangePhoneNumberBody> {
         final isLoading = state is ProfileUpdating;
         return Scaffold(
           appBar: AppBar(title: Text(localizations.edit_phone_text)),
-          body: SafeArea(
-            child: Form(
-              key: _formKey,
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        PhoneTextField(
-                          invalidNumberMessage:
-                              localizations.phone_number_validation_error,
-                          dialogTitle: '',
-                          initialCountryCode: 'EG',
-                          searchTextStyle: theme.textTheme.titleMedium,
-                          decoration: InputDecoration(
-                            labelText: localizations.phone_number_text,
-                            labelStyle: theme.textTheme.titleMedium,
-                            border: theme.inputDecorationTheme.border,
-                          ),
-                          searchFieldInputDecoration: InputDecoration(
-                            hintText: localizations.search_country_text,
-                            border: theme.inputDecorationTheme.border,
-                            suffixIcon: const Icon(Icons.search),
-                          ),
-                          onChanged: (phoneNumber) {
-                            setState(() {
-                              _phoneNumber = phoneNumber.completeNumber;
-                            });
-                          },
+          body: Form(
+            key: _formKey,
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                children: [
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      PhoneTextField(
+                        invalidNumberMessage:
+                            localizations.phone_number_validation_error,
+                        dialogTitle: '',
+                        initialCountryCode: 'EG',
+                        searchTextStyle: theme.textTheme.titleMedium,
+                        decoration: InputDecoration(
+                          labelText: localizations.phone_number_text,
+                          labelStyle: theme.textTheme.titleMedium,
+                          border: theme.inputDecorationTheme.border,
                         ),
-                      ],
-                    ),
-                  ],
-                ),
+                        searchFieldInputDecoration: InputDecoration(
+                          hintText: localizations.search_country_text,
+                          border: theme.inputDecorationTheme.border,
+                          suffixIcon: const Icon(Icons.search),
+                        ),
+                        onChanged: (phoneNumber) {
+                          setState(() {
+                            _phoneNumber = phoneNumber.completeNumber;
+                          });
+                        },
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ),
           ),
-          bottomNavigationBar: Padding(
-            padding: EdgeInsetsDirectional.symmetric(horizontal: 16.toW),
-            child: CustomButton(
-              text: isLoading
-                  ? const CustomLoadingIndicator()
-                  : Text(localizations.save_text),
-              onPressed: isLoading
-                  ? null
-                  : () {
-                      if (_formKey.currentState!.validate()) {
-                        final cubit = context.read<ProfileCubit>();
-                        final currentUser = CacheHelper.getUser();
+          bottomNavigationBar: SafeArea(
+            child: Padding(
+              padding: EdgeInsetsDirectional.symmetric(horizontal: 16.toW),
+              child: CustomButton(
+                text: isLoading
+                    ? const CustomLoadingIndicator()
+                    : Text(localizations.save_text),
+                onPressed: isLoading
+                    ? null
+                    : () {
+                        if (_formKey.currentState!.validate()) {
+                          final cubit = context.read<ProfileCubit>();
+                          final currentUser = CacheHelper.getUser();
 
-                        if (currentUser != null) {
-                          cubit.updatePhone(phone: _phoneNumber);
-                        } else {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text('Failed to load user data'),
-                            ),
-                          );
+                          if (currentUser != null) {
+                            cubit.updatePhone(phone: _phoneNumber);
+                          } else {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text('Failed to load user data'),
+                              ),
+                            );
+                          }
                         }
-                      }
-                    },
+                      },
+              ),
             ),
           ),
         );

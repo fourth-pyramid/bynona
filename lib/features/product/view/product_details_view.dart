@@ -9,7 +9,7 @@ import '../../../core/utils/functions/show_login_dialog.dart';
 import '../../../core/utils/responsive_helper.dart';
 import '../../../core/utils/widgets/custom_button.dart';
 import '../../../core/utils/widgets/custom_loading_indicator.dart';
-import '../../../core/utils/widgets/search_text_field.dart';
+import '../../home/search/view/widets/search_text_field.dart';
 import '../view_model/product_cubit.dart';
 import '../view_model/product_state.dart';
 import 'widgets/product_color_section.dart';
@@ -328,14 +328,13 @@ class _ProductDetailsContentState extends State<_ProductDetailsContent> {
       bottomNavigationBar: BlocBuilder<ProductCubit, ProductState>(
         builder: (context, state) {
           if (state.status == ProductStatus.success && state.product != null) {
-            return Padding(
-            padding:   EdgeInsets.symmetric(
-                horizontal: 16.toW,
-                vertical: 8.toH,
-              ),
-              child: CustomButton(
-                text: const Text('إضافة إلى السلة'),
-                onPressed: () {},
+            return SafeArea(
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16.toW),
+                child: CustomButton(
+                  text: const Text('إضافة إلى السلة'),
+                  onPressed: () {},
+                ),
               ),
             );
           }
