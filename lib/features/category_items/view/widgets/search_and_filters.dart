@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/utils/responsive_helper.dart';
 import '../../../../core/utils/widgets/custom_button.dart';
 import '../../../../core/utils/widgets/custom_modal_sheet.dart';
-import '../../../home/search/view/widets/search_text_field.dart';
+import '../../../search/view/widgets/search_text_field.dart';
 
 class SearchAndFilters extends StatelessWidget {
   const SearchAndFilters({super.key});

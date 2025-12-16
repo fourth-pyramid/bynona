@@ -16,14 +16,16 @@ class ProductImageCarousel extends StatefulWidget {
 
 class _ProductImageCarouselState extends State<ProductImageCarousel> {
   int _currentImageIndex = 0;
+  final CarouselSliderController _carouselController =
+      CarouselSliderController();
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final hasImages = widget.images.isNotEmpty;
 
-    if (!hasImages) {
+    if (widget.images.isEmpty) {
       return Container(
+        height: 250.toH,
         color: Colors.grey[200],
         child: const Icon(Icons.image_not_supported, size: 80),
       );
@@ -31,16 +33,15 @@ class _ProductImageCarouselState extends State<ProductImageCarousel> {
 
     return Column(
       children: [
-        // Action buttons (Favorite and Share)
+        /// الصورة الكبيرة
         CarouselSlider(
+          carouselController: _carouselController,
           options: CarouselOptions(
-            height: 300.toH,
-            viewportFraction: 1.0,
+            height: 260.toH,
+            viewportFraction: 1,
             enableInfiniteScroll: widget.images.length > 1,
             onPageChanged: (index, reason) {
-              setState(() {
-                _currentImageIndex = index;
-              });
+              setState(() => _currentImageIndex = index);
             },
           ),
           items: widget.images
@@ -58,30 +59,51 @@ class _ProductImageCarouselState extends State<ProductImageCarousel> {
               )
               .toList(),
         ),
-        if (widget.images.length > 1)
-          Padding(
-            padding: EdgeInsets.only(top: 16.toH),
+
+        /// الصور الصغيرة (Thumbnails)
+        if (widget.images.length > 1) ...[
+          SizedBox(height: 12.toH),
+          Center(
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: widget.images
-                  .asMap()
-                  .entries
-                  .map(
-                    (entry) => Container(
-                      width: 10.toW,
-                      height: 10.toH,
-                      margin: EdgeInsets.symmetric(horizontal: 4.toW),
+              mainAxisSize: MainAxisSize.min,
+              children: List.generate(widget.images.length, (index) {
+                final isSelected = _currentImageIndex == index;
+
+                return GestureDetector(
+                  onTap: () {
+                    _carouselController.animateToPage(index);
+                    setState(() => _currentImageIndex = index);
+                  },
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 10.toW),
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 200),
+                      padding: EdgeInsets.all(2.toW),
                       decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: _currentImageIndex == entry.key
-                            ? theme.primaryColor
-                            : Colors.grey.shade800,
+                        borderRadius: BorderRadius.circular(8.toR),
+                        border: Border.all(
+                          color: isSelected
+                              ? theme.primaryColor
+                              : Colors.transparent,
+                          width: 2,
+                        ),
+                      ),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(6.toR),
+                        child: CachedNetworkImage(
+                          imageUrl: widget.images[index],
+                          width: 60.toW,
+                          height: 60.toH,
+                          fit: BoxFit.cover,
+                        ),
                       ),
                     ),
-                  )
-                  .toList(),
+                  ),
+                );
+              }),
             ),
           ),
+        ],
       ],
     );
   }

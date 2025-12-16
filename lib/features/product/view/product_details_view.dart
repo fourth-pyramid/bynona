@@ -9,14 +9,18 @@ import '../../../core/utils/functions/show_login_dialog.dart';
 import '../../../core/utils/responsive_helper.dart';
 import '../../../core/utils/widgets/custom_button.dart';
 import '../../../core/utils/widgets/custom_loading_indicator.dart';
-import '../../home/search/view/widets/search_text_field.dart';
+import '../../search/view/widgets/search_text_field.dart';
+import '../../cart/cubit/cart_cubit.dart';
 import '../view_model/product_cubit.dart';
 import '../view_model/product_state.dart';
 import 'widgets/product_color_section.dart';
 import 'widgets/product_description_section.dart';
+import 'widgets/product_expand.dart';
 import 'widgets/product_image_carousel.dart';
+import 'widgets/quantity_selector.dart';
 import '../../../core/models/product.dart' as core_product;
 import '../../../core/models/offer.dart' as core_offer;
+import '../../../core/models/cart_response.dart';
 
 class ProductDetailsView extends StatelessWidget {
   const ProductDetailsView({required this.productId, super.key});
@@ -40,6 +44,18 @@ class _ProductDetailsContent extends StatefulWidget {
 
 class _ProductDetailsContentState extends State<_ProductDetailsContent> {
   String? _selectedColor;
+  int _selectedQuantity = 1;
+
+  @override
+  void initState() {
+    super.initState();
+    // Initialize quantity with minQuantity when product is loaded
+    // However, since product is loaded asynchronously in BlocBuilder,
+    // we need to handle this initialization in the build method or listen to state changes.
+    // For simplicity and to handle rebuilds correctly without resetting user choice unnecessarily,
+    // we will handle default value logic in the UI rendering part if it hasn't been set yet suitable for the product.
+    // Actually, a better approach is to rely on BlocListener or just set it if it's 1 (default) and we have a minQuantity.
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -289,8 +305,9 @@ class _ProductDetailsContentState extends State<_ProductDetailsContent> {
 
                       /// Description
                       if (product.desc.isNotEmpty) ...[
-                        Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 16.0.toW),
+                        ProductAccordion(
+                          title: 'وصف المنتج',
+
                           child: ProductDescriptionSection(
                             description: product.desc,
                           ),
@@ -299,19 +316,19 @@ class _ProductDetailsContentState extends State<_ProductDetailsContent> {
 
                       /// Color Picker
                       if (product.properties.color.isNotEmpty) ...[
-                        Padding(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 16.0.toW,
-                            vertical: 10.toH,
-                          ),
-                          child: ProductColorSection(
-                            colors: product.properties.color,
-                            selectedColor: _selectedColor,
-                            onColorSelected: (color) {
-                              setState(() {
-                                _selectedColor = color;
-                              });
-                            },
+                        ProductAccordion(
+                          title: 'خصائص المنتج',
+                          child: Padding(
+                            padding: EdgeInsets.symmetric(vertical: 10.0.toH),
+                            child: ProductColorSection(
+                              colors: product.properties.color,
+                              selectedColor: _selectedColor,
+                              onColorSelected: (color) {
+                                setState(() {
+                                  _selectedColor = color;
+                                });
+                              },
+                            ),
                           ),
                         ),
                       ],
@@ -325,21 +342,109 @@ class _ProductDetailsContentState extends State<_ProductDetailsContent> {
           return const Center(child: Text('لا توجد بيانات'));
         },
       ),
-      bottomNavigationBar: BlocBuilder<ProductCubit, ProductState>(
-        builder: (context, state) {
-          if (state.status == ProductStatus.success && state.product != null) {
-            return SafeArea(
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.toW),
-                child: CustomButton(
-                  text: const Text('إضافة إلى السلة'),
-                  onPressed: () {},
-                ),
+      bottomNavigationBar: BlocListener<CartCubit, CartState>(
+        bloc: getIt<CartCubit>(),
+        listener: (context, cartState) {
+          if (cartState is CartSuccess) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(cartState.message),
+                duration: const Duration(seconds: 2),
+              ),
+            );
+          } else if (cartState is CartError) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(cartState.message),
+                duration: const Duration(seconds: 2),
               ),
             );
           }
-          return const SizedBox.shrink();
         },
+        child: SafeArea(
+          child: Padding(
+            padding: EdgeInsets.only(
+              left: 16.0.toW,
+              right: 16.0.toW,
+              bottom: 10.toH,
+            ),
+            child: BlocBuilder<ProductCubit, ProductState>(
+              builder: (context, state) {
+                if (state.status == ProductStatus.success &&
+                    state.product != null) {
+                  final product = state.product!.data;
+                  final int minQty = product.minQuantity;
+                  // Ensure we respect minQuantity even if state is lower (e.g. init at 1)
+                  final int effectiveQuantity = _selectedQuantity < minQty
+                      ? minQty
+                      : _selectedQuantity;
+
+                  return Row(
+                    children: [
+                      Flexible(
+                        flex: 4,
+                        child: BlocBuilder<CartCubit, CartState>(
+                          bloc: getIt<CartCubit>(),
+                          builder: (context, cartState) {
+                            final bool isLoading = cartState is CartLoading;
+                            Cart? cart;
+                            if (cartState is CartLoaded) {
+                              cart = cartState.cart;
+                            } else if (cartState is CartSuccess) {
+                              cart = cartState.cart;
+                            }
+
+                            final bool isInCart =
+                                cart?.items.any(
+                                  (item) => item.id == product.id,
+                                ) ??
+                                false;
+
+                            return CustomButton(
+                              isLoading: isLoading,
+                              text: Text(
+                                isInCart ? 'المنتج مضاف' : 'إضافة إلى السلة',
+                              ),
+                              backgroundColor: isInCart
+                                  ? Colors.grey
+                                  : Theme.of(context).primaryColor,
+                              onPressed: isInCart
+                                  ? null
+                                  : () {
+                                      if (getIt<AuthService>().isLoggedIn) {
+                                        getIt<CartCubit>().addToCart(
+                                          productId: product.id,
+                                          quantity: effectiveQuantity,
+                                        );
+                                      } else {
+                                        showLoginDialog(context);
+                                      }
+                                    },
+                            );
+                          },
+                        ),
+                      ),
+                      SizedBox(width: 6.toW),
+                      Flexible(
+                        child: QuantitySelector(
+                          selectedQuantity: effectiveQuantity,
+                          minQuantity: minQty,
+                          maxQuantity: product.stock,
+                          onQuantityChanged: (quantity) {
+                            setState(() {
+                              _selectedQuantity = quantity;
+                            });
+                          },
+                        ),
+                      ),
+                    ],
+                  );
+                }
+                return const SizedBox.shrink();
+              },
+            ),
+          ),
+        ),
       ),
     );
   }

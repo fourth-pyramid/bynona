@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/utils/responsive_helper.dart';
-import '../../../core/utils/widgets/custom_loading_indicator.dart';
 import '../service/profile_service.dart';
 import '../view_model/profile_cubit/profile_cubit.dart';
 
@@ -153,22 +152,23 @@ class _ChangePasswordSettingState extends State<ChangePasswordSetting> {
           ),
           bottomNavigationBar: SafeArea(
             child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16.toW),
+              padding: EdgeInsets.only(
+                left: 16.toW,
+                right: 16.toW,
+                bottom: 8.toH,
+              ),
               child: CustomButton(
-                text: isLoading
-                    ? const CustomLoadingIndicator()
-                    : Text(localizations.save_text),
-                onPressed: isLoading
-                    ? null
-                    : () {
-                        if (_formKey.currentState!.validate()) {
-                          context.read<ProfileCubit>().changePassword(
-                            oldPassword: _oldPasswordController.text,
-                            password: _newPasswordController.text,
-                            confirmPassword: _confirmPasswordController.text,
-                          );
-                        }
-                      },
+                isLoading: isLoading,
+                text: Text(localizations.save_text),
+                onPressed: () {
+                  if (_formKey.currentState!.validate()) {
+                    context.read<ProfileCubit>().changePassword(
+                      oldPassword: _oldPasswordController.text,
+                      password: _newPasswordController.text,
+                      confirmPassword: _confirmPasswordController.text,
+                    );
+                  }
+                },
               ),
             ),
           ),

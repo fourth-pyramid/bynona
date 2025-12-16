@@ -4,7 +4,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../core/service/service_locator.dart';
+
 import '../../core/utils/responsive_helper.dart';
+import '../cart/cubit/cart_cubit.dart';
 import '../categories/view/categories_view.dart';
 import '../home/all_products/view_model/all_products_cubit.dart';
 import '../home/home_view.dart';
@@ -41,7 +43,10 @@ class _LayoutViewState extends State<LayoutView> {
     _screens = [
       ProfileView(goToFavourte: () => setState(() => _currentIndex = 1)),
       const FavoritesView(),
-      ProductsCart(gnToHome: () => setState(() => _currentIndex = 4)),
+      BlocProvider.value(
+        value: getIt<CartCubit>(),
+        child: ProductsCart(gnToHome: () => setState(() => _currentIndex = 4)),
+      ),
       const CategoriesView(),
       MultiBlocProvider(
         providers: [
@@ -54,7 +59,25 @@ class _LayoutViewState extends State<LayoutView> {
         ),
       ),
     ];
+
+    // Listen to auth changes to reset cart and favorites on logout
+    // context.read<AuthService>().addListener(_onAuthChanged);
   }
+
+  // void _onAuthChanged() {
+  //   final authService = context.read<AuthService>();
+  //   if (!authService.isLoggedIn) {
+  //     // User logged out, reset cart and favorites
+  //     getIt<CartCubit>().reset();
+  //     getIt<FavoriteCubit>().reset();
+  //   }
+  // }
+
+  // @override
+  // void dispose() {
+  //   context.read<AuthService>().removeListener(_onAuthChanged);
+  //   super.dispose();
+  // }
 
   void showToast(String message) {
     final overlay = Overlay.of(context);
@@ -69,7 +92,10 @@ class _LayoutViewState extends State<LayoutView> {
               color: Colors.black.withAlpha((0.6 * 255).toInt()),
               borderRadius: BorderRadius.circular(12.toR),
             ),
-            child: Text(message, style: theme.textTheme.bodyLarge),
+            child: Text(
+              message,
+              style: theme.textTheme.bodyLarge?.copyWith(color: Colors.white),
+            ),
           ),
         ),
       ),
@@ -104,7 +130,7 @@ class _LayoutViewState extends State<LayoutView> {
         if (_lastBackPressTime == null ||
             now.difference(_lastBackPressTime!) > const Duration(seconds: 2)) {
           _lastBackPressTime = now;
-          showToast('اضغط مرة ثانية للخروج');
+          showToast('اضغط مره اخري للخروج من التطبيق');
           return;
         }
         SystemNavigator.pop(); // يسمح بالخروج

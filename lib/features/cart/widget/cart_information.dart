@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/models/cart_response.dart';
 import '../../../core/utils/navigation_helper.dart';
 import '../../../core/utils/responsive_helper.dart';
 import '../../../core/utils/widgets/custom_button.dart';
@@ -8,12 +9,32 @@ import '../../../core/utils/widgets/custom_modal_sheet.dart';
 import 'payment_view.dart';
 
 class CartInformation extends StatelessWidget {
-  const CartInformation({super.key, this.gnToHome});
+  const CartInformation({required this.cart, super.key, this.gnToHome});
   final VoidCallback? gnToHome;
+  final Cart cart;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final itemCount = cart.items.length;
+
+    // Calculate total from items instead of using cart.total
+    // Apply percentage discount if available
+    final totalPrice = cart.items.fold<double>(0.0, (sum, item) {
+      final itemPrice = double.tryParse(item.price) ?? 0.0;
+      final hasOffer = item.offers != null && item.offers!.isNotEmpty;
+      final discountPercentage = hasOffer
+          ? item.offers!.first.discountPrice
+          : null;
+
+      // Calculate price after discount if available
+      final priceToUse =
+          (hasOffer && discountPercentage != null && discountPercentage > 0)
+          ? itemPrice - (itemPrice * discountPercentage / 100)
+          : itemPrice;
+
+      return sum + (priceToUse * item.quantity);
+    });
     return Container(
       padding: EdgeInsetsDirectional.symmetric(
         horizontal: 16.toW,
@@ -30,9 +51,12 @@ class CartInformation extends StatelessWidget {
             children: [
               Text('قيمة الطلب', style: theme.textTheme.titleMedium),
               SizedBox(width: 10.toW),
-              Text('المنتجات', style: theme.textTheme.titleMedium),
+              Text('($itemCount منتجات)', style: theme.textTheme.titleMedium),
               const Spacer(),
-              Text('ج .م 0', style: theme.textTheme.titleMedium),
+              Text(
+                'ج .م ${totalPrice.toStringAsFixed(2)}',
+                style: theme.textTheme.titleMedium,
+              ),
             ],
           ),
           Padding(

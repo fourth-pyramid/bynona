@@ -1,84 +1,82 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../core/models/cart_response.dart';
 import '../../../core/utils/responsive_helper.dart';
+import '../cubit/cart_cubit.dart';
 import 'cart_item.dart';
 
 class CartItemsList extends StatelessWidget {
-  const CartItemsList({super.key});
+  const CartItemsList({required this.items, super.key});
+  final List<CartItem> items;
 
   @override
-  Widget build(BuildContext context) {
-    final List<Map<String, dynamic>> cartItemsData = [
-      {
-        "name": "iPhone 15 Pro Max",
-        "specs":
-            "الشاشة: Super Retina XDR\nمقاس: 6.7 بوصة\nالكاميرا: ثلاثية بدقة 48 ميجا بكسل\nالمعالج: A17 Pro القوي جدًا\nالتخزين: 256/512 جيجا",
-        "image": 'assets/images/phone.jpg',
-        "price": 50000,
-      },
-      {
-        "name": "iPhone 15 Pro Max",
-        "specs":
-            "الشاشة: Super Retina XDR\nمقاس: 6.7 بوصة\nالكاميرا: ثلاثية بدقة 48 ميجا بكسل\nالمعالج: A17 Pro القوي جدًا\nالتخزين: 256/512 جيجا",
-        "image": 'assets/images/phone.jpg',
-        "price": 50000,
-      },
-      {
-        "name": "iPhone 15 Pro Max",
-        "specs":
-            "الشاشة: Super Retina XDR\nمقاس: 6.7 بوصة\nالكاميرا: ثلاثية بدقة 48 ميجا بكسل\nالمعالج: A17 Pro القوي جدًا\nالتخزين: 256/512 جيجا",
-        "image": 'assets/images/phone.jpg',
-        "price": 50000,
-      },
-      {
-        "name": "iPhone 15 Pro Max",
-        "specs":
-            "الشاشة: Super Retina XDR\nمقاس: 6.7 بوصة\nالكاميرا: ثلاثية بدقة 48 ميجا بكسل\nالمعالج: A17 Pro القوي جدًا\nالتخزين: 256/512 جيجا",
-        "image": 'assets/images/phone.jpg',
-        "price": 50000,
-      },
-      {
-        "name": "iPhone 15 Pro Max",
-        "specs":
-            "الشاشة: Super Retina XDR\nمقاس: 6.7 بوصة\nالكاميرا: ثلاثية بدقة 48 ميجا بكسل\nالمعالج: A17 Pro القوي جدًا\nالتخزين: 256/512 جيجا",
-        "image": 'assets/images/phone.jpg',
-        "price": 50000,
-      },
-      {
-        "name": "iPhone 15 Pro Max",
-        "specs":
-            "الشاشة: Super Retina XDR\nمقاس: 6.7 بوصة\nالكاميرا: ثلاثية بدقة 48 ميجا بكسل\nالمعالج: A17 Pro القوي جدًا\nالتخزين: 256/512 جيجا",
-        "image": 'assets/images/phone.jpg',
-        "price": 50000,
-      },
-      {
-        "name": "iPhone 15 Pro Max",
-        "specs":
-            "الشاشة: Super Retina XDR\nمقاس: 6.7 بوصة\nالكاميرا: ثلاثية بدقة 48 ميجا بكسل\nالمعالج: A17 Pro القوي جدًا\nالتخزين: 256/512 جيجا",
-        "image": 'assets/images/phone.jpg',
-        "price": 50000,
-      },
-      {
-        "name": "iPhone 15 Pro Max",
-        "specs":
-            "الشاشة: Super Retina XDR\nمقاس: 6.7 بوصة\nالكاميرا: ثلاثية بدقة 48 ميجا بكسل\nالمعالج: A17 Pro القوي جدًا\nالتخزين: 256/512 جيجا",
-        "image": 'assets/images/phone.jpg',
-        "price": 50000,
-      },
-    ];
-
-    return ListView.separated(
-      separatorBuilder: (context, index) => SizedBox(height: 6.toH),
-      itemCount: cartItemsData.length,
-      itemBuilder: (context, index) {
-        final item = cartItemsData[index];
-        return CartItem(
-          name: item["name"],
-          specs: item["specs"],
-          image: item["image"],
-          price: item["price"],
-        );
-      },
-    );
-  }
+  Widget build(BuildContext context) => ListView.separated(
+    separatorBuilder: (context, index) => SizedBox(height: 6.toH),
+    itemCount: items.length,
+    itemBuilder: (context, index) {
+      final item = items[index];
+      return Dismissible(
+        key: Key(item.id.toString()),
+        direction: DismissDirection.endToStart,
+        background: Container(
+          alignment: AlignmentDirectional.centerEnd,
+          padding: EdgeInsetsDirectional.only(end: 20.toW),
+          decoration: BoxDecoration(
+            color: Colors.red,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Icon(Icons.delete, color: Colors.white, size: 32.toW),
+        ),
+        confirmDismiss: (direction) async =>
+            await showDialog<bool>(
+              context: context,
+              builder: (BuildContext context) => AlertDialog(
+                title: const Text('تأكيد الحذف'),
+                content: Text(
+                  'هل أنت متأكد من حذف ${item.name} من السلة؟',
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                actions: [
+                  TextButton(
+                    onPressed: () => Navigator.of(context).pop(false),
+                    child: const Text('إلغاء'),
+                  ),
+                  TextButton(
+                    onPressed: () => Navigator.of(context).pop(true),
+                    style: TextButton.styleFrom(foregroundColor: Colors.red),
+                    child: const Text('حذف'),
+                  ),
+                ],
+              ),
+            ) ??
+            false,
+        onDismissed: (direction) {
+          context.read<CartCubit>().removeItem(cartItemId: item.id);
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                'تم إزالة ${item.name} من السلة',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+              duration: const Duration(seconds: 2),
+            ),
+          );
+        },
+        child: CartItemWidget(
+          name: item.name,
+          specs: item.desc,
+          image: item.imagePath,
+          price: double.tryParse(item.price) ?? 0.0,
+          quantity: item.quantity,
+          cartItemId: item.id,
+          minQuantity: item.minQuantity ?? 1,
+          stock: item.stock ?? 999999,
+          offers: item.offers,
+        ),
+      );
+    },
+  );
 }

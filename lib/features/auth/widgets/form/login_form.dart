@@ -6,7 +6,6 @@ import '../../../../core/utils/widgets/custom_faded_button.dart';
 import '../../../../core/utils/widgets/custom_form_field.dart';
 import '../../../../core/utils/widgets/custom_button.dart';
 import '../../../../core/utils/navigation_helper.dart';
-import '../../../../core/utils/widgets/custom_loading_indicator.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../wholesale_or_retail/wholesale_or_retail_view.dart';
 import '../forget_password/forget_password_view.dart';
@@ -161,21 +160,18 @@ class _LoginFormState extends State<LoginForm> {
                     SizedBox(width: 12.toW),
                     Expanded(
                       child: CustomButton(
-                        text: isLoading
-                            ? const CustomLoadingIndicator()
-                            : Text(localizations.auth_login),
+                        isLoading: isLoading,
+                        text: Text(localizations.auth_login),
 
-                        onPressed: isLoading
-                            ? null
-                            : () {
-                                if (!_formKey.currentState!.validate()) {
-                                  return;
-                                }
-                                context.read<LoginCubit>().login(
-                                  email: _emailController.text.trim(),
-                                  password: _passwordController.text.trim(),
-                                );
-                              },
+                        onPressed: () {
+                          if (!_formKey.currentState!.validate()) {
+                            return;
+                          }
+                          context.read<LoginCubit>().login(
+                            email: _emailController.text.trim(),
+                            password: _passwordController.text.trim(),
+                          );
+                        },
                       ),
                     ),
                   ],

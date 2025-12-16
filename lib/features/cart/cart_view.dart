@@ -1,20 +1,76 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../core/utils/responsive_helper.dart';
+import 'cubit/cart_cubit.dart';
 import 'widget/cart_information.dart';
 import 'widget/cart_items_list.dart';
 
-class ProductsCart extends StatelessWidget {
+class ProductsCart extends StatefulWidget {
   const ProductsCart({super.key, this.gnToHome});
   final VoidCallback? gnToHome;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('سله التسوق')),
-    body: Column(
-      children: [
-        const Expanded(child: CartItemsList()),
-        CartInformation(gnToHome: gnToHome),
-      ],
-    ),
-  );
+  State<ProductsCart> createState() => _ProductsCartState();
+}
+
+class _ProductsCartState extends State<ProductsCart> {
+  @override
+  void initState() {
+    super.initState();
+
+    context.read<CartCubit>().getCart();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('سله التسوق')),
+      body: BlocBuilder<CartCubit, CartState>(
+        builder: (context, state) {
+          if (state is CartLoading) {
+            return const Center(child: CircularProgressIndicator());
+          }
+
+          final cart = state is CartLoaded
+              ? state.cart
+              : state is CartSuccess
+              ? state.cart
+              : null;
+
+          if (cart == null || cart.items.isEmpty) {
+            return Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    Icons.shopping_cart_outlined,
+                    size: 64.toW,
+                    color: theme.colorScheme.primary,
+                  ),
+                  SizedBox(height: 16.toH),
+                  Text('سلة التسوق فارغة', style: theme.textTheme.titleMedium),
+                  SizedBox(height: 8.toH),
+                  Text(
+                    'ابدأ بإضافة منتجات إلى سلة التسوق',
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodyMedium,
+                  ),
+                ],
+              ),
+            );
+          }
+
+          return Column(
+            children: [
+              Expanded(child: CartItemsList(items: cart.items)),
+              CartInformation(cart: cart, gnToHome: widget.gnToHome),
+            ],
+          );
+        },
+      ),
+    );
+  }
 }

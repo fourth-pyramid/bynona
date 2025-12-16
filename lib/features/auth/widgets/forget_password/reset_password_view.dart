@@ -5,7 +5,6 @@ import '../../../../core/service/service_locator.dart';
 import '../../../../core/utils/responsive_helper.dart';
 import '../../../../core/utils/widgets/custom_button.dart';
 import '../../../../core/utils/widgets/custom_form_field.dart';
-import '../../../../core/utils/widgets/custom_loading_indicator.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../view_model/reset_password_cubit/reset_password_cubit.dart';
 import '../../view_model/reset_password_cubit/reset_password_state.dart';
@@ -148,9 +147,8 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
             bottomNavigationBar: Padding(
               padding: EdgeInsetsDirectional.symmetric(horizontal: 16.toW),
               child: CustomButton(
-                text: state.status == ResetPasswordStatus.loading
-                    ? const CustomLoadingIndicator()
-                    : Text(localizations.save_text),
+                isLoading: state.status == ResetPasswordStatus.loading,
+                text: Text(localizations.save_text),
                 onPressed: () {
                   if (_formKey.currentState!.validate()) {
                     cubit.resetPassword(

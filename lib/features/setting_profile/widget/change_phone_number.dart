@@ -5,7 +5,6 @@ import 'package:phone_text_field/phone_text_field.dart';
 import '../../../core/service/cache_helper.dart';
 import '../../../core/utils/responsive_helper.dart';
 import '../../../core/utils/widgets/custom_button.dart';
-import '../../../core/utils/widgets/custom_loading_indicator.dart';
 import '../service/profile_service.dart';
 import '../view_model/profile_cubit/profile_cubit.dart';
 import '../../../l10n/app_localizations.dart';
@@ -92,29 +91,30 @@ class _ChangePhoneNumberBodyState extends State<_ChangePhoneNumberBody> {
           ),
           bottomNavigationBar: SafeArea(
             child: Padding(
-              padding: EdgeInsetsDirectional.symmetric(horizontal: 16.toW),
+              padding: EdgeInsets.only(
+                left: 16.toW,
+                right: 16.toW,
+                bottom: 8.toH,
+              ),
               child: CustomButton(
-                text: isLoading
-                    ? const CustomLoadingIndicator()
-                    : Text(localizations.save_text),
-                onPressed: isLoading
-                    ? null
-                    : () {
-                        if (_formKey.currentState!.validate()) {
-                          final cubit = context.read<ProfileCubit>();
-                          final currentUser = CacheHelper.getUser();
+                isLoading: isLoading,
+                text: Text(localizations.save_text),
+                onPressed: () {
+                  if (_formKey.currentState!.validate()) {
+                    final cubit = context.read<ProfileCubit>();
+                    final currentUser = CacheHelper.getUser();
 
-                          if (currentUser != null) {
-                            cubit.updatePhone(phone: _phoneNumber);
-                          } else {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text('Failed to load user data'),
-                              ),
-                            );
-                          }
-                        }
-                      },
+                    if (currentUser != null) {
+                      cubit.updatePhone(phone: _phoneNumber);
+                    } else {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('Failed to load user data'),
+                        ),
+                      );
+                    }
+                  }
+                },
               ),
             ),
           ),

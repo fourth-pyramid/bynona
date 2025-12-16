@@ -86,7 +86,7 @@ class AppContent extends StatelessWidget {
                       listener: (context, state) {
                         if (state is InternetDisconnected) {
                           Fluttertoast.showToast(
-                            msg: "No Internet Connection",
+                            msg: 'No Internet Connection',
                             toastLength: Toast.LENGTH_LONG,
                             gravity: ToastGravity.BOTTOM,
 
@@ -95,7 +95,7 @@ class AppContent extends StatelessWidget {
                           );
                         } else if (state is InternetConnected) {
                           Fluttertoast.showToast(
-                            msg: "Back Online",
+                            msg: 'Back Online',
                             toastLength: Toast.LENGTH_SHORT,
                             gravity: ToastGravity.BOTTOM,
 
