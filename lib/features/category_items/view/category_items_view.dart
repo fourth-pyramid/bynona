@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../core/service/service_locator.dart';
 import '../../../../../core/utils/responsive_helper.dart';
 import '../../../../../core/utils/widgets/custom_loading_indicator.dart';
+import '../../../l10n/app_localizations.dart';
 import '../service/category_items_service.dart';
 
 import '../view_model/category_items_cubit.dart';
@@ -39,18 +40,19 @@ class _CategoryItemsViewState extends State<CategoryItemsView> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final localizations = AppLocalizations.of(context)!;
 
     // Determine the title based on fetch type
     String title;
     switch (widget.fetchType) {
       case ItemFetchType.category:
-        title = widget.categoryName ?? 'المنتجات';
+        title = widget.categoryName ?? localizations.products_text;
         break;
       case ItemFetchType.recently:
-        title = 'وصل حديثاً';
+        title = localizations.recently_arrived_text;
         break;
       case ItemFetchType.offers:
-        title = 'الخصومات والعروض';
+        title = localizations.offers_discount_text;
         break;
     }
 

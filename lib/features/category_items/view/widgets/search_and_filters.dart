@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/utils/responsive_helper.dart';
 import '../../../../core/utils/widgets/custom_button.dart';
 import '../../../../core/utils/widgets/custom_modal_sheet.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../search/view/widgets/search_text_field.dart';
 
 class SearchAndFilters extends StatelessWidget {
@@ -11,6 +12,7 @@ class SearchAndFilters extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final localizations = AppLocalizations.of(context)!;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -53,7 +55,10 @@ class SearchAndFilters extends StatelessWidget {
                           color: theme.textTheme.titleMedium?.color,
                         ),
                         SizedBox(width: 6.toW),
-                        Text('تصفيه', style: theme.textTheme.titleMedium),
+                        Text(
+                          localizations.filter_text,
+                          style: theme.textTheme.titleMedium,
+                        ),
                       ],
                     ),
                   ),
@@ -78,13 +83,13 @@ class SearchAndFilters extends StatelessWidget {
                       builder: (context) {
                         int selectedOption = 0;
                         final List<String> options = [
-                          'الأكثر شيوعا',
-                          'أ>ي',
-                          'ي<أ',
-                          'منخفض إلي مرتفع',
-                          'مرتفع إلي منخفض ',
-                          'الأحدث',
-                          'تخفضيات مميزة ',
+                          localizations.most_popular_text,
+                          localizations.a_to_z_text,
+                          localizations.z_to_a_text,
+                          localizations.low_to_high_text,
+                          localizations.high_to_low_text,
+                          localizations.latest_text,
+                          localizations.featured_discounts_text,
                         ];
 
                         return StatefulBuilder(
@@ -104,7 +109,7 @@ class SearchAndFilters extends StatelessWidget {
                                     horizontal: 12.toW,
                                   ),
                                   child: Text(
-                                    'ترتيب ب',
+                                    localizations.sort_by_text,
                                     style: Theme.of(
                                       context,
                                     ).textTheme.titleLarge,
@@ -126,7 +131,7 @@ class SearchAndFilters extends StatelessWidget {
                                     horizontal: 16.0.toW,
                                   ),
                                   child: CustomButton(
-                                    text: const Text('تطبيق'),
+                                    text: Text(localizations.apply_text),
                                     onPressed: () {
                                       Navigator.pop(context, selectedOption);
                                     },
@@ -156,7 +161,10 @@ class SearchAndFilters extends StatelessWidget {
                           color: theme.textTheme.titleMedium?.color,
                         ),
                         SizedBox(width: 6.toW),
-                        Text('ترتيب ب', style: theme.textTheme.titleMedium),
+                        Text(
+                          localizations.sort_by_text,
+                          style: theme.textTheme.titleMedium,
+                        ),
                       ],
                     ),
                   ),

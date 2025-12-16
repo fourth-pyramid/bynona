@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../l10n/app_localizations.dart';
 import '../../view_model/search_cubit.dart';
 import '../search_view.dart';
 import '../../../../core/service/service_locator.dart';
@@ -32,7 +33,10 @@ class _SearchTextFieldState extends State<SearchTextField> {
   }
 
   @override
-  Widget build(BuildContext context) => SizedBox(
+  Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
+    
+    return SizedBox(
     height: 38.toH,
     child: TextField(
       focusNode: _focusNode,
@@ -50,7 +54,7 @@ class _SearchTextFieldState extends State<SearchTextField> {
         );
       },
       decoration: InputDecoration(
-        hintText: 'البحث في Bynona',
+        hintText: localizations.search_text('Bynona'),
         hintStyle: widget.theme.textTheme.bodyLarge,
         prefixIcon: Icon(Icons.search, size: 25.toW),
         filled: true,
@@ -64,4 +68,5 @@ class _SearchTextFieldState extends State<SearchTextField> {
       ),
     ),
   );
+}
 }

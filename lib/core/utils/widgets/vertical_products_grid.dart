@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
+import '../../../l10n/app_localizations.dart';
 import '../../service/service_locator.dart';
 import '../../service/auth_service.dart';
 import '../../theme/app_colors.dart';
@@ -172,25 +173,28 @@ class EmptyWidget extends StatelessWidget {
   const EmptyWidget({super.key});
 
   @override
-  Widget build(BuildContext context) => const Center(
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(Icons.search_off, size: 80, color: AppColors.primary),
-        SizedBox(height: 16),
-        Text(
-          'لا يوجد منتجات في هذا القسم حالياً',
-          style: TextStyle(fontSize: 20, color: AppColors.primary),
+  Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(Icons.search_off, size: 80, color: AppColors.primary),
+          const SizedBox(height: 16),
+          Text(
+            localizations.no_products_in_section_text,
+            style: const TextStyle(fontSize: 20, color: AppColors.primary),
 
-          textAlign: TextAlign.center,
-        ),
-        SizedBox(height: 10),
-        Text(
-          'تصفّح الأقسام الأخرى للعثور على ما تحتاجه',
-          style: TextStyle(fontSize: 16),
-          textAlign: TextAlign.center,
-        ),
-      ],
-    ),
-  );
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 10),
+          Text(
+            localizations.browse_other_sections_text,
+            style: const TextStyle(fontSize: 16),
+            textAlign: TextAlign.center,
+          ),
+        ],
+      ),
+    );
+  }
 }

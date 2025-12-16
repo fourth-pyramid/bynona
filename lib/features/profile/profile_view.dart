@@ -34,35 +34,36 @@ class ProfileView extends StatelessWidget {
         builder: (context, themeState) =>
             BlocBuilder<LanguageCubit, LanguageState>(
               builder: (context, languageState) {
-                final l10n = AppLocalizations.of(context)!;
+                final localizations = AppLocalizations.of(context)!;
 
                 // Get current theme mode text
                 String themeText;
                 switch (themeState.themeMode) {
                   case ThemeMode.light:
-                    themeText = l10n.light_mode_text;
+                    themeText = localizations.light_mode_text;
                     break;
                   case ThemeMode.dark:
-                    themeText = l10n.dark_mode_text;
+                    themeText = localizations.dark_mode_text;
                     break;
                   case ThemeMode.system:
-                    themeText = l10n.system_mode_text;
+                    themeText = localizations.system_mode_text;
                     break;
                 }
 
                 // Get current language text
                 final languageText = languageState.locale.languageCode == 'ar'
-                    ? l10n.arabic_text
-                    : l10n.english_text;
+                    ? localizations.arabic_text
+                    : localizations.english_text;
 
                 final sections = [
                   {
-                    'title': 'الحساب',
+                    'title': localizations.account_text,
                     'items': [
                       if (isLoggedIn)
                         {
-                          'title': 'المعلومات الشخصية',
-                          'subtitle': 'تغيير المعلومات الشخصية',
+                          'title': localizations.personal_information_text,
+                          'subtitle':
+                              localizations.change_personal_information_text,
                           'image': 'assets/icons/personal.png',
                           'onTap': () {
                             navigateWithTransition(
@@ -73,28 +74,28 @@ class ProfileView extends StatelessWidget {
                           },
                         },
                       {
-                        'title': 'المفضلة',
-                        'subtitle': 'الطلبات المفضلة',
+                        'title': localizations.favorite_text,
+                        'subtitle': localizations.favorite_products_text,
                         'image': 'assets/icons/favourite.png',
                         'onTap': goToFavourte,
                       },
                       {
-                        'title': 'الطلبات',
-                        'subtitle': 'سجل الطلبات',
+                        'title': localizations.orders_text,
+                        'subtitle': localizations.orders_text,
                         'image': 'assets/icons/more.png',
                       },
                     ],
                   },
                   {
-                    'title': 'الإعدادات',
+                    'title': localizations.settings_text,
                     'items': [
                       {
-                        'title': 'الإشعارات',
-                        'subtitle': 'إعدادات الإشعارات',
+                        'title': localizations.notifications_text,
+                        'subtitle': localizations.notifications_text,
                         'image': 'assets/icons/notification.png',
                       },
                       {
-                        'title': 'تغيير اللغه',
+                        'title': localizations.change_language_text,
                         'subtitle': languageText,
                         'image': 'assets/icons/tran.png',
                         'onTap': () => showCustomModalBottomSheet(
@@ -103,7 +104,7 @@ class ProfileView extends StatelessWidget {
                         ),
                       },
                       {
-                        'title': 'تغيير المظهر',
+                        'title': localizations.enable_dark_mode_text,
                         'subtitle': themeText,
                         'icon': Icons.brightness_6,
                         'onTap': () => showCustomModalBottomSheet(
@@ -117,12 +118,16 @@ class ProfileView extends StatelessWidget {
 
                 if (isLoggedIn) {
                   sections.add({
-                    'title': 'الخصوصية',
+                    'title': localizations.privacy_text,
                     'items': [
                       {
-                        'title': 'تسجيل الخروج',
+                        'title': localizations.logout_text,
                         'image': 'assets/icons/logout.png',
-                        'onTap': () => _showLogoutDialog(context, authService),
+                        'onTap': () => _showLogoutDialog(
+                          context,
+                          authService,
+                          localizations,
+                        ),
                       },
                     ],
                   });
@@ -226,16 +231,20 @@ class ProfileView extends StatelessWidget {
     );
   }
 
-  void _showLogoutDialog(BuildContext context, AuthService authService) {
+  void _showLogoutDialog(
+    BuildContext context,
+    AuthService authService,
+    AppLocalizations localizations,
+  ) {
     showDialog(
       context: context,
       builder: (_) => AlertDialog(
-        title: const Text('تأكيد تسجيل الخروج'),
-        content: const Text('هل أنت متأكد أنك تريد تسجيل الخروج؟'),
+        title: Text(localizations.logout_confirmation_text),
+        content: Text(localizations.logout_confirmation_message_shure_text),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('إلغاء'),
+            child: Text(localizations.cancel_text),
           ),
           TextButton(
             style: TextButton.styleFrom(foregroundColor: Colors.red),
@@ -251,7 +260,7 @@ class ProfileView extends StatelessWidget {
                 (route) => false,
               );
             },
-            child: const Text('تسجيل الخروج'),
+            child: Text(localizations.logout_text),
           ),
         ],
       ),

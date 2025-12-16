@@ -70,8 +70,8 @@ class _SettingProfileViewBodyState extends State<_SettingProfileViewBody> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         SettingItem(
-                          title: 'تغيير',
-                          subtitle: 'تغيير الاسم',
+                          title: localizations.chang_text,
+                          subtitle: localizations.change_name_text,
                           icon: Icons.person,
                           onTap: () {
                             if (state is ProfileLoaded) {

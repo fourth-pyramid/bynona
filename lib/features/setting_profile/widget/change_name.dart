@@ -38,111 +38,121 @@ class _ChangeNameState extends State<ChangeName> {
   }
 
   @override
-  Widget build(BuildContext context) => BlocProvider(
-    create: (context) => ProfileCubit(ProfileService()),
-    child: BlocConsumer<ProfileCubit, ProfileState>(
-      listener: (context, state) {
-        if (state is ProfileUpdated) {
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(const SnackBar(content: Text('تم تغيير الأسم بنجاح')));
-          Navigator.pop(context);
-        } else if (state is ProfileError) {
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text(state.message)));
-        }
-      },
-      builder: (context, state) {
-        final isLoading = state is ProfileUpdating;
-        final localizations = AppLocalizations.of(context)!;
-        final theme = Theme.of(context);
+  Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
+    return BlocProvider(
+      create: (context) => ProfileCubit(ProfileService()),
+      child: BlocConsumer<ProfileCubit, ProfileState>(
+        listener: (context, state) {
+          if (state is ProfileUpdated) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(localizations.name_updated_successfully_text),
+              ),
+            );
+            Navigator.pop(context);
+          } else if (state is ProfileError) {
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(SnackBar(content: Text(state.message)));
+          }
+        },
+        builder: (context, state) {
+          final isLoading = state is ProfileUpdating;
+          final localizations = AppLocalizations.of(context)!;
+          final theme = Theme.of(context);
 
-        return Scaffold(
-          appBar: AppBar(title: const Text('تغيير الأسم')),
-          body: SingleChildScrollView(
-            padding: EdgeInsets.symmetric(horizontal: 16.toW, vertical: 10.toH),
-            child: Form(
-              key: _formKey,
-              child: Column(
-                children: [
-                  Column(
-                    children: [
-                      CustomFormField(
-                        controller: _firstNameController,
-                        hint: localizations.first_name_text,
-                        theme: theme,
-                        validator: (value) {
-                          if (value != null &&
-                              value.trim().isEmpty &&
-                              _lastNameController.text.trim().isEmpty) {
-                            return '${localizations.first_name_text} مطلوب';
-                          }
-                          return null;
-                        },
-                      ),
-                      SizedBox(height: 16.toH),
-                      CustomFormField(
-                        controller: _lastNameController,
-                        hint: localizations.last_name_text,
-                        theme: theme,
-                        validator: (value) {
-                          if (value != null &&
-                              value.trim().isEmpty &&
-                              _firstNameController.text.trim().isEmpty) {
-                            return '${localizations.last_name_text} مطلوب';
-                          }
-                          return null;
-                        },
-                      ),
-                    ],
-                  ),
-                ],
+          return Scaffold(
+            appBar: AppBar(title: Text(localizations.change_name_text)),
+            body: SingleChildScrollView(
+              padding: EdgeInsets.symmetric(
+                horizontal: 16.toW,
+                vertical: 10.toH,
+              ),
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  children: [
+                    Column(
+                      children: [
+                        CustomFormField(
+                          controller: _firstNameController,
+                          hint: localizations.first_name_text,
+                          theme: theme,
+                          validator: (value) {
+                            if (value != null &&
+                                value.trim().isEmpty &&
+                                _lastNameController.text.trim().isEmpty) {
+                              return '${localizations.first_name_text} ${localizations.required_text}';
+                            }
+                            return null;
+                          },
+                        ),
+                        SizedBox(height: 16.toH),
+                        CustomFormField(
+                          controller: _lastNameController,
+                          hint: localizations.last_name_text,
+                          theme: theme,
+                          validator: (value) {
+                            if (value != null &&
+                                value.trim().isEmpty &&
+                                _firstNameController.text.trim().isEmpty) {
+                              return '${localizations.last_name_text} ${localizations.required_text}';
+                            }
+                            return null;
+                          },
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
-          bottomNavigationBar: SafeArea(
-            child: Padding(
-              padding: EdgeInsets.only(
-                left: 16.toW,
-                right: 16.toW,
-                bottom: 8.toH,
-              ),
-              child: CustomButton(
-                isLoading: isLoading,
-                text: Text(localizations.save_text),
-                onPressed: () {
-                  if (_formKey.currentState!.validate()) {
-                    final newFirstName = _firstNameController.text.trim();
-                    final newLastName = _lastNameController.text.trim();
+            bottomNavigationBar: SafeArea(
+              child: Padding(
+                padding: EdgeInsets.only(
+                  left: 16.toW,
+                  right: 16.toW,
+                  bottom: 8.toH,
+                ),
+                child: CustomButton(
+                  isLoading: isLoading,
+                  text: Text(localizations.save_text),
+                  onPressed: () {
+                    if (_formKey.currentState!.validate()) {
+                      final newFirstName = _firstNameController.text.trim();
+                      final newLastName = _lastNameController.text.trim();
 
-                    final firstNameToSend = newFirstName.isEmpty
-                        ? widget.firstName ?? ''
-                        : newFirstName;
+                      final firstNameToSend = newFirstName.isEmpty
+                          ? widget.firstName ?? ''
+                          : newFirstName;
 
-                    final lastNameToSend = newLastName.isEmpty
-                        ? widget.lastName ?? ''
-                        : newLastName;
+                      final lastNameToSend = newLastName.isEmpty
+                          ? widget.lastName ?? ''
+                          : newLastName;
 
-                    if (firstNameToSend == widget.firstName &&
-                        lastNameToSend == widget.lastName) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('لم يتم تعديل البيانات')),
+                      if (firstNameToSend == widget.firstName &&
+                          lastNameToSend == widget.lastName) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(localizations.data_not_updated_text),
+                          ),
+                        );
+                        return;
+                      }
+
+                      context.read<ProfileCubit>().updateName(
+                        firstName: firstNameToSend,
+                        lastName: lastNameToSend,
                       );
-                      return;
                     }
-
-                    context.read<ProfileCubit>().updateName(
-                      firstName: firstNameToSend,
-                      lastName: lastNameToSend,
-                    );
-                  }
-                },
+                  },
+                ),
               ),
             ),
-          ),
-        );
-      },
-    ),
-  );
+          );
+        },
+      ),
+    );
+  }
 }

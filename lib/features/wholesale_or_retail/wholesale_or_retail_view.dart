@@ -4,6 +4,7 @@ import '../../core/service/dio_helper.dart';
 import '../../core/utils/responsive_helper.dart';
 import '../../core/utils/widgets/custom_button.dart';
 import '../../core/utils/navigation_helper.dart';
+import '../../l10n/app_localizations.dart';
 import '../layout/layout_view.dart';
 import '../../core/service/service_locator.dart';
 import '../../core/utils/favorite/cubit/favorite_cubit.dart';
@@ -21,6 +22,7 @@ class _PurchaseTypeViewState extends State<PurchaseTypeView> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final localizations = AppLocalizations.of(context)!;
 
     return Scaffold(
       backgroundColor: theme.colorScheme.surface,
@@ -35,7 +37,7 @@ class _PurchaseTypeViewState extends State<PurchaseTypeView> {
               SizedBox(height: 50.toH),
 
               Text(
-                'اختار نوع التسوق الخاص بك',
+                localizations.choose_your_type_of_shopping,
                 style: theme.textTheme.titleLarge?.copyWith(
                   color: theme.colorScheme.onSurface,
                 ),
@@ -44,7 +46,7 @@ class _PurchaseTypeViewState extends State<PurchaseTypeView> {
               SizedBox(height: 20.toH),
 
               Text(
-                'هل ترغب بالشراء بالجملة أم\n بالتجزئة؟',
+                localizations.do_you_want_to_buy_wholesale_or_retail,
                 textAlign: TextAlign.center,
                 style: theme.textTheme.titleMedium?.copyWith(
                   color: theme.colorScheme.onSurface.withValues(alpha: 0.8),
@@ -66,7 +68,7 @@ class _PurchaseTypeViewState extends State<PurchaseTypeView> {
                   setState(() => selectedType = 'wholesale');
                 },
                 text: Text(
-                  'جمله',
+                  localizations.wholesale_text,
                   style: theme.textTheme.titleMedium?.copyWith(
                     color: selectedType == 'wholesale'
                         ? theme.colorScheme.onPrimary
@@ -90,7 +92,7 @@ class _PurchaseTypeViewState extends State<PurchaseTypeView> {
                   setState(() => selectedType = 'retail');
                 },
                 text: Text(
-                  'قطاعي',
+                  localizations.retail_text,
                   style: theme.textTheme.titleMedium?.copyWith(
                     color: selectedType == 'retail'
                         ? theme.colorScheme.onPrimary
@@ -116,7 +118,7 @@ class _PurchaseTypeViewState extends State<PurchaseTypeView> {
                         );
                       }
                     : null,
-                text: const Text('استمرار'),
+                text: Text(localizations.continue_text),
               ),
             ],
           ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../l10n/app_localizations.dart';
 import '../responsive_helper.dart';
 
 class CustomFormField extends StatelessWidget {
@@ -33,36 +34,40 @@ class CustomFormField extends StatelessWidget {
   final ThemeData theme;
 
   @override
-  Widget build(BuildContext context) => TextFormField(
-    onTapOutside: (event) => FocusScope.of(context).unfocus(),
-    controller: controller,
-    keyboardType: keyboardType,
-    obscureText: obscureText,
-    readOnly: readOnly,
-    onTap: onTap,
-    onChanged: onChanged,
+  Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
 
-    validator:
-        validator ??
-        ((value) {
-          if (value == null || value.trim().isEmpty) {
-            return 'هذا الحقل مطلوب';
-          }
-          return null;
-        }),
+    return TextFormField(
+      onTapOutside: (event) => FocusScope.of(context).unfocus(),
+      controller: controller,
+      keyboardType: keyboardType,
+      obscureText: obscureText,
+      readOnly: readOnly,
+      onTap: onTap,
+      onChanged: onChanged,
 
-    style: theme.textTheme.titleMedium,
-    decoration: InputDecoration(
-      labelText: label,
-      hintText: hint,
-      filled: true,
-      // fillColor: Colors.grey.shade100,
-      prefixIcon: prefixIcon,
-      suffixIcon: suffixIcon,
-      contentPadding: EdgeInsetsDirectional.symmetric(
-        horizontal: 16.toW,
-        vertical: 14.toH,
+      validator:
+          validator ??
+          ((value) {
+            if (value == null || value.trim().isEmpty) {
+              return localizations.required_field_text;
+            }
+            return null;
+          }),
+
+      style: theme.textTheme.titleMedium,
+      decoration: InputDecoration(
+        labelText: label,
+        hintText: hint,
+        filled: true,
+        // fillColor: Colors.grey.shade100,
+        prefixIcon: prefixIcon,
+        suffixIcon: suffixIcon,
+        contentPadding: EdgeInsetsDirectional.symmetric(
+          horizontal: 16.toW,
+          vertical: 14.toH,
+        ),
       ),
-    ),
-  );
+    );
+  }
 }

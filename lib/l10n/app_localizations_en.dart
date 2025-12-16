@@ -12,23 +12,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboarding_title_1 => 'Everything about your phone in one place';
 
   @override
-  String get onboarding_desc_1 =>
-      'From phones to accessories, all the products you need are available easily and with the best quality.';
+  String get onboarding_desc_1 => 'From phones to accessories, all the products you need are available easily and with the best quality.';
 
   @override
-  String get onboarding_title_2 =>
-      'Lots of choices from all your favorite brands';
+  String get onboarding_title_2 => 'Lots of choices from all your favorite brands';
 
   @override
-  String get onboarding_desc_2 =>
-      'Discover the latest models and offers from the most famous global and local brands.';
+  String get onboarding_desc_2 => 'Discover the latest models and offers from the most famous global and local brands.';
 
   @override
   String get onboarding_title_3 => 'Welcome';
 
   @override
-  String get onboarding_desc_3 =>
-      'Log in or create a new account to start shopping easily.';
+  String get onboarding_desc_3 => 'Log in or create a new account to start shopping easily.';
 
   @override
   String get next_button => 'Next';
@@ -88,8 +84,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get email_validation_error => 'Please enter a valid email.';
 
   @override
-  String get password_validation_error =>
-      'Password must be at least 8 characters.';
+  String get password_validation_error => 'Password must be at least 8 characters.';
 
   @override
   String get confirm_password_validation_error => 'Passwords do not match.';
@@ -101,8 +96,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get last_name_validation_error => 'Please enter your last name.';
 
   @override
-  String get phone_number_validation_error =>
-      'Please enter a valid phone number.';
+  String get phone_number_validation_error => 'Please enter a valid phone number.';
 
   @override
   String get select_country_text => 'Select Country';
@@ -114,25 +108,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reset_password_text => 'Reset Password';
 
   @override
-  String get login_your_account => 'Log in to your account';
+  String get login_your_account => 'Log In to your account';
 
   @override
   String get account_text => 'Account';
 
   @override
-  String get personal_info_text => 'Profile';
+  String get personal_information_text => 'Personal information ';
 
   @override
-  String get change_personal_info_text => 'Edit Profile';
+  String get change_personal_information_text => 'Edit personal information ';
 
   @override
-  String get fevorite_text => 'Favorites';
+  String get favorite_text => 'Favorites';
 
   @override
-  String get order_fevorite_text => 'Your Favorite Products';
+  String get favorite_products_text => 'Your Favorite Products';
 
   @override
-  String get order_text => 'Orders';
+  String get orders_text => 'Orders';
 
   @override
   String get order_history_text => 'Order History';
@@ -144,16 +138,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notifications_text => 'Notifications';
 
   @override
-  String get notification_settings_text => 'Manage Notification Settings';
+  String get notification_settings_text => 'Notification Settings';
 
   @override
-  String get english_text => 'English';
+  String get language_text => 'Language';
 
   @override
-  String get cahnge_language_text => 'Change Language';
+  String get change_language_text => 'Change Language';
 
   @override
-  String get dark_mode_text => 'Dark';
+  String get mode_text => 'Dark Mode';
 
   @override
   String get enable_dark_mode_text => 'Enable Dark Mode';
@@ -165,7 +159,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contact_us_text => 'Contact Us';
 
   @override
-  String get mode_text => 'Dark Mode';
+  String get arabic_text => 'Arabic';
+
+  @override
+  String get english_text => 'English';
+
+  @override
+  String get light_mode_text => 'Light';
+
+  @override
+  String get dark_mode_text => 'Dark';
+
+  @override
+  String get system_mode_text => 'System Mode';
 
   @override
   String get edit_profile_text => 'Edit Profile';
@@ -177,8 +183,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mail_account_text => 'Email';
 
   @override
-  String get chang_mail_account_one_text =>
-      'Change the email in personal information';
+  String get chang_mail_account_one_text => 'Change the email ';
 
   @override
   String get change_phone_number_text => 'Change Phone';
@@ -211,21 +216,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get save_text => 'Save';
 
   @override
-  String get cheack_language_text => ' choose language ';
-
-  @override
-  String get arabic_text => 'arabic';
-
-  @override
-  String get select_dark_mode_text => 'Select Mode';
-
-  @override
-  String get light_mode_text => ' Light';
-
-  @override
-  String get system_mode_text => 'System Mode';
-
-  @override
   String get otp_verification => 'OTP Verification';
 
   @override
@@ -245,4 +235,210 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get resend_after => 'Resend after';
+
+  @override
+  String get choose_your_type_of_shopping => 'Choose your type of shopping';
+
+  @override
+  String get do_you_want_to_buy_wholesale_or_retail => 'Do you want to buy wholesale or retail?';
+
+  @override
+  String get wholesale_text => 'Wholesale';
+
+  @override
+  String get retail_text => 'Retail';
+
+  @override
+  String get continue_text => 'Continue';
+
+  @override
+  String get choose_user => 'Choose the user';
+
+  @override
+  String get recently_arrived_text => 'Recently Arrived';
+
+  @override
+  String get browse_categories_text => 'Browse Categories';
+
+  @override
+  String search_text(Object value) {
+    return 'Search in $value';
+  }
+
+  @override
+  String get discount_text => 'Discount';
+
+  @override
+  String get pound_text => 'EGP';
+
+  @override
+  String get sections_text => 'Sections';
+
+  @override
+  String get error_while_loading_text => 'An error occurred while loading';
+
+  @override
+  String get most_popular_text => 'Most popular';
+
+  @override
+  String get a_to_z_text => 'A > Z';
+
+  @override
+  String get z_to_a_text => 'Z < A';
+
+  @override
+  String get low_to_high_text => 'Low to High';
+
+  @override
+  String get high_to_low_text => 'High to Low';
+
+  @override
+  String get latest_text => 'Latest';
+
+  @override
+  String get featured_discounts_text => 'Featured discounts';
+
+  @override
+  String get filter_text => 'Filter';
+
+  @override
+  String get sort_by_text => 'Sort By';
+
+  @override
+  String get apply_text => 'Apply';
+
+  @override
+  String get privacy_text => 'Privacy';
+
+  @override
+  String get logout_text => 'Logout';
+
+  @override
+  String get shopping_cart_text => 'Shopping cart';
+
+  @override
+  String get order_value_text => 'Order value';
+
+  @override
+  String get products_text => 'Products';
+
+  @override
+  String get egp_text => 'EGP';
+
+  @override
+  String get shipping_fees_calculated_at_checkout_text => 'Shipping fees will be calculated at checkout';
+
+  @override
+  String get continue_shopping_text => 'Continue shopping';
+
+  @override
+  String get payment_text => 'Payment';
+
+  @override
+  String get pay_with_text => 'Pay with';
+
+  @override
+  String get cash_on_delivery_text => 'Cash on delivery';
+
+  @override
+  String get pay_text => 'Pay';
+
+  @override
+  String get choose_payment_method_first_text => 'Choose a payment method first';
+
+  @override
+  String get delivery_information_text => 'Delivery information';
+
+  @override
+  String get full_name_text => 'Full name';
+
+  @override
+  String get enter_full_name_text => 'Enter full name';
+
+  @override
+  String get address_text => 'Address';
+
+  @override
+  String get enter_address_text => 'Enter address';
+
+  @override
+  String get phone_text => 'Phone';
+
+  @override
+  String get prices_text => 'Prices';
+
+  @override
+  String get price_before_shipping_text => 'Price before shipping';
+
+  @override
+  String get shipping_fee_text => 'Shipping fee';
+
+  @override
+  String get total_price_text => 'Total price';
+
+  @override
+  String get confirm_order_button_text => 'Confirm order';
+
+  @override
+  String get confirm_order_title_text => 'Confirm order';
+
+  @override
+  String get confirm_order_message_text => 'Are you sure you want to confirm the order?';
+
+  @override
+  String get cancel_text => 'Cancel';
+
+  @override
+  String get confirm_text => 'Confirm';
+
+  @override
+  String get card_holder_name_text => 'Card holder name';
+
+  @override
+  String get card_number_text => 'Card number';
+
+  @override
+  String get expiry_date_text => 'Expiry date';
+
+  @override
+  String get payment_success_message_text => 'Payment successful';
+
+  @override
+  String get pay_now_button_text => 'Pay now';
+
+  @override
+  String get logout_confirmation_text => 'Logout confirmation';
+
+  @override
+  String get logout_confirmation_message_shure_text => 'Are you sure you want to logout?';
+
+  @override
+  String get offers_discount_text => 'Discounts & Offers';
+
+  @override
+  String get all_products_text => 'All Products';
+
+  @override
+  String get chang_text => 'Change';
+
+  @override
+  String get change_name_text => 'Change Name';
+
+  @override
+  String get name_updated_successfully_text => 'Name updated successfully';
+
+  @override
+  String get required_text => ' required';
+
+  @override
+  String get data_not_updated_text => 'Data was not updated';
+
+  @override
+  String get required_field_text => 'This field is required';
+
+  @override
+  String get no_products_in_section_text => 'There are no products in this section at the moment';
+
+  @override
+  String get browse_other_sections_text => 'Browse other sections to find what you need';
 }

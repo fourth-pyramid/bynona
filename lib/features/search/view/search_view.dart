@@ -8,6 +8,7 @@ import '../../../core/utils/widgets/custom_loading_indicator.dart';
 import '../../../core/utils/widgets/vertical_products_grid.dart';
 import '../../../core/utils/navigation_helper.dart';
 import '../../../core/utils/widgets/product_data_model.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../product/view/product_details_view.dart';
 import '../view_model/search_cubit.dart';
 import '../view_model/search_state.dart';
@@ -64,6 +65,7 @@ class _SearchViewState extends State<SearchView> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final localizations = AppLocalizations.of(context)!;
 
     return Scaffold(
       appBar: AppBar(
@@ -72,7 +74,7 @@ class _SearchViewState extends State<SearchView> {
           focusNode: _focusNode,
           onChanged: _onSearchChanged,
           decoration: InputDecoration(
-            hintText: 'البحث في Bynona',
+            hintText: localizations.search_text('Bynona'),
             hintStyle: theme.textTheme.bodyLarge,
             prefixIcon: Icon(Icons.search, size: 25.toW),
             suffixIcon: _searchController.text.isNotEmpty

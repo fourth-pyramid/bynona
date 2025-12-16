@@ -5,6 +5,7 @@ import '../../core/utils/responsive_helper.dart';
 import '../../core/utils/widgets/custom_loading_indicator.dart';
 import '../../core/utils/widgets/vertical_products_grid.dart';
 
+import '../../l10n/app_localizations.dart';
 import '../category_items/service/category_items_service.dart';
 import '../category_items/view/category_items_view.dart';
 import '../product/view/product_details_view.dart';
@@ -72,6 +73,7 @@ class _HomeViewState extends State<HomeView> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final localizations = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(title: SearchTextField(theme: theme)),
       body: SafeArea(
@@ -87,9 +89,9 @@ class _HomeViewState extends State<HomeView> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const SliderWidget(),
-                _buildRecentlyItemsSection(),
-                _buildOffersSection(),
-                _buildAllProductsSection(),
+                _buildRecentlyItemsSection(localizations),
+                _buildOffersSection(localizations),
+                _buildAllProductsSection(localizations),
               ],
             ),
           ),
@@ -98,7 +100,7 @@ class _HomeViewState extends State<HomeView> {
     );
   }
 
-  Widget _buildRecentlyItemsSection() => Padding(
+  Widget _buildRecentlyItemsSection(AppLocalizations localizations) => Padding(
     padding: EdgeInsetsDirectional.symmetric(vertical: 5.0.toH),
     child: BlocBuilder<RecentlyItemsCubit, RecentlyItemsState>(
       builder: (context, state) => Column(
@@ -106,7 +108,7 @@ class _HomeViewState extends State<HomeView> {
         children: [
           if (state.products.isNotEmpty) ...[
             _buildSectionHeader(
-              title: 'وصل حديثاً',
+              title: localizations.recently_arrived_text,
               onTap: () => navigateWithTransition(
                 context,
                 const CategoryItemsView(fetchType: ItemFetchType.recently),
@@ -126,32 +128,33 @@ class _HomeViewState extends State<HomeView> {
     ),
   );
 
-  Widget _buildOffersSection() => BlocBuilder<OfferItemsCubit, OfferItemsState>(
-    builder: (context, state) => Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        if (state.products.isNotEmpty) ...[
-          _buildSectionHeader(
-            title: 'الخصومات والعروض',
-            onTap: () => navigateWithTransition(
-              context,
-              const CategoryItemsView(fetchType: ItemFetchType.offers),
-            ),
-          ),
-          HorizontalProductsList<Product>(
-            theme: Theme.of(context),
-            products: state.products,
-            isLoading: state.status == OfferItemsStatus.loading,
-            isError: state.status == OfferItemsStatus.failure,
-            errorMessage: state.errorMessage,
-            extractProductData: _extractProductData,
-          ),
-        ],
-      ],
-    ),
-  );
+  Widget _buildOffersSection(AppLocalizations localizations) =>
+      BlocBuilder<OfferItemsCubit, OfferItemsState>(
+        builder: (context, state) => Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (state.products.isNotEmpty) ...[
+              _buildSectionHeader(
+                title: localizations.offers_discount_text,
+                onTap: () => navigateWithTransition(
+                  context,
+                  const CategoryItemsView(fetchType: ItemFetchType.offers),
+                ),
+              ),
+              HorizontalProductsList<Product>(
+                theme: Theme.of(context),
+                products: state.products,
+                isLoading: state.status == OfferItemsStatus.loading,
+                isError: state.status == OfferItemsStatus.failure,
+                errorMessage: state.errorMessage,
+                extractProductData: _extractProductData,
+              ),
+            ],
+          ],
+        ),
+      );
 
-  Widget _buildAllProductsSection() =>
+  Widget _buildAllProductsSection(AppLocalizations localizations) =>
       BlocBuilder<AllProductsCubit, AllProductsState>(
         builder: (context, state) => Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -164,7 +167,7 @@ class _HomeViewState extends State<HomeView> {
                 top: 7.toH,
               ),
               child: Text(
-                'كل المنتجات',
+                localizations.all_products_text,
                 style: Theme.of(
                   context,
                 ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w900),
