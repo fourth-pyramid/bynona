@@ -9,7 +9,7 @@ import '../category_items/service/category_items_service.dart';
 import '../category_items/view/category_items_view.dart';
 import '../product/view/product_details_view.dart';
 import 'all_products/view_model/all_products_cubit.dart';
-import 'search/view/widets/search_text_field.dart';
+import '../search/view/widgets/search_text_field.dart';
 import 'all_products/view_model/all_products_state.dart';
 import '../../core/utils/widgets/horizintal_products_list.dart';
 import 'offer_products/view_model/offer_items_cubit.dart';
@@ -104,21 +104,23 @@ class _HomeViewState extends State<HomeView> {
       builder: (context, state) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildSectionHeader(
-            title: 'وصل حديثاً',
-            onTap: () => navigateWithTransition(
-              context,
-              const CategoryItemsView(fetchType: ItemFetchType.recently),
+          if (state.products.isNotEmpty) ...[
+            _buildSectionHeader(
+              title: 'وصل حديثاً',
+              onTap: () => navigateWithTransition(
+                context,
+                const CategoryItemsView(fetchType: ItemFetchType.recently),
+              ),
             ),
-          ),
-          HorizontalProductsList<Product>(
-            theme: Theme.of(context),
-            products: state.products,
-            isLoading: state.status == RecentlyItemsStatus.loading,
-            isError: state.status == RecentlyItemsStatus.failure,
-            errorMessage: state.errorMessage,
-            extractProductData: _extractProductData,
-          ),
+            HorizontalProductsList<Product>(
+              theme: Theme.of(context),
+              products: state.products,
+              isLoading: state.status == RecentlyItemsStatus.loading,
+              isError: state.status == RecentlyItemsStatus.failure,
+              errorMessage: state.errorMessage,
+              extractProductData: _extractProductData,
+            ),
+          ],
         ],
       ),
     ),
@@ -128,21 +130,23 @@ class _HomeViewState extends State<HomeView> {
     builder: (context, state) => Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionHeader(
-          title: 'الخصومات والعروض',
-          onTap: () => navigateWithTransition(
-            context,
-            const CategoryItemsView(fetchType: ItemFetchType.offers),
+        if (state.products.isNotEmpty) ...[
+          _buildSectionHeader(
+            title: 'الخصومات والعروض',
+            onTap: () => navigateWithTransition(
+              context,
+              const CategoryItemsView(fetchType: ItemFetchType.offers),
+            ),
           ),
-        ),
-        HorizontalProductsList<Product>(
-          theme: Theme.of(context),
-          products: state.products,
-          isLoading: state.status == OfferItemsStatus.loading,
-          isError: state.status == OfferItemsStatus.failure,
-          errorMessage: state.errorMessage,
-          extractProductData: _extractProductData,
-        ),
+          HorizontalProductsList<Product>(
+            theme: Theme.of(context),
+            products: state.products,
+            isLoading: state.status == OfferItemsStatus.loading,
+            isError: state.status == OfferItemsStatus.failure,
+            errorMessage: state.errorMessage,
+            extractProductData: _extractProductData,
+          ),
+        ],
       ],
     ),
   );

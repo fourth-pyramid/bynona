@@ -6,7 +6,6 @@ import '../../../../core/utils/navigation_helper.dart';
 import '../../../../core/utils/responsive_helper.dart';
 import '../../../../core/utils/widgets/custom_form_field.dart';
 import '../../../../core/utils/widgets/custom_button.dart';
-import '../../../../core/utils/widgets/custom_loading_indicator.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../view_model/signup_cubit/signup_cubit.dart';
 import '../../view_model/signup_cubit/signup_state.dart';
@@ -201,24 +200,20 @@ class _SignupFormState extends State<SignupForm> {
                 SizedBox(height: 20.toH),
 
                 CustomButton(
-                  text: isLoading
-                      ? const CustomLoadingIndicator()
-                      : Text(localizations.auth_register),
-                  onPressed: isLoading
-                      ? null
-                      : () {
-                          if (_formKey.currentState!.validate()) {
-                            context.read<SignupCubit>().signup(
-                              firstName: _firstNameController.text,
-                              lastName: _lastNameController.text,
-                              email: _emailController.text,
-                              phone: _phoneController.text,
-                              password: _passwordController.text,
-                              passwordConfirmation:
-                                  _confirmPasswordController.text,
-                            );
-                          }
-                        },
+                  isLoading: isLoading,
+                  text: Text(localizations.auth_register),
+                  onPressed: () {
+                    if (_formKey.currentState!.validate()) {
+                      context.read<SignupCubit>().signup(
+                        firstName: _firstNameController.text,
+                        lastName: _lastNameController.text,
+                        email: _emailController.text,
+                        phone: _phoneController.text,
+                        password: _passwordController.text,
+                        passwordConfirmation: _confirmPasswordController.text,
+                      );
+                    }
+                  },
                 ),
                 SizedBox(height: 22.toH),
                 SignWithGoogle(theme: theme, localizations: localizations),

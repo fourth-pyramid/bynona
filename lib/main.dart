@@ -8,7 +8,6 @@ import 'core/main/app_content.dart';
 import 'core/main/app_initializer.dart';
 import 'core/service/service_locator.dart';
 
-
 import 'features/setting_profile/view_model/language_cubit/language_cubit.dart';
 import 'features/setting_profile/view_model/theme_cubit/theme_cubit.dart';
 import 'l10n/app_localizations.dart';

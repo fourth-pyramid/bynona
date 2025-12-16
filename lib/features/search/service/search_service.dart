@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
-import '../../../../core/service/dio_helper.dart';
+import '../../../core/service/dio_helper.dart';
 
 class SearchService {
   Future<Response> getSearchProducts({required String searchText}) async {

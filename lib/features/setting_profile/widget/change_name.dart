@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/utils/responsive_helper.dart';
-import '../../../core/utils/widgets/custom_loading_indicator.dart';
 import '../service/profile_service.dart';
 import '../view_model/profile_cubit/profile_cubit.dart';
 
@@ -104,42 +103,41 @@ class _ChangeNameState extends State<ChangeName> {
           ),
           bottomNavigationBar: SafeArea(
             child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16.toW),
+              padding: EdgeInsets.only(
+                left: 16.toW,
+                right: 16.toW,
+                bottom: 8.toH,
+              ),
               child: CustomButton(
-                text: isLoading
-                    ? const CustomLoadingIndicator()
-                    : Text(localizations.save_text),
-                onPressed: isLoading
-                    ? null
-                    : () {
-                        if (_formKey.currentState!.validate()) {
-                          final newFirstName = _firstNameController.text.trim();
-                          final newLastName = _lastNameController.text.trim();
+                isLoading: isLoading,
+                text: Text(localizations.save_text),
+                onPressed: () {
+                  if (_formKey.currentState!.validate()) {
+                    final newFirstName = _firstNameController.text.trim();
+                    final newLastName = _lastNameController.text.trim();
 
-                          final firstNameToSend = newFirstName.isEmpty
-                              ? widget.firstName ?? ''
-                              : newFirstName;
+                    final firstNameToSend = newFirstName.isEmpty
+                        ? widget.firstName ?? ''
+                        : newFirstName;
 
-                          final lastNameToSend = newLastName.isEmpty
-                              ? widget.lastName ?? ''
-                              : newLastName;
+                    final lastNameToSend = newLastName.isEmpty
+                        ? widget.lastName ?? ''
+                        : newLastName;
 
-                          if (firstNameToSend == widget.firstName &&
-                              lastNameToSend == widget.lastName) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text('لم يتم تعديل البيانات'),
-                              ),
-                            );
-                            return;
-                          }
+                    if (firstNameToSend == widget.firstName &&
+                        lastNameToSend == widget.lastName) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('لم يتم تعديل البيانات')),
+                      );
+                      return;
+                    }
 
-                          context.read<ProfileCubit>().updateName(
-                            firstName: firstNameToSend,
-                            lastName: lastNameToSend,
-                          );
-                        }
-                      },
+                    context.read<ProfileCubit>().updateName(
+                      firstName: firstNameToSend,
+                      lastName: lastNameToSend,
+                    );
+                  }
+                },
               ),
             ),
           ),

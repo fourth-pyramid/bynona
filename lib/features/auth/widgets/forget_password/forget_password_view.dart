@@ -6,7 +6,6 @@ import '../../../../core/utils/navigation_helper.dart';
 import '../../../../core/utils/responsive_helper.dart';
 import '../../../../core/utils/widgets/custom_button.dart';
 import '../../../../core/utils/widgets/custom_form_field.dart';
-import '../../../../core/utils/widgets/custom_loading_indicator.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../view_model/forgot_password_cubit/forgot_password_cubit.dart';
 import '../../view_model/forgot_password_cubit/forgot_password_state.dart';
@@ -92,9 +91,8 @@ class _ForgetPasswordViewState extends State<ForgetPasswordView> {
                       const Spacer(),
 
                       CustomButton(
-                        text: state.status == ForgotPasswordStatus.loading
-                            ? const CustomLoadingIndicator()
-                            : Text(localizations.send_button),
+                        isLoading: state.status == ForgotPasswordStatus.loading,
+                        text: Text(localizations.send_button),
                         onPressed: () {
                           if (_formKey.currentState!.validate()) {
                             cubit.sendEmail(_emailController.text);

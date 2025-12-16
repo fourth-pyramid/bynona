@@ -1,4 +1,4 @@
-import '../../../../core/models/product.dart';
+import '../../../core/models/product.dart';
 
 abstract class SearchState {}
 

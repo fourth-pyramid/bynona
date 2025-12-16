@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'dart:async';
 
-import '../../../../core/models/product.dart';
-import '../../../../core/utils/responsive_helper.dart';
-import '../../../../core/utils/widgets/custom_loading_indicator.dart';
-import '../../../../core/utils/widgets/vertical_products_grid.dart';
-import '../../../../core/utils/navigation_helper.dart';
-import '../../../../core/utils/widgets/product_data_model.dart';
-import '../../../product/view/product_details_view.dart';
+import '../../../core/models/product.dart';
+import '../../../core/utils/responsive_helper.dart';
+import '../../../core/utils/widgets/custom_loading_indicator.dart';
+import '../../../core/utils/widgets/vertical_products_grid.dart';
+import '../../../core/utils/navigation_helper.dart';
+import '../../../core/utils/widgets/product_data_model.dart';
+import '../../product/view/product_details_view.dart';
 import '../view_model/search_cubit.dart';
 import '../view_model/search_state.dart';
 
@@ -105,7 +105,10 @@ class _SearchViewState extends State<SearchView> {
             if (searchState is SearchSuccess) {
               return SingleChildScrollView(
                 child: Padding(
-                  padding: EdgeInsetsDirectional.all(16.0.toW),
+                  padding: EdgeInsetsDirectional.symmetric(
+                    horizontal: 4.0.toW,
+                    vertical: 8.0.toH,
+                  ),
                   child: VerticalProductsGrid<Product>(
                     theme: theme,
                     products: searchState.products,

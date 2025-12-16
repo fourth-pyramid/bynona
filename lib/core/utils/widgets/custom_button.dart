@@ -1,9 +1,9 @@
 import '../../theme/app_colors.dart';
 import 'package:flutter/material.dart';
-
 import '../responsive_helper.dart';
+import 'custom_loading_indicator.dart';
 
-class CustomButton extends StatelessWidget {
+class CustomButton extends StatefulWidget {
   const CustomButton({
     required this.text,
     this.onPressed,
@@ -15,6 +15,7 @@ class CustomButton extends StatelessWidget {
     this.width = double.infinity,
     this.icon,
     this.controller,
+    this.isLoading = false,
   });
 
   final Widget text;
@@ -26,31 +27,70 @@ class CustomButton extends StatelessWidget {
   final double width;
   final Widget? icon;
   final TextEditingController? controller;
+  final bool isLoading;
+
+  @override
+  State<CustomButton> createState() => _CustomButtonState();
+}
+
+class _CustomButtonState extends State<CustomButton> {
+  late bool _isLoading;
+
+  @override
+  void initState() {
+    super.initState();
+    _isLoading = widget.isLoading;
+  }
+
+  @override
+  void didUpdateWidget(CustomButton oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.isLoading != widget.isLoading) {
+      setState(() {
+        _isLoading = widget.isLoading;
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) => SizedBox(
-    width: width.toW,
-    height: height.toH,
+    width: widget.width.toW,
+    height: widget.height.toH,
     child: ElevatedButton(
       style: ElevatedButton.styleFrom(
-        backgroundColor: backgroundColor,
+        backgroundColor: widget.backgroundColor,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(borderRadius.toR),
+          borderRadius: BorderRadius.circular(widget.borderRadius.toR),
         ),
       ),
-      onPressed: onPressed == null
+      onPressed: _isLoading || widget.onPressed == null
           ? null
-          : () {
-              if (controller != null) {
-                debugPrint('Controller value: ${controller!.text}');
+          : () async {
+              if (widget.controller != null) {
+                debugPrint('Controller value: ${widget.controller!.text}');
               }
-              onPressed!();
+
+              setState(() {
+                _isLoading = true;
+              });
+
+              try {
+                widget.onPressed!();
+              } finally {
+                if (mounted) {
+                  setState(() {
+                    _isLoading = false;
+                  });
+                }
+              }
             },
-      child: icon == null
-          ? text
+      child: _isLoading
+          ? const CustomLoadingIndicator()
+          : widget.icon == null
+          ? widget.text
           : Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [text, icon!],
+              children: [widget.text, widget.icon!],
             ),
     ),
   );

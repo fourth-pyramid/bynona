@@ -4,11 +4,21 @@ class ProductListResponse {
   ProductListResponse({this.success, this.message, this.data});
 
   factory ProductListResponse.fromJson(Map<String, dynamic> json) {
-    final dataMap = json['data'] as Map<String, dynamic>?;
+    Data? parsedData;
+    if (json['data'] is Map<String, dynamic>) {
+      parsedData = Data.fromJson(json['data']);
+    } else if (json['data'] is List) {
+      parsedData = Data(
+        data: (json['data'] as List)
+            .map((e) => Product.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      );
+    }
+
     return ProductListResponse(
-      success: json['success'] as bool?,
+      success: json['success'] as bool? ?? json['status'] as bool?,
       message: json['message'] as String?,
-      data: dataMap == null ? null : Data.fromJson(dataMap),
+      data: parsedData,
     );
   }
 

@@ -8,7 +8,6 @@ import '../../../../core/service/service_locator.dart';
 import '../../../../core/utils/navigation_helper.dart';
 import '../../../../core/utils/responsive_helper.dart';
 import '../../../../core/utils/widgets/custom_button.dart';
-import '../../../../core/utils/widgets/custom_loading_indicator.dart';
 import '../../../../l10n/app_localizations.dart';
 
 import '../../view_model/otp_cubit/otp_cubit.dart';
@@ -104,9 +103,8 @@ class OtpView extends StatelessWidget {
                   SizedBox(height: 40.toH),
 
                   CustomButton(
-                    text: state.status == OtpStatus.loading
-                        ? const CustomLoadingIndicator()
-                        : Text(localizations.verify),
+                    isLoading: state.status == OtpStatus.loading,
+                    text: Text(localizations.verify),
                     onPressed: () => cubit.verifyOtp(email),
                   ),
                   SizedBox(height: 20.toH),

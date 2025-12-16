@@ -21,62 +21,59 @@ class FavoritesView extends StatelessWidget {
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(4.0, 8.0, 4.0, 12),
-          child: Column(
-            children: [
-              BlocProvider.value(
-                value: getIt<FavoriteCubit>(),
-                child: BlocBuilder<FavoriteCubit, FavoriteState>(
-                  builder: (context, state) {
-                    final List<Product> products = state is FavoriteLoaded
-                        ? state.favoriteProducts
-                        : state is FavoriteSuccess
-                        ? state.favoriteProducts
-                        : [];
+          child: BlocProvider.value(
+            value: getIt<FavoriteCubit>(),
+            child: BlocBuilder<FavoriteCubit, FavoriteState>(
+              builder: (context, state) {
+                final List<Product> products = state is FavoriteLoaded
+                    ? state.favoriteProducts
+                    : state is FavoriteSuccess
+                    ? state.favoriteProducts
+                    : [];
 
-                    final isLoading = state is FavoriteLoading;
-                    final isError = state is FavoriteError;
+                final isLoading = state is FavoriteLoading;
+                final isError = state is FavoriteError;
 
-                    return VerticalProductsGrid<Product>(
-                      emptyWidget: Center(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(
-                              Icons.favorite_border_outlined,
-                              size: 64.toW,
-                              color: theme.colorScheme.primary,
-                            ),
-                            SizedBox(height: 16.toH),
-                            Text(
-                              'لا يوجد منتجات في المفضلة',
-                              style: theme.textTheme.titleMedium,
-                            ),
-                            SizedBox(height: 8.toH),
-                            Text(
-                              'المنتجات التي تضيفها إلى مفضلتك ستظهر هنا',
-                              textAlign: TextAlign.center,
-                              style: theme.textTheme.bodyMedium,
-                            ),
-                          ],
+                if (products.isEmpty) {
+                  return Center(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          Icons.favorite_border_outlined,
+                          size: 64.toW,
+                          color: theme.colorScheme.primary,
                         ),
-                      ),
-                      theme: theme,
-                      products: products,
-                      isLoading: isLoading,
-                      isError: isError,
-                      errorMessage: state is FavoriteError
-                          ? state.message
-                          : null,
-                      extractProductData: _extractProductData,
-                      onProductTap: (product) => navigateWithTransition(
-                        context,
-                        ProductDetailsView(productId: product.id),
-                      ),
-                    );
-                  },
-                ),
-              ),
-            ],
+                        SizedBox(height: 16.toH),
+                        Text(
+                          'لا يوجد منتجات في المفضلة',
+                          style: theme.textTheme.titleMedium,
+                        ),
+                        SizedBox(height: 8.toH),
+                        Text(
+                          'المنتجات التي تضيفها إلى مفضلتك ستظهر هنا',
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.bodyMedium,
+                        ),
+                      ],
+                    ),
+                  );
+                }
+
+                return VerticalProductsGrid<Product>(
+                  theme: theme,
+                  products: products,
+                  isLoading: isLoading,
+                  isError: isError,
+                  errorMessage: state is FavoriteError ? state.message : null,
+                  extractProductData: _extractProductData,
+                  onProductTap: (product) => navigateWithTransition(
+                    context,
+                    ProductDetailsView(productId: product.id),
+                  ),
+                );
+              },
+            ),
           ),
         ),
       ),
