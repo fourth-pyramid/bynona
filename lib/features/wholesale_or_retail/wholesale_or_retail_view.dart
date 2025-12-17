@@ -32,7 +32,11 @@ class _PurchaseTypeViewState extends State<PurchaseTypeView> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Image.asset('assets/images/logo.jpg', width: 150.toW),
+              Image.asset(
+                'assets/images/logo.jpg',
+                width: 150.toW,
+                cacheWidth: 150,
+              ),
 
               SizedBox(height: 50.toH),
 

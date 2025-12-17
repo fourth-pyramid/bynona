@@ -39,8 +39,7 @@ class CartItemWidget extends StatelessWidget {
         vertical: 10.toH,
       ),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment
-            .start, // Prevents vertical overflow from tall image
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(18.0),
@@ -49,8 +48,7 @@ class CartItemWidget extends StatelessWidget {
               width: 120.toW,
               fit: BoxFit.cover,
               imageUrl: image,
-              placeholder: (context, url) =>
-                  const Center(child: CircularProgressIndicator()),
+              memCacheHeight: 180,
               errorWidget: (context, url, error) => const Icon(Icons.error),
             ),
           ),

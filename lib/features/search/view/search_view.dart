@@ -28,9 +28,10 @@ class _SearchViewState extends State<SearchView> {
   @override
   void initState() {
     super.initState();
-    // Auto-focus the search field when view opens
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _focusNode.requestFocus();
+      Future.delayed(const Duration(milliseconds: 250), () {
+        _focusNode.requestFocus();
+      });
     });
   }
 

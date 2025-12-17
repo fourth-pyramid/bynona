@@ -35,38 +35,34 @@ class _SearchTextFieldState extends State<SearchTextField> {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
-    
-    return SizedBox(
-    height: 38.toH,
-    child: TextField(
-      focusNode: _focusNode,
-      readOnly: true,
-      onTap: () {
-        // Unfocus the current field before navigating
-        _focusNode.unfocus();
 
-        navigateWithTransition(
-          context,
-          BlocProvider(
-            create: (context) => getIt<SearchCubit>(),
-            child: const SearchView(),
+    return SizedBox(
+      height: 38.toH,
+      child: TextField(
+        focusNode: _focusNode,
+        readOnly: true,
+        onTap: () {
+          _focusNode.unfocus();
+          navigateWithTransition(
+            context,
+            BlocProvider(
+              create: (context) => getIt<SearchCubit>(),
+              child: const SearchView(),
+            ),
+          );
+        },
+        decoration: InputDecoration(
+          hintText: localizations.search_text('Bynona'),
+          hintStyle: widget.theme.textTheme.bodyLarge,
+          prefixIcon: Icon(Icons.search, size: 25.toW),
+          filled: true,
+          contentPadding: EdgeInsetsDirectional.symmetric(horizontal: 25.toW),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12.toR),
+            borderSide: BorderSide.none,
           ),
-        );
-      },
-      decoration: InputDecoration(
-        hintText: localizations.search_text('Bynona'),
-        hintStyle: widget.theme.textTheme.bodyLarge,
-        prefixIcon: Icon(Icons.search, size: 25.toW),
-        filled: true,
-        contentPadding: EdgeInsetsDirectional.symmetric(horizontal: 25.toW),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(
-            12.toR,
-          ), // Your preference for rounded shapes
-          borderSide: BorderSide.none,
         ),
       ),
-    ),
-  );
-}
+    );
+  }
 }

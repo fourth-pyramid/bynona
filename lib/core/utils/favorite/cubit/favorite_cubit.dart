@@ -20,8 +20,8 @@ class FavoriteCubit extends Cubit<FavoriteState> {
       final response = await favoriteRepo.getFavorites();
       if (response != null && response['data'] != null) {
         final List data = response['data'];
-        favoriteIds.clear();
-        favoriteProducts.clear();
+        final newFavoriteIds = <int>{};
+        final newFavoriteProducts = <Product>[];
 
         for (var e in data) {
           Map<String, dynamic>? productData;
@@ -41,17 +41,19 @@ class FavoriteCubit extends Cubit<FavoriteState> {
           }
 
           if (id != null && id != 0) {
-            favoriteIds.add(id);
+            newFavoriteIds.add(id);
           }
 
           if (productData != null) {
             try {
-              favoriteProducts.add(Product.fromJson(productData));
+              newFavoriteProducts.add(Product.fromJson(productData));
             } catch (e) {
               // Handle parsing error for individual item if needed
             }
           }
         }
+        favoriteIds = newFavoriteIds;
+        favoriteProducts = newFavoriteProducts;
       }
       emit(FavoriteLoaded(favoriteIds, favoriteProducts: favoriteProducts));
     } catch (e) {
@@ -62,17 +64,24 @@ class FavoriteCubit extends Cubit<FavoriteState> {
   Future<void> addFavorite({required int productId, Product? product}) async {
     final isFav = favoriteIds.contains(productId);
 
+    // Create copies for optimistic update
+    final newFavoriteIds = Set<int>.from(favoriteIds);
+    final newFavoriteProducts = List<Product>.from(favoriteProducts);
+
     if (isFav) {
-      favoriteIds.remove(productId);
-      favoriteProducts.removeWhere((p) => p.id == productId);
+      newFavoriteIds.remove(productId);
+      newFavoriteProducts.removeWhere((p) => p.id == productId);
       successMessage = 'تم إزالة المنتج من المفضلة';
     } else {
-      favoriteIds.add(productId);
+      newFavoriteIds.add(productId);
       if (product != null) {
-        favoriteProducts.add(product);
+        newFavoriteProducts.add(product);
       }
       successMessage = 'تم إضافة المنتج إلى المفضلة';
     }
+
+    favoriteIds = newFavoriteIds;
+    favoriteProducts = newFavoriteProducts;
 
     emit(FavoriteLoaded(favoriteIds, favoriteProducts: favoriteProducts));
 
@@ -90,15 +99,25 @@ class FavoriteCubit extends Cubit<FavoriteState> {
         ),
       );
     } catch (e) {
+      // Revert changes on error
+      final revertedIds = Set<int>.from(favoriteIds);
+      final revertedProducts = List<Product>.from(favoriteProducts);
+
       if (isFav) {
-        favoriteIds.add(productId);
+        // Was removed, so add back
+        revertedIds.add(productId);
         if (product != null) {
-          favoriteProducts.add(product);
+          revertedProducts.add(product);
         }
       } else {
-        favoriteIds.remove(productId);
-        favoriteProducts.removeWhere((p) => p.id == productId);
+        // Was added, so remove
+        revertedIds.remove(productId);
+        revertedProducts.removeWhere((p) => p.id == productId);
       }
+
+      favoriteIds = revertedIds;
+      favoriteProducts = revertedProducts;
+
       emit(FavoriteLoaded(favoriteIds, favoriteProducts: favoriteProducts));
       emit(FavoriteError(e.toString()));
     }
@@ -107,8 +126,8 @@ class FavoriteCubit extends Cubit<FavoriteState> {
   bool isFavorite(int productId) => favoriteIds.contains(productId);
 
   void reset() {
-    favoriteIds.clear();
-    favoriteProducts.clear();
+    favoriteIds = {};
+    favoriteProducts = [];
     emit(FavoriteInitial());
   }
 }

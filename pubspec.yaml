@@ -46,7 +46,6 @@ flutter:
     - assets/on_boarding/
     - assets/images/
     - assets/icons/
-    - assets/slider/
 
   # # لو عندك خطوط مخصصة
   # fonts:

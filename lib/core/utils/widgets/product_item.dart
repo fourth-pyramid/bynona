@@ -34,7 +34,6 @@ class ProductItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Material(
     borderRadius: BorderRadius.circular(12.toR),
-    // color: Colors.white,
     shadowColor: Colors.black.withAlpha((0.05 * 255).toInt()),
     child: InkWell(
       borderRadius: BorderRadius.circular(12.toR),
@@ -52,6 +51,8 @@ class ProductItem extends StatelessWidget {
                     top: Radius.circular(12.toR),
                   ),
                   child: CachedNetworkImage(
+                    // memCacheHeight: 140,
+                    memCacheWidth: 165,
                     imageUrl: image,
                     width: double.infinity,
                     height: 140.toH,
@@ -102,7 +103,7 @@ class ProductItem extends StatelessWidget {
                         child: Icon(
                           isFavorite ? Icons.favorite : Icons.favorite_border,
                           size: 20.toW,
-                          color: isFavorite ? Colors.red : null,
+                          color: isFavorite ? theme.primaryColor : null,
                         ),
                       ),
                     ),

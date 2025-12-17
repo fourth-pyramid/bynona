@@ -50,13 +50,13 @@ class CartInformation extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text('قيمة الطلب', style: theme.textTheme.titleMedium),
-              SizedBox(width: 10.toW),
-              Text('($itemCount منتجات)', style: theme.textTheme.titleMedium),
-              const Spacer(),
+              const SizedBox(width: 6),
               Text(
-                'ج .م ${totalPrice.toStringAsFixed(2)}',
+                '${totalPrice.toStringAsFixed(2)}ج .م ',
                 style: theme.textTheme.titleMedium,
               ),
+              const Spacer(),
+              Text('($itemCount منتجات)', style: theme.textTheme.titleMedium),
             ],
           ),
           Padding(
@@ -105,6 +105,7 @@ class CartInformation extends StatelessWidget {
                                   'assets/images/visa.png',
                                   height: 35.toH,
                                   width: 35.toW,
+                                  cacheHeight: 35,
                                   color: theme.colorScheme.onSurface,
                                 ),
                                 title: const Text('6587************'),

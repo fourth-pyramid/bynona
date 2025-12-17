@@ -11,6 +11,8 @@ import '../../../core/utils/widgets/custom_button.dart';
 import '../../../core/utils/widgets/custom_loading_indicator.dart';
 import '../../search/view/widgets/search_text_field.dart';
 import '../../cart/cubit/cart_cubit.dart';
+import '../model/product_model.dart';
+import '../service/review_service.dart';
 import '../view_model/product_cubit.dart';
 import '../view_model/product_state.dart';
 import 'widgets/product_color_section.dart';
@@ -28,9 +30,13 @@ class ProductDetailsView extends StatelessWidget {
   final int productId;
 
   @override
-  Widget build(BuildContext context) => BlocProvider(
-    create: (context) =>
-        getIt<ProductCubit>()..fetchProduct(productId: productId),
+  Widget build(BuildContext context) => MultiBlocProvider(
+    providers: [
+      BlocProvider(
+        create: (context) =>
+            getIt<ProductCubit>()..fetchProduct(productId: productId),
+      ),
+    ],
     child: const _ProductDetailsContent(),
   );
 }
@@ -45,17 +51,6 @@ class _ProductDetailsContent extends StatefulWidget {
 class _ProductDetailsContentState extends State<_ProductDetailsContent> {
   String? _selectedColor;
   int _selectedQuantity = 1;
-
-  @override
-  void initState() {
-    super.initState();
-    // Initialize quantity with minQuantity when product is loaded
-    // However, since product is loaded asynchronously in BlocBuilder,
-    // we need to handle this initialization in the build method or listen to state changes.
-    // For simplicity and to handle rebuilds correctly without resetting user choice unnecessarily,
-    // we will handle default value logic in the UI rendering part if it hasn't been set yet suitable for the product.
-    // Actually, a better approach is to rely on BlocListener or just set it if it's 1 (default) and we have a minQuantity.
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -124,40 +119,63 @@ class _ProductDetailsContentState extends State<_ProductDetailsContent> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      /// brand
-                      ...[
-                        Padding(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 16.toW,
-                            vertical: 8.toH,
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                'العلامه التجاريه : ${product.brand.name}',
-                                style: theme.textTheme.titleMedium?.copyWith(
-                                  fontWeight: FontWeight.bold,
-                                  color: theme.primaryColor,
-                                ),
-                              ),
-
-                              CachedNetworkImage(
-                                imageUrl: product.brand.imagePath,
-                                width: 50.toW,
-                                fit: BoxFit.contain,
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-
                       /// name
                       Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 16.toW),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 16.toW,
+                          vertical: 10.toH,
+                        ),
                         child: Text(
                           product.name,
                           style: theme.textTheme.titleMedium,
+                        ),
+                      ),
+
+                      /// brand
+                      Padding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 16.toW,
+                          vertical: 8.toH,
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            /// العلامة التجارية
+                            Row(
+                              children: [
+                                Text(
+                                  'العلامه التجاريه',
+                                  style: theme.textTheme.titleMedium?.copyWith(
+                                    fontWeight: FontWeight.bold,
+                                    color: theme.primaryColor,
+                                  ),
+                                ),
+                                const SizedBox(width: 6),
+                                CachedNetworkImage(
+                                  imageUrl: product.brand.imagePath,
+                                  memCacheWidth: 50,
+                                  width: 50.toW,
+                                  fit: BoxFit.contain,
+                                ),
+                              ],
+                            ),
+
+                            /// تقييم المنتج + عدد الريفيوز
+                            Row(
+                              children: [
+                                _Stars(
+                                  rate: product.averageRating,
+                                ), // نجوم حسب متوسط التقييم
+                                const SizedBox(width: 6),
+                                Text(
+                                  '(${product.reviewsCount})',
+                                  style: theme.textTheme.bodyMedium?.copyWith(
+                                    color: Colors.grey,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
                         ),
                       ),
 
@@ -216,9 +234,7 @@ class _ProductDetailsContentState extends State<_ProductDetailsContent> {
                                       isFavorite
                                           ? Icons.favorite
                                           : Icons.favorite_border,
-                                      color: isFavorite
-                                          ? Colors.red
-                                          : theme.primaryColor,
+                                      color: theme.primaryColor,
                                     ),
                                     onPressed: () {
                                       if (getIt<AuthService>().isLoggedIn) {
@@ -330,6 +346,42 @@ class _ProductDetailsContentState extends State<_ProductDetailsContent> {
                               },
                             ),
                           ),
+                        ),
+
+                        /// Reviews
+                        ProductAccordion(
+                          title: 'تقييمات المستخدمين',
+                          child: ProductReviewsSection(
+                            reviews: product.reviews,
+                          ),
+                        ),
+                        AddReviewSection(
+                          onSubmit: (rate, comment) async {
+                            if (getIt<AuthService>().isLoggedIn) {
+                              try {
+                                await getIt<ReviewService>().addReview(
+                                  productId: product.id,
+                                  rate: rate,
+                                  comment: comment,
+                                );
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text('تم إضافة التقييم'),
+                                    duration: Duration(seconds: 2),
+                                  ),
+                                );
+                              } catch (e) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text('حدث خطأ'),
+                                    duration: Duration(seconds: 2),
+                                  ),
+                                );
+                              }
+                            } else {
+                              showLoginDialog(context);
+                            }
+                          },
                         ),
                       ],
                     ],
@@ -448,4 +500,239 @@ class _ProductDetailsContentState extends State<_ProductDetailsContent> {
       ),
     );
   }
+}
+
+class ProductReviewsSection extends StatelessWidget {
+  const ProductReviewsSection({required this.reviews, super.key});
+
+  final List<Review> reviews;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    String formatDate(String date) {
+      final DateTime parsedDate = DateTime.parse(date);
+      return '${parsedDate.day.toString().padLeft(2, '0')}/'
+          '${parsedDate.month.toString().padLeft(2, '0')}/'
+          '${parsedDate.year}';
+    }
+
+    if (reviews.isEmpty) {
+      return Padding(
+        padding: EdgeInsets.all(16.toW),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(height: 8.toH),
+            Text(
+              'لا توجد تقييمات بعد',
+              style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey),
+            ),
+          ],
+        ),
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        ListView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: reviews.length,
+          itemBuilder: (context, index) {
+            final review = reviews[index];
+            return Container(
+              margin: EdgeInsets.only(bottom: 12.toH),
+              padding: EdgeInsets.all(12.toW),
+              decoration: BoxDecoration(
+                color: theme.cardColor,
+                borderRadius: BorderRadius.circular(8.toR),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  /// user name + rate
+                  Row(
+                    children: [
+                      Text(
+                        '${review.user.firstName} ${review.user.lastName}',
+                        style: theme.textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      const Spacer(),
+                      _Stars(rate: review.rate),
+                    ],
+                  ),
+
+                  SizedBox(height: 8.toH),
+
+                  /// comment
+                  if (review.comment.isNotEmpty)
+                    Text(review.comment, style: theme.textTheme.bodyMedium),
+
+                  /// date
+                  Text(
+                    formatDate(review.createdAt),
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: Colors.grey,
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
+      ],
+    );
+  }
+}
+
+class _Stars extends StatelessWidget {
+  const _Stars({required this.rate});
+
+  final double rate;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: List.generate(
+      5,
+      (index) => Icon(
+        index < rate ? Icons.star : Icons.star_border,
+        color: Colors.amber,
+        size: 18,
+      ),
+    ),
+  );
+}
+
+class AddReviewSection extends StatefulWidget {
+  const AddReviewSection({required this.onSubmit, super.key});
+
+  final void Function(double rate, String comment) onSubmit;
+
+  @override
+  State<AddReviewSection> createState() => _AddReviewSectionState();
+}
+
+class _AddReviewSectionState extends State<AddReviewSection> {
+  final TextEditingController _commentController = TextEditingController();
+  double _rate = 0;
+  bool _isLoading = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Padding(
+      padding: EdgeInsets.all(16.toW),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'أضف تقييمك',
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          SizedBox(height: 8.toH),
+
+          /// stars input
+          _StarsInput(
+            initialRate: _rate,
+            onRateChanged: (rate) {
+              setState(() {
+                _rate = rate;
+              });
+            },
+          ),
+          SizedBox(height: 8.toH),
+
+          /// comment field
+          TextField(
+            controller: _commentController,
+            maxLines: 3,
+            decoration: InputDecoration(
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(8.toR),
+              ),
+              hintText: 'اكتب تعليقك هنا...',
+            ),
+          ),
+          SizedBox(height: 12.toH),
+
+          /// submit button
+          CustomButton(
+            onPressed: _isLoading
+                ? null
+                : () async {
+                    if (_rate == 0) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('من فضلك اختر التقييم')),
+                      );
+                      return;
+                    }
+                    setState(() {
+                      _isLoading = true;
+                    });
+                    try {
+                      widget.onSubmit(_rate, _commentController.text.trim());
+                      _commentController.clear();
+                      setState(() {
+                        _rate = 0;
+                        _isLoading = false;
+                      });
+                    } catch (e) {
+                      setState(() {
+                        _isLoading = false;
+                      });
+                      rethrow;
+                    }
+                  },
+            text: _isLoading
+                ? const Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      SizedBox(
+                        width: 20,
+                        height: 20,
+                        child: CircularProgressIndicator(
+                          color: Colors.white,
+                          strokeWidth: 2,
+                        ),
+                      ),
+                      SizedBox(width: 8),
+                      Text('جاري الإرسال...'),
+                    ],
+                  )
+                : const Text('إرسال التقييم'),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Stars input widget
+class _StarsInput extends StatelessWidget {
+  const _StarsInput({required this.initialRate, required this.onRateChanged});
+
+  final double initialRate;
+  final void Function(double) onRateChanged;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: List.generate(5, (index) {
+      final filled = index < initialRate;
+      return IconButton(
+        onPressed: () => onRateChanged(index + 1.0),
+        icon: Icon(
+          filled ? Icons.star : Icons.star_border,
+          color: Colors.amber,
+        ),
+      );
+    }),
+  );
 }

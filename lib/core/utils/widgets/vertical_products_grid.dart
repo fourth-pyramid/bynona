@@ -106,6 +106,23 @@ class VerticalProductsGrid<T> extends StatelessWidget {
 
           return BlocBuilder<FavoriteCubit, FavoriteState>(
             bloc: getIt<FavoriteCubit>(),
+            buildWhen: (previous, current) {
+              if (current is FavoriteLoaded || current is FavoriteSuccess) {
+                final prevIds = (previous is FavoriteLoaded)
+                    ? previous.favoriteIds
+                    : (previous is FavoriteSuccess)
+                    ? previous.favoriteIds
+                    : <int>{};
+                final currIds = (current is FavoriteLoaded)
+                    ? current.favoriteIds
+                    : (current is FavoriteSuccess)
+                    ? current.favoriteIds
+                    : <int>{};
+                return prevIds.contains(productData.id) !=
+                    currIds.contains(productData.id);
+              }
+              return false;
+            },
             builder: (context, state) {
               final isFav = getIt<FavoriteCubit>().isFavorite(productData.id);
               return ProductItem(
