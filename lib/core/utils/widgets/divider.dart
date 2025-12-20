@@ -6,11 +6,8 @@ class CustomDivier extends StatelessWidget {
   const CustomDivier({super.key});
 
   @override
-  Widget build(BuildContext context) => Container(
-    color: Colors.white,
-    child: Padding(
-      padding: EdgeInsetsDirectional.symmetric(horizontal: 16.toW),
-      child: Divider(thickness: 1, color: Colors.grey.shade300),
-    ),
+  Widget build(BuildContext context) => Padding(
+    padding: EdgeInsetsDirectional.symmetric(horizontal: 4.toW),
+    child: Divider(thickness: 1, color: Colors.grey.shade300),
   );
 }

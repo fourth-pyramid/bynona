@@ -958,6 +958,354 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Browse other sections to find what you need'**
   String get browse_other_sections_text;
+
+  /// No description provided for @empty_cart_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Your shopping cart is empty'**
+  String get empty_cart_text;
+
+  /// No description provided for @start_adding_products_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Start adding products to your cart'**
+  String get start_adding_products_text;
+
+  /// No description provided for @no_products_text.
+  ///
+  /// In en, this message translates to:
+  /// **'No products available'**
+  String get no_products_text;
+
+  /// No description provided for @no_favorite_products_text.
+  ///
+  /// In en, this message translates to:
+  /// **'No products in favorites'**
+  String get no_favorite_products_text;
+
+  /// No description provided for @products_favorites_empty_text.
+  ///
+  /// In en, this message translates to:
+  /// **'The products you add to your favorites will appear here'**
+  String get products_favorites_empty_text;
+
+  /// No description provided for @error_occurred_text.
+  ///
+  /// In en, this message translates to:
+  /// **'An error occurred'**
+  String get error_occurred_text;
+
+  /// No description provided for @product_load_failed_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load product'**
+  String get product_load_failed_text;
+
+  /// No description provided for @back_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get back_text;
+
+  /// No description provided for @brand_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand'**
+  String get brand_text;
+
+  /// No description provided for @product_description_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Product Description'**
+  String get product_description_text;
+
+  /// No description provided for @product_properties_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Properties'**
+  String get product_properties_text;
+
+  /// No description provided for @no_data_text.
+  ///
+  /// In en, this message translates to:
+  /// **'No data available'**
+  String get no_data_text;
+
+  /// No description provided for @quantity_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get quantity_text;
+
+  /// No description provided for @product_added_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Product added'**
+  String get product_added_text;
+
+  /// No description provided for @add_to_cart_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to cart'**
+  String get add_to_cart_text;
+
+  /// No description provided for @login_alert_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert'**
+  String get login_alert_title;
+
+  /// No description provided for @login_alert_message.
+  ///
+  /// In en, this message translates to:
+  /// **'Please log in first to continue'**
+  String get login_alert_message;
+
+  /// No description provided for @product_removed_from_favorites_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Product removed from favorites'**
+  String get product_removed_from_favorites_text;
+
+  /// No description provided for @product_added_to_favorites_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Product added to favorites'**
+  String get product_added_to_favorites_text;
+
+  /// No description provided for @product_added_to_cart_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Product added to cart'**
+  String get product_added_to_cart_text;
+
+  /// No description provided for @product_removed_from_cart_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Product removed from cart'**
+  String get product_removed_from_cart_text;
+
+  /// No description provided for @delete_confirmation_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Confirmation'**
+  String get delete_confirmation_title;
+
+  /// No description provided for @delete_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete_text;
+
+  /// No description provided for @from_cart_text.
+  ///
+  /// In en, this message translates to:
+  /// **'from cart'**
+  String get from_cart_text;
+
+  /// No description provided for @delete_confirmation_message_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete?'**
+  String get delete_confirmation_message_text;
+
+  /// No description provided for @removed_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed'**
+  String get removed_text;
+
+  /// No description provided for @enter_text_prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter'**
+  String get enter_text_prompt;
+
+  /// No description provided for @three_digits_only_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Must be 3 digits only'**
+  String get three_digits_only_text;
+
+  /// No description provided for @selected_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected:'**
+  String get selected_text;
+
+  /// No description provided for @phone_number_changed_success_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number changed successfully'**
+  String get phone_number_changed_success_text;
+
+  /// No description provided for @password_changed_success_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Password changed successfully'**
+  String get password_changed_success_text;
+
+  /// No description provided for @current_password_incorrect_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Current password is incorrect'**
+  String get current_password_incorrect_text;
+
+  /// No description provided for @password_min_8_chars_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least 8 characters'**
+  String get password_min_8_chars_text;
+
+  /// No description provided for @passwords_do_not_match_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match'**
+  String get passwords_do_not_match_text;
+
+  /// No description provided for @product_colors_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Colors'**
+  String get product_colors_text;
+
+  /// No description provided for @order_number_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Order Number'**
+  String get order_number_text;
+
+  /// No description provided for @order_date_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Order Date'**
+  String get order_date_text;
+
+  /// No description provided for @delivered_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get delivered_text;
+
+  /// No description provided for @pending_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get pending_text;
+
+  /// No description provided for @shipped_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Shipped'**
+  String get shipped_text;
+
+  /// No description provided for @canceled_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Canceled'**
+  String get canceled_text;
+
+  /// No description provided for @order_details_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Order Details'**
+  String get order_details_text;
+
+  /// No description provided for @order_info_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Order Info'**
+  String get order_info_text;
+
+  /// No description provided for @unit_price_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit Price'**
+  String get unit_price_text;
+
+  /// No description provided for @shipping_address_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Shipping Address'**
+  String get shipping_address_text;
+
+  /// No description provided for @recipient_name_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipient Name'**
+  String get recipient_name_text;
+
+  /// No description provided for @price_summary_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Price Summary'**
+  String get price_summary_text;
+
+  /// No description provided for @subtotal_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtotal'**
+  String get subtotal_text;
+
+  /// No description provided for @shipping_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Shipping'**
+  String get shipping_text;
+
+  /// No description provided for @total_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get total_text;
+
+  /// No description provided for @currency_text.
+  ///
+  /// In en, this message translates to:
+  /// **'EGP'**
+  String get currency_text;
+
+  /// No description provided for @close_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close_text;
+
+  /// No description provided for @all_tab_text.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get all_tab_text;
+
+  /// No description provided for @offers_tab_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Offers'**
+  String get offers_tab_text;
+
+  /// No description provided for @today_section_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get today_section_text;
+
+  /// No description provided for @earlier_section_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier'**
+  String get earlier_section_text;
+
+  /// No description provided for @no_notifications_message_text.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications right now'**
+  String get no_notifications_message_text;
+
+  /// No description provided for @all_caught_up_message_text.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re all caught up'**
+  String get all_caught_up_message_text;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

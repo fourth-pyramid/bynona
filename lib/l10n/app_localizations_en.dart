@@ -441,4 +441,178 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get browse_other_sections_text => 'Browse other sections to find what you need';
+
+  @override
+  String get empty_cart_text => 'Your shopping cart is empty';
+
+  @override
+  String get start_adding_products_text => 'Start adding products to your cart';
+
+  @override
+  String get no_products_text => 'No products available';
+
+  @override
+  String get no_favorite_products_text => 'No products in favorites';
+
+  @override
+  String get products_favorites_empty_text => 'The products you add to your favorites will appear here';
+
+  @override
+  String get error_occurred_text => 'An error occurred';
+
+  @override
+  String get product_load_failed_text => 'Failed to load product';
+
+  @override
+  String get back_text => 'Back';
+
+  @override
+  String get brand_text => 'Brand';
+
+  @override
+  String get product_description_text => 'Product Description';
+
+  @override
+  String get product_properties_text => 'Properties';
+
+  @override
+  String get no_data_text => 'No data available';
+
+  @override
+  String get quantity_text => 'Quantity';
+
+  @override
+  String get product_added_text => 'Product added';
+
+  @override
+  String get add_to_cart_text => 'Add to cart';
+
+  @override
+  String get login_alert_title => 'Alert';
+
+  @override
+  String get login_alert_message => 'Please log in first to continue';
+
+  @override
+  String get product_removed_from_favorites_text => 'Product removed from favorites';
+
+  @override
+  String get product_added_to_favorites_text => 'Product added to favorites';
+
+  @override
+  String get product_added_to_cart_text => 'Product added to cart';
+
+  @override
+  String get product_removed_from_cart_text => 'Product removed from cart';
+
+  @override
+  String get delete_confirmation_title => 'Delete Confirmation';
+
+  @override
+  String get delete_text => 'Delete';
+
+  @override
+  String get from_cart_text => 'from cart';
+
+  @override
+  String get delete_confirmation_message_text => 'Are you sure you want to delete?';
+
+  @override
+  String get removed_text => 'Removed';
+
+  @override
+  String get enter_text_prompt => 'Please enter';
+
+  @override
+  String get three_digits_only_text => 'Must be 3 digits only';
+
+  @override
+  String get selected_text => 'Selected:';
+
+  @override
+  String get phone_number_changed_success_text => 'Phone number changed successfully';
+
+  @override
+  String get password_changed_success_text => 'Password changed successfully';
+
+  @override
+  String get current_password_incorrect_text => 'Current password is incorrect';
+
+  @override
+  String get password_min_8_chars_text => 'Password must be at least 8 characters';
+
+  @override
+  String get passwords_do_not_match_text => 'Passwords do not match';
+
+  @override
+  String get product_colors_text => 'Colors';
+
+  @override
+  String get order_number_text => 'Order Number';
+
+  @override
+  String get order_date_text => 'Order Date';
+
+  @override
+  String get delivered_text => 'Delivered';
+
+  @override
+  String get pending_text => 'Pending';
+
+  @override
+  String get shipped_text => 'Shipped';
+
+  @override
+  String get canceled_text => 'Canceled';
+
+  @override
+  String get order_details_text => 'Order Details';
+
+  @override
+  String get order_info_text => 'Order Info';
+
+  @override
+  String get unit_price_text => 'Unit Price';
+
+  @override
+  String get shipping_address_text => 'Shipping Address';
+
+  @override
+  String get recipient_name_text => 'Recipient Name';
+
+  @override
+  String get price_summary_text => 'Price Summary';
+
+  @override
+  String get subtotal_text => 'Subtotal';
+
+  @override
+  String get shipping_text => 'Shipping';
+
+  @override
+  String get total_text => 'Total';
+
+  @override
+  String get currency_text => 'EGP';
+
+  @override
+  String get close_text => 'Close';
+
+  @override
+  String get all_tab_text => 'All';
+
+  @override
+  String get offers_tab_text => 'Offers';
+
+  @override
+  String get today_section_text => 'Today';
+
+  @override
+  String get earlier_section_text => 'Earlier';
+
+  @override
+  String get no_notifications_message_text => 'No notifications right now';
+
+  @override
+  String get all_caught_up_message_text => 'You\'re all caught up';
 }

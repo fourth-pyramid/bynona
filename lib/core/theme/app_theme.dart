@@ -219,6 +219,7 @@ class AppThemeFactory {
           borderSide: BorderSide(color: AppColors.primary, width: 2.toW),
         ),
         labelStyle: styles.titleMedium.copyWith(color: AppColors.black54),
+        hintStyle: styles.titleMedium.copyWith(color: AppColors.black54),
       );
 
   InputDecorationTheme _darkInputDecorationTheme(AppTextStyles styles) =>

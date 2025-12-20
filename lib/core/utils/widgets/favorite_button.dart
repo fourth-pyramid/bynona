@@ -63,12 +63,12 @@ class _FavoriteButtonState extends State<FavoriteButton> {
             return GestureDetector(
               onTap: () {
                 if (getIt<AuthService>().isLoggedIn) {
-                  // Optimistic update
                   _isFavoriteNotifier.value = !isFavorite;
                   getIt<FavoriteCubit>().addFavorite(
                     productId: widget.productId,
                     product: widget.product,
                   );
+
                   ScaffoldMessenger.of(context).hideCurrentSnackBar();
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
@@ -84,12 +84,25 @@ class _FavoriteButtonState extends State<FavoriteButton> {
                   showLoginDialog(context);
                 }
               },
-              child: Icon(
-                isFavorite ? Icons.favorite : Icons.favorite_border,
-                size: widget.size ?? 20.toW,
-                color: isFavorite
-                    ? (widget.activeColor ?? theme.primaryColor)
-                    : widget.inactiveColor,
+              child: Container(
+                padding: EdgeInsets.all(3.5.toW),
+                decoration: BoxDecoration(
+                  color: isFavorite
+                      ? (widget.activeColor ?? theme.primaryColor).withAlpha(
+                          (0.12 * 255).toInt(),
+                        )
+                      : theme.colorScheme.surfaceContainerHighest.withAlpha(
+                          (0.4 * 255).toInt(),
+                        ),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  isFavorite ? Icons.favorite : Icons.favorite_border,
+                  size: widget.size ?? 20.toW,
+                  color: isFavorite
+                      ? (widget.activeColor ?? theme.primaryColor)
+                      : widget.inactiveColor ?? theme.iconTheme.color,
+                ),
               ),
             );
           },

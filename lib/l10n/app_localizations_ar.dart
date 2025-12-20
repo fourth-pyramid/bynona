@@ -341,7 +341,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get cash_on_delivery_text => ' الدفع عند الوصول';
 
   @override
-  String get pay_text => ' الدفع';
+  String get pay_text => 'إدفع';
 
   @override
   String get choose_payment_method_first_text => ' اختر طريقة الدفع اولا';
@@ -441,4 +441,178 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get browse_other_sections_text => 'تصفّح الأقسام الأخرى للعثور على ما تحتاجه';
+
+  @override
+  String get empty_cart_text => 'سلة التسوق فارغة';
+
+  @override
+  String get start_adding_products_text => 'ابدأ بإضافة منتجات إلى سلة التسوق';
+
+  @override
+  String get no_products_text => 'لا توجد منتجات';
+
+  @override
+  String get no_favorite_products_text => 'لا يوجد منتجات في المفضلة';
+
+  @override
+  String get products_favorites_empty_text => 'المنتجات التي تضيفها إلى مفضلتك ستظهر هنا';
+
+  @override
+  String get error_occurred_text => 'حدث خطأ';
+
+  @override
+  String get product_load_failed_text => 'فشل تحميل المنتج';
+
+  @override
+  String get back_text => 'العودة';
+
+  @override
+  String get brand_text => 'العلامة التجارية';
+
+  @override
+  String get product_description_text => 'وصف المنتج';
+
+  @override
+  String get product_properties_text => 'الخصائص';
+
+  @override
+  String get no_data_text => 'لا توجد بيانات';
+
+  @override
+  String get quantity_text => 'كمية';
+
+  @override
+  String get product_added_text => 'المنتج مضاف';
+
+  @override
+  String get add_to_cart_text => 'إضافة إلى السلة';
+
+  @override
+  String get login_alert_title => 'تنبيه';
+
+  @override
+  String get login_alert_message => 'يرجى تسجيل الدخول اولاً للمتابعة';
+
+  @override
+  String get product_removed_from_favorites_text => 'تم إزالة المنتج من المفضلة';
+
+  @override
+  String get product_added_to_favorites_text => 'تم إضافة المنتج إلى المفضلة';
+
+  @override
+  String get product_added_to_cart_text => 'تم إضافة المنتج إلى السلة';
+
+  @override
+  String get product_removed_from_cart_text => 'تم إزالة المنتج من السلة';
+
+  @override
+  String get delete_confirmation_title => 'تأكيد الحذف';
+
+  @override
+  String get delete_text => 'حذف';
+
+  @override
+  String get from_cart_text => 'من السلة';
+
+  @override
+  String get delete_confirmation_message_text => 'هل أنت متأكد من الحذف؟';
+
+  @override
+  String get removed_text => 'تم إزالة';
+
+  @override
+  String get enter_text_prompt => 'برجاء إدخال';
+
+  @override
+  String get three_digits_only_text => 'يجب أن يكون 3 أرقام فقط';
+
+  @override
+  String get selected_text => 'تم اختيار:';
+
+  @override
+  String get phone_number_changed_success_text => 'تم تغيير رقم الهاتف بنجاح';
+
+  @override
+  String get password_changed_success_text => 'تم تغيير كلمة المرور بنجاح';
+
+  @override
+  String get current_password_incorrect_text => 'كلمة المرور الحالية غير صحيحة';
+
+  @override
+  String get password_min_8_chars_text => 'كلمة المرور يجب أن تكون على الأقل 8 حروف';
+
+  @override
+  String get passwords_do_not_match_text => 'كلمتا المرور غير متطابقتين';
+
+  @override
+  String get product_colors_text => 'الألوان';
+
+  @override
+  String get order_number_text => 'رقم الطلب';
+
+  @override
+  String get order_date_text => 'تاريخ الطلب';
+
+  @override
+  String get delivered_text => 'تم التوصيل';
+
+  @override
+  String get pending_text => 'قيد المعالجة';
+
+  @override
+  String get shipped_text => 'تم الشحن';
+
+  @override
+  String get canceled_text => 'ملغي';
+
+  @override
+  String get order_details_text => 'تفاصيل الطلب';
+
+  @override
+  String get order_info_text => 'معلومات الطلب';
+
+  @override
+  String get unit_price_text => 'سعر الوحدة';
+
+  @override
+  String get shipping_address_text => 'عنوان الشحن';
+
+  @override
+  String get recipient_name_text => 'اسم المستلم';
+
+  @override
+  String get price_summary_text => 'ملخص السعر';
+
+  @override
+  String get subtotal_text => 'المجموع الفرعي';
+
+  @override
+  String get shipping_text => 'الشحن';
+
+  @override
+  String get total_text => 'الإجمالي';
+
+  @override
+  String get currency_text => 'ج.م';
+
+  @override
+  String get close_text => 'إغلاق';
+
+  @override
+  String get all_tab_text => 'الكل';
+
+  @override
+  String get offers_tab_text => 'العروض';
+
+  @override
+  String get today_section_text => 'اليوم';
+
+  @override
+  String get earlier_section_text => 'سابقاً';
+
+  @override
+  String get no_notifications_message_text => 'لا توجد إشعارات حالياً';
+
+  @override
+  String get all_caught_up_message_text => 'هذه جميع الإشعارات';
 }

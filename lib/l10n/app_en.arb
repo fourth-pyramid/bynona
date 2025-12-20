@@ -189,16 +189,129 @@
   
   "required_field_text": "This field is required",
   "no_products_in_section_text": "There are no products in this section at the moment",
-  "browse_other_sections_text": "Browse other sections to find what you need"
+  "browse_other_sections_text": "Browse other sections to find what you need",
+
+  "empty_cart_text": "Your shopping cart is empty",
+  "start_adding_products_text": "Start adding products to your cart",
+
+  "no_products_text": "No products available" , 
+  "no_favorite_products_text": "No products in favorites",
+  "products_favorites_empty_text": "The products you add to your favorites will appear here",
+
+  "error_occurred_text": "An error occurred",
+  "product_load_failed_text": "Failed to load product",
+  "back_text": "Back",
+  "brand_text": "Brand",
+  "product_description_text": "Product Description",
+  "product_properties_text": "Product Properties",
+  "no_data_text": "No data available",
+
+  "quantity_text": "Quantity",
+
+  "product_added_text": "Product added",
+  "add_to_cart_text": "Add to cart",
+
+  
+  "login_alert_title": "Alert",
+  "login_alert_message": "Please log in first to continue",
+
+  "product_removed_from_favorites_text": "Product removed from favorites",
+  "product_added_to_favorites_text": "Product added to favorites",
+
+  
+  "product_added_to_cart_text": "Product added to cart",
+  "product_removed_from_cart_text": "Product removed from cart",
+
+  
+  "delete_confirmation_title": "Delete Confirmation",
+
+    "delete_text": "Delete",
+
+    
+  "from_cart_text": "from cart",
 
 
+  "delete_confirmation_message_text": "Are you sure you want to delete?",
+
+  
+  "removed_text": "Removed",
+   "enter_text_prompt": "Please enter",
+  "three_digits_only_text": "Must be 3 digits only",
+
+    "selected_text": "Selected:",
+
+    
+  "phone_number_changed_success_text": "Phone number changed successfully",
+
+  
+  "password_changed_success_text": "Password changed successfully",
+  "current_password_incorrect_text": "Current password is incorrect",
+  "password_min_8_chars_text": "Password must be at least 8 characters",
+  "passwords_do_not_match_text": "Passwords do not match",
+
+  
+  "product_properties_text": "Properties",
+  "product_colors_text": "Colors",
+  "order_number_text": "Order Number",
+  "order_date_text": "Order Date",
+  "delivered_text": "Delivered",
+    "pending_text": "Pending",
+  "shipped_text": "Shipped",
+  "canceled_text": "Canceled",
+  "order_details_text": "Order Details",
+  "order_info_text": "Order Info",
+  "unit_price_text": "Unit Price",
+  "shipping_address_text": "Shipping Address",
+  "recipient_name_text": "Recipient Name",
+  "price_summary_text": "Price Summary",
+  "subtotal_text": "Subtotal",
+  "shipping_text": "Shipping",
+  "total_text": "Total",
+  "currency_text": "EGP",
+  "close_text": "Close",
 
 
-
-
-
-
-
-
-
+    "all_tab_text": "All",
+  "offers_tab_text": "Offers",
+  "today_section_text": "Today",
+  "earlier_section_text": "Earlier",
+  "no_notifications_message_text": "No notifications right now",
+  "all_caught_up_message_text": "You're all caught up"
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
