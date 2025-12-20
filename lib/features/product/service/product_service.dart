@@ -1,14 +1,14 @@
 import '../../../core/service/dio_helper.dart';
-import '../model/product_model.dart';
+import '../model/product_details_response.dart';
 
 class ProductService {
-  Future<ProductModel> getProduct({required int productId}) async {
+  Future<ProductDetailsResponse> getProduct({required int productId}) async {
     try {
       final response = await DioHelper.getData(
         url: "product?product_id=$productId",
       );
 
-      final product = ProductModel.fromJson(response.data);
+      final product = ProductDetailsResponse.fromJson(response.data);
 
       return product;
     } catch (e) {

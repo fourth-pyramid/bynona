@@ -153,6 +153,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.1.1"
+  equatable:
+    dependency: transitive
+    description:
+      name: equatable
+      sha256: "567c64b3cb4cf82397aac55f4f0cbd3ca20d77c6c03bedbc4ceaddc08904aef7"
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.0.7"
   fake_async:
     dependency: transitive
     description:
@@ -285,6 +293,22 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "4.1.2"
+  internet_connection_checker_plus:
+    dependency: transitive
+    description:
+      name: internet_connection_checker_plus
+      sha256: ef43530f24de6309f99802358f8a543ea1f2babc153effc84a75133751716892
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.9.1+2"
+  internet_state_manager:
+    dependency: "direct main"
+    description:
+      name: internet_state_manager
+      sha256: "74aa2784d40c7b1da72702c2ee0a367dbf255ade7288e60370565bccc460ba8e"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.10.1+3"
   intl:
     dependency: "direct main"
     description:

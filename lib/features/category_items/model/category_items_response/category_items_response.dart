@@ -1,4 +1,4 @@
-import 'data.dart';
+import 'category_items_data.dart';
 
 class CategoryItemsResponse {
   CategoryItemsResponse({this.success, this.message, this.data});
@@ -9,11 +9,11 @@ class CategoryItemsResponse {
         message: json['message'] as String?,
         data: json['data'] == null
             ? null
-            : Data.fromJson(json['data'] as Map<String, dynamic>),
+            : CategoryItemsData.fromJson(json['data'] as Map<String, dynamic>),
       );
   bool? success;
   String? message;
-  Data? data;
+  CategoryItemsData? data;
 
   Map<String, dynamic> toJson() => {
     'success': success,

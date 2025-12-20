@@ -115,7 +115,7 @@
   "payment_text": " الدفع",
   "pay_with_text": " الدفع ب",
   "cash_on_delivery_text": " الدفع عند الوصول",
-  "pay_text": " الدفع",
+  "pay_text": "إدفع",
   "choose_payment_method_first_text": " اختر طريقة الدفع اولا",
   "delivery_information_text": "معلومات التوصيل",
   "full_name_text": " الاسم بالكامل",
@@ -153,11 +153,134 @@
   
   "required_field_text": "هذا الحقل مطلوب",
   "no_products_in_section_text": "لا يوجد منتجات في هذا القسم حالياً",
-  "browse_other_sections_text": "تصفّح الأقسام الأخرى للعثور على ما تحتاجه"
+  "browse_other_sections_text": "تصفّح الأقسام الأخرى للعثور على ما تحتاجه",
+
+  "empty_cart_text": "سلة التسوق فارغة",
+  "start_adding_products_text": "ابدأ بإضافة منتجات إلى سلة التسوق",
+
+  "no_products_text": "لا توجد منتجات",
+
+  "no_favorite_products_text": "لا يوجد منتجات في المفضلة",
+  "products_favorites_empty_text": "المنتجات التي تضيفها إلى مفضلتك ستظهر هنا", 
+
+  
+  "error_occurred_text": "حدث خطأ",
+  "product_load_failed_text": "فشل تحميل المنتج",
+  "back_text": "العودة",
+  "brand_text": "العلامة التجارية",
+  "product_description_text": "وصف المنتج",
+  "product_properties_text": "خصائص المنتج",
+  "no_data_text": "لا توجد بيانات" , 
+  "quantity_text": "كمية",
+
+  
+  "product_added_text": "المنتج مضاف",
+  "add_to_cart_text": "إضافة إلى السلة",
+
+  
+  "login_alert_title": "تنبيه",
+  "login_alert_message": "يرجى تسجيل الدخول اولاً للمتابعة",
+  
+  
+  "product_removed_from_favorites_text": "تم إزالة المنتج من المفضلة",
+  "product_added_to_favorites_text": "تم إضافة المنتج إلى المفضلة",
+
+  
+  "product_added_to_cart_text": "تم إضافة المنتج إلى السلة",
+  "product_removed_from_cart_text": "تم إزالة المنتج من السلة",
+
+  
+  "delete_confirmation_title": "تأكيد الحذف",
+ 
+ 
+  "delete_text": "حذف",
+
+  "from_cart_text": "من السلة",
+  
+  "delete_confirmation_message_text": "هل أنت متأكد من الحذف؟",
+  
+  "removed_text": "تم إزالة",
+
+    "enter_text_prompt": "برجاء إدخال",
+  "three_digits_only_text": "يجب أن يكون 3 أرقام فقط",
+  
+  "selected_text": "تم اختيار:",
+  
+  "phone_number_changed_success_text": "تم تغيير رقم الهاتف بنجاح",
+
+  
+  "password_changed_success_text": "تم تغيير كلمة المرور بنجاح",
+  "current_password_incorrect_text": "كلمة المرور الحالية غير صحيحة",
+  "password_min_8_chars_text": "كلمة المرور يجب أن تكون على الأقل 8 حروف",
+  "passwords_do_not_match_text": "كلمتا المرور غير متطابقتين",
+
+  
+  "product_properties_text": "الخصائص",
+  "product_colors_text": "الألوان",
+  
+  "order_number_text": "رقم الطلب",
+  "order_date_text": "تاريخ الطلب",
+  "delivered_text": "تم التوصيل",
+    "pending_text": "قيد المعالجة",
+  "shipped_text": "تم الشحن",
+  "canceled_text": "ملغي",
+  "order_details_text": "تفاصيل الطلب",
+  "order_info_text": "معلومات الطلب",
+  "unit_price_text": "سعر الوحدة",
+  "shipping_address_text": "عنوان الشحن",
+  "recipient_name_text": "اسم المستلم",
+  "price_summary_text": "ملخص السعر",
+  "subtotal_text": "المجموع الفرعي",
+  "shipping_text": "الشحن",
+  "total_text": "الإجمالي",
+  "currency_text": "ج.م",
+  "close_text": "إغلاق",
 
 
-
-
-
-
+  
+  "all_tab_text": "الكل",
+  "offers_tab_text": "العروض",
+  "today_section_text": "اليوم",
+  "earlier_section_text": "سابقاً",
+  "no_notifications_message_text": "لا توجد إشعارات حالياً",
+  "all_caught_up_message_text": "هذه جميع الإشعارات"
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

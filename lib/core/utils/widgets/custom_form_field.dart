@@ -57,10 +57,9 @@ class CustomFormField extends StatelessWidget {
 
       style: theme.textTheme.titleMedium,
       decoration: InputDecoration(
-        labelText: label,
-        hintText: hint,
+        labelText: hint,
+        // hintText: hint,
         filled: true,
-        // fillColor: Colors.grey.shade100,
         prefixIcon: prefixIcon,
         suffixIcon: suffixIcon,
         contentPadding: EdgeInsetsDirectional.symmetric(

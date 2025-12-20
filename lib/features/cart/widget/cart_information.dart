@@ -5,8 +5,7 @@ import '../../../core/utils/navigation_helper.dart';
 import '../../../core/utils/responsive_helper.dart';
 import '../../../core/utils/widgets/custom_button.dart';
 import '../../../core/utils/widgets/custom_faded_button.dart';
-import '../../../core/utils/widgets/custom_modal_sheet.dart';
-import 'payment_view.dart';
+import 'cash_on_delevry.dart';
 
 class CartInformation extends StatelessWidget {
   const CartInformation({required this.cart, super.key, this.gnToHome});
@@ -50,13 +49,13 @@ class CartInformation extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text('قيمة الطلب', style: theme.textTheme.titleMedium),
-              SizedBox(width: 10.toW),
-              Text('($itemCount منتجات)', style: theme.textTheme.titleMedium),
-              const Spacer(),
+              const SizedBox(width: 6),
               Text(
-                'ج .م ${totalPrice.toStringAsFixed(2)}',
+                '${totalPrice.toStringAsFixed(2)}ج .م ',
                 style: theme.textTheme.titleMedium,
               ),
+              const Spacer(),
+              Text('($itemCount منتجات)', style: theme.textTheme.titleMedium),
             ],
           ),
           Padding(
@@ -84,63 +83,69 @@ class CartInformation extends StatelessWidget {
                   child: CustomButton(
                     text: const Text('الدفع'),
                     onPressed: () {
-                      showCustomModalBottomSheet(
-                        context: context,
-                        builder: (context) => Padding(
-                          padding: EdgeInsetsDirectional.symmetric(
-                            horizontal: 10.toW,
-                          ),
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                'الدفع ب',
-                                style: theme.textTheme.titleLarge,
-                              ),
-                              SizedBox(height: 8.toH),
-
-                              ListTile(
-                                leading: Image.asset(
-                                  'assets/images/visa.png',
-                                  height: 35.toH,
-                                  width: 35.toW,
-                                  color: theme.colorScheme.onSurface,
-                                ),
-                                title: const Text('6587************'),
-
-                                onTap: () {},
-                              ),
-                              Divider(color: theme.colorScheme.onSurface),
-                              ListTile(
-                                leading: Image.asset(
-                                  'assets/images/wallet.png',
-                                  width: 25.toW,
-                                  height: 25.toH,
-                                  color: theme.colorScheme.onSurface,
-                                ),
-                                title: const Text('الدفع عند الوصول'),
-                                onTap: () {},
-                              ),
-                              Padding(
-                                padding: EdgeInsetsDirectional.symmetric(
-                                  vertical: 12.toH,
-                                ),
-                                child: CustomButton(
-                                  text: const Text('ادفع'),
-                                  onPressed: () {
-                                    navigateWithTransition(
-                                      context,
-                                      const PaymentView(),
-                                      type: TransitionType.fade,
-                                    );
-                                  },
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
+                      navigateWithTransition(
+                        context,
+                        const CashOnDelevry(),
+                        type: TransitionType.fade,
                       );
+                      // showCustomModalBottomSheet(
+                      //   context: context,
+                      //   builder: (context) => Padding(
+                      //     padding: EdgeInsetsDirectional.symmetric(
+                      //       horizontal: 10.toW,
+                      //     ),
+                      //     child: Column(
+                      //       mainAxisSize: MainAxisSize.min,
+                      //       crossAxisAlignment: CrossAxisAlignment.start,
+                      //       children: [
+                      //         Text(
+                      //           'الدفع ب',
+                      //           style: theme.textTheme.titleLarge,
+                      //         ),
+                      //         SizedBox(height: 8.toH),
+
+                      //         ListTile(
+                      //           leading: Image.asset(
+                      //             'assets/images/visa.png',
+                      //             height: 35.toH,
+                      //             width: 35.toW,
+                      //             cacheHeight: 35,
+                      //             color: theme.colorScheme.onSurface,
+                      //           ),
+                      //           title: const Text('6587************'),
+
+                      //           onTap: () {},
+                      //         ),
+                      //         Divider(color: theme.colorScheme.onSurface),
+                      //         ListTile(
+                      //           leading: Image.asset(
+                      //             'assets/images/wallet.png',
+                      //             width: 25.toW,
+                      //             height: 25.toH,
+                      //             color: theme.colorScheme.onSurface,
+                      //           ),
+                      //           title: const Text('الدفع عند الوصول'),
+                      //           onTap: () {},
+                      //         ),
+                      //         Padding(
+                      //           padding: EdgeInsetsDirectional.symmetric(
+                      //             vertical: 12.toH,
+                      //           ),
+                      //           child: CustomButton(
+                      //             text: const Text('ادفع'),
+                      //             onPressed: () {
+                      //               // navigateWithTransition(
+                      //               //   context,
+                      //               //   const PaymentView(),
+                      //               //   type: TransitionType.fade,
+                      //               // );
+                      //             },
+                      //           ),
+                      //         ),
+                      //       ],
+                      //     ),
+                      //   ),
+                      // );
                     },
                   ),
                 ),

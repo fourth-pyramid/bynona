@@ -4,23 +4,16 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/models/product.dart';
-import '../../../../core/networking/connectivity_mixin.dart';
-import '../../../../core/networking/network_info.dart';
+
 import '../repo/recently_items_repo.dart';
 import 'recently_items_state.dart';
 
-class RecentlyItemsCubit extends Cubit<RecentlyItemsState>
-    with ConnectivityMixin<RecentlyItemsState> {
-  RecentlyItemsCubit({required this.repository, required this.networkInfo})
-    : super(const RecentlyItemsState()) {
-    initConnectivityMonitoring();
-  }
+class RecentlyItemsCubit extends Cubit<RecentlyItemsState> {
+  RecentlyItemsCubit({required this.repository})
+    : super(const RecentlyItemsState());
 
   final RecentlyItemsRepo repository;
-  @override
-  final NetworkInfo networkInfo;
 
-  @override
   void refreshData() => fetchRecentlyItems();
 
   Future<void> fetchRecentlyItems() async {
@@ -87,11 +80,5 @@ class RecentlyItemsCubit extends Cubit<RecentlyItemsState>
       emit(state.copyWith(isLoadingMore: false, errorMessage: e.toString()));
       debugPrint(e.toString());
     }
-  }
-
-  @override
-  Future<void> close() {
-    disposeConnectivityMonitoring();
-    return super.close();
   }
 }

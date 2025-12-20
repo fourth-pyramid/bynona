@@ -3,10 +3,10 @@
 import 'package:flutter/rendering.dart';
 
 import '../../../core/service/dio_helper.dart';
-import '../model/category_model.dart';
+import '../model/category.dart';
 
 class CategoryService {
-  Future<List<CategoryModel>> getCategories() async {
+  Future<List<Category>> getCategories() async {
     try {
       final response = await DioHelper.getData(url: 'categories');
 
@@ -14,7 +14,7 @@ class CategoryService {
         final data = response.data['data'];
 
         if (data is List) {
-          return data.map((e) => CategoryModel.fromJson(e)).toList();
+          return data.map((e) => Category.fromJson(e)).toList();
         }
       }
 

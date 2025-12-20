@@ -27,7 +27,7 @@ class ProfileAppbar extends StatelessWidget {
 
         return Row(
           children: [
-            Image.asset('assets/images/logo.jpg', height: 20),
+            Image.asset('assets/images/logo.jpg', height: 20, cacheHeight: 20),
             const SizedBox(width: 12),
             if (isLoggedIn)
               Column(

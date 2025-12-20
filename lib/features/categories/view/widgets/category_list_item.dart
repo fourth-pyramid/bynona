@@ -40,16 +40,13 @@ class CategoryListItem extends StatelessWidget {
                   width: 42.toW,
                   height: 42.toH,
                   child: CachedNetworkImage(
-                    placeholder: (context, url) =>
-                        const Center(child: CircularProgressIndicator()),
                     imageUrl: image,
                     errorWidget: (context, url, error) =>
-                        Icon(Icons.error, color: theme.colorScheme.error),
+                        const Icon(Icons.error),
                     height: 42.toH,
                     width: 42.toW,
                     fit: BoxFit.fitHeight,
-                    memCacheHeight: 200,
-                    memCacheWidth: 200,
+                    memCacheHeight: 42,
                   ),
                 ),
                 SizedBox(width: 12.toW),

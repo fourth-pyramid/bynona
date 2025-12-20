@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/service/auth_service.dart';
 import '../../../../core/service/service_locator.dart';
-import '../../../auth/model/user_model.dart';
+import '../../../auth/model/user.dart';
 import '../../service/profile_service.dart';
 
 part 'profile_state.dart';

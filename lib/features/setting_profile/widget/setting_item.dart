@@ -22,9 +22,9 @@ class SettingItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return ListTile(
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      contentPadding: EdgeInsets.symmetric(horizontal: 12.toW, vertical: 4.toH),
       leading: icon != null ? Icon(icon, color: Colors.grey.shade500) : image,
-      trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 20),
+      trailing: Icon(Icons.arrow_forward_ios_rounded, size: 16.toW),
       title: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

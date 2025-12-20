@@ -10,7 +10,9 @@ import '../../core/utils/widgets/custom_modal_sheet.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_view.dart';
 
-import '../../core/utils/favorite/cubit/favorite_cubit.dart';
+import '../favorites/cubit/favorite_cubit.dart';
+import '../notification/notification_view.dart';
+import '../orders/order_view.dart';
 import '../setting_profile/setting_profile_view.dart';
 import '../setting_profile/view_model/language_cubit/language_cubit.dart';
 import '../setting_profile/view_model/theme_cubit/theme_cubit.dart';
@@ -83,6 +85,13 @@ class ProfileView extends StatelessWidget {
                         'title': localizations.orders_text,
                         'subtitle': localizations.orders_text,
                         'image': 'assets/icons/more.png',
+                        'onTap': () {
+                          navigateWithTransition(
+                            context,
+                            const OrderView(),
+                            type: TransitionType.fade,
+                          );
+                        },
                       },
                     ],
                   },
@@ -93,6 +102,13 @@ class ProfileView extends StatelessWidget {
                         'title': localizations.notifications_text,
                         'subtitle': localizations.notifications_text,
                         'image': 'assets/icons/notification.png',
+                        'onTap': () {
+                          navigateWithTransition(
+                            context,
+                            const NotificationView(),
+                            type: TransitionType.fade,
+                          );
+                        },
                       },
                       {
                         'title': localizations.change_language_text,

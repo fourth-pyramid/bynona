@@ -2,14 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 
 import '../../features/setting_profile/view_model/language_cubit/language_cubit.dart';
 import '../../features/setting_profile/view_model/theme_cubit/theme_cubit.dart';
-import '../utils/internet_cubit/internet_connection_cubit.dart';
+
 import '../../features/auth/auth_view.dart';
 import '../../features/onboarding/on_boarding_view.dart';
-
 
 import '../../features/wholesale_or_retail/wholesale_or_retail_view.dart';
 import '../service/cache_helper.dart';
@@ -78,34 +76,7 @@ class AppContent extends StatelessWidget {
                 data: MediaQuery.of(
                   context,
                 ).copyWith(textScaler: const TextScaler.linear(1.0)),
-                child:
-                    BlocListener<
-                      InternetConnectionCubit,
-                      InternetConnectionState
-                    >(
-                      listener: (context, state) {
-                        if (state is InternetDisconnected) {
-                          Fluttertoast.showToast(
-                            msg: 'No Internet Connection',
-                            toastLength: Toast.LENGTH_LONG,
-                            gravity: ToastGravity.BOTTOM,
-
-                            textColor: Colors.white,
-                            fontSize: 16.0,
-                          );
-                        } else if (state is InternetConnected) {
-                          Fluttertoast.showToast(
-                            msg: 'Back Online',
-                            toastLength: Toast.LENGTH_SHORT,
-                            gravity: ToastGravity.BOTTOM,
-
-                            textColor: Colors.white,
-                            fontSize: 16.0,
-                          );
-                        }
-                      },
-                      child: widget,
-                    ),
+                child: widget!,
               ),
               themeAnimationStyle: const AnimationStyle(
                 curve: Curves.easeIn,

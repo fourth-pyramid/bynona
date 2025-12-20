@@ -3,7 +3,6 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/utils/responsive_helper.dart';
-import '../../../../core/utils/widgets/custom_loading_indicator.dart';
 
 class ProductImageCarousel extends StatefulWidget {
   const ProductImageCarousel({required this.images, super.key});
@@ -50,11 +49,9 @@ class _ProductImageCarouselState extends State<ProductImageCarousel> {
                   imageUrl: imageUrl,
                   width: double.infinity,
                   fit: BoxFit.contain,
-                  placeholder: (context, url) => Center(
-                    child: CustomLoadingIndicator(color: theme.primaryColor),
-                  ),
+                  memCacheHeight: 260,
                   errorWidget: (context, url, error) =>
-                      const Icon(Icons.image_not_supported, size: 80),
+                      const Icon(Icons.image_not_supported),
                 ),
               )
               .toList(),
@@ -94,6 +91,7 @@ class _ProductImageCarouselState extends State<ProductImageCarousel> {
                           imageUrl: widget.images[index],
                           width: 60.toW,
                           height: 60.toH,
+                          memCacheHeight: 60,
                           fit: BoxFit.cover,
                         ),
                       ),

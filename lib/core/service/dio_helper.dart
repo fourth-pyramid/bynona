@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_classes_with_only_static_members, avoid_dynamic_calls
 
 import 'package:dio/dio.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'cache_helper.dart';
 
 class DioHelper {

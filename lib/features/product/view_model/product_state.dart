@@ -1,4 +1,4 @@
-import '../model/product_model.dart';
+import '../model/product_details_response.dart';
 
 enum ProductStatus { initial, loading, success, failure }
 
@@ -10,12 +10,12 @@ class ProductState {
   });
 
   final ProductStatus status;
-  final ProductModel? product;
+  final ProductDetailsResponse? product;
   final String? errorMessage;
 
   ProductState copyWith({
     ProductStatus? status,
-    ProductModel? product,
+    ProductDetailsResponse? product,
     String? errorMessage,
   }) => ProductState(
     status: status ?? this.status,

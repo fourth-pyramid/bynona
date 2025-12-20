@@ -2,23 +2,14 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../core/networking/connectivity_mixin.dart';
-import '../../../core/networking/network_info.dart';
 import '../repo/category_repo.dart';
 import 'category_state.dart';
 
-class CategoryCubit extends Cubit<CategoryState>
-    with ConnectivityMixin<CategoryState> {
-  CategoryCubit({required this.repository, required this.networkInfo})
-    : super(const CategoryState()) {
-    initConnectivityMonitoring();
-  }
+class CategoryCubit extends Cubit<CategoryState> {
+  CategoryCubit({required this.repository}) : super(const CategoryState());
 
   final CategoryRepo repository;
-  @override
-  final NetworkInfo networkInfo;
 
-  @override
   void refreshData() => getCategories();
 
   Future<void> getCategories() async {
@@ -38,11 +29,5 @@ class CategoryCubit extends Cubit<CategoryState>
         ),
       );
     }
-  }
-
-  @override
-  Future<void> close() {
-    disposeConnectivityMonitoring();
-    return super.close();
   }
 }
