@@ -1,6 +1,6 @@
 /// Data class to standardize product information across different product types
-class ProductData {
-  const ProductData({
+class ProductSummary {
+  const ProductSummary({
     required this.id,
     required this.name,
     required this.price,
@@ -14,11 +14,11 @@ class ProductData {
   final String price;
   final String description;
   final String imagePath;
-  final List<ProductOffer> offers;
+  final List<BaseOffer> offers;
 }
 
 /// Generic offer interface that different offer types should implement
-class ProductOffer {
-  const ProductOffer({required this.discountPrice});
+class BaseOffer {
+  const BaseOffer({required this.discountPrice});
   final int discountPrice;
 }

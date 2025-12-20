@@ -3,34 +3,23 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../core/networking/connectivity_mixin.dart';
-import '../../../core/networking/network_info.dart';
-import '../model/category_items_response/datum.dart';
+import '../model/category_items_response/category_product.dart';
 import '../repo/category_items_repo.dart';
 import '../service/category_items_service.dart';
 import 'category_items_state.dart';
 
-
-
-class CategoryItemsCubit extends Cubit<CategoryItemsState>
-    with ConnectivityMixin<CategoryItemsState> {
+class CategoryItemsCubit extends Cubit<CategoryItemsState> {
   CategoryItemsCubit({
     required this.repository,
-    required this.networkInfo,
     required this.fetchType,
     this.categoryId,
-  }) : super(const CategoryItemsState()) {
-    initConnectivityMonitoring();
-  }
+  }) : super(const CategoryItemsState());
 
   final CategoryItemsRepo repository;
-  @override
-  final NetworkInfo networkInfo;
   final ItemFetchType fetchType;
   final int? categoryId;
   final int perPage = 20;
 
-  @override
   void refreshData() => fetchItems();
 
   Future<void> fetchItems() async {
@@ -88,8 +77,8 @@ class CategoryItemsCubit extends Cubit<CategoryItemsState>
         perPage: perPage,
       );
 
-      final newProducts = response.data?.data ?? [];
-      final updatedProducts = List<Datum>.from(state.products)
+      final List<CategoryProduct> newProducts = response.data?.data ?? [];
+      final updatedProducts = List<CategoryProduct>.from(state.products)
         ..addAll(newProducts);
 
       final currentPage = response.data?.currentPage ?? nextPage;
@@ -108,11 +97,5 @@ class CategoryItemsCubit extends Cubit<CategoryItemsState>
       emit(state.copyWith(isLoadingMore: false, errorMessage: e.toString()));
       debugPrint(e.toString());
     }
-  }
-
-  @override
-  Future<void> close() {
-    disposeConnectivityMonitoring();
-    return super.close();
   }
 }

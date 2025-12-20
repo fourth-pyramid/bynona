@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import '../../../features/auth/model/user_model.dart';
+import '../../../features/auth/model/user.dart';
 import 'cache_helper.dart';
 import 'dio_helper.dart';
 
@@ -9,14 +9,14 @@ class AuthService extends ChangeNotifier {
   }
 
   String? _token;
-  UserModel? _user;
+  User? _user;
   bool _isLoggedIn = false;
 
   bool get isLoggedIn => _isLoggedIn;
 
   String? get token => _token;
 
-  UserModel? get user => _user;
+  User? get user => _user;
 
   void _initialize() {
     _token = CacheHelper.getToken();
@@ -24,7 +24,7 @@ class AuthService extends ChangeNotifier {
     _isLoggedIn = _token != null && _token!.isNotEmpty;
   }
 
-  Future<void> login(String token, UserModel user) async {
+  Future<void> login(String token, User user) async {
     _token = token;
     _user = user;
     _isLoggedIn = true;
@@ -44,7 +44,7 @@ class AuthService extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> updateUser(UserModel user) async {
+  Future<void> updateUser(User user) async {
     _user = user;
 
     await CacheHelper.saveUser(user);

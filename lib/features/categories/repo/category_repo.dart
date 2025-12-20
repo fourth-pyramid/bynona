@@ -1,10 +1,10 @@
-import '../model/category_model.dart';
+import '../model/category.dart';
 import '../service/category_service.dart';
 
 class CategoryRepo {
   CategoryRepo({required this.service});
   final CategoryService service;
 
-  Future<List<CategoryModel>> fetchCategories() async =>
+  Future<List<Category>> fetchCategories() async =>
       await service.getCategories();
 }

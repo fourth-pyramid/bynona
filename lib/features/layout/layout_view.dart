@@ -8,7 +8,9 @@ import '../../core/service/service_locator.dart';
 import '../../core/utils/responsive_helper.dart';
 import '../cart/cubit/cart_cubit.dart';
 import '../categories/view/categories_view.dart';
+import '../categories/view_model/category_cubit.dart';
 import '../home/all_products/view_model/all_products_cubit.dart';
+import '../home/banner/view_model/banner_cubit.dart';
 import '../home/home_view.dart';
 import '../home/offer_products/view_model/offer_items_cubit.dart';
 import '../home/recently_products/view_model/recently_items_cubit.dart';
@@ -24,7 +26,7 @@ class LayoutView extends StatefulWidget {
 }
 
 class _LayoutViewState extends State<LayoutView> {
-  int _currentIndex = 4; // Home tab
+  int _currentIndex = 4;
   DateTime? _lastBackPressTime;
 
   late final List<Widget> _screens;
@@ -47,37 +49,23 @@ class _LayoutViewState extends State<LayoutView> {
         value: getIt<CartCubit>(),
         child: ProductsCart(gnToHome: () => setState(() => _currentIndex = 4)),
       ),
-      const CategoriesView(),
+      BlocProvider(
+        create: (context) => getIt<CategoryCubit>(),
+        child: const CategoriesView(),
+      ),
       MultiBlocProvider(
         providers: [
           BlocProvider(create: (context) => getIt<AllProductsCubit>()),
           BlocProvider(create: (context) => getIt<RecentlyItemsCubit>()),
           BlocProvider(create: (context) => getIt<OfferItemsCubit>()),
+          BlocProvider(create: (context) => getIt<BannerCubit>()),
         ],
         child: HomeView(
           onShowAllSections: () => setState(() => _currentIndex = 3),
         ),
       ),
     ];
-
-    // Listen to auth changes to reset cart and favorites on logout
-    // context.read<AuthService>().addListener(_onAuthChanged);
   }
-
-  // void _onAuthChanged() {
-  //   final authService = context.read<AuthService>();
-  //   if (!authService.isLoggedIn) {
-  //     // User logged out, reset cart and favorites
-  //     getIt<CartCubit>().reset();
-  //     getIt<FavoriteCubit>().reset();
-  //   }
-  // }
-
-  // @override
-  // void dispose() {
-  //   context.read<AuthService>().removeListener(_onAuthChanged);
-  //   super.dispose();
-  // }
 
   void showToast(String message) {
     final overlay = Overlay.of(context);
@@ -121,7 +109,7 @@ class _LayoutViewState extends State<LayoutView> {
 
         if (_currentIndex != 4) {
           setState(() {
-            _currentIndex = 4; // ارجع للـ Home tab
+            _currentIndex = 4;
           });
           return;
         }
@@ -133,7 +121,7 @@ class _LayoutViewState extends State<LayoutView> {
           showToast('اضغط مره اخري للخروج من التطبيق');
           return;
         }
-        SystemNavigator.pop(); // يسمح بالخروج
+        SystemNavigator.pop();
       },
       child: Scaffold(
         body: Stack(

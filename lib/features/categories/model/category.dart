@@ -1,5 +1,5 @@
-class CategoryModel {
-  CategoryModel({
+class Category {
+  Category({
     required this.id,
     required this.createdAt,
     required this.updatedAt,
@@ -8,7 +8,7 @@ class CategoryModel {
     this.parentId,
   });
 
-  factory CategoryModel.fromJson(Map<String, dynamic> json) => CategoryModel(
+  factory Category.fromJson(Map<String, dynamic> json) => Category(
     id: json['id'],
     parentId: json['parent_id'],
     createdAt: DateTime.parse(json['created_at']),

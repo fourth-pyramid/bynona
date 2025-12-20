@@ -1,4 +1,4 @@
-import '../model/category_model.dart';
+import '../model/category.dart';
 
 enum CategoryStatus { initial, loading, success, error }
 
@@ -9,12 +9,12 @@ class CategoryState {
     this.errorMessage,
   });
   final CategoryStatus status;
-  final List<CategoryModel> categories;
+  final List<Category> categories;
   final String? errorMessage;
 
   CategoryState copyWith({
     CategoryStatus? status,
-    List<CategoryModel>? categories,
+    List<Category>? categories,
     String? errorMessage,
   }) => CategoryState(
     status: status ?? this.status,

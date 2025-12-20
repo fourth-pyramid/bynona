@@ -1,16 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
-import '../../service/auth_service.dart';
-import '../favorite/cubit/favorite_cubit.dart';
-import '../../service/service_locator.dart';
-import '../functions/show_login_dialog.dart';
 import '../aspect_ratio_calculator.dart';
 import '../navigation_helper.dart';
 import '../responsive_helper.dart';
 import '../../../features/product/view/product_details_view.dart';
-import 'product_data_model.dart';
+import '../../models/product_summary.dart';
 import '../../models/product.dart';
 import '../../models/offer.dart';
 import 'product_item.dart';
@@ -21,7 +16,7 @@ class HorizontalProductsList<T> extends StatelessWidget {
     required this.products,
     required this.isLoading,
     required this.isError,
-    required this.extractProductData,
+    required this.extractProductSummary,
     this.errorMessage,
     this.maxItems = 5,
     super.key,
@@ -33,7 +28,7 @@ class HorizontalProductsList<T> extends StatelessWidget {
   final bool isError;
   final String? errorMessage;
   final int maxItems;
-  final ProductData Function(T) extractProductData;
+  final ProductSummary Function(T) extractProductSummary;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
@@ -59,7 +54,16 @@ class HorizontalProductsList<T> extends StatelessWidget {
                 onTap: () {},
                 discount: 20,
                 id: 0,
-                favoriteTap: () {},
+
+                product: Product(
+                  id: 0,
+                  name: '',
+                  desc: '',
+                  price: '',
+                  imagePath: '',
+                  imagesPath: [],
+                  offers: [],
+                ),
               ),
             ),
           ),
@@ -85,7 +89,7 @@ class HorizontalProductsList<T> extends StatelessWidget {
           scrollDirection: Axis.horizontal,
 
           itemBuilder: (context, index) {
-            final productData = extractProductData(products[index]);
+            final productData = extractProductSummary(products[index]);
             final double price = double.parse(productData.price);
             double finalPrice = price;
             String oldPrice = '';
@@ -98,83 +102,44 @@ class HorizontalProductsList<T> extends StatelessWidget {
               finalPrice = price - (price * discount / 100);
             }
 
-            return BlocBuilder<FavoriteCubit, FavoriteState>(
-              bloc: getIt<FavoriteCubit>(),
-              buildWhen: (previous, current) {
-                if (current is FavoriteLoaded || current is FavoriteSuccess) {
-                  final prevIds = (previous is FavoriteLoaded)
-                      ? previous.favoriteIds
-                      : (previous is FavoriteSuccess)
-                      ? previous.favoriteIds
-                      : <int>{};
-                  final currIds = (current is FavoriteLoaded)
-                      ? current.favoriteIds
-                      : (current is FavoriteSuccess)
-                      ? current.favoriteIds
-                      : <int>{};
-                  return prevIds.contains(productData.id) !=
-                      currIds.contains(productData.id);
-                }
-                return false;
-              },
-              builder: (context, state) {
-                final isFav = getIt<FavoriteCubit>().isFavorite(productData.id);
-                return ProductItem(
-                  title: productData.name,
-                  price: finalPrice.toStringAsFixed(0),
-                  oldPrice: oldPrice,
-                  description: productData.description,
-                  image: productData.imagePath,
-                  theme: theme,
-                  onTap: () {
-                    navigateWithTransition(
-                      context,
-                      ProductDetailsView(productId: productData.id),
-                    );
-                  },
-                  discount: discount,
-                  id: productData.id,
-                  isFavorite: isFav,
-                  favoriteTap: () {
-                    if (getIt<AuthService>().isLoggedIn) {
-                      getIt<FavoriteCubit>().addFavorite(
-                        productId: productData.id,
-                        product: Product(
-                          id: productData.id,
-                          name: productData.name,
-                          desc: productData.description,
-                          price: productData.price,
-                          imagePath: productData.imagePath,
-                          imagesPath: [],
-                          offers: productData.offers
-                              .map(
-                                (o) => Offer(
-                                  id: 0,
-                                  start: '',
-                                  end: '',
-                                  productId: productData.id,
-                                  createdAt: '',
-                                  updatedAt: '',
-                                  title: '',
-                                  desc: '',
-                                  discountPrice: o.discountPrice.toDouble(),
-                                ),
-                              )
-                              .toList(),
-                        ),
-                      );
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(getIt<FavoriteCubit>().successMessage),
-                          duration: const Duration(seconds: 2),
-                        ),
-                      );
-                    } else {
-                      showLoginDialog(context);
-                    }
-                  },
+            return ProductItem(
+              title: productData.name,
+              price: finalPrice.toStringAsFixed(0),
+              oldPrice: oldPrice,
+              description: productData.description,
+              image: productData.imagePath,
+              theme: theme,
+              onTap: () {
+                navigateWithTransition(
+                  context,
+                  ProductDetailsView(productId: productData.id),
                 );
               },
+              discount: discount,
+              id: productData.id,
+              product: Product(
+                id: productData.id,
+                name: productData.name,
+                desc: productData.description,
+                price: productData.price,
+                imagePath: productData.imagePath,
+                imagesPath: [],
+                offers: productData.offers
+                    .map(
+                      (o) => Offer(
+                        id: 0,
+                        start: '',
+                        end: '',
+                        productId: productData.id,
+                        createdAt: '',
+                        updatedAt: '',
+                        // title: '',
+                        // desc: '',
+                        discountPrice: o.discountPrice.toDouble(),
+                      ),
+                    )
+                    .toList(),
+              ),
             );
           },
           itemCount: products.length > maxItems ? maxItems : products.length,

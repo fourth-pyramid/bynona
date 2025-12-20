@@ -1,19 +1,20 @@
-class ProductModel {
-  ProductModel({
+class ProductDetailsResponse {
+  ProductDetailsResponse({
     required this.success,
     required this.message,
     required this.data,
   });
 
-  factory ProductModel.fromJson(Map<String, dynamic> json) => ProductModel(
-    success: json['success'] as bool,
-    message: json['message'] as String,
-    data: ProductData.fromJson(json['data'] as Map<String, dynamic>),
-  );
+  factory ProductDetailsResponse.fromJson(Map<String, dynamic> json) =>
+      ProductDetailsResponse(
+        success: json['success'] as bool,
+        message: json['message'] as String,
+        data: ProductDetail.fromJson(json['data'] as Map<String, dynamic>),
+      );
 
   final bool success;
   final String message;
-  final ProductData data;
+  final ProductDetail data;
 
   Map<String, dynamic> toJson() => {
     'success': success,
@@ -22,8 +23,8 @@ class ProductModel {
   };
 }
 
-class ProductData {
-  ProductData({
+class ProductDetail {
+  ProductDetail({
     required this.id,
     required this.minQuantity,
     required this.stock,
@@ -42,7 +43,7 @@ class ProductData {
     required this.reviews,
   });
 
-  factory ProductData.fromJson(Map<String, dynamic> json) => ProductData(
+  factory ProductDetail.fromJson(Map<String, dynamic> json) => ProductDetail(
     id: json['id'] as int,
     minQuantity: json['min_quantity'] as int,
     stock: json['stock'] as int,
@@ -54,16 +55,18 @@ class ProductData {
     price: json['price'] as String,
     imagePath: json['image_path'] as String,
     imagesPath: List<String>.from((json['images_path'] ?? const []) as List),
-    properties: Properties.fromJson(json['properties'] as Map<String, dynamic>),
+    properties: ProductAttributes.fromJson(
+      json['properties'] as Map<String, dynamic>,
+    ),
     brand: Brand.fromJson(json['brand'] as Map<String, dynamic>),
     categories: (json['categories'] as List<dynamic>)
-        .map((e) => Category.fromJson(e as Map<String, dynamic>))
+        .map((e) => ProductCategory.fromJson(e as Map<String, dynamic>))
         .toList(),
     offers: (json['offers'] as List<dynamic>)
-        .map((e) => Offer.fromJson(e as Map<String, dynamic>))
+        .map((e) => ProductOffer.fromJson(e as Map<String, dynamic>))
         .toList(),
     reviews: (json['reviews'] as List<dynamic>? ?? [])
-        .map((e) => Review.fromJson(e as Map<String, dynamic>))
+        .map((e) => ProductReview.fromJson(e as Map<String, dynamic>))
         .toList(),
   );
 
@@ -88,11 +91,11 @@ class ProductData {
   final String price;
   final String imagePath;
   final List<String> imagesPath;
-  final Properties properties;
+  final ProductAttributes properties;
   final Brand brand;
-  final List<Category> categories;
-  final List<Offer> offers;
-  final List<Review> reviews;
+  final List<ProductCategory> categories;
+  final List<ProductOffer> offers;
+  final List<ProductReview> reviews;
 
   Map<String, dynamic> toJson() => {
     'id': id,
@@ -114,11 +117,11 @@ class ProductData {
   };
 }
 
-class Properties {
-  Properties({required this.color});
+class ProductAttributes {
+  ProductAttributes({required this.color});
 
-  factory Properties.fromJson(Map<String, dynamic> json) =>
-      Properties(color: List<String>.from(json['color'] ?? const []));
+  factory ProductAttributes.fromJson(Map<String, dynamic> json) =>
+      ProductAttributes(color: List<String>.from(json['color'] ?? const []));
 
   final List<String> color;
 
@@ -157,8 +160,8 @@ class Brand {
   };
 }
 
-class Category {
-  Category({
+class ProductCategory {
+  ProductCategory({
     required this.id,
     required this.createdAt,
     required this.updatedAt,
@@ -167,14 +170,15 @@ class Category {
     required this.imagePath,
   });
 
-  factory Category.fromJson(Map<String, dynamic> json) => Category(
-    id: json['id'] as int,
-    createdAt: json['created_at'] as String,
-    updatedAt: json['updated_at'] as String,
-    sortOrder: json['sort_order'] as int,
-    name: json['name'] as String,
-    imagePath: json['image_path'] as String,
-  );
+  factory ProductCategory.fromJson(Map<String, dynamic> json) =>
+      ProductCategory(
+        id: json['id'] as int,
+        createdAt: json['created_at'] as String,
+        updatedAt: json['updated_at'] as String,
+        sortOrder: json['sort_order'] as int,
+        name: json['name'] as String,
+        imagePath: json['image_path'] as String,
+      );
 
   final int id;
   final String createdAt;
@@ -193,28 +197,28 @@ class Category {
   };
 }
 
-class Offer {
-  Offer({
+class ProductOffer {
+  ProductOffer({
     required this.id,
     required this.start,
     required this.end,
     required this.productId,
     required this.createdAt,
     required this.updatedAt,
-    required this.title,
-    required this.desc,
+    // required this.title,
+    // required this.desc,
     required this.disscountPrice,
   });
 
-  factory Offer.fromJson(Map<String, dynamic> json) => Offer(
+  factory ProductOffer.fromJson(Map<String, dynamic> json) => ProductOffer(
     id: json['id'] as int,
     start: json['start'] as String,
     end: json['end'] as String,
     productId: json['product_id'] as int,
     createdAt: json['created_at'] as String,
     updatedAt: json['updated_at'] as String,
-    title: json['title'] as String,
-    desc: json['desc'] as String,
+    // title: json['title'] as String,
+    // desc: json['desc'] as String,
     disscountPrice: (json['disscount_price'] as num?)?.toDouble() ?? 0.0,
   );
 
@@ -224,8 +228,8 @@ class Offer {
   final int productId;
   final String createdAt;
   final String updatedAt;
-  final String title;
-  final String desc;
+  // final String title;
+  // final String desc;
   final double disscountPrice;
 
   Map<String, dynamic> toJson() => {
@@ -235,14 +239,14 @@ class Offer {
     'product_id': productId,
     'created_at': createdAt,
     'updated_at': updatedAt,
-    'title': title,
-    'desc': desc,
+    // 'title': title,
+    // 'desc': desc,
     'disscount_price': disscountPrice,
   };
 }
 
-class Review {
-  Review({
+class ProductReview {
+  ProductReview({
     required this.id,
     required this.productId,
     required this.userId,
@@ -252,14 +256,14 @@ class Review {
     required this.user,
   });
 
-  factory Review.fromJson(Map<String, dynamic> json) => Review(
+  factory ProductReview.fromJson(Map<String, dynamic> json) => ProductReview(
     id: json['id'] as int,
     productId: json['product_id'] as int,
     userId: json['user_id'] as int,
     comment: json['comment'] as String,
     rate: double.parse(json['rate'].toString()),
     createdAt: json['created_at'] as String,
-    user: ReviewUser.fromJson(json['user'] as Map<String, dynamic>),
+    user: ReviewAuthor.fromJson(json['user'] as Map<String, dynamic>),
   );
 
   final int id;
@@ -268,7 +272,7 @@ class Review {
   final String comment;
   final double rate;
   final String createdAt;
-  final ReviewUser user;
+  final ReviewAuthor user;
 
   Map<String, dynamic> toJson() => {
     'id': id,
@@ -281,15 +285,15 @@ class Review {
   };
 }
 
-class ReviewUser {
-  ReviewUser({
+class ReviewAuthor {
+  ReviewAuthor({
     required this.id,
     required this.firstName,
     required this.lastName,
     required this.email,
   });
 
-  factory ReviewUser.fromJson(Map<String, dynamic> json) => ReviewUser(
+  factory ReviewAuthor.fromJson(Map<String, dynamic> json) => ReviewAuthor(
     id: json['id'] as int,
     firstName: json['first_name'] as String,
     lastName: json['last_name'] as String,

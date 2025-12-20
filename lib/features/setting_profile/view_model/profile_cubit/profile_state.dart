@@ -8,7 +8,7 @@ class ProfileLoading extends ProfileState {}
 
 class ProfileLoaded extends ProfileState {
   ProfileLoaded(this.user);
-  final UserModel user;
+  final User user;
 }
 
 class ProfileError extends ProfileState {
@@ -20,6 +20,6 @@ class ProfileUpdating extends ProfileState {}
 
 class ProfileUpdated extends ProfileState {
   ProfileUpdated(this.user, this.message);
-  final UserModel user;
+  final User user;
   final String message;
 }

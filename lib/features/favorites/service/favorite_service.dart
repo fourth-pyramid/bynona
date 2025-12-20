@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 
-import '../../../service/dio_helper.dart';
+import '../../../core/service/dio_helper.dart';
 
 class FavoriteService {
   Future<void> addFavorite({required int productId}) async {

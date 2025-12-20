@@ -1,9 +1,9 @@
 import 'pivot.dart';
 
-class Category {
-  Category({this.id, this.name, this.imagePath, this.pivot});
+class ItemCategory {
+  ItemCategory({this.id, this.name, this.imagePath, this.pivot});
 
-  factory Category.fromJson(Map<String, dynamic> json) => Category(
+  factory ItemCategory.fromJson(Map<String, dynamic> json) => ItemCategory(
     id: json['id'] as int?,
     name: json['name'] as String?,
     imagePath: json['image_path'] as String?,

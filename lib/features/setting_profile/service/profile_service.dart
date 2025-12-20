@@ -1,10 +1,10 @@
 import '../../../core/service/cache_helper.dart';
-import '../../auth/model/user_model.dart';
+import '../../auth/model/user.dart';
 import '../../../core/service/dio_helper.dart';
-import '../model/update_profile_model.dart';
+import '../model/profile_update_response.dart';
 
 class ProfileService {
-  Future<UpdateProfileResponse> updateProfile({
+  Future<ProfileUpdateResponse> updateProfile({
     String? firstName,
     String? lastName,
     String? email,
@@ -37,11 +37,11 @@ class ProfileService {
         data: data,
       );
 
-      return UpdateProfileResponse.fromJson(response.data);
+      return ProfileUpdateResponse.fromJson(response.data);
     } catch (e) {
-      return UpdateProfileResponse(success: false, message: e.toString());
+      return ProfileUpdateResponse(success: false, message: e.toString());
     }
   }
 
-  Future<UserModel?> getProfile() async => CacheHelper.getUser();
+  Future<User?> getProfile() async => CacheHelper.getUser();
 }

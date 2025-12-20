@@ -3,7 +3,7 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../../features/auth/model/user_model.dart';
+import '../../features/auth/model/user.dart';
 import 'dio_helper.dart';
 
 class CacheHelper {
@@ -82,19 +82,19 @@ class CacheHelper {
   }
 
   // ======== User Data ========
-  static Future<bool> saveUser(UserModel user) async {
+  static Future<bool> saveUser(User user) async {
     if (_prefs == null) return false;
     final userJson = jsonEncode(user.toJson());
     return _prefs!.setString('user_data', userJson);
   }
 
-  static UserModel? getUser() {
+  static User? getUser() {
     if (_prefs == null) return null;
     final userString = _prefs!.getString('user_data');
     if (userString == null) return null;
     try {
       final userMap = jsonDecode(userString) as Map<String, dynamic>;
-      return UserModel.fromJson(userMap);
+      return User.fromJson(userMap);
     } catch (e) {
       debugPrint('Error decoding user data: $e');
       return null;

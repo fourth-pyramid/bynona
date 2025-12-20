@@ -1,3 +1,4 @@
+import 'package:internet_state_manager/internet_state_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'dart:async';
@@ -7,7 +8,7 @@ import '../../../core/utils/responsive_helper.dart';
 import '../../../core/utils/widgets/custom_loading_indicator.dart';
 import '../../../core/utils/widgets/vertical_products_grid.dart';
 import '../../../core/utils/navigation_helper.dart';
-import '../../../core/utils/widgets/product_data_model.dart';
+import '../../../core/models/product_summary.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../product/view/product_details_view.dart';
 import '../view_model/search_cubit.dart';
@@ -50,16 +51,14 @@ class _SearchViewState extends State<SearchView> {
     });
   }
 
-  ProductData _extractProductData(Product product) => ProductData(
+  ProductSummary _extractProductSummary(Product product) => ProductSummary(
     id: product.id,
     name: product.name,
     price: product.price,
     description: product.desc,
     imagePath: product.imagePath,
     offers: (product.offers ?? [])
-        .map(
-          (offer) => ProductOffer(discountPrice: offer.discountPrice.toInt()),
-        )
+        .map((offer) => BaseOffer(discountPrice: offer.discountPrice.toInt()))
         .toList(),
   );
 
@@ -97,79 +96,86 @@ class _SearchViewState extends State<SearchView> {
         ),
       ),
       body: SafeArea(
-        child: BlocBuilder<SearchCubit, SearchState>(
-          builder: (context, searchState) {
-            if (searchState is SearchLoading) {
-              return Center(
-                child: CustomLoadingIndicator(color: theme.primaryColor),
-              );
+        child: InternetStateManager(
+          onRestoreInternetConnection: () {
+            if (_searchController.text.isNotEmpty) {
+              context.read<SearchCubit>().search(_searchController.text);
             }
+          },
+          child: BlocBuilder<SearchCubit, SearchState>(
+            builder: (context, searchState) {
+              if (searchState is SearchLoading) {
+                return Center(
+                  child: CustomLoadingIndicator(color: theme.primaryColor),
+                );
+              }
 
-            if (searchState is SearchSuccess) {
-              return SingleChildScrollView(
-                child: Padding(
-                  padding: EdgeInsetsDirectional.symmetric(
-                    horizontal: 4.0.toW,
-                    vertical: 8.0.toH,
-                  ),
-                  child: VerticalProductsGrid<Product>(
-                    theme: theme,
-                    products: searchState.products,
-                    isLoading: false,
-                    isError: false,
-                    extractProductData: _extractProductData,
-                    onProductTap: (product) {
-                      navigateWithTransition(
-                        context,
-                        ProductDetailsView(productId: product.id),
-                      );
-                    },
-                  ),
-                ),
-              );
-            }
-
-            if (searchState is SearchEmpty) {
-              return Center(
-                child: Text(
-                  'لا توجد نتائج',
-                  style: theme.textTheme.titleMedium,
-                ),
-              );
-            }
-
-            if (searchState is SearchFailure) {
-              return Center(
-                child: Text(
-                  searchState.errorMessage,
-                  style: theme.textTheme.titleMedium,
-                ),
-              );
-            }
-
-            // SearchInitial - show search suggestions or empty state
-            return Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    Icons.search,
-                    size: 80.toW,
-                    color: theme.iconTheme.color?.withValues(alpha: 0.3),
-                  ),
-                  SizedBox(height: 16.toH),
-                  Text(
-                    'ابحث عن المنتجات',
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      color: theme.textTheme.bodyMedium?.color?.withValues(
-                        alpha: 0.6,
-                      ),
+              if (searchState is SearchSuccess) {
+                return SingleChildScrollView(
+                  child: Padding(
+                    padding: EdgeInsetsDirectional.symmetric(
+                      horizontal: 4.0.toW,
+                      vertical: 8.0.toH,
+                    ),
+                    child: VerticalProductsGrid<Product>(
+                      theme: theme,
+                      products: searchState.products,
+                      isLoading: false,
+                      isError: false,
+                      extractProductSummary: _extractProductSummary,
+                      onProductTap: (product) {
+                        navigateWithTransition(
+                          context,
+                          ProductDetailsView(productId: product.id),
+                        );
+                      },
                     ),
                   ),
-                ],
-              ),
-            );
-          },
+                );
+              }
+
+              if (searchState is SearchEmpty) {
+                return Center(
+                  child: Text(
+                    'لا توجد نتائج',
+                    style: theme.textTheme.titleMedium,
+                  ),
+                );
+              }
+
+              if (searchState is SearchFailure) {
+                return Center(
+                  child: Text(
+                    searchState.errorMessage,
+                    style: theme.textTheme.titleMedium,
+                  ),
+                );
+              }
+
+              // SearchInitial - show search suggestions or empty state
+              return Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      Icons.search,
+                      size: 80.toW,
+                      color: theme.iconTheme.color?.withValues(alpha: 0.3),
+                    ),
+                    SizedBox(height: 16.toH),
+                    Text(
+                      'ابحث عن المنتجات',
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        color: theme.textTheme.bodyMedium?.color?.withValues(
+                          alpha: 0.6,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            },
+          ),
         ),
       ),
     );

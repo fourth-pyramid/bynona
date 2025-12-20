@@ -1,6 +1,4 @@
-
-
-import '../model/category_items_response/datum.dart';
+import '../model/category_items_response/category_product.dart';
 
 enum CategoryItemsStatus { initial, loading, success, failure }
 
@@ -15,7 +13,7 @@ class CategoryItemsState {
     this.isLoadingMore = false,
   });
   final CategoryItemsStatus status;
-  final List<Datum> products;
+  final List<CategoryProduct> products;
   final String? errorMessage;
   final int currentPage;
   final int lastPage;
@@ -24,7 +22,7 @@ class CategoryItemsState {
 
   CategoryItemsState copyWith({
     CategoryItemsStatus? status,
-    List<Datum>? products,
+    List<CategoryProduct>? products,
     String? errorMessage,
     int? currentPage,
     int? lastPage,

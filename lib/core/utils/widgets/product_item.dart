@@ -2,6 +2,8 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
 import '../responsive_helper.dart';
+import '../../models/product.dart';
+import 'favorite_button.dart';
 
 class ProductItem extends StatelessWidget {
   const ProductItem({
@@ -13,9 +15,8 @@ class ProductItem extends StatelessWidget {
     required this.image,
     required this.description,
     required this.onTap,
-    required this.favoriteTap,
+    required this.product,
     this.discount,
-    this.isFavorite = false,
     super.key,
   });
 
@@ -26,10 +27,9 @@ class ProductItem extends StatelessWidget {
   final ThemeData theme;
   final String description;
   final VoidCallback onTap;
-  final void Function() favoriteTap;
   final int? discount;
   final int id;
-  final bool isFavorite;
+  final Product product;
 
   @override
   Widget build(BuildContext context) => Material(
@@ -92,21 +92,7 @@ class ProductItem extends StatelessWidget {
                   child: Material(
                     // color: Colors.white.withAlpha((0.9 * 255).toInt()),
                     shape: const CircleBorder(),
-                    child: InkWell(
-                      customBorder: const CircleBorder(),
-                      splashColor: theme.primaryColor.withAlpha(
-                        (0.2 * 255).toInt(),
-                      ),
-                      onTap: favoriteTap,
-                      child: Padding(
-                        padding: EdgeInsetsDirectional.all(6.toW),
-                        child: Icon(
-                          isFavorite ? Icons.favorite : Icons.favorite_border,
-                          size: 20.toW,
-                          color: isFavorite ? theme.primaryColor : null,
-                        ),
-                      ),
-                    ),
+                    child: FavoriteButton(productId: id, product: product),
                   ),
                 ),
               ],

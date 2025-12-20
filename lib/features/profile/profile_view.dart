@@ -10,7 +10,7 @@ import '../../core/utils/widgets/custom_modal_sheet.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_view.dart';
 
-import '../../core/utils/favorite/cubit/favorite_cubit.dart';
+import '../favorites/cubit/favorite_cubit.dart';
 import '../setting_profile/setting_profile_view.dart';
 import '../setting_profile/view_model/language_cubit/language_cubit.dart';
 import '../setting_profile/view_model/theme_cubit/theme_cubit.dart';

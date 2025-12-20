@@ -1,3 +1,4 @@
+import 'package:internet_state_manager/internet_state_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -30,29 +31,32 @@ class _AuthViewState extends State<AuthView> {
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
     return Scaffold(
-      body: Column(
-        children: [
-          AuthHeader(
-            isLogin: isLogin,
-            onTabChanged: (value) {
-              setState(() {
-                isLogin = value;
-              });
-            },
-            localizations: localizations,
-          ),
-          MultiBlocProvider(
-            providers: [
-              BlocProvider(create: (context) => getIt<LoginCubit>()),
-              BlocProvider(create: (context) => getIt<SignupCubit>()),
-            ],
-            child: Expanded(
-              child: isLogin
-                  ? LoginForm(localizations: localizations)
-                  : SignupForm(localizations: localizations),
+      body: InternetStateManager(
+        onRestoreInternetConnection: () {},
+        child: Column(
+          children: [
+            AuthHeader(
+              isLogin: isLogin,
+              onTabChanged: (value) {
+                setState(() {
+                  isLogin = value;
+                });
+              },
+              localizations: localizations,
             ),
-          ),
-        ],
+            MultiBlocProvider(
+              providers: [
+                BlocProvider(create: (context) => getIt<LoginCubit>()),
+                BlocProvider(create: (context) => getIt<SignupCubit>()),
+              ],
+              child: Expanded(
+                child: isLogin
+                    ? LoginForm(localizations: localizations)
+                    : SignupForm(localizations: localizations),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

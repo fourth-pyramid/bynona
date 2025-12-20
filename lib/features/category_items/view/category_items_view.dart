@@ -1,3 +1,4 @@
+import 'package:internet_state_manager/internet_state_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -64,32 +65,40 @@ class _CategoryItemsViewState extends State<CategoryItemsView> {
       child: Scaffold(
         appBar: AppBar(title: Text(title)),
         body: BlocBuilder<CategoryItemsCubit, CategoryItemsState>(
-          builder: (context, state) => RefreshIndicator(
-            onRefresh: () async {
-              await context.read<CategoryItemsCubit>().fetchItems();
+          builder: (context, state) => InternetStateManager(
+            noInternetScreen: const NoInternetScreen(),
+            onRestoreInternetConnection: () {
+              context.read<CategoryItemsCubit>().fetchItems();
             },
-            child: SingleChildScrollView(
-              controller: _scrollController,
-              child: Column(
-                children: [
-                  // ==================== Search Field & Filters ====================
-                  const SearchAndFilters(),
+            child: RefreshIndicator(
+              onRefresh: () async {
+                await context.read<CategoryItemsCubit>().fetchItems();
+              },
+              child: SingleChildScrollView(
+                controller: _scrollController,
+                child: Column(
+                  children: [
+                    // ==================== Search Field & Filters ====================
+                    const SearchAndFilters(),
 
-                  // ==================== Products Grid ====================
-                  CategoryItemsGrid(
-                    state: state,
-                    theme: theme,
-                    scrollController: _scrollController,
-                  ),
-                  if (state.status == CategoryItemsStatus.success &&
-                      !state.hasReachedMax)
-                    Padding(
-                      padding: EdgeInsetsDirectional.symmetric(
-                        vertical: 18.toH,
-                      ),
-                      child: CustomLoadingIndicator(color: theme.primaryColor),
+                    // ==================== Products Grid ====================
+                    CategoryItemsGrid(
+                      state: state,
+                      theme: theme,
+                      scrollController: _scrollController,
                     ),
-                ],
+                    if (state.status == CategoryItemsStatus.success &&
+                        !state.hasReachedMax)
+                      Padding(
+                        padding: EdgeInsetsDirectional.symmetric(
+                          vertical: 18.toH,
+                        ),
+                        child: CustomLoadingIndicator(
+                          color: theme.primaryColor,
+                        ),
+                      ),
+                  ],
+                ),
               ),
             ),
           ),

@@ -1,4 +1,4 @@
-import 'user_model.dart';
+import 'user.dart';
 
 class LoginResponse {
   LoginResponse({
@@ -12,13 +12,13 @@ class LoginResponse {
   factory LoginResponse.fromJson(Map<String, dynamic> json) => LoginResponse(
     status: json['status']?.toString() ?? '',
     message: json['message']?.toString() ?? '',
-    user: json['user'] != null ? UserModel.fromJson(json['user']) : null,
+    user: json['user'] != null ? User.fromJson(json['user']) : null,
     token: json['token']?.toString(),
     refreshToken: json['refresh_token']?.toString(),
   );
   final String status;
   final String message;
-  final UserModel? user;
+  final User? user;
   final String? token;
   final String? refreshToken;
 

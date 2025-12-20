@@ -2,7 +2,7 @@
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../repo/favorite_repo.dart';
-import '../../../models/product.dart';
+import '../../../core/models/product.dart';
 
 part 'favorite_state.dart';
 
@@ -71,13 +71,13 @@ class FavoriteCubit extends Cubit<FavoriteState> {
     if (isFav) {
       newFavoriteIds.remove(productId);
       newFavoriteProducts.removeWhere((p) => p.id == productId);
-      successMessage = 'تم إزالة المنتج من المفضلة';
+      // successMessage = 'تم إزالة المنتج من المفضلة';
     } else {
       newFavoriteIds.add(productId);
       if (product != null) {
         newFavoriteProducts.add(product);
       }
-      successMessage = 'تم إضافة المنتج إلى المفضلة';
+      // successMessage = 'تم إضافة المنتج إلى المفضلة';
     }
 
     favoriteIds = newFavoriteIds;

@@ -7,8 +7,7 @@ import '../../features/category_items/service/category_items_service.dart';
 import '../../features/category_items/view_model/category_items_cubit.dart';
 import '../../features/setting_profile/view_model/language_cubit/language_cubit.dart';
 import '../../features/setting_profile/view_model/theme_cubit/theme_cubit.dart';
-import '../utils/internet_cubit/internet_connection_cubit.dart';
-import '../networking/network_info.dart';
+
 import '../../features/auth/repo/login_repo.dart';
 import '../../features/auth/repo/otp_repo.dart';
 import '../../features/auth/repo/reset_password_repo.dart';
@@ -47,9 +46,13 @@ import '../../features/search/view_model/search_cubit.dart';
 import '../../features/product/repo/review_repo.dart';
 import '../../features/product/service/review_service.dart';
 
-import '../utils/favorite/cubit/favorite_cubit.dart';
-import '../utils/favorite/repo/favorite_repo.dart';
-import '../utils/favorite/service/favorite_service.dart';
+import '../../features/home/banner/repo/banner_repo.dart';
+import '../../features/home/banner/service/banner_service.dart';
+import '../../features/home/banner/view_model/banner_cubit.dart';
+
+import '../../features/favorites/cubit/favorite_cubit.dart';
+import '../../features/favorites/repo/favorite_repo.dart';
+import '../../features/favorites/service/favorite_service.dart';
 import 'auth_service.dart';
 import 'cart_service.dart';
 
@@ -62,7 +65,7 @@ Future<void> setupServiceLocator({
 }) async {
   // Register Services
   getIt
-    ..registerLazySingleton<NetworkInfo>(() => NetworkInfoImpl(Connectivity()))
+    ..registerLazySingleton<Connectivity>(() => Connectivity())
     ..registerLazySingleton<AuthService>(() => AuthService())
     ..registerLazySingleton<LoginService>(() => LoginService())
     ..registerLazySingleton<SignupService>(() => SignupService())
@@ -78,6 +81,7 @@ Future<void> setupServiceLocator({
     ..registerLazySingleton<SearchService>(() => SearchService())
     ..registerLazySingleton<CartService>(() => CartService())
     ..registerLazySingleton<ReviewService>(() => ReviewService())
+    ..registerLazySingleton<BannerService>(() => BannerService())
     // Register Repositories
     ..registerLazySingleton<LoginRepo>(() => LoginRepo(loginService: getIt()))
     ..registerLazySingleton<SignupRepo>(
@@ -105,10 +109,8 @@ Future<void> setupServiceLocator({
     ..registerLazySingleton<SearchRepo>(() => SearchRepo(getIt()))
     ..registerLazySingleton<CartRepo>(() => CartRepo(service: getIt()))
     ..registerLazySingleton<ReviewRepo>(() => ReviewRepo(getIt()))
+    ..registerLazySingleton<BannerRepo>(() => BannerRepo(getIt()))
     // Register Cubits
-    ..registerFactory<InternetConnectionCubit>(
-      () => InternetConnectionCubit(getIt()),
-    )
     ..registerFactory<ThemeCubit>(() => ThemeCubit(initialThemeMode))
     ..registerFactory<LanguageCubit>(() => LanguageCubit())
     ..registerFactory<LoginCubit>(() => LoginCubit(loginRepo: getIt()))
@@ -122,31 +124,27 @@ Future<void> setupServiceLocator({
     ..registerFactory<ResetPasswordCubit>(
       () => ResetPasswordCubit(resetPasswordRepo: getIt()),
     )
-    ..registerFactory<CategoryCubit>(
-      () => CategoryCubit(repository: getIt(), networkInfo: getIt()),
-    )
+    ..registerFactory<CategoryCubit>(() => CategoryCubit(repository: getIt()))
     // Important: Register with params. categoryId is optional.
     ..registerFactoryParam<CategoryItemsCubit, ItemFetchType, int?>(
       (fetchType, categoryId) => CategoryItemsCubit(
         repository: getIt(),
-        networkInfo: getIt(),
         fetchType: fetchType,
         categoryId: categoryId,
       ),
     )
     ..registerFactory<AllProductsCubit>(
-      () => AllProductsCubit(repository: getIt(), networkInfo: getIt()),
+      () => AllProductsCubit(repository: getIt()),
     )
     ..registerFactory<RecentlyItemsCubit>(
-      () => RecentlyItemsCubit(repository: getIt(), networkInfo: getIt()),
+      () => RecentlyItemsCubit(repository: getIt()),
     )
     ..registerFactory<OfferItemsCubit>(
-      () => OfferItemsCubit(repository: getIt(), networkInfo: getIt()),
+      () => OfferItemsCubit(repository: getIt()),
     )
-    ..registerFactory<ProductCubit>(
-      () => ProductCubit(repository: getIt(), networkInfo: getIt()),
-    )
+    ..registerFactory<ProductCubit>(() => ProductCubit(repository: getIt()))
     ..registerFactory<SearchCubit>(() => SearchCubit(getIt()))
     ..registerLazySingleton<FavoriteCubit>(() => FavoriteCubit(getIt()))
-    ..registerLazySingleton<CartCubit>(() => CartCubit(getIt()));
+    ..registerLazySingleton<CartCubit>(() => CartCubit(getIt()))
+    ..registerFactory<BannerCubit>(() => BannerCubit(getIt()));
 }

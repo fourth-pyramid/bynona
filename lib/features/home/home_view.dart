@@ -1,3 +1,4 @@
+import 'package:internet_state_manager/internet_state_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -16,10 +17,11 @@ import '../../core/utils/widgets/horizintal_products_list.dart';
 import 'offer_products/view_model/offer_items_cubit.dart';
 import 'offer_products/view_model/offer_items_state.dart';
 import '../../core/models/product.dart';
+import 'banner/view_model/banner_cubit.dart';
 import 'recently_products/view_model/recently_items_cubit.dart';
 import 'recently_products/view_model/recently_items_state.dart';
 import '../../core/utils/navigation_helper.dart';
-import '../../core/utils/widgets/product_data_model.dart';
+import '../../core/models/product_summary.dart';
 import 'widgets/slider_widget.dart';
 
 class HomeView extends StatefulWidget {
@@ -67,6 +69,7 @@ class _HomeViewState extends State<HomeView> {
       context.read<AllProductsCubit>().fetchProducts(),
       context.read<RecentlyItemsCubit>().fetchRecentlyItems(),
       context.read<OfferItemsCubit>().fetchOfferItems(),
+      context.read<BannerCubit>().fetchBanners(),
     ]);
   }
 
@@ -77,22 +80,26 @@ class _HomeViewState extends State<HomeView> {
     return Scaffold(
       appBar: AppBar(title: SearchTextField(theme: theme)),
       body: SafeArea(
-        child: RefreshIndicator(
-          onRefresh: () => Future.wait([
-            context.read<AllProductsCubit>().fetchProducts(),
-            context.read<RecentlyItemsCubit>().fetchRecentlyItems(),
-            context.read<OfferItemsCubit>().fetchOfferItems(),
-          ]),
-          child: SingleChildScrollView(
-            controller: _scrollController,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const SliderWidget(),
-                _buildRecentlyItemsSection(localizations),
-                _buildOffersSection(localizations),
-                _buildAllProductsSection(localizations),
-              ],
+        child: InternetStateManager(
+          onRestoreInternetConnection: initCubit,
+          child: RefreshIndicator(
+            onRefresh: () => Future.wait([
+              context.read<AllProductsCubit>().fetchProducts(),
+              context.read<RecentlyItemsCubit>().fetchRecentlyItems(),
+              context.read<OfferItemsCubit>().fetchOfferItems(),
+              context.read<BannerCubit>().fetchBanners(),
+            ]),
+            child: SingleChildScrollView(
+              controller: _scrollController,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SliderWidget(),
+                  _buildRecentlyItemsSection(localizations),
+                  _buildOffersSection(localizations),
+                  _buildAllProductsSection(localizations),
+                ],
+              ),
             ),
           ),
         ),
@@ -120,7 +127,7 @@ class _HomeViewState extends State<HomeView> {
               isLoading: state.status == RecentlyItemsStatus.loading,
               isError: state.status == RecentlyItemsStatus.failure,
               errorMessage: state.errorMessage,
-              extractProductData: _extractProductData,
+              extractProductSummary: _extractProductSummary,
             ),
           ],
         ],
@@ -147,7 +154,7 @@ class _HomeViewState extends State<HomeView> {
                 isLoading: state.status == OfferItemsStatus.loading,
                 isError: state.status == OfferItemsStatus.failure,
                 errorMessage: state.errorMessage,
-                extractProductData: _extractProductData,
+                extractProductSummary: _extractProductSummary,
               ),
             ],
           ],
@@ -182,7 +189,7 @@ class _HomeViewState extends State<HomeView> {
                 isError: state.status == AllProductsStatus.failure,
                 errorMessage: state.errorMessage,
                 physics: const NeverScrollableScrollPhysics(),
-                extractProductData: _extractProductData,
+                extractProductSummary: _extractProductSummary,
                 onProductTap: (product) {
                   navigateWithTransition(
                     context,
@@ -225,16 +232,14 @@ class _HomeViewState extends State<HomeView> {
     ),
   );
 
-  ProductData _extractProductData(Product product) => ProductData(
+  ProductSummary _extractProductSummary(Product product) => ProductSummary(
     id: product.id,
     name: product.name,
     price: product.price,
     description: product.desc,
     imagePath: product.imagePath,
     offers: (product.offers ?? [])
-        .map(
-          (offer) => ProductOffer(discountPrice: offer.discountPrice.toInt()),
-        )
+        .map((offer) => BaseOffer(discountPrice: offer.discountPrice.toInt()))
         .toList(),
   );
 }

@@ -4,24 +4,17 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/models/product.dart';
-import '../../../../core/networking/connectivity_mixin.dart';
-import '../../../../core/networking/network_info.dart';
+
 import '../repo/all_products_repo.dart';
 import 'all_products_state.dart';
 
-class AllProductsCubit extends Cubit<AllProductsState>
-    with ConnectivityMixin<AllProductsState> {
-  AllProductsCubit({required this.repository, required this.networkInfo})
-    : super(const AllProductsState()) {
-    initConnectivityMonitoring();
-  }
+class AllProductsCubit extends Cubit<AllProductsState> {
+  AllProductsCubit({required this.repository})
+    : super(const AllProductsState());
 
   final AllProductsRepo repository;
-  @override
-  final NetworkInfo networkInfo;
   final int perPage = 10;
 
-  @override
   void refreshData() => fetchProducts();
 
   Future<void> fetchProducts() async {
@@ -94,11 +87,5 @@ class AllProductsCubit extends Cubit<AllProductsState>
       emit(state.copyWith(isLoadingMore: false, errorMessage: e.toString()));
       debugPrint(e.toString());
     }
-  }
-
-  @override
-  Future<void> close() {
-    disposeConnectivityMonitoring();
-    return super.close();
   }
 }

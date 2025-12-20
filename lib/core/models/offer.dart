@@ -6,8 +6,8 @@ class Offer {
     required this.productId,
     required this.createdAt,
     required this.updatedAt,
-    required this.title,
-    required this.desc,
+    // required this.title,
+    // required this.desc,
     required this.discountPrice,
   });
 
@@ -18,8 +18,8 @@ class Offer {
     productId: json['product_id'] as int,
     createdAt: json['created_at'] as String?,
     updatedAt: json['updated_at'] as String?,
-    title: json['title'] as String,
-    desc: json['desc'] as String,
+    // title: json['title'] as String,
+    // desc: json['desc'] as String,
     discountPrice: (json['disscount_price'] as num?)?.toDouble() ?? 0.0,
   );
 
@@ -29,8 +29,8 @@ class Offer {
   final int productId;
   final String? createdAt;
   final String? updatedAt;
-  final String title;
-  final String desc;
+  // final String title;
+  // final String desc;
   final double discountPrice;
 
   Map<String, dynamic> toJson() => {
@@ -40,8 +40,8 @@ class Offer {
     'product_id': productId,
     'created_at': createdAt,
     'updated_at': updatedAt,
-    'title': title,
-    'desc': desc,
+    // 'title': title,
+    // 'desc': desc,
     'disscount_price': discountPrice,
   };
 }

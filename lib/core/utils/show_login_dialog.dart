@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../../features/auth/auth_view.dart';
-import '../navigation_helper.dart';
-import '../responsive_helper.dart';
+import '../../features/auth/auth_view.dart';
+import 'navigation_helper.dart';
+import 'responsive_helper.dart';
 
 void showLoginDialog(BuildContext context) {
   final theme = Theme.of(context);

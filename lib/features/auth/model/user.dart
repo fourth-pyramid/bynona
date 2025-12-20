@@ -1,5 +1,5 @@
-class UserModel {
-  UserModel({
+class User {
+  User({
     required this.id,
     required this.firstName,
     required this.lastName,
@@ -11,7 +11,7 @@ class UserModel {
     this.updatedAt,
   });
 
-  factory UserModel.fromJson(Map<String, dynamic> json) => UserModel(
+  factory User.fromJson(Map<String, dynamic> json) => User(
     id: json['id'] ?? 0,
     firstName: json['first_name']?.toString() ?? '',
     lastName: json['last_name']?.toString() ?? '',

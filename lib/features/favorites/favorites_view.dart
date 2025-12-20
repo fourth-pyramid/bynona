@@ -1,12 +1,13 @@
+import 'package:internet_state_manager/internet_state_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../core/utils/favorite/cubit/favorite_cubit.dart';
+import 'cubit/favorite_cubit.dart';
 import '../../core/models/product.dart';
 import '../../core/service/service_locator.dart';
 import '../../core/utils/navigation_helper.dart';
 import '../../core/utils/responsive_helper.dart';
-import '../../core/utils/widgets/product_data_model.dart';
+import '../../core/models/product_summary.dart';
 import '../../core/utils/widgets/vertical_products_grid.dart';
 import '../product/view/product_details_view.dart';
 
@@ -19,8 +20,9 @@ class FavoritesView extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('المفضله')),
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(4.0, 8.0, 4.0, 12),
+        child: InternetStateManager(
+          onRestoreInternetConnection: () =>
+              getIt<FavoriteCubit>().getFavorites(),
           child: BlocProvider.value(
             value: getIt<FavoriteCubit>(),
             child: BlocBuilder<FavoriteCubit, FavoriteState>(
@@ -60,16 +62,20 @@ class FavoritesView extends StatelessWidget {
                   );
                 }
 
-                return VerticalProductsGrid<Product>(
-                  theme: theme,
-                  products: products,
-                  isLoading: isLoading,
-                  isError: isError,
-                  errorMessage: state is FavoriteError ? state.message : null,
-                  extractProductData: _extractProductData,
-                  onProductTap: (product) => navigateWithTransition(
-                    context,
-                    ProductDetailsView(productId: product.id),
+                return Padding(
+                  padding: const EdgeInsets.fromLTRB(4.0, 8.0, 4.0, 12),
+
+                  child: VerticalProductsGrid<Product>(
+                    theme: theme,
+                    products: products,
+                    isLoading: isLoading,
+                    isError: isError,
+                    errorMessage: state is FavoriteError ? state.message : null,
+                    extractProductSummary: _extractProductSummary,
+                    onProductTap: (product) => navigateWithTransition(
+                      context,
+                      ProductDetailsView(productId: product.id),
+                    ),
                   ),
                 );
               },
@@ -80,7 +86,7 @@ class FavoritesView extends StatelessWidget {
     );
   }
 
-  ProductData _extractProductData(Product product) => ProductData(
+  ProductSummary _extractProductSummary(Product product) => ProductSummary(
     id: product.id,
     name: product.name,
     price: product.price,
@@ -88,7 +94,7 @@ class FavoritesView extends StatelessWidget {
     imagePath: product.imagePath,
     offers:
         product.offers
-            ?.map((o) => ProductOffer(discountPrice: o.discountPrice.toInt()))
+            ?.map((o) => BaseOffer(discountPrice: o.discountPrice.toInt()))
             .toList() ??
         [],
   );
