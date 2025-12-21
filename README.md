@@ -78,6 +78,3 @@ The project follows a feature-based architecture:
    flutter run
    ```
 
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
