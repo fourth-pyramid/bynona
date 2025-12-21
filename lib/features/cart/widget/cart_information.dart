@@ -93,7 +93,9 @@ class CartInformation extends StatelessWidget {
                     onPressed: () {
                       navigateWithTransition(
                         context,
-                        const CashOnDelevry(),
+                        CashOnDelevry(
+                          totalPrice: totalPrice.toStringAsFixed(2),
+                        ),
                         type: TransitionType.fade,
                       );
                       // showCustomModalBottomSheet(

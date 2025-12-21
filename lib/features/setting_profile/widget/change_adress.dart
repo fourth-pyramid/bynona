@@ -4,6 +4,7 @@ import '../../../core/service/dio_helper.dart';
 import '../../../core/utils/responsive_helper.dart';
 import '../../../core/utils/widgets/custom_form_field.dart';
 import '../../../core/utils/widgets/custom_loading_indicator.dart';
+import '../../../l10n/app_localizations.dart';
 
 class Address {
   Address({required this.id, required this.nameAddress, required this.address});

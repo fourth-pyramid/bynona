@@ -666,4 +666,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get error_while_loading_text => 'An error occurred while loading data';
+
+  @override
+  String get temporary_address_text => 'Temporary address for this order only';
 }

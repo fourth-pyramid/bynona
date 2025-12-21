@@ -1,0 +1,146 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../../core/service/auth_service.dart';
+import '../../../../core/service/service_locator.dart';
+import '../../../../core/utils/responsive_helper.dart';
+import '../../../../core/utils/show_login_dialog.dart';
+import '../../../../core/utils/widgets/custom_button.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../view_model/reviews_cubit/review_cubit.dart';
+import '../../view_model/reviews_cubit/review_state.dart';
+
+class AddReviewSection extends StatefulWidget {
+  const AddReviewSection({required this.productId, super.key});
+
+  final int productId;
+
+  @override
+  State<AddReviewSection> createState() => _AddReviewSectionState();
+}
+
+class _AddReviewSectionState extends State<AddReviewSection> {
+  final TextEditingController _commentController = TextEditingController();
+  double _rate = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final localizations = AppLocalizations.of(context)!;
+
+    return Padding(
+      padding: EdgeInsets.all(16.toW),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            localizations.add_your_review_text,
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          SizedBox(height: 8.toH),
+
+          /// stars input
+          _StarsInput(
+            initialRate: _rate,
+            onRateChanged: (rate) {
+              setState(() {
+                _rate = rate;
+              });
+            },
+          ),
+          SizedBox(height: 8.toH),
+
+          /// comment field
+          TextField(
+            controller: _commentController,
+            maxLines: 3,
+            decoration: InputDecoration(
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(8.toR),
+              ),
+              hintText: localizations.write_comment_hint_text,
+            ),
+          ),
+          SizedBox(height: 12.toH),
+
+          /// submit button
+          BlocBuilder<ReviewCubit, ReviewState>(
+            builder: (context, state) {
+              final bool isLoading = state is ReviewLoading;
+              return CustomButton(
+                onPressed: isLoading
+                    ? null
+                    : () {
+                        if (getIt<AuthService>().isLoggedIn) {
+                          if (_rate == 0) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(
+                                  localizations.please_select_rating_text,
+                                ),
+                              ),
+                            );
+                            return;
+                          }
+                          context.read<ReviewCubit>().addReview(
+                            productId: widget.productId,
+                            rate: _rate,
+                            comment: _commentController.text.trim(),
+                          );
+                          _commentController.clear();
+                          setState(() {
+                            _rate = 0;
+                          });
+                        } else {
+                          showLoginDialog(context);
+                        }
+                      },
+                text: isLoading
+                    ? Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          const SizedBox(
+                            width: 20,
+                            height: 20,
+                            child: CircularProgressIndicator(
+                              color: Colors.white,
+                              strokeWidth: 2,
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Text(localizations.sending_text),
+                        ],
+                      )
+                    : Text(localizations.submit_review_text),
+              );
+            },
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Stars input widget
+class _StarsInput extends StatelessWidget {
+  const _StarsInput({required this.initialRate, required this.onRateChanged});
+
+  final double initialRate;
+  final void Function(double) onRateChanged;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: List.generate(5, (index) {
+      final filled = index < initialRate;
+      return IconButton(
+        onPressed: () => onRateChanged(index + 1.0),
+        icon: Icon(
+          filled ? Icons.star : Icons.star_border,
+          color: Colors.amber,
+        ),
+      );
+    }),
+  );
+}

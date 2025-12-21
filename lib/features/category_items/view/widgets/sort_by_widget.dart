@@ -44,14 +44,18 @@ class SortWidget extends StatelessWidget {
                         style: theme.textTheme.titleLarge,
                       ),
                     ),
-                    ...List.generate(
-                      options.length,
-                      (index) => RadioListTile<int>(
-                        value: index,
-                        groupValue: selectedOption,
-                        title: Text(options[index]),
-                        onChanged: (value) =>
-                            setState(() => selectedOption = value!),
+                    RadioGroup<int>(
+                      groupValue: selectedOption,
+                      onChanged: (value) =>
+                          setState(() => selectedOption = value!),
+                      child: Column(
+                        children: List.generate(
+                          options.length,
+                          (index) => RadioListTile<int>(
+                            value: index,
+                            title: Text(options[index]),
+                          ),
+                        ),
                       ),
                     ),
                     Padding(

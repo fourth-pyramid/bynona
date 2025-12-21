@@ -666,4 +666,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get error_while_loading_text => 'حدث خطأ أثناء تحميل البيانات';
+
+  @override
+  String get temporary_address_text => 'عنوان مؤقت لهذا الطلب فقط';
 }

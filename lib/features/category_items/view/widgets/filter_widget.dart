@@ -54,14 +54,18 @@ class FilterWidget extends StatelessWidget {
                         style: theme.textTheme.titleLarge,
                       ),
                     ),
-                    ...List.generate(
-                      brands.length,
-                      (index) => RadioListTile<int>(
-                        value: index,
-                        groupValue: selectedBrand,
-                        title: Text(brands[index]),
-                        onChanged: (value) =>
-                            setState(() => selectedBrand = value!),
+                    RadioGroup<int>(
+                      groupValue: selectedBrand,
+                      onChanged: (value) =>
+                          setState(() => selectedBrand = value!),
+                      child: Column(
+                        children: List.generate(
+                          brands.length,
+                          (index) => RadioListTile<int>(
+                            value: index,
+                            title: Text(brands[index]),
+                          ),
+                        ),
                       ),
                     ),
 

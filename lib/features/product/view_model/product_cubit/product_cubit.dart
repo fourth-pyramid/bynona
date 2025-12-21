@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../repo/product_repo.dart';
+import '../../repo/product_repo.dart';
 import 'product_state.dart';
 
 class ProductCubit extends Cubit<ProductState> {
@@ -13,16 +13,21 @@ class ProductCubit extends Cubit<ProductState> {
 
   int? _currentProductId;
 
-  void refreshData() {
+  void refreshData({bool showLoading = true}) {
     if (_currentProductId != null) {
-      fetchProduct(productId: _currentProductId!);
+      fetchProduct(productId: _currentProductId!, showLoading: showLoading);
     }
   }
 
-  Future<void> fetchProduct({required int productId}) async {
+  Future<void> fetchProduct({
+    required int productId,
+    bool showLoading = true,
+  }) async {
     _currentProductId = productId;
 
-    emit(state.copyWith(status: ProductStatus.loading));
+    if (showLoading) {
+      emit(state.copyWith(status: ProductStatus.loading));
+    }
 
     try {
       final response = await repository.getProduct(productId: productId);

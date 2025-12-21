@@ -1,4 +1,4 @@
-import '../model/product_details_response.dart';
+import '../../model/product_details_response.dart';
 
 enum ProductStatus { initial, loading, success, failure }
 
