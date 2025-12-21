@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../core/service/service_locator.dart';
 
 import '../../core/utils/responsive_helper.dart';
+import '../../l10n/app_localizations.dart';
 import '../cart/cubit/cart_cubit.dart';
 import '../categories/view/categories_view.dart';
 import '../categories/view_model/category_cubit.dart';
@@ -118,7 +119,8 @@ class _LayoutViewState extends State<LayoutView> {
         if (_lastBackPressTime == null ||
             now.difference(_lastBackPressTime!) > const Duration(seconds: 2)) {
           _lastBackPressTime = now;
-          showToast('اضغط مره اخري للخروج من التطبيق');
+          final localizations = AppLocalizations.of(context)!;
+          showToast(localizations.press_again_to_exit_text);
           return;
         }
         SystemNavigator.pop();

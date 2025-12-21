@@ -63,7 +63,9 @@ class _LoginFormState extends State<LoginForm> {
               );
             } else if (state.status == LoginStatus.failure) {
               ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text(state.error ?? "Login Failed")),
+                SnackBar(
+                  content: Text(state.error ?? localizations.login_failed_text),
+                ),
               );
             }
           },

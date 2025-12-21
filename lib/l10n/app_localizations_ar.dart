@@ -275,16 +275,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sections_text => 'الاقسام';
 
   @override
-  String get error_while_loading_text => 'حدث خطأ أثناء التحميل';
+  String get most_popular_text => 'الأكثر شيوعاً';
 
   @override
-  String get most_popular_text => 'اكثر شيوعا';
+  String get a_to_z_text => 'أ - ي';
 
   @override
-  String get a_to_z_text => ' A  Z';
-
-  @override
-  String get z_to_a_text => ' Z  A';
+  String get z_to_a_text => 'ي - أ';
 
   @override
   String get low_to_high_text => 'منخفض إلى مرتفع';
@@ -293,10 +290,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get high_to_low_text => 'مرتفع إلى منخفض';
 
   @override
-  String get latest_text => 'احدث';
+  String get latest_text => 'الأحدث';
 
   @override
-  String get featured_discounts_text => 'تخفيضات المميزة';
+  String get featured_discounts_text => 'تخفيضات مميزة';
 
   @override
   String get filter_text => 'تصفية';
@@ -314,73 +311,76 @@ class AppLocalizationsAr extends AppLocalizations {
   String get logout_text => 'تسجيل الخروج';
 
   @override
-  String get shopping_cart_text => 'سله التسوق';
+  String get shopping_cart_text => 'سلة التسوق';
 
   @override
-  String get order_value_text => ' قيمة الطلب';
+  String get order_value_text => 'قيمة الطلب';
 
   @override
-  String get products_text => ' المنتجات';
+  String get products_plural_text => 'منتجات';
 
   @override
-  String get egp_text => ' ج .م';
+  String get egp_text => 'ج.م';
 
   @override
-  String get shipping_fees_calculated_at_checkout_text => ' مصاريف التوصيل سيتم حسابها عند صفحه الدفع';
+  String get currency_text => 'ج.م';
 
   @override
-  String get continue_shopping_text => ' متابعه التسوق';
+  String get delivery_charges_notice_text => 'مصاريف التوصيل سيتم حسابها عند صفحة الدفع';
 
   @override
-  String get payment_text => ' الدفع';
+  String get continue_shopping_text => 'متابعة التسوق';
 
   @override
-  String get pay_with_text => ' الدفع ب';
+  String get checkout_text => 'الدفع';
 
   @override
-  String get cash_on_delivery_text => ' الدفع عند الوصول';
+  String get pay_with_text => 'الدفع ب';
+
+  @override
+  String get cash_on_delivery_text => 'الدفع عند الوصول';
 
   @override
   String get pay_text => 'إدفع';
 
   @override
-  String get choose_payment_method_first_text => ' اختر طريقة الدفع اولا';
+  String get choose_payment_method_first_text => 'اختر طريقة الدفع اولا';
 
   @override
   String get delivery_information_text => 'معلومات التوصيل';
 
   @override
-  String get full_name_text => ' الاسم بالكامل';
+  String get full_name_text => 'الاسم بالكامل';
 
   @override
-  String get enter_full_name_text => ' ادخل الاسم بالكامل';
+  String get enter_full_name_text => 'ادخل الاسم بالكامل';
 
   @override
-  String get address_text => ' العنوان';
+  String get address_text => 'العنوان';
 
   @override
-  String get enter_address_text => ' ادخل العنوان';
+  String get enter_address_text => 'ادخل العنوان';
 
   @override
-  String get phone_text => ' الهاتف';
+  String get phone_text => 'الهاتف';
 
   @override
-  String get prices_text => ' الأسعار';
+  String get prices_text => 'الأسعار';
 
   @override
-  String get price_before_shipping_text => ' السعر قبل الشحن';
+  String get price_before_shipping_text => 'السعر قبل الشحن';
 
   @override
-  String get shipping_fee_text => ' رسوم الشحن';
+  String get shipping_fee_text => 'رسوم الشحن';
 
   @override
-  String get total_price_text => ' السعر الكلي';
+  String get total_price_text => 'السعر الكلي';
 
   @override
-  String get confirm_order_button_text => ' تاكيد الطلب';
+  String get confirm_order_button_text => 'تاكيد الطلب';
 
   @override
-  String get confirm_order_title_text => ' تأكيد الطلب';
+  String get confirm_order_title_text => 'تأكيد الطلب';
 
   @override
   String get confirm_order_message_text => 'هل أنت متأكد من تأكيد الطلب؟';
@@ -392,22 +392,22 @@ class AppLocalizationsAr extends AppLocalizations {
   String get confirm_text => 'تأكيد';
 
   @override
-  String get card_holder_name_text => ' اسم صاحب البطاقة';
+  String get card_holder_name_text => 'اسم صاحب البطاقة';
 
   @override
-  String get card_number_text => ' رقم البطاقة';
+  String get card_number_text => 'رقم البطاقة';
 
   @override
-  String get expiry_date_text => ' تاريخ الانتهاء';
+  String get expiry_date_text => 'تاريخ الانتهاء';
 
   @override
-  String get payment_success_message_text => ' تم الدفع بنجاح';
+  String get payment_success_message_text => 'تم الدفع بنجاح';
 
   @override
-  String get pay_now_button_text => ' ادفع الآن';
+  String get pay_now_button_text => 'ادفع الآن';
 
   @override
-  String get logout_confirmation_text => ' تأكيد تسجيل الخروج';
+  String get logout_confirmation_text => 'تأكيد تسجيل الخروج';
 
   @override
   String get logout_confirmation_message_shure_text => 'هل أنت متأكد من تسجيل الخروج؟';
@@ -473,7 +473,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get product_description_text => 'وصف المنتج';
 
   @override
-  String get product_properties_text => 'الخصائص';
+  String get product_properties_text => 'خصائص المنتج';
 
   @override
   String get no_data_text => 'لا توجد بيانات';
@@ -593,9 +593,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get total_text => 'الإجمالي';
 
   @override
-  String get currency_text => 'ج.م';
-
-  @override
   String get close_text => 'إغلاق';
 
   @override
@@ -615,4 +612,58 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get all_caught_up_message_text => 'هذه جميع الإشعارات';
+
+  @override
+  String get press_again_to_exit_text => 'اضغط مرة أخرى للخروج من التطبيق';
+
+  @override
+  String get enter_cvv_text => 'برجاء إدخال CVV';
+
+  @override
+  String get user_reviews_text => 'تقييمات المستخدمين';
+
+  @override
+  String get review_added_text => 'تم إضافة التقييم';
+
+  @override
+  String get no_reviews_yet_text => 'لا توجد تقييمات بعد';
+
+  @override
+  String get add_your_review_text => 'أضف تقييمك';
+
+  @override
+  String get write_comment_hint_text => 'اكتب تعليقك هنا...';
+
+  @override
+  String get please_select_rating_text => 'من فضلك اختر التقييم';
+
+  @override
+  String get sending_text => 'جاري الإرسال...';
+
+  @override
+  String get submit_review_text => 'إرسال التقييم';
+
+  @override
+  String get addresses_text => 'العناوين';
+
+  @override
+  String get edit_address_text => 'تعديل العنوان';
+
+  @override
+  String get your_addresses_text => 'عناوينك';
+
+  @override
+  String get no_addresses_yet_text => 'لا يوجد عناوين حتى الآن';
+
+  @override
+  String get login_failed_text => 'فشل تسجيل الدخول';
+
+  @override
+  String get success_text => 'تم بنجاح';
+
+  @override
+  String get error_text => 'حدث خطأ';
+
+  @override
+  String get error_while_loading_text => 'حدث خطأ أثناء تحميل البيانات';
 }

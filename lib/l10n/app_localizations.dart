@@ -308,13 +308,13 @@ abstract class AppLocalizations {
   /// No description provided for @personal_information_text.
   ///
   /// In en, this message translates to:
-  /// **'Personal information '**
+  /// **'Personal information'**
   String get personal_information_text;
 
   /// No description provided for @change_personal_information_text.
   ///
   /// In en, this message translates to:
-  /// **'Edit personal information '**
+  /// **'Edit personal information'**
   String get change_personal_information_text;
 
   /// No description provided for @favorite_text.
@@ -446,7 +446,7 @@ abstract class AppLocalizations {
   /// No description provided for @chang_mail_account_one_text.
   ///
   /// In en, this message translates to:
-  /// **'Change the email '**
+  /// **'Change the email'**
   String get chang_mail_account_one_text;
 
   /// No description provided for @change_phone_number_text.
@@ -614,7 +614,7 @@ abstract class AppLocalizations {
   /// No description provided for @pound_text.
   ///
   /// In en, this message translates to:
-  /// **'EGP'**
+  /// **'Pound'**
   String get pound_text;
 
   /// No description provided for @sections_text.
@@ -622,12 +622,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sections'**
   String get sections_text;
-
-  /// No description provided for @error_while_loading_text.
-  ///
-  /// In en, this message translates to:
-  /// **'An error occurred while loading'**
-  String get error_while_loading_text;
 
   /// No description provided for @most_popular_text.
   ///
@@ -638,13 +632,13 @@ abstract class AppLocalizations {
   /// No description provided for @a_to_z_text.
   ///
   /// In en, this message translates to:
-  /// **'A > Z'**
+  /// **'A - Z'**
   String get a_to_z_text;
 
   /// No description provided for @z_to_a_text.
   ///
   /// In en, this message translates to:
-  /// **'Z < A'**
+  /// **'Z - A'**
   String get z_to_a_text;
 
   /// No description provided for @low_to_high_text.
@@ -710,14 +704,14 @@ abstract class AppLocalizations {
   /// No description provided for @order_value_text.
   ///
   /// In en, this message translates to:
-  /// **'Order value'**
+  /// **'Order Value'**
   String get order_value_text;
 
-  /// No description provided for @products_text.
+  /// No description provided for @products_plural_text.
   ///
   /// In en, this message translates to:
   /// **'Products'**
-  String get products_text;
+  String get products_plural_text;
 
   /// No description provided for @egp_text.
   ///
@@ -725,23 +719,29 @@ abstract class AppLocalizations {
   /// **'EGP'**
   String get egp_text;
 
-  /// No description provided for @shipping_fees_calculated_at_checkout_text.
+  /// No description provided for @currency_text.
   ///
   /// In en, this message translates to:
-  /// **'Shipping fees will be calculated at checkout'**
-  String get shipping_fees_calculated_at_checkout_text;
+  /// **'EGP'**
+  String get currency_text;
+
+  /// No description provided for @delivery_charges_notice_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery charges will be calculated at checkout'**
+  String get delivery_charges_notice_text;
 
   /// No description provided for @continue_shopping_text.
   ///
   /// In en, this message translates to:
-  /// **'Continue shopping'**
+  /// **'Continue Shopping'**
   String get continue_shopping_text;
 
-  /// No description provided for @payment_text.
+  /// No description provided for @checkout_text.
   ///
   /// In en, this message translates to:
-  /// **'Payment'**
-  String get payment_text;
+  /// **'Checkout'**
+  String get checkout_text;
 
   /// No description provided for @pay_with_text.
   ///
@@ -1022,7 +1022,7 @@ abstract class AppLocalizations {
   /// No description provided for @product_properties_text.
   ///
   /// In en, this message translates to:
-  /// **'Properties'**
+  /// **'Product Properties'**
   String get product_properties_text;
 
   /// No description provided for @no_data_text.
@@ -1259,12 +1259,6 @@ abstract class AppLocalizations {
   /// **'Total'**
   String get total_text;
 
-  /// No description provided for @currency_text.
-  ///
-  /// In en, this message translates to:
-  /// **'EGP'**
-  String get currency_text;
-
   /// No description provided for @close_text.
   ///
   /// In en, this message translates to:
@@ -1306,6 +1300,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You\'re all caught up'**
   String get all_caught_up_message_text;
+
+  /// No description provided for @press_again_to_exit_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Press again to exit the application'**
+  String get press_again_to_exit_text;
+
+  /// No description provided for @enter_cvv_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter CVV'**
+  String get enter_cvv_text;
+
+  /// No description provided for @user_reviews_text.
+  ///
+  /// In en, this message translates to:
+  /// **'User Reviews'**
+  String get user_reviews_text;
+
+  /// No description provided for @review_added_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Review added successfully'**
+  String get review_added_text;
+
+  /// No description provided for @no_reviews_yet_text.
+  ///
+  /// In en, this message translates to:
+  /// **'No reviews yet'**
+  String get no_reviews_yet_text;
+
+  /// No description provided for @add_your_review_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your review'**
+  String get add_your_review_text;
+
+  /// No description provided for @write_comment_hint_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your comment here...'**
+  String get write_comment_hint_text;
+
+  /// No description provided for @please_select_rating_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a rating'**
+  String get please_select_rating_text;
+
+  /// No description provided for @sending_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending...'**
+  String get sending_text;
+
+  /// No description provided for @submit_review_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit Review'**
+  String get submit_review_text;
+
+  /// No description provided for @addresses_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Addresses'**
+  String get addresses_text;
+
+  /// No description provided for @edit_address_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Address'**
+  String get edit_address_text;
+
+  /// No description provided for @your_addresses_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Addresses'**
+  String get your_addresses_text;
+
+  /// No description provided for @no_addresses_yet_text.
+  ///
+  /// In en, this message translates to:
+  /// **'No addresses yet'**
+  String get no_addresses_yet_text;
+
+  /// No description provided for @login_failed_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Login Failed'**
+  String get login_failed_text;
+
+  /// No description provided for @success_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Success'**
+  String get success_text;
+
+  /// No description provided for @error_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Error'**
+  String get error_text;
+
+  /// No description provided for @error_while_loading_text.
+  ///
+  /// In en, this message translates to:
+  /// **'An error occurred while loading data'**
+  String get error_while_loading_text;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

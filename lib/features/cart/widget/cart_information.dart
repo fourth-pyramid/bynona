@@ -6,6 +6,7 @@ import '../../../core/utils/responsive_helper.dart';
 import '../../../core/utils/widgets/custom_button.dart';
 import '../../../core/utils/widgets/custom_faded_button.dart';
 import 'cash_on_delevry.dart';
+import '../../../l10n/app_localizations.dart';
 
 class CartInformation extends StatelessWidget {
   const CartInformation({required this.cart, super.key, this.gnToHome});
@@ -15,6 +16,7 @@ class CartInformation extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final localizations = AppLocalizations.of(context)!;
     final itemCount = cart.items.length;
 
     // Calculate total from items instead of using cart.total
@@ -48,20 +50,26 @@ class CartInformation extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('قيمة الطلب', style: theme.textTheme.titleMedium),
+              Text(
+                localizations.order_value_text,
+                style: theme.textTheme.titleMedium,
+              ),
               const SizedBox(width: 6),
               Text(
-                '${totalPrice.toStringAsFixed(2)}ج .م ',
+                '${totalPrice.toStringAsFixed(2)}${localizations.currency_text} ',
                 style: theme.textTheme.titleMedium,
               ),
               const Spacer(),
-              Text('($itemCount منتجات)', style: theme.textTheme.titleMedium),
+              Text(
+                '($itemCount ${localizations.products_plural_text})',
+                style: theme.textTheme.titleMedium,
+              ),
             ],
           ),
           Padding(
             padding: EdgeInsetsDirectional.symmetric(vertical: 6.toH),
             child: Text(
-              'مصاريف التوصيل سيتم حسابها عند صفحة الدفع',
+              localizations.delivery_charges_notice_text,
               style: theme.textTheme.bodyMedium,
             ),
           ),
@@ -73,7 +81,7 @@ class CartInformation extends StatelessWidget {
                 Flexible(
                   flex: 3,
                   child: CustomFadeButton(
-                    text: 'متابعة التسوق',
+                    text: localizations.continue_shopping_text,
                     onPressed: gnToHome ?? () {},
                   ),
                 ),
@@ -81,7 +89,7 @@ class CartInformation extends StatelessWidget {
                 Flexible(
                   flex: 2,
                   child: CustomButton(
-                    text: const Text('الدفع'),
+                    text: Text(localizations.checkout_text),
                     onPressed: () {
                       navigateWithTransition(
                         context,

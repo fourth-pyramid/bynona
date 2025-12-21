@@ -40,14 +40,19 @@ class _ChangePasswordSettingState extends State<ChangePasswordSetting> {
     create: (context) => ProfileCubit(ProfileService()),
     child: BlocConsumer<ProfileCubit, ProfileState>(
       listener: (context, state) {
+        final localizations = AppLocalizations.of(context)!;
         if (state is ProfileUpdated) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('تم تغيير كلمة المرور بنجاح')),
+            SnackBar(
+              content: Text(localizations.password_changed_success_text),
+            ),
           );
           Navigator.pop(context);
         } else if (state is ProfileError) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('كلمة المرور الحاليه غير صحيحه')),
+            SnackBar(
+              content: Text(localizations.current_password_incorrect_text),
+            ),
           );
         }
       },
@@ -112,7 +117,7 @@ class _ChangePasswordSettingState extends State<ChangePasswordSetting> {
                             return localizations.password_new_text;
                           }
                           if (value.length < 8) {
-                            return 'كلمة المرور يجب أن تكون على الأقل 8 حروف';
+                            return localizations.password_min_8_chars_text;
                           }
                           return null;
                         },
@@ -139,7 +144,7 @@ class _ChangePasswordSettingState extends State<ChangePasswordSetting> {
                         obscureText: _obscureConfirm,
                         validator: (value) {
                           if (value != _newPasswordController.text) {
-                            return 'كلمتا المرور غير متطابقة';
+                            return localizations.passwords_do_not_match_text;
                           }
                           return null;
                         },

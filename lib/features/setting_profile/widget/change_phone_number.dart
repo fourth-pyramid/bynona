@@ -39,7 +39,9 @@ class _ChangePhoneNumberBodyState extends State<_ChangePhoneNumberBody> {
       listener: (context, state) {
         if (state is ProfileUpdated) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('تم تغيير رقم الهاتف بنجاح')),
+            SnackBar(
+              content: Text(localizations.phone_number_changed_success_text),
+            ),
           );
           Navigator.pop(context);
         } else if (state is ProfileError) {
@@ -108,8 +110,8 @@ class _ChangePhoneNumberBodyState extends State<_ChangePhoneNumberBody> {
                       cubit.updatePhone(phone: _phoneNumber);
                     } else {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Failed to load user data'),
+                        SnackBar(
+                          content: Text(localizations.error_occurred_text),
                         ),
                       );
                     }

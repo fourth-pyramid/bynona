@@ -10,6 +10,7 @@ import '../../../core/utils/responsive_helper.dart';
 import '../../../core/utils/widgets/custom_button.dart';
 import '../../../core/utils/widgets/custom_loading_indicator.dart';
 import '../../../core/utils/widgets/favorite_button.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../search/view/widgets/search_text_field.dart';
 import '../../cart/cubit/cart_cubit.dart';
 import '../model/product_details_response.dart';
@@ -56,6 +57,7 @@ class _ProductDetailsContentState extends State<_ProductDetailsContent> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final localizations = AppLocalizations.of(context)!;
 
     return Scaffold(
       appBar: AppBar(title: SearchTextField(theme: theme)),
@@ -79,12 +81,16 @@ class _ProductDetailsContentState extends State<_ProductDetailsContent> {
                   children: [
                     Icon(Icons.error_outline, size: 80.toW, color: Colors.red),
                     SizedBox(height: 16.toH),
-                    Text('حدث خطأ', style: theme.textTheme.titleLarge),
+                    Text(
+                      localizations.error_occurred_text,
+                      style: theme.textTheme.titleLarge,
+                    ),
                     SizedBox(height: 8.toH),
                     Padding(
                       padding: EdgeInsets.symmetric(horizontal: 32.toW),
                       child: Text(
-                        state.errorMessage ?? 'فشل تحميل المنتج',
+                        state.errorMessage ??
+                            localizations.product_load_failed_text,
                         style: theme.textTheme.bodyMedium,
                         textAlign: TextAlign.center,
                       ),
@@ -93,7 +99,7 @@ class _ProductDetailsContentState extends State<_ProductDetailsContent> {
                     ElevatedButton.icon(
                       onPressed: () => Navigator.pop(context),
                       icon: const Icon(Icons.arrow_back),
-                      label: const Text('العودة'),
+                      label: Text(localizations.back_text),
                     ),
                   ],
                 ),
@@ -152,7 +158,7 @@ class _ProductDetailsContentState extends State<_ProductDetailsContent> {
                               Row(
                                 children: [
                                   Text(
-                                    'العلامه التجاريه',
+                                    localizations.brand_text,
                                     style: theme.textTheme.titleMedium
                                         ?.copyWith(
                                           fontWeight: FontWeight.bold,
@@ -208,7 +214,7 @@ class _ProductDetailsContentState extends State<_ProductDetailsContent> {
                                     borderRadius: BorderRadius.circular(4.toR),
                                   ),
                                   child: Text(
-                                    '${activeOffer!.disscountPrice.toInt()}% خصم',
+                                    '${activeOffer!.disscountPrice.toInt()}% ${localizations.discount_text}',
                                     style: theme.textTheme.titleSmall?.copyWith(
                                       fontWeight: FontWeight.bold,
                                     ),
@@ -275,7 +281,7 @@ class _ProductDetailsContentState extends State<_ProductDetailsContent> {
                             children: [
                               if (discountedPrice != null) ...[
                                 Text(
-                                  '${discountedPrice.toStringAsFixed(0)} ج.م',
+                                  '${discountedPrice.toStringAsFixed(0)} ${localizations.egp_text}',
                                   style: theme.textTheme.headlineMedium
                                       ?.copyWith(
                                         fontWeight: FontWeight.bold,
@@ -284,7 +290,7 @@ class _ProductDetailsContentState extends State<_ProductDetailsContent> {
                                 ),
                                 SizedBox(width: 8.toW),
                                 Text(
-                                  '${price.toStringAsFixed(0)} ج.م',
+                                  '${price.toStringAsFixed(0)} ${localizations.egp_text}',
                                   style: theme.textTheme.titleMedium?.copyWith(
                                     decoration: TextDecoration.lineThrough,
                                     color: Colors.grey,
@@ -292,7 +298,7 @@ class _ProductDetailsContentState extends State<_ProductDetailsContent> {
                                 ),
                               ] else ...[
                                 Text(
-                                  '${price.toStringAsFixed(0)} ج.م',
+                                  '${price.toStringAsFixed(0)} ${localizations.egp_text}',
                                   style: theme.textTheme.headlineMedium
                                       ?.copyWith(
                                         fontWeight: FontWeight.bold,
@@ -307,8 +313,7 @@ class _ProductDetailsContentState extends State<_ProductDetailsContent> {
                         /// Description
                         if (product.desc.isNotEmpty) ...[
                           ProductAccordion(
-                            title: 'وصف المنتج',
-
+                            title: localizations.product_description_text,
                             child: ProductDescriptionSection(
                               description: product.desc,
                             ),
@@ -318,7 +323,7 @@ class _ProductDetailsContentState extends State<_ProductDetailsContent> {
                         /// Color Picker
                         if (product.properties.color.isNotEmpty) ...[
                           ProductAccordion(
-                            title: 'خصائص المنتج',
+                            title: localizations.product_properties_text,
                             child: Padding(
                               padding: EdgeInsets.symmetric(vertical: 10.0.toH),
                               child: ProductColorSection(
@@ -335,7 +340,7 @@ class _ProductDetailsContentState extends State<_ProductDetailsContent> {
 
                           /// Reviews
                           ProductAccordion(
-                            title: 'تقييمات المستخدمين',
+                            title: localizations.user_reviews_text,
                             child: ProductReviewsSection(
                               reviews: product.reviews,
                             ),
@@ -351,16 +356,20 @@ class _ProductDetailsContentState extends State<_ProductDetailsContent> {
                                   );
                                   if (!context.mounted) return;
                                   ScaffoldMessenger.of(context).showSnackBar(
-                                    const SnackBar(
-                                      content: Text('تم إضافة التقييم'),
-                                      duration: Duration(seconds: 2),
+                                    SnackBar(
+                                      content: Text(
+                                        localizations.review_added_text,
+                                      ),
+                                      duration: const Duration(seconds: 2),
                                     ),
                                   );
                                 } catch (e) {
                                   ScaffoldMessenger.of(context).showSnackBar(
-                                    const SnackBar(
-                                      content: Text('حدث خطأ'),
-                                      duration: Duration(seconds: 2),
+                                    SnackBar(
+                                      content: Text(
+                                        localizations.error_occurred_text,
+                                      ),
+                                      duration: const Duration(seconds: 2),
                                     ),
                                   );
                                 }
@@ -377,7 +386,7 @@ class _ProductDetailsContentState extends State<_ProductDetailsContent> {
               );
             }
 
-            return const Center(child: Text('لا توجد بيانات'));
+            return Center(child: Text(localizations.no_data_text));
           },
         ),
       ),
@@ -385,9 +394,19 @@ class _ProductDetailsContentState extends State<_ProductDetailsContent> {
         bloc: getIt<CartCubit>(),
         listener: (context, cartState) {
           if (cartState is CartSuccess) {
+            String message = '';
+            switch (cartState.type) {
+              case CartSuccessType.added:
+                message = localizations.product_added_to_cart_text;
+              case CartSuccessType.removed:
+                message = localizations.product_removed_from_cart_text;
+              case CartSuccessType.updated:
+                message = localizations
+                    .product_added_to_cart_text; // Or unique update key if exists
+            }
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text(cartState.message),
+                content: Text(message),
                 duration: const Duration(seconds: 2),
               ),
             );
@@ -421,7 +440,7 @@ class _ProductDetailsContentState extends State<_ProductDetailsContent> {
                   return Row(
                     children: [
                       Flexible(
-                        flex: 4,
+                        flex: 3,
                         child: BlocBuilder<CartCubit, CartState>(
                           bloc: getIt<CartCubit>(),
                           builder: (context, cartState) {
@@ -442,7 +461,9 @@ class _ProductDetailsContentState extends State<_ProductDetailsContent> {
                             return CustomButton(
                               isLoading: isLoading,
                               text: Text(
-                                isInCart ? 'المنتج مضاف' : 'إضافة إلى السلة',
+                                isInCart
+                                    ? localizations.product_added_text
+                                    : localizations.add_to_cart_text,
                               ),
                               backgroundColor: isInCart
                                   ? Colors.grey
@@ -497,6 +518,7 @@ class ProductReviewsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final localizations = AppLocalizations.of(context)!;
 
     String formatDate(String date) {
       final DateTime parsedDate = DateTime.parse(date);
@@ -513,7 +535,7 @@ class ProductReviewsSection extends StatelessWidget {
           children: [
             SizedBox(height: 8.toH),
             Text(
-              'لا توجد تقييمات بعد',
+              localizations.no_reviews_yet_text,
               style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey),
             ),
           ],
@@ -612,6 +634,7 @@ class _AddReviewSectionState extends State<AddReviewSection> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final localizations = AppLocalizations.of(context)!;
 
     return Padding(
       padding: EdgeInsets.all(16.toW),
@@ -619,7 +642,7 @@ class _AddReviewSectionState extends State<AddReviewSection> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'أضف تقييمك',
+            localizations.add_your_review_text,
             style: theme.textTheme.titleMedium?.copyWith(
               fontWeight: FontWeight.bold,
             ),
@@ -645,7 +668,7 @@ class _AddReviewSectionState extends State<AddReviewSection> {
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(8.toR),
               ),
-              hintText: 'اكتب تعليقك هنا...',
+              hintText: localizations.write_comment_hint_text,
             ),
           ),
           SizedBox(height: 12.toH),
@@ -657,7 +680,11 @@ class _AddReviewSectionState extends State<AddReviewSection> {
                 : () async {
                     if (_rate == 0) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('من فضلك اختر التقييم')),
+                        SnackBar(
+                          content: Text(
+                            localizations.please_select_rating_text,
+                          ),
+                        ),
                       );
                       return;
                     }
@@ -679,7 +706,7 @@ class _AddReviewSectionState extends State<AddReviewSection> {
                     }
                   },
             text: _isLoading
-                ? const Row(
+                ? Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       SizedBox(
@@ -691,10 +718,10 @@ class _AddReviewSectionState extends State<AddReviewSection> {
                         ),
                       ),
                       SizedBox(width: 8),
-                      Text('جاري الإرسال...'),
+                      Text(localizations.sending_text),
                     ],
                   )
-                : const Text('إرسال التقييم'),
+                : Text(localizations.submit_review_text),
           ),
         ],
       ),

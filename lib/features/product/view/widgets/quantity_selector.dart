@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../core/utils/responsive_helper.dart';
+import '../../../../l10n/app_localizations.dart';
 
 class QuantitySelector extends StatelessWidget {
   const QuantitySelector({
@@ -17,6 +18,8 @@ class QuantitySelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
     final int limit = maxQuantity ?? (minQuantity + 10);
     final int effectiveLimit = limit < minQuantity ? minQuantity : limit;
 
@@ -36,7 +39,6 @@ class QuantitySelector extends StatelessWidget {
         borderRadius: BorderRadius.circular(12.toR),
       ),
       child: PopupMenuButton<int>(
-        
         initialValue: selectedQuantity,
         onSelected: onQuantityChanged,
         shape: RoundedRectangleBorder(
@@ -66,7 +68,10 @@ class QuantitySelector extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: 16.toW),
           child: Column(
             children: [
-              const Text('كميه'),
+              Text(
+                localizations.quantity_text,
+                style: theme.textTheme.bodySmall,
+              ),
               Text(
                 '$selectedQuantity',
                 style: Theme.of(context).textTheme.bodyLarge?.copyWith(

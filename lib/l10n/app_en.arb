@@ -1,38 +1,28 @@
 {
   "onboarding_title_1": "Everything about your phone in one place",
   "onboarding_desc_1": "From phones to accessories, all the products you need are available easily and with the best quality.",
-
   "onboarding_title_2": "Lots of choices from all your favorite brands",
   "onboarding_desc_2": "Discover the latest models and offers from the most famous global and local brands.",
-
   "onboarding_title_3": "Welcome",
   "onboarding_desc_3": "Log in or create a new account to start shopping easily.",
-
   "next_button": "Next",
   "send_button": "Send",
   "get_started_button": "Get Started",
-
   "login_button": "Log In",
   "sign_up_button": "Sign Up",
-
   "auth_register": "Register",
   "auth_login": "Log In",
-  
   "welcome_back_text": "Welcome back!",
   "welcome_start_text": "Start shopping now",
-
   "email_text": "Email",
   "password_text": "Password",
   "confirm_password_text": "Confirm Password",
-  
   "forgot_password_text": "Forgot your password?",
   "skip_text": "Skip",
-
   "or_sign_in_with_text": "Or sign in with",
   "first_name_text": "First Name",
   "last_name_text": "Last Name",
   "phone_number_text": "Phone Number",
-
   "email_validation_error": "Please enter a valid email.",
   "password_validation_error": "Password must be at least 8 characters.",
   "confirm_password_validation_error": "Passwords do not match.",
@@ -42,11 +32,10 @@
   "select_country_text": "Select Country",
   "search_country_text": "Search for a country",
   "reset_password_text": "Reset Password",
-
   "login_your_account": "Log In to your account",
-  "account_text": "Account" ,
- "personal_information_text": "Personal information ",
-  "change_personal_information_text": "Edit personal information ",
+  "account_text": "Account",
+  "personal_information_text": "Personal information",
+  "change_personal_information_text": "Edit personal information",
   "favorite_text": "Favorites",
   "favorite_products_text": "Your Favorite Products",
   "orders_text": "Orders",
@@ -59,93 +48,74 @@
   "mode_text": "Dark Mode",
   "enable_dark_mode_text": "Enable Dark Mode",
   "call_us_text": "Call Us",
-    "contact_us_text": "Contact Us",
-     "arabic_text": "Arabic",
-     "english_text": "English",
- 
-    "light_mode_text": "Light",
-    "dark_mode_text": "Dark",
-    "system_mode_text": "System Mode",
-
-
+  "contact_us_text": "Contact Us",
+  "arabic_text": "Arabic",
+  "english_text": "English",
+  "light_mode_text": "Light",
+  "dark_mode_text": "Dark",
+  "system_mode_text": "System Mode",
   "edit_profile_text": "Edit Profile",
-    "change_account_mill_text": "Change Email",
-    "mail_account_text": "Email",
-    "chang_mail_account_one_text":  "Change the email ",
-    "change_phone_number_text": "Change Phone",
-    "edit_phone_text": "Edit Phone",
-    "change_phone_persnol_text": "Change your personal phone",
-    "change_password_text": "Change Password",
-     "edit_password_text": "Edit Password",
-    "change_your_password_text": "Change your password",
-    "password_old_text": "Current Password",
-    "password_new_text": "New Password",
-    "password_confirm_text": "Confirm New Password",
-    "save_text": "Save",
-
-
-    
-
+  "change_account_mill_text": "Change Email",
+  "mail_account_text": "Email",
+  "chang_mail_account_one_text": "Change the email",
+  "change_phone_number_text": "Change Phone",
+  "edit_phone_text": "Edit Phone",
+  "change_phone_persnol_text": "Change your personal phone",
+  "change_password_text": "Change Password",
+  "edit_password_text": "Edit Password",
+  "change_your_password_text": "Change your password",
+  "password_old_text": "Current Password",
+  "password_new_text": "New Password",
+  "password_confirm_text": "Confirm New Password",
+  "save_text": "Save",
   "otp_verification": "OTP Verification",
   "enter_otp": "Enter the code sent to your phone",
   "verify": "Verify",
   "resend_code": "Resend Code",
   "otp_sent_to": "Code sent to",
-  "code_sent_successfully" : "Code sent successfully",
-  "resend_after" : "Resend after",
-
-   "choose_your_type_of_shopping": "Choose your type of shopping",
-   "do_you_want_to_buy_wholesale_or_retail": "Do you want to buy wholesale or retail?",
+  "code_sent_successfully": "Code sent successfully",
+  "resend_after": "Resend after",
+  "choose_your_type_of_shopping": "Choose your type of shopping",
+  "do_you_want_to_buy_wholesale_or_retail": "Do you want to buy wholesale or retail?",
   "wholesale_text": "Wholesale",
   "retail_text": "Retail",
-  "continue_text": "Continue" ,
+  "continue_text": "Continue",
   "choose_user": "Choose the user",
-
-  "recently_arrived_text":"Recently Arrived",
-  "browse_categories_text":"Browse Categories",
- "search_text": "Search in {value}",
-"@search_text": {
-  "placeholders": {
-    "value": {}
-  }
-},  
+  "recently_arrived_text": "Recently Arrived",
+  "browse_categories_text": "Browse Categories",
+  "search_text": "Search in {value}",
+  "@search_text": {
+    "placeholders": {
+      "value": {}
+    }
+  },
   "discount_text": "Discount",
-  "pound_text": "EGP",
-
+  "pound_text": "Pound",
   "sections_text": "Sections",
-  "error_while_loading_text": "An error occurred while loading",
-
   "most_popular_text": "Most popular",
-  "a_to_z_text": "A > Z",
-  "z_to_a_text": "Z < A",
+  "a_to_z_text": "A - Z",
+  "z_to_a_text": "Z - A",
   "low_to_high_text": "Low to High",
   "high_to_low_text": "High to Low",
   "latest_text": "Latest",
   "featured_discounts_text": "Featured discounts",
-    "filter_text": "Filter",
-  "sort_by_text":"Sort By",
-  "apply_text":"Apply",
-
+  "filter_text": "Filter",
+  "sort_by_text": "Sort By",
+  "apply_text": "Apply",
   "privacy_text": "Privacy",
   "logout_text": "Logout",
-
-
- 
   "shopping_cart_text": "Shopping cart",
-  
-  "order_value_text": "Order value",
-  "products_text": "Products",
+  "order_value_text": "Order Value",
+  "products_plural_text": "Products",
   "egp_text": "EGP",
-  "shipping_fees_calculated_at_checkout_text": "Shipping fees will be calculated at checkout",
-  "continue_shopping_text": "Continue shopping",
-  "payment_text": "Payment",
+  "currency_text": "EGP",
+  "delivery_charges_notice_text": "Delivery charges will be calculated at checkout",
+  "continue_shopping_text": "Continue Shopping",
+  "checkout_text": "Checkout",
   "pay_with_text": "Pay with",
   "cash_on_delivery_text": "Cash on delivery",
   "pay_text": "Pay",
   "choose_payment_method_first_text": "Choose a payment method first",
-
-
-  
   "delivery_information_text": "Delivery information",
   "full_name_text": "Full name",
   "enter_full_name_text": "Enter full name",
@@ -161,43 +131,28 @@
   "confirm_order_message_text": "Are you sure you want to confirm the order?",
   "cancel_text": "Cancel",
   "confirm_text": "Confirm",
-
-  
-  "payment_text": "Payment",
   "card_holder_name_text": "Card holder name",
   "card_number_text": "Card number",
   "expiry_date_text": "Expiry date",
-  
   "payment_success_message_text": "Payment successful",
   "pay_now_button_text": "Pay now",
-
-  
   "logout_confirmation_text": "Logout confirmation",
   "logout_confirmation_message_shure_text": "Are you sure you want to logout?",
-
-  "logout_text": "Logout",
   "offers_discount_text": "Discounts & Offers",
   "all_products_text": "All Products",
   "chang_text": "Change",
-    "change_name_text": "Change Name",
-    
+  "change_name_text": "Change Name",
   "name_updated_successfully_text": "Name updated successfully",
   "required_text": " required",
   "data_not_updated_text": "Data was not updated",
-  
-  "error_while_loading_text": "An error occurred while loading",
-  
   "required_field_text": "This field is required",
   "no_products_in_section_text": "There are no products in this section at the moment",
   "browse_other_sections_text": "Browse other sections to find what you need",
-
   "empty_cart_text": "Your shopping cart is empty",
   "start_adding_products_text": "Start adding products to your cart",
-
-  "no_products_text": "No products available" , 
+  "no_products_text": "No products available",
   "no_favorite_products_text": "No products in favorites",
   "products_favorites_empty_text": "The products you add to your favorites will appear here",
-
   "error_occurred_text": "An error occurred",
   "product_load_failed_text": "Failed to load product",
   "back_text": "Back",
@@ -205,57 +160,33 @@
   "product_description_text": "Product Description",
   "product_properties_text": "Product Properties",
   "no_data_text": "No data available",
-
   "quantity_text": "Quantity",
-
   "product_added_text": "Product added",
   "add_to_cart_text": "Add to cart",
-
-  
   "login_alert_title": "Alert",
   "login_alert_message": "Please log in first to continue",
-
   "product_removed_from_favorites_text": "Product removed from favorites",
   "product_added_to_favorites_text": "Product added to favorites",
-
-  
   "product_added_to_cart_text": "Product added to cart",
   "product_removed_from_cart_text": "Product removed from cart",
-
-  
   "delete_confirmation_title": "Delete Confirmation",
-
-    "delete_text": "Delete",
-
-    
+  "delete_text": "Delete",
   "from_cart_text": "from cart",
-
-
   "delete_confirmation_message_text": "Are you sure you want to delete?",
-
-  
   "removed_text": "Removed",
-   "enter_text_prompt": "Please enter",
+  "enter_text_prompt": "Please enter",
   "three_digits_only_text": "Must be 3 digits only",
-
-    "selected_text": "Selected:",
-
-    
+  "selected_text": "Selected:",
   "phone_number_changed_success_text": "Phone number changed successfully",
-
-  
   "password_changed_success_text": "Password changed successfully",
   "current_password_incorrect_text": "Current password is incorrect",
   "password_min_8_chars_text": "Password must be at least 8 characters",
   "passwords_do_not_match_text": "Passwords do not match",
-
-  
-  "product_properties_text": "Properties",
   "product_colors_text": "Colors",
   "order_number_text": "Order Number",
   "order_date_text": "Order Date",
   "delivered_text": "Delivered",
-    "pending_text": "Pending",
+  "pending_text": "Pending",
   "shipped_text": "Shipped",
   "canceled_text": "Canceled",
   "order_details_text": "Order Details",
@@ -267,51 +198,29 @@
   "subtotal_text": "Subtotal",
   "shipping_text": "Shipping",
   "total_text": "Total",
-  "currency_text": "EGP",
   "close_text": "Close",
-
-
-    "all_tab_text": "All",
+  "all_tab_text": "All",
   "offers_tab_text": "Offers",
   "today_section_text": "Today",
   "earlier_section_text": "Earlier",
   "no_notifications_message_text": "No notifications right now",
-  "all_caught_up_message_text": "You're all caught up"
+  "all_caught_up_message_text": "You're all caught up",
+  "press_again_to_exit_text": "Press again to exit the application",
+  "enter_cvv_text": "Please enter CVV",
+  "user_reviews_text": "User Reviews",
+  "review_added_text": "Review added successfully",
+  "no_reviews_yet_text": "No reviews yet",
+  "add_your_review_text": "Add your review",
+  "write_comment_hint_text": "Write your comment here...",
+  "please_select_rating_text": "Please select a rating",
+  "sending_text": "Sending...",
+  "submit_review_text": "Submit Review",
+  "addresses_text": "Addresses",
+  "edit_address_text": "Edit Address",
+  "your_addresses_text": "Your Addresses",
+  "no_addresses_yet_text": "No addresses yet",
+  "login_failed_text": "Login Failed",
+  "success_text": "Success",
+  "error_text": "Error",
+  "error_while_loading_text": "An error occurred while loading data"
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

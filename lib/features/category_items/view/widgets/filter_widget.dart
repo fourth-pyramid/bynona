@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/utils/responsive_helper.dart';
 import '../../../../core/utils/widgets/custom_button.dart';
 import '../../../../core/utils/widgets/custom_modal_sheet.dart';
+import '../../../../l10n/app_localizations.dart';
 
 class FilterWidget extends StatelessWidget {
   const FilterWidget({super.key});
@@ -9,6 +10,7 @@ class FilterWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final localizations = AppLocalizations.of(context)!;
 
     return Expanded(
       child: InkWell(
@@ -48,7 +50,7 @@ class FilterWidget extends StatelessWidget {
                         horizontal: 12.toW,
                       ),
                       child: Text(
-                        'العلامات التجارية',
+                        localizations.brand_text,
                         style: theme.textTheme.titleLarge,
                       ),
                     ),
@@ -69,7 +71,10 @@ class FilterWidget extends StatelessWidget {
                         horizontal: 12.toW,
                         vertical: 8.toH,
                       ),
-                      child: Text('السعر', style: theme.textTheme.titleLarge),
+                      child: Text(
+                        localizations.prices_text,
+                        style: theme.textTheme.titleLarge,
+                      ),
                     ),
                     RangeSlider(
                       values: priceRange,
@@ -93,8 +98,11 @@ class FilterWidget extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('الخصائص', style: theme.textTheme.titleLarge),
-                          const Text('الالوان'),
+                          Text(
+                            localizations.product_properties_text,
+                            style: theme.textTheme.titleLarge,
+                          ),
+                          Text(localizations.product_colors_text),
                         ],
                       ),
                     ),
@@ -163,7 +171,10 @@ class FilterWidget extends StatelessWidget {
                 color: theme.textTheme.titleMedium?.color,
               ),
               SizedBox(width: 6.toW),
-              Text('تصفيه', style: theme.textTheme.titleMedium),
+              Text(
+                localizations.filter_text,
+                style: theme.textTheme.titleMedium,
+              ),
             ],
           ),
         ),

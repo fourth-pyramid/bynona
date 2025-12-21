@@ -6,6 +6,7 @@ import '../../models/product.dart';
 import '../../service/service_locator.dart';
 import '../../service/auth_service.dart';
 import '../show_login_dialog.dart';
+import '../../../l10n/app_localizations.dart';
 
 class FavoriteButton extends StatefulWidget {
   const FavoriteButton({
@@ -45,67 +46,69 @@ class _FavoriteButtonState extends State<FavoriteButton> {
   }
 
   @override
-  Widget build(BuildContext context) =>
-      BlocListener<FavoriteCubit, FavoriteState>(
-        bloc: getIt<FavoriteCubit>(),
-        listener: (context, state) {
-          if (state is FavoriteLoaded || state is FavoriteSuccess) {
-            final isFav = getIt<FavoriteCubit>().isFavorite(widget.productId);
-            if (_isFavoriteNotifier.value != isFav) {
-              _isFavoriteNotifier.value = isFav;
-            }
+  Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
+    return BlocListener<FavoriteCubit, FavoriteState>(
+      bloc: getIt<FavoriteCubit>(),
+      listener: (context, state) {
+        if (state is FavoriteLoaded || state is FavoriteSuccess) {
+          final isFav = getIt<FavoriteCubit>().isFavorite(widget.productId);
+          if (_isFavoriteNotifier.value != isFav) {
+            _isFavoriteNotifier.value = isFav;
           }
-        },
-        child: ValueListenableBuilder<bool>(
-          valueListenable: _isFavoriteNotifier,
-          builder: (context, isFavorite, child) {
-            final theme = Theme.of(context);
-            return GestureDetector(
-              onTap: () {
-                if (getIt<AuthService>().isLoggedIn) {
-                  _isFavoriteNotifier.value = !isFavorite;
-                  getIt<FavoriteCubit>().addFavorite(
-                    productId: widget.productId,
-                    product: widget.product,
-                  );
+        }
+      },
+      child: ValueListenableBuilder<bool>(
+        valueListenable: _isFavoriteNotifier,
+        builder: (context, isFavorite, child) {
+          final theme = Theme.of(context);
+          return GestureDetector(
+            onTap: () {
+              if (getIt<AuthService>().isLoggedIn) {
+                _isFavoriteNotifier.value = !isFavorite;
+                getIt<FavoriteCubit>().addFavorite(
+                  productId: widget.productId,
+                  product: widget.product,
+                );
 
-                  ScaffoldMessenger.of(context).hideCurrentSnackBar();
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(
-                        _isFavoriteNotifier.value
-                            ? 'تم إضافة المنتج إلى المفضلة'
-                            : 'تم إزالة المنتج من المفضلة',
-                      ),
-                      duration: const Duration(seconds: 1),
+                ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      _isFavoriteNotifier.value
+                          ? localizations.product_added_to_favorites_text
+                          : localizations.product_removed_from_favorites_text,
                     ),
-                  );
-                } else {
-                  showLoginDialog(context);
-                }
-              },
-              child: Container(
-                padding: EdgeInsets.all(3.5.toW),
-                decoration: BoxDecoration(
-                  color: isFavorite
-                      ? (widget.activeColor ?? theme.primaryColor).withAlpha(
-                          (0.12 * 255).toInt(),
-                        )
-                      : theme.colorScheme.surfaceContainerHighest.withAlpha(
-                          (0.4 * 255).toInt(),
-                        ),
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(
-                  isFavorite ? Icons.favorite : Icons.favorite_border,
-                  size: widget.size ?? 20.toW,
-                  color: isFavorite
-                      ? (widget.activeColor ?? theme.primaryColor)
-                      : widget.inactiveColor ?? theme.iconTheme.color,
-                ),
+                    duration: const Duration(seconds: 1),
+                  ),
+                );
+              } else {
+                showLoginDialog(context);
+              }
+            },
+            child: Container(
+              padding: EdgeInsets.all(3.5.toW),
+              decoration: BoxDecoration(
+                color: isFavorite
+                    ? (widget.activeColor ?? theme.primaryColor).withAlpha(
+                        (0.12 * 255).toInt(),
+                      )
+                    : theme.colorScheme.surfaceContainerHighest.withAlpha(
+                        (0.4 * 255).toInt(),
+                      ),
+                shape: BoxShape.circle,
               ),
-            );
-          },
-        ),
-      );
+              child: Icon(
+                isFavorite ? Icons.favorite : Icons.favorite_border,
+                size: widget.size ?? 20.toW,
+                color: isFavorite
+                    ? (widget.activeColor ?? theme.primaryColor)
+                    : widget.inactiveColor ?? theme.iconTheme.color,
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
 }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/utils/responsive_helper.dart';
 import '../../../../core/utils/widgets/custom_button.dart';
 import '../../../../core/utils/widgets/custom_modal_sheet.dart';
+import '../../../../l10n/app_localizations.dart';
 
 class SortWidget extends StatelessWidget {
   const SortWidget({super.key});
@@ -9,6 +10,7 @@ class SortWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final localizations = AppLocalizations.of(context)!;
 
     return Expanded(
       child: InkWell(
@@ -19,13 +21,13 @@ class SortWidget extends StatelessWidget {
             builder: (context) {
               int selectedOption = 0;
               final List<String> options = [
-                'الأكثر شيوعا',
-                'أ>ي',
-                'ي<أ',
-                'منخفض إلي مرتفع',
-                'مرتفع إلي منخفض',
-                'الأحدث',
-                'تخفيضات مميزة',
+                localizations.most_popular_text,
+                localizations.a_to_z_text,
+                localizations.z_to_a_text,
+                localizations.low_to_high_text,
+                localizations.high_to_low_text,
+                localizations.latest_text,
+                localizations.featured_discounts_text,
               ];
 
               return StatefulBuilder(
@@ -37,7 +39,10 @@ class SortWidget extends StatelessWidget {
                       padding: EdgeInsetsDirectional.symmetric(
                         horizontal: 12.toW,
                       ),
-                      child: Text('ترتيب ب', style: theme.textTheme.titleLarge),
+                      child: Text(
+                        localizations.sort_by_text,
+                        style: theme.textTheme.titleLarge,
+                      ),
                     ),
                     ...List.generate(
                       options.length,
@@ -55,7 +60,7 @@ class SortWidget extends StatelessWidget {
                         vertical: 16.toH,
                       ),
                       child: CustomButton(
-                        text: const Text('تطبيق'),
+                        text: Text(localizations.apply_text),
                         onPressed: () => Navigator.pop(context, selectedOption),
                       ),
                     ),
@@ -77,7 +82,10 @@ class SortWidget extends StatelessWidget {
                 color: theme.textTheme.titleMedium?.color,
               ),
               SizedBox(width: 6.toW),
-              Text('ترتيب ب', style: theme.textTheme.titleMedium),
+              Text(
+                localizations.sort_by_text,
+                style: theme.textTheme.titleMedium,
+              ),
             ],
           ),
         ),

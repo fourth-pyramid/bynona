@@ -54,7 +54,11 @@ class _SignupFormState extends State<SignupForm> {
       listener: (context, state) {
         if (state.status == SignupStatus.success) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(state.response?.message ?? 'Success')),
+            SnackBar(
+              content: Text(
+                state.response?.message ?? localizations.success_text,
+              ),
+            ),
           );
           navigateWithTransition(
             type: TransitionType.fade,
@@ -63,7 +67,9 @@ class _SignupFormState extends State<SignupForm> {
           );
         } else if (state.status == SignupStatus.failure) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(state.errorMessage ?? 'Error')),
+            SnackBar(
+              content: Text(state.errorMessage ?? localizations.error_text),
+            ),
           );
         }
       },
