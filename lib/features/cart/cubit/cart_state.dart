@@ -16,8 +16,10 @@ final class CartError extends CartState {
   final String message;
 }
 
+enum CartSuccessType { added, removed, updated }
+
 final class CartSuccess extends CartState {
-  CartSuccess(this.message, this.cart);
-  final String message;
+  CartSuccess(this.type, this.cart);
+  final CartSuccessType type;
   final Cart? cart;
 }

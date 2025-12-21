@@ -30,7 +30,7 @@ class CartCubit extends Cubit<CartState> {
       await cartRepo.addToCart(productId: productId, quantity: quantity);
       // Even if response contains cart, fetch fresh data to ensure consistency and full details
       await getCart();
-      emit(CartSuccess('تم إضافة المنتج إلى السلة', _currentCart));
+      emit(CartSuccess(CartSuccessType.added, _currentCart));
     } catch (e) {
       emit(CartError(e.toString()));
       if (_currentCart != null) {
@@ -139,7 +139,7 @@ class CartCubit extends Cubit<CartState> {
 
       // Make API call
       await cartRepo.removeFromCart(cartItemId: cartItemId);
-      emit(CartSuccess('تم إزالة المنتج من السلة', _currentCart));
+      emit(CartSuccess(CartSuccessType.removed, _currentCart));
       emit(CartLoaded(_currentCart));
     } catch (e) {
       // Rollback on error

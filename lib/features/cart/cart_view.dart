@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../core/utils/responsive_helper.dart';
+import '../../l10n/app_localizations.dart';
 import 'cubit/cart_cubit.dart';
 import 'widget/cart_information.dart';
 import 'widget/cart_items_list.dart';
@@ -26,9 +27,10 @@ class _ProductsCartState extends State<ProductsCart> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final localizations = AppLocalizations.of(context)!;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('سله التسوق')),
+      appBar: AppBar(title: Text(localizations.shopping_cart_text)),
       body: InternetStateManager(
         onRestoreInternetConnection: () => context.read<CartCubit>().getCart(),
         child: BlocBuilder<CartCubit, CartState>(
@@ -55,12 +57,12 @@ class _ProductsCartState extends State<ProductsCart> {
                     ),
                     SizedBox(height: 16.toH),
                     Text(
-                      'سلة التسوق فارغة',
+                      localizations.empty_cart_text,
                       style: theme.textTheme.titleMedium,
                     ),
                     SizedBox(height: 8.toH),
                     Text(
-                      'ابدأ بإضافة منتجات إلى سلة التسوق',
+                      localizations.start_adding_products_text,
                       textAlign: TextAlign.center,
                       style: theme.textTheme.bodyMedium,
                     ),

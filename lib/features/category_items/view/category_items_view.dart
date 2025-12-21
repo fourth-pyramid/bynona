@@ -47,7 +47,7 @@ class _CategoryItemsViewState extends State<CategoryItemsView> {
     String title;
     switch (widget.fetchType) {
       case ItemFetchType.category:
-        title = widget.categoryName ?? localizations.products_text;
+        title = widget.categoryName ?? localizations.products_plural_text;
         break;
       case ItemFetchType.recently:
         title = localizations.recently_arrived_text;

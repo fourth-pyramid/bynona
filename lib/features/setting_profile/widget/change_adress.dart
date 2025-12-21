@@ -4,6 +4,7 @@ import '../../../core/service/dio_helper.dart';
 import '../../../core/utils/responsive_helper.dart';
 import '../../../core/utils/widgets/custom_loading_indicator.dart';
 import '../../../core/utils/widgets/custom_modal_sheet.dart';
+import '../../../l10n/app_localizations.dart';
 
 class Address {
   Address({required this.id, required this.nameAddress, required this.address});
@@ -55,6 +56,7 @@ class _ChangeAddressState extends State<ChangeAddress> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final localizations = AppLocalizations.of(context)!;
 
     return Scaffold(
       floatingActionButton: FloatingActionButton(
@@ -66,7 +68,7 @@ class _ChangeAddressState extends State<ChangeAddress> {
         },
         child: const Icon(Icons.add),
       ),
-      appBar: AppBar(title: const Text('عناوينك')),
+      appBar: AppBar(title: Text(localizations.your_addresses_text)),
       body: InternetStateManager(
         onRestoreInternetConnection: () {
           _refreshAddresses();
@@ -80,7 +82,7 @@ class _ChangeAddressState extends State<ChangeAddress> {
             }
 
             if (!snapshot.hasData || snapshot.data!.isEmpty) {
-              return const Center(child: Text('لا يوجد عناوين حتى الآن'));
+              return Center(child: Text(localizations.no_addresses_yet_text));
             }
 
             final addresses = snapshot.data!;

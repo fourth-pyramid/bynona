@@ -120,8 +120,8 @@ class _SettingProfileViewBodyState extends State<_SettingProfileViewBody> {
                           ),
                           SizedBox(height: 12.toH),
                           SettingItem(
-                            title: 'العناوين',
-                            subtitle: 'تعديل العنوان',
+                            title: localizations.addresses_text,
+                            subtitle: localizations.edit_address_text,
                             icon: Icons.location_on,
                             onTap: () {
                               navigateWithTransition(

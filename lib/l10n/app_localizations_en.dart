@@ -114,10 +114,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get account_text => 'Account';
 
   @override
-  String get personal_information_text => 'Personal information ';
+  String get personal_information_text => 'Personal information';
 
   @override
-  String get change_personal_information_text => 'Edit personal information ';
+  String get change_personal_information_text => 'Edit personal information';
 
   @override
   String get favorite_text => 'Favorites';
@@ -183,7 +183,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mail_account_text => 'Email';
 
   @override
-  String get chang_mail_account_one_text => 'Change the email ';
+  String get chang_mail_account_one_text => 'Change the email';
 
   @override
   String get change_phone_number_text => 'Change Phone';
@@ -269,22 +269,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get discount_text => 'Discount';
 
   @override
-  String get pound_text => 'EGP';
+  String get pound_text => 'Pound';
 
   @override
   String get sections_text => 'Sections';
 
   @override
-  String get error_while_loading_text => 'An error occurred while loading';
-
-  @override
   String get most_popular_text => 'Most popular';
 
   @override
-  String get a_to_z_text => 'A > Z';
+  String get a_to_z_text => 'A - Z';
 
   @override
-  String get z_to_a_text => 'Z < A';
+  String get z_to_a_text => 'Z - A';
 
   @override
   String get low_to_high_text => 'Low to High';
@@ -317,22 +314,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shopping_cart_text => 'Shopping cart';
 
   @override
-  String get order_value_text => 'Order value';
+  String get order_value_text => 'Order Value';
 
   @override
-  String get products_text => 'Products';
+  String get products_plural_text => 'Products';
 
   @override
   String get egp_text => 'EGP';
 
   @override
-  String get shipping_fees_calculated_at_checkout_text => 'Shipping fees will be calculated at checkout';
+  String get currency_text => 'EGP';
 
   @override
-  String get continue_shopping_text => 'Continue shopping';
+  String get delivery_charges_notice_text => 'Delivery charges will be calculated at checkout';
 
   @override
-  String get payment_text => 'Payment';
+  String get continue_shopping_text => 'Continue Shopping';
+
+  @override
+  String get checkout_text => 'Checkout';
 
   @override
   String get pay_with_text => 'Pay with';
@@ -473,7 +473,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get product_description_text => 'Product Description';
 
   @override
-  String get product_properties_text => 'Properties';
+  String get product_properties_text => 'Product Properties';
 
   @override
   String get no_data_text => 'No data available';
@@ -593,9 +593,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get total_text => 'Total';
 
   @override
-  String get currency_text => 'EGP';
-
-  @override
   String get close_text => 'Close';
 
   @override
@@ -615,4 +612,58 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get all_caught_up_message_text => 'You\'re all caught up';
+
+  @override
+  String get press_again_to_exit_text => 'Press again to exit the application';
+
+  @override
+  String get enter_cvv_text => 'Please enter CVV';
+
+  @override
+  String get user_reviews_text => 'User Reviews';
+
+  @override
+  String get review_added_text => 'Review added successfully';
+
+  @override
+  String get no_reviews_yet_text => 'No reviews yet';
+
+  @override
+  String get add_your_review_text => 'Add your review';
+
+  @override
+  String get write_comment_hint_text => 'Write your comment here...';
+
+  @override
+  String get please_select_rating_text => 'Please select a rating';
+
+  @override
+  String get sending_text => 'Sending...';
+
+  @override
+  String get submit_review_text => 'Submit Review';
+
+  @override
+  String get addresses_text => 'Addresses';
+
+  @override
+  String get edit_address_text => 'Edit Address';
+
+  @override
+  String get your_addresses_text => 'Your Addresses';
+
+  @override
+  String get no_addresses_yet_text => 'No addresses yet';
+
+  @override
+  String get login_failed_text => 'Login Failed';
+
+  @override
+  String get success_text => 'Success';
+
+  @override
+  String get error_text => 'Error';
+
+  @override
+  String get error_while_loading_text => 'An error occurred while loading data';
 }

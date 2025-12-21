@@ -93,135 +93,101 @@
   "discount_text": "خصم",
   "pound_text": "جنيه",
   "sections_text": "الاقسام",
-  "error_while_loading_text": "حدث خطأ أثناء التحميل",
-  "most_popular_text": "اكثر شيوعا",
-  "a_to_z_text": " A  Z",
-  "z_to_a_text": " Z  A",
+  "most_popular_text": "الأكثر شيوعاً",
+  "a_to_z_text": "أ - ي",
+  "z_to_a_text": "ي - أ",
   "low_to_high_text": "منخفض إلى مرتفع",
   "high_to_low_text": "مرتفع إلى منخفض",
-  "latest_text": "احدث",
-  "featured_discounts_text": "تخفيضات المميزة",
+  "latest_text": "الأحدث",
+  "featured_discounts_text": "تخفيضات مميزة",
   "filter_text": "تصفية",
   "sort_by_text": "ترتيب ب",
   "apply_text": "تطبيق",
   "privacy_text": "الخصوصية",
   "logout_text": "تسجيل الخروج",
-  "shopping_cart_text": "سله التسوق",
-  "order_value_text": " قيمة الطلب",
-  "products_text": " المنتجات",
-  "egp_text": " ج .م",
-  "shipping_fees_calculated_at_checkout_text": " مصاريف التوصيل سيتم حسابها عند صفحه الدفع",
-  "continue_shopping_text": " متابعه التسوق",
-  "payment_text": " الدفع",
-  "pay_with_text": " الدفع ب",
-  "cash_on_delivery_text": " الدفع عند الوصول",
+  "shopping_cart_text": "سلة التسوق",
+  "order_value_text": "قيمة الطلب",
+  "products_plural_text": "منتجات",
+  "egp_text": "ج.م",
+  "currency_text": "ج.م",
+  "delivery_charges_notice_text": "مصاريف التوصيل سيتم حسابها عند صفحة الدفع",
+  "continue_shopping_text": "متابعة التسوق",
+  "checkout_text": "الدفع",
+  "pay_with_text": "الدفع ب",
+  "cash_on_delivery_text": "الدفع عند الوصول",
   "pay_text": "إدفع",
-  "choose_payment_method_first_text": " اختر طريقة الدفع اولا",
+  "choose_payment_method_first_text": "اختر طريقة الدفع اولا",
   "delivery_information_text": "معلومات التوصيل",
-  "full_name_text": " الاسم بالكامل",
-  "enter_full_name_text": " ادخل الاسم بالكامل",
-  "address_text": " العنوان",
-  "enter_address_text": " ادخل العنوان",
-  "phone_text": " الهاتف",
-  "prices_text": " الأسعار",
-  "price_before_shipping_text": " السعر قبل الشحن",
-  "shipping_fee_text": " رسوم الشحن",
-  "total_price_text": " السعر الكلي",
-  "confirm_order_button_text": " تاكيد الطلب",
-  "confirm_order_title_text": " تأكيد الطلب",
+  "full_name_text": "الاسم بالكامل",
+  "enter_full_name_text": "ادخل الاسم بالكامل",
+  "address_text": "العنوان",
+  "enter_address_text": "ادخل العنوان",
+  "phone_text": "الهاتف",
+  "prices_text": "الأسعار",
+  "price_before_shipping_text": "السعر قبل الشحن",
+  "shipping_fee_text": "رسوم الشحن",
+  "total_price_text": "السعر الكلي",
+  "confirm_order_button_text": "تاكيد الطلب",
+  "confirm_order_title_text": "تأكيد الطلب",
   "confirm_order_message_text": "هل أنت متأكد من تأكيد الطلب؟",
   "cancel_text": "إلغاء",
   "confirm_text": "تأكيد",
-  "payment_text": " الدفع",
-  "card_holder_name_text": " اسم صاحب البطاقة",
-  "card_number_text": " رقم البطاقة",
-  "expiry_date_text": " تاريخ الانتهاء",
-  "payment_success_message_text": " تم الدفع بنجاح",
-  "pay_now_button_text": " ادفع الآن",
-  "logout_confirmation_text": " تأكيد تسجيل الخروج",
+  "card_holder_name_text": "اسم صاحب البطاقة",
+  "card_number_text": "رقم البطاقة",
+  "expiry_date_text": "تاريخ الانتهاء",
+  "payment_success_message_text": "تم الدفع بنجاح",
+  "pay_now_button_text": "ادفع الآن",
+  "logout_confirmation_text": "تأكيد تسجيل الخروج",
   "logout_confirmation_message_shure_text": "هل أنت متأكد من تسجيل الخروج؟",
-  "logout_text": "تسجيل الخروج",
   "offers_discount_text": "الخصومات و العروض",
   "all_products_text": "كل المنتجات",
   "chang_text": "تغيير",
   "change_name_text": "تغيير الاسم",
-  
   "name_updated_successfully_text": "تم تغيير الاسم بنجاح",
   "required_text": " مطلوب",
   "data_not_updated_text": "لم يتم تعديل البيانات",
-  "error_while_loading_text": "حدث خطأ أثناء التحميل",
-  
   "required_field_text": "هذا الحقل مطلوب",
   "no_products_in_section_text": "لا يوجد منتجات في هذا القسم حالياً",
   "browse_other_sections_text": "تصفّح الأقسام الأخرى للعثور على ما تحتاجه",
-
   "empty_cart_text": "سلة التسوق فارغة",
   "start_adding_products_text": "ابدأ بإضافة منتجات إلى سلة التسوق",
-
   "no_products_text": "لا توجد منتجات",
-
   "no_favorite_products_text": "لا يوجد منتجات في المفضلة",
-  "products_favorites_empty_text": "المنتجات التي تضيفها إلى مفضلتك ستظهر هنا", 
-
-  
+  "products_favorites_empty_text": "المنتجات التي تضيفها إلى مفضلتك ستظهر هنا",
   "error_occurred_text": "حدث خطأ",
   "product_load_failed_text": "فشل تحميل المنتج",
   "back_text": "العودة",
   "brand_text": "العلامة التجارية",
   "product_description_text": "وصف المنتج",
   "product_properties_text": "خصائص المنتج",
-  "no_data_text": "لا توجد بيانات" , 
+  "no_data_text": "لا توجد بيانات",
   "quantity_text": "كمية",
-
-  
   "product_added_text": "المنتج مضاف",
   "add_to_cart_text": "إضافة إلى السلة",
-
-  
   "login_alert_title": "تنبيه",
   "login_alert_message": "يرجى تسجيل الدخول اولاً للمتابعة",
-  
-  
   "product_removed_from_favorites_text": "تم إزالة المنتج من المفضلة",
   "product_added_to_favorites_text": "تم إضافة المنتج إلى المفضلة",
-
-  
   "product_added_to_cart_text": "تم إضافة المنتج إلى السلة",
   "product_removed_from_cart_text": "تم إزالة المنتج من السلة",
-
-  
   "delete_confirmation_title": "تأكيد الحذف",
- 
- 
   "delete_text": "حذف",
-
   "from_cart_text": "من السلة",
-  
   "delete_confirmation_message_text": "هل أنت متأكد من الحذف؟",
-  
   "removed_text": "تم إزالة",
-
-    "enter_text_prompt": "برجاء إدخال",
+  "enter_text_prompt": "برجاء إدخال",
   "three_digits_only_text": "يجب أن يكون 3 أرقام فقط",
-  
   "selected_text": "تم اختيار:",
-  
   "phone_number_changed_success_text": "تم تغيير رقم الهاتف بنجاح",
-
-  
   "password_changed_success_text": "تم تغيير كلمة المرور بنجاح",
   "current_password_incorrect_text": "كلمة المرور الحالية غير صحيحة",
   "password_min_8_chars_text": "كلمة المرور يجب أن تكون على الأقل 8 حروف",
   "passwords_do_not_match_text": "كلمتا المرور غير متطابقتين",
-
-  
-  "product_properties_text": "الخصائص",
   "product_colors_text": "الألوان",
-  
   "order_number_text": "رقم الطلب",
   "order_date_text": "تاريخ الطلب",
   "delivered_text": "تم التوصيل",
-    "pending_text": "قيد المعالجة",
+  "pending_text": "قيد المعالجة",
   "shipped_text": "تم الشحن",
   "canceled_text": "ملغي",
   "order_details_text": "تفاصيل الطلب",
@@ -233,54 +199,29 @@
   "subtotal_text": "المجموع الفرعي",
   "shipping_text": "الشحن",
   "total_text": "الإجمالي",
-  "currency_text": "ج.م",
   "close_text": "إغلاق",
-
-
-  
   "all_tab_text": "الكل",
   "offers_tab_text": "العروض",
   "today_section_text": "اليوم",
   "earlier_section_text": "سابقاً",
   "no_notifications_message_text": "لا توجد إشعارات حالياً",
-  "all_caught_up_message_text": "هذه جميع الإشعارات"
+  "all_caught_up_message_text": "هذه جميع الإشعارات",
+  "press_again_to_exit_text": "اضغط مرة أخرى للخروج من التطبيق",
+  "enter_cvv_text": "برجاء إدخال CVV",
+  "user_reviews_text": "تقييمات المستخدمين",
+  "review_added_text": "تم إضافة التقييم",
+  "no_reviews_yet_text": "لا توجد تقييمات بعد",
+  "add_your_review_text": "أضف تقييمك",
+  "write_comment_hint_text": "اكتب تعليقك هنا...",
+  "please_select_rating_text": "من فضلك اختر التقييم",
+  "sending_text": "جاري الإرسال...",
+  "submit_review_text": "إرسال التقييم",
+  "addresses_text": "العناوين",
+  "edit_address_text": "تعديل العنوان",
+  "your_addresses_text": "عناوينك",
+  "no_addresses_yet_text": "لا يوجد عناوين حتى الآن",
+  "login_failed_text": "فشل تسجيل الدخول",
+  "success_text": "تم بنجاح",
+  "error_text": "حدث خطأ",
+  "error_while_loading_text": "حدث خطأ أثناء تحميل البيانات"
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
