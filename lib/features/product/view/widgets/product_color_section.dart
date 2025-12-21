@@ -18,8 +18,6 @@ class ProductColorSection extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      // Text('الألوان المتاحة', style: theme.textTheme.titleMedium),
-      // const SizedBox(height: 6),
       ColorPicker(
         colors: colors,
         selectedColor: selectedColor,

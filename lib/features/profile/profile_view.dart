@@ -12,7 +12,7 @@ import '../auth/auth_view.dart';
 
 import '../favorites/cubit/favorite_cubit.dart';
 import '../notification/notification_view.dart';
-import '../orders/order_view.dart';
+import '../orders/view/order_view.dart';
 import '../setting_profile/setting_profile_view.dart';
 import '../setting_profile/view_model/language_cubit/language_cubit.dart';
 import '../setting_profile/view_model/theme_cubit/theme_cubit.dart';
@@ -81,18 +81,19 @@ class ProfileView extends StatelessWidget {
                         'image': 'assets/icons/favourite.png',
                         'onTap': goToFavourte,
                       },
-                      {
-                        'title': localizations.orders_text,
-                        'subtitle': localizations.orders_text,
-                        'image': 'assets/icons/more.png',
-                        'onTap': () {
-                          navigateWithTransition(
-                            context,
-                            const OrderView(),
-                            type: TransitionType.fade,
-                          );
+                      if (isLoggedIn)
+                        {
+                          'title': localizations.orders_text,
+                          'subtitle': localizations.orders_text,
+                          'image': 'assets/icons/more.png',
+                          'onTap': () {
+                            navigateWithTransition(
+                              context,
+                              const OrderView(),
+                              type: TransitionType.fade,
+                            );
+                          },
                         },
-                      },
                     ],
                   },
                   {

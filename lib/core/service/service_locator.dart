@@ -39,12 +39,16 @@ import '../../features/home/recently_products/service/recently_items_service.dar
 import '../../features/home/recently_products/view_model/recently_items_cubit.dart';
 import '../../features/product/repo/product_repo.dart';
 import '../../features/product/service/product_service.dart';
-import '../../features/product/view_model/product_cubit.dart';
+import '../../features/product/view_model/product_cubit/product_cubit.dart';
 import '../../features/search/repo/search_repo.dart';
 import '../../features/search/service/search_service.dart';
 import '../../features/search/view_model/search_cubit.dart';
 import '../../features/product/repo/review_repo.dart';
 import '../../features/product/service/review_service.dart';
+import '../../features/product/view_model/reviews_cubit/review_cubit.dart';
+import '../service/checkout_service.dart';
+import '../../features/cart/repo/checkout_repo.dart';
+import '../../features/cart/cubit/checkout_cubit.dart';
 
 import '../../features/home/banner/repo/banner_repo.dart';
 import '../../features/home/banner/service/banner_service.dart';
@@ -55,6 +59,10 @@ import '../../features/favorites/repo/favorite_repo.dart';
 import '../../features/favorites/service/favorite_service.dart';
 import 'auth_service.dart';
 import 'cart_service.dart';
+import '../../features/orders/services/orders_service.dart';
+import '../../features/orders/repos/orders_repo.dart';
+import '../../features/orders/view_model/orders_cubit/orders_cubit.dart';
+import '../../features/orders/view_model/order_details_cubit/order_details_cubit.dart';
 
 /// Global service locator instance
 final getIt = GetIt.instance;
@@ -82,6 +90,8 @@ Future<void> setupServiceLocator({
     ..registerLazySingleton<CartService>(() => CartService())
     ..registerLazySingleton<ReviewService>(() => ReviewService())
     ..registerLazySingleton<BannerService>(() => BannerService())
+    ..registerLazySingleton<CheckoutService>(() => CheckoutService())
+    ..registerLazySingleton<OrdersService>(() => OrdersService())
     // Register Repositories
     ..registerLazySingleton<LoginRepo>(() => LoginRepo(loginService: getIt()))
     ..registerLazySingleton<SignupRepo>(
@@ -110,6 +120,8 @@ Future<void> setupServiceLocator({
     ..registerLazySingleton<CartRepo>(() => CartRepo(service: getIt()))
     ..registerLazySingleton<ReviewRepo>(() => ReviewRepo(getIt()))
     ..registerLazySingleton<BannerRepo>(() => BannerRepo(getIt()))
+    ..registerLazySingleton<CheckoutRepo>(() => CheckoutRepo(service: getIt()))
+    ..registerLazySingleton<OrdersRepo>(() => OrdersRepo(getIt()))
     // Register Cubits
     ..registerFactory<ThemeCubit>(() => ThemeCubit(initialThemeMode))
     ..registerFactory<LanguageCubit>(() => LanguageCubit())
@@ -146,5 +158,9 @@ Future<void> setupServiceLocator({
     ..registerFactory<SearchCubit>(() => SearchCubit(getIt()))
     ..registerLazySingleton<FavoriteCubit>(() => FavoriteCubit(getIt()))
     ..registerLazySingleton<CartCubit>(() => CartCubit(getIt()))
-    ..registerFactory<BannerCubit>(() => BannerCubit(getIt()));
+    ..registerFactory<ReviewCubit>(() => ReviewCubit(getIt()))
+    ..registerFactory<BannerCubit>(() => BannerCubit(getIt()))
+    ..registerFactory<CheckoutCubit>(() => CheckoutCubit(getIt()))
+    ..registerFactory<OrdersCubit>(() => OrdersCubit(getIt()))
+    ..registerFactory<OrderDetailsCubit>(() => OrderDetailsCubit(getIt()));
 }

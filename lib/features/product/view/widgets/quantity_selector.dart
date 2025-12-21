@@ -32,57 +32,60 @@ class QuantitySelector extends StatelessWidget {
       (index) => minQuantity + index,
     );
 
-    return Container(
-      height: 52.toH,
-      decoration: BoxDecoration(
-        color: Theme.of(context).cardColor,
-        borderRadius: BorderRadius.circular(12.toR),
-      ),
-      child: PopupMenuButton<int>(
-        initialValue: selectedQuantity,
-        onSelected: onQuantityChanged,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12.toR),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 4.toW),
+          child: Text(
+            localizations.quantity_text,
+            style: theme.textTheme.titleSmall?.copyWith(
+              fontWeight: FontWeight.bold,
+            ),
+          ),
         ),
-        itemBuilder: (context) => quantities
-            .map(
-              (quantity) => PopupMenuItem<int>(
-                value: quantity,
-                child: Center(
-                  child: Text(
-                    '$quantity',
-                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      fontWeight: quantity == selectedQuantity
-                          ? FontWeight.bold
-                          : FontWeight.normal,
-                      color: quantity == selectedQuantity
-                          ? Theme.of(context).primaryColor
-                          : null,
+        SizedBox(height: 8.toH),
+        SizedBox(
+          height: 44.toH,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            itemCount: quantities.length,
+            separatorBuilder: (context, index) => SizedBox(width: 10.toW),
+            itemBuilder: (context, index) {
+              final quantity = quantities[index];
+              final isSelected = quantity == selectedQuantity;
+
+              return GestureDetector(
+                onTap: () => onQuantityChanged(quantity),
+                child: Container(
+                  width: 44.toW,
+                  decoration: BoxDecoration(
+                    color: isSelected ? theme.primaryColor : theme.cardColor,
+                    borderRadius: BorderRadius.circular(10.toR),
+                    border: Border.all(
+                      color: isSelected
+                          ? theme.primaryColor
+                          : Colors.grey.shade400,
+                      width: 0.5.toW,
+                    ),
+                  ),
+                  child: Center(
+                    child: Text(
+                      '$quantity',
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        fontWeight: isSelected
+                            ? FontWeight.bold
+                            : FontWeight.normal,
+                        color: isSelected ? Colors.white : null,
+                      ),
                     ),
                   ),
                 ),
-              ),
-            )
-            .toList(),
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16.toW),
-          child: Column(
-            children: [
-              Text(
-                localizations.quantity_text,
-                style: theme.textTheme.bodySmall,
-              ),
-              Text(
-                '$selectedQuantity',
-                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                  fontWeight: FontWeight.bold,
-                  color: Theme.of(context).primaryColor,
-                ),
-              ),
-            ],
+              );
+            },
           ),
         ),
-      ),
+      ],
     );
   }
 }

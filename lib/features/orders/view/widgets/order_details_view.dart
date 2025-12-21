@@ -1,0 +1,274 @@
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:internet_state_manager/internet_state_manager.dart';
+import 'package:intl/intl.dart';
+
+import '../../../../core/service/service_locator.dart';
+import '../../../../core/utils/responsive_helper.dart';
+import '../../../../core/utils/widgets/divider.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../view_model/order_details_cubit/order_details_cubit.dart';
+import '../../view_model/order_details_cubit/order_details_state.dart';
+
+class OrderDetailsView extends StatelessWidget {
+  const OrderDetailsView({required this.orderId, super.key});
+
+  final int orderId;
+
+  @override
+  Widget build(BuildContext context) => BlocProvider(
+    create: (context) => getIt<OrderDetailsCubit>()..getOrderDetails(orderId),
+    child: Scaffold(
+      appBar: AppBar(
+        title: Text(AppLocalizations.of(context)!.order_details_text),
+        centerTitle: true,
+      ),
+      body: BlocBuilder<OrderDetailsCubit, OrderDetailsState>(
+        builder: (context, state) {
+          if (state is OrderDetailsLoading) {
+            return const Center(child: CircularProgressIndicator());
+          } else if (state is OrderDetailsSuccess) {
+            final order = state.orderDetails.order;
+            final products = state.orderDetails.product;
+            final theme = Theme.of(context);
+            final localizations = AppLocalizations.of(context)!;
+
+            return InternetStateManager(
+              onRestoreInternetConnection: () =>
+                  context.read<OrderDetailsCubit>().getOrderDetails(orderId),
+              noInternetScreen: const NoInternetScreen(),
+              child: SafeArea(
+                child: SingleChildScrollView(
+                  padding: EdgeInsets.only(
+                    left: 8.toW,
+                    right: 8.toW,
+                    top: 10.toH,
+                    bottom: 25.toH,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      ListView.builder(
+                        itemCount: products.length,
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        itemBuilder: (context, index) {
+                          final product = products[index];
+                          return Card(
+                            child: Padding(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 10.toW,
+                                vertical: 12.toH,
+                              ),
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  ClipRRect(
+                                    borderRadius: BorderRadius.circular(8.toR),
+                                    child: CachedNetworkImage(
+                                      imageUrl: product.image,
+                                      width: 80.toW,
+                                      height: 100.toH,
+                                      memCacheHeight: 100,
+                                      memCacheWidth: 80,
+                                      fit: BoxFit.cover,
+                                    ),
+                                  ),
+                                  SizedBox(width: 12.toW),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          product.productName,
+                                          style: theme.textTheme.titleMedium
+                                              ?.copyWith(
+                                                fontWeight: FontWeight.bold,
+                                              ),
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                        SizedBox(height: 4.toH),
+                                        Text(
+                                          '${localizations.order_number_text}: ${order.orderNumber}',
+                                          style: theme.textTheme.bodySmall
+                                              ?.copyWith(color: Colors.grey),
+                                        ),
+                                        Text(
+                                          '${localizations.order_date_text}: ${DateFormat('yyyy-MM-dd').format(order.createdAt)}',
+                                          style: theme.textTheme.bodySmall
+                                              ?.copyWith(color: Colors.grey),
+                                        ),
+                                        SizedBox(height: 8.toH),
+                                        Text(
+                                          '${localizations.quantity_text}: ${product.quantity}',
+                                          style: theme.textTheme.bodySmall,
+                                        ),
+                                        Text(
+                                          '${localizations.unit_price_text}: ${product.price} ${localizations.currency_text}',
+                                          style: theme.textTheme.bodySmall,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                      Padding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 10.toW,
+                          vertical: 8.0.toH,
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              localizations.shipping_address_text,
+                              style: theme.textTheme.titleMedium?.copyWith(
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            SizedBox(height: 8.toH),
+                            _buildInfoRow(
+                              localizations.recipient_name_text,
+                              order.userName,
+                              theme,
+                            ),
+                            _buildInfoRow(
+                              localizations.address_text,
+                              order.userAddress,
+                              theme,
+                            ),
+                            _buildInfoRow(
+                              localizations.phone_text,
+                              order.userPhone.startsWith('+20')
+                                  ? order.userPhone.replaceFirst('+2', '')
+                                  : order.userPhone,
+                              theme,
+                            ),
+                            const CustomDivier(),
+                          ],
+                        ),
+                      ),
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 10.toW),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              localizations.price_summary_text,
+                              style: theme.textTheme.titleMedium?.copyWith(
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            SizedBox(height: 12.toH),
+                            _buildPriceRow(
+                              subtotal: double.parse(order.totalPrice),
+                              shipping: double.parse(order.shipping),
+                              theme: theme,
+                              localizations: localizations,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            );
+          } else if (state is OrderDetailsError) {
+            return Center(child: Text(state.message));
+          }
+          return const SizedBox.shrink();
+        },
+      ),
+    ),
+  );
+
+  Widget _buildInfoRow(String label, String value, ThemeData theme) => Padding(
+    padding: EdgeInsets.only(bottom: 8.toH),
+    child: Row(
+      // crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          '$label: ',
+          style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey[600]),
+        ),
+        Expanded(child: Text(value, style: theme.textTheme.bodyMedium)),
+      ],
+    ),
+  );
+
+  Widget _buildPriceRow({
+    required double subtotal,
+    required double shipping,
+    required ThemeData theme,
+    required AppLocalizations localizations,
+  }) => Column(
+    children: [
+      _buildPriceItem(
+        label: localizations.subtotal_text,
+        value: subtotal,
+        theme: theme,
+        localizations: localizations,
+      ),
+      _buildPriceItem(
+        label: localizations.shipping_text,
+        value: shipping,
+        theme: theme,
+        localizations: localizations,
+      ),
+      SizedBox(height: 8.toH),
+      const CustomDivier(),
+      SizedBox(height: 8.toH),
+      Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            localizations.total_text,
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.bold,
+              color: theme.primaryColor,
+            ),
+          ),
+          Text(
+            '${subtotal + shipping} ${localizations.currency_text}',
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.bold,
+              color: theme.primaryColor,
+            ),
+          ),
+        ],
+      ),
+    ],
+  );
+
+  Widget _buildPriceItem({
+    required String label,
+    required double value,
+    required ThemeData theme,
+    required AppLocalizations localizations,
+  }) => Padding(
+    padding: EdgeInsets.only(bottom: 8.toH),
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(
+          label,
+          style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey[600]),
+        ),
+        Text(
+          '$value ${localizations.currency_text}',
+          style: theme.textTheme.bodyMedium?.copyWith(
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+      ],
+    ),
+  );
+}
