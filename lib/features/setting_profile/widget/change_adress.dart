@@ -2,9 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:internet_state_manager/internet_state_manager.dart';
 import '../../../core/service/dio_helper.dart';
 import '../../../core/utils/responsive_helper.dart';
+import '../../../core/utils/widgets/custom_form_field.dart';
 import '../../../core/utils/widgets/custom_loading_indicator.dart';
-import '../../../core/utils/widgets/custom_modal_sheet.dart';
-import '../../../l10n/app_localizations.dart';
 
 class Address {
   Address({required this.id, required this.nameAddress, required this.address});
@@ -30,20 +29,74 @@ class ChangeAddress extends StatefulWidget {
 class _ChangeAddressState extends State<ChangeAddress> {
   late Future<List<Address>> addressesFuture;
 
+  final FocusNode _nameFocus = FocusNode();
+  final FocusNode _addressFocus = FocusNode();
+
   @override
   void initState() {
     super.initState();
     addressesFuture = fetchAddresses();
   }
 
+  @override
+  void dispose() {
+    _nameFocus.dispose();
+    _addressFocus.dispose();
+    super.dispose();
+  }
+
   Future<List<Address>> fetchAddresses() async {
     try {
       final response = await DioHelper.getData(url: 'address');
-      final List data =
-          response.data['data']['data']; // ignore: avoid_dynamic_calls
+      // ignore: avoid_dynamic_calls
+      final List data = response.data['data']['data'];
       return data.map((e) => Address.fromJson(e)).toList();
     } catch (e) {
       return [];
+    }
+  }
+
+  Future<bool> createAddress({
+    required String nameAddress,
+    required String address,
+  }) async {
+    try {
+      await DioHelper.postData(
+        url: 'address/create',
+        data: {'name_address': nameAddress, 'address': address},
+      );
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  Future<bool> updateAddress({
+    required int id,
+    required String nameAddress,
+    required String address,
+  }) async {
+    try {
+      await DioHelper.putData(
+        url: 'address/update',
+        data: {
+          'address_id': id.toString(),
+          'name_address': nameAddress,
+          'address': address,
+        },
+      );
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  Future<bool> deleteAddress(int id) async {
+    try {
+      await DioHelper.deleteData(url: 'address/delete/$id');
+      return true;
+    } catch (e) {
+      return false;
     }
   }
 
@@ -53,6 +106,105 @@ class _ChangeAddressState extends State<ChangeAddress> {
     });
   }
 
+  void _showAddressDialog({Address? address}) {
+    final nameController = TextEditingController(
+      text: address?.nameAddress ?? '',
+    );
+    final addressController = TextEditingController(
+      text: address?.address ?? '',
+    );
+    final formKey = GlobalKey<FormState>();
+
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(address == null ? 'إضافة عنوان جديد' : 'تعديل العنوان'),
+        content: SingleChildScrollView(
+          child: Form(
+            key: formKey,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                CustomFormField(
+                  theme: Theme.of(context),
+                  controller: nameController,
+                  focusNode: _nameFocus,
+                  hint: 'اسم العنوان',
+                  validator: (value) =>
+                      value == null || value.isEmpty ? 'مطلوب' : null,
+                ),
+                SizedBox(height: 12.toH),
+                CustomFormField(
+                  theme: Theme.of(context),
+                  controller: addressController,
+                  focusNode: _addressFocus,
+                  hint: 'العنوان',
+                  validator: (value) =>
+                      value == null || value.isEmpty ? 'مطلوب' : null,
+                ),
+              ],
+            ),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('إلغاء'),
+          ),
+          ElevatedButton(
+            onPressed: () async {
+              if (!formKey.currentState!.validate()) return;
+              Navigator.pop(context);
+
+              bool success;
+              if (address == null) {
+                // إنشاء جديد
+                success = await createAddress(
+                  nameAddress: nameController.text,
+                  address: addressController.text,
+                );
+              } else {
+                // تعديل
+                success = await updateAddress(
+                  id: address.id,
+                  nameAddress: nameController.text,
+                  address: addressController.text,
+                );
+              }
+
+              if (success) _refreshAddresses();
+            },
+            child: Text(address == null ? 'إضافة' : 'تعديل'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _confirmDeleteAddress(Address address) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('حذف العنوان'),
+        content: Text('هل أنت متأكد أنك تريد حذف "${address.nameAddress}"؟'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('إلغاء'),
+          ),
+          ElevatedButton(
+            onPressed: () async {
+              Navigator.pop(context);
+              final success = await deleteAddress(address.id);
+              if (success) _refreshAddresses();
+            },
+            child: const Text('حذف'),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -60,20 +212,12 @@ class _ChangeAddressState extends State<ChangeAddress> {
 
     return Scaffold(
       floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          showCustomModalBottomSheet(
-            context: context,
-            builder: (context) => const SizedBox.shrink(),
-          );
-        },
+        onPressed: () => _showAddressDialog(),
         child: const Icon(Icons.add),
       ),
       appBar: AppBar(title: Text(localizations.your_addresses_text)),
       body: InternetStateManager(
-        onRestoreInternetConnection: () {
-          _refreshAddresses();
-        },
-
+        onRestoreInternetConnection: _refreshAddresses,
         child: FutureBuilder<List<Address>>(
           future: addressesFuture,
           builder: (context, snapshot) {
@@ -90,41 +234,45 @@ class _ChangeAddressState extends State<ChangeAddress> {
               itemCount: addresses.length,
               itemBuilder: (context, index) {
                 final address = addresses[index];
-                return Card(
-                  margin: EdgeInsets.symmetric(
-                    horizontal: 8.toW,
-                    vertical: 6.toH,
-                  ),
-                  child: Padding(
+                return Dismissible(
+                  key: Key(address.id.toString()),
+                  direction: DismissDirection.endToStart,
+                  background: Padding(
                     padding: EdgeInsets.symmetric(
-                      horizontal: 14.toW,
-                      vertical: 18.toH,
+                      horizontal: 8.toW,
+                      vertical: 6.toH,
                     ),
-                    child: Row(
-                      children: [
-                        Icon(
-                          Icons.location_on,
-                          size: 30.toW,
-                          color: theme.colorScheme.primary,
-                        ),
-                        SizedBox(width: 10.toW),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                address.nameAddress,
-                                style: theme.textTheme.titleMedium,
-                              ),
-                              SizedBox(height: 6.toH),
-                              Text(
-                                address.address,
-                                style: theme.textTheme.bodyMedium,
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
+                    child: Container(
+                      color: Colors.red,
+                      alignment: AlignmentDirectional.centerEnd,
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      child: const Icon(Icons.delete, color: Colors.white),
+                    ),
+                  ),
+                  confirmDismiss: (_) async {
+                    _confirmDeleteAddress(address);
+                    return false;
+                  },
+                  child: Card(
+                    margin: EdgeInsets.symmetric(
+                      horizontal: 8.toW,
+                      vertical: 6.toH,
+                    ),
+                    child: ListTile(
+                      leading: Icon(
+                        Icons.location_on,
+                        size: 30.toW,
+                        color: theme.colorScheme.primary,
+                      ),
+                      title: Text(
+                        address.nameAddress,
+                        style: theme.textTheme.titleMedium,
+                      ),
+                      subtitle: Text(
+                        address.address,
+                        style: theme.textTheme.bodyMedium,
+                      ),
+                      onTap: () => _showAddressDialog(address: address),
                     ),
                   ),
                 );

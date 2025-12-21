@@ -5,27 +5,23 @@ Future<T?> showCustomModalBottomSheet<T>({
   required BuildContext context,
   required WidgetBuilder builder,
   bool isScrollControlled = true,
-  bool useSafeArea = true,
   bool showDragHandle = true,
 }) => showModalBottomSheet<T>(
   context: context,
-  isScrollControlled: isScrollControlled,
-  shape: const RoundedRectangleBorder(
-    borderRadius: BorderRadius.vertical(top: Radius.circular(25)),
-  ),
-  builder: (context) {
-    final content = Builder(builder: builder);
-
-    return Material(
-      color: Colors.transparent,
-      child: Padding(
-        padding: EdgeInsetsDirectional.only(bottom: 10.toH),
+  isScrollControlled: true,
+  backgroundColor: Colors.transparent,
+  builder: (context) => Padding(
+    padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+    child: Material(
+      borderRadius: const BorderRadius.vertical(top: Radius.circular(25)),
+      child: SingleChildScrollView(
+        physics: const ClampingScrollPhysics(),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             if (showDragHandle)
               Padding(
-                padding: EdgeInsetsDirectional.symmetric(vertical: 10.toH),
+                padding: EdgeInsets.symmetric(vertical: 10.toH),
                 child: Container(
                   width: 40.toW,
                   height: 4.toH,
@@ -35,10 +31,11 @@ Future<T?> showCustomModalBottomSheet<T>({
                   ),
                 ),
               ),
-            if (useSafeArea) SafeArea(child: content) else content,
+
+            builder(context),
           ],
         ),
       ),
-    );
-  },
+    ),
+  ),
 );
