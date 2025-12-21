@@ -8,6 +8,7 @@ class CustomFormField extends StatelessWidget {
     required this.theme,
     super.key,
     this.controller,
+    this.focusNode,
     this.label,
     this.hint,
     this.prefixIcon,
@@ -21,6 +22,7 @@ class CustomFormField extends StatelessWidget {
   });
 
   final TextEditingController? controller;
+  final FocusNode? focusNode; 
   final String? label;
   final String? hint;
   final Widget? prefixIcon;
@@ -38,6 +40,7 @@ class CustomFormField extends StatelessWidget {
     final localizations = AppLocalizations.of(context)!;
 
     return TextFormField(
+      focusNode: focusNode,
       onTapOutside: (event) => FocusScope.of(context).unfocus(),
       controller: controller,
       keyboardType: keyboardType,
@@ -58,7 +61,6 @@ class CustomFormField extends StatelessWidget {
       style: theme.textTheme.titleMedium,
       decoration: InputDecoration(
         labelText: hint,
-        // hintText: hint,
         filled: true,
         prefixIcon: prefixIcon,
         suffixIcon: suffixIcon,
