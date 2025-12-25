@@ -4,6 +4,7 @@ import '../../core/service/dio_helper.dart';
 import '../../core/utils/responsive_helper.dart';
 import '../../core/utils/widgets/custom_button.dart';
 import '../../core/utils/navigation_helper.dart';
+import '../../core/utils/widgets/logo.dart';
 import '../../l10n/app_localizations.dart';
 import '../layout/layout_view.dart';
 import '../../core/service/service_locator.dart';
@@ -32,11 +33,7 @@ class _PurchaseTypeViewState extends State<PurchaseTypeView> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Image.asset(
-                'assets/images/logo.jpg',
-                width: 150.toW,
-                cacheWidth: 150,
-              ),
+              const Logo(width: 180),
 
               SizedBox(height: 50.toH),
 
