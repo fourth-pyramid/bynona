@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../../core/utils/navigation_helper.dart';
 import '../../../../../../core/utils/widgets/vertical_products_grid.dart';
 
-import '../../../../core/models/product_summary.dart';
+import '../../../product/model/product_summary.dart';
 import '../../../product/view/product_details_view.dart';
 import '../../model/category_items_response/category_product.dart';
 import '../../view_model/category_items_cubit.dart';
@@ -68,9 +68,9 @@ class _CategoryItemsGridState extends State<CategoryItemsGrid> {
     extractProductSummary: (product) => ProductSummary(
       id: product.id ?? 0,
       name: product.name ?? '',
-      price: product.price ?? '',
+      price: product.displayPrice,
       description: product.desc ?? '',
-      imagePath: product.imagePath ?? '',
+      imagePath: product.displayImage,
       offers:
           product.offers
               ?.map((o) => BaseOffer(discountPrice: o.discountPrice.toInt()))

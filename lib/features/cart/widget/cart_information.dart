@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/models/cart_response.dart';
+import '../model/cart_response.dart';
 import '../../../core/utils/navigation_helper.dart';
 import '../../../core/utils/responsive_helper.dart';
 import '../../../core/utils/widgets/custom_button.dart';
@@ -17,24 +17,16 @@ class CartInformation extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final localizations = AppLocalizations.of(context)!;
-    final itemCount = cart.items.length;
+    final itemCount = cart.items.fold<int>(
+      0,
+      (sum, item) => sum + item.quantity,
+    );
 
     // Calculate total from items instead of using cart.total
     // Apply percentage discount if available
     final totalPrice = cart.items.fold<double>(0.0, (sum, item) {
-      final itemPrice = double.tryParse(item.price) ?? 0.0;
-      final hasOffer = item.offers != null && item.offers!.isNotEmpty;
-      final discountPercentage = hasOffer
-          ? item.offers!.first.discountPrice
-          : null;
-
-      // Calculate price after discount if available
-      final priceToUse =
-          (hasOffer && discountPercentage != null && discountPercentage > 0)
-          ? itemPrice - (itemPrice * discountPercentage / 100)
-          : itemPrice;
-
-      return sum + (priceToUse * item.quantity);
+      final unitPrice = (double.tryParse(item.price) ?? 0.0);
+      return sum + (unitPrice * item.quantity);
     });
     return Container(
       padding: EdgeInsetsDirectional.symmetric(

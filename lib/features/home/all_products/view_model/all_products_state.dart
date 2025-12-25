@@ -1,4 +1,4 @@
-import '../../../../core/models/product.dart';
+import '../../../product/model/product.dart';
 
 enum AllProductsStatus { initial, loading, success, failure }
 

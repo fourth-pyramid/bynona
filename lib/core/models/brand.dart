@@ -8,11 +8,11 @@ class Brand {
   });
 
   factory Brand.fromJson(Map<String, dynamic> json) => Brand(
-    id: json['id'] as int,
+    id: json['id'] is int ? json['id'] as int : 0,
     createdAt: json['created_at'] as String?,
     updatedAt: json['updated_at'] as String?,
-    name: json['name'] as String,
-    imagePath: json['image_path'] as String,
+    name: json['name'] as String? ?? '',
+    imagePath: json['image_path'] as String? ?? '',
   );
 
   final int id;

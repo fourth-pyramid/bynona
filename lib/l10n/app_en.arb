@@ -819,6 +819,14 @@
   "@user_reviews_text": {
     "description": "User reviews header"
   },
+  "view_all_text": "View All",
+  "@view_all_text": {
+    "description": "View all reviews button"
+  },
+  "reviews_title_text": "Reviews",
+  "@reviews_title_text": {
+    "description": "Reviews section title"
+  },
   "review_added_text": "Review added successfully",
   "@review_added_text": {
     "description": "Success message for submitting review"
@@ -882,5 +890,17 @@
   "temporary_address_text": "Temporary address for this order only",
   "@temporary_address_text": {
     "description": "Warning/Info text for temporary address choice"
+  },
+  "no_internet_title": "No Internet Connection",
+  "@no_internet_title": {
+    "description": "Title for no internet screen"
+  },
+  "no_internet_description": "Please check your internet connection and try again.",
+  "@no_internet_description": {
+    "description": "Description for no internet screen"
+  },
+  "try_again_text": "Try Again",
+  "@try_again_text": {
+    "description": "Text for try again button"
   }
 }

@@ -1,5 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../core/models/order_model.dart';
+import '../../model/order_model.dart';
 import '../../repos/orders_repo.dart';
 import 'orders_state.dart';
 

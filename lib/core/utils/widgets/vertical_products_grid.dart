@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
+import '../../../features/product/model/product.dart';
+import '../../../features/product/model/product_summary.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../theme/app_colors.dart';
 import '../aspect_ratio_calculator.dart';
-import '../../models/product_summary.dart';
 import 'product_item.dart';
-import '../../models/product.dart';
 import '../../models/offer.dart';
 
 class VerticalProductsGrid<T> extends StatelessWidget {

@@ -1,4 +1,4 @@
-import '../../../../core/models/banner_data.dart';
+import '../../model/banner_data.dart';
 
 abstract class BannerState {}
 

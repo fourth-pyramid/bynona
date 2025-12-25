@@ -1,4 +1,4 @@
-import '../../../../core/models/product_list_response.dart';
+import '../../../product/model/product_list_response.dart';
 import '../service/all_products_service.dart';
 
 class AllProductsRepo {

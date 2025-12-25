@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "909256496140",
+    "project_id": "bynona-24a0c",
+    "storage_bucket": "bynona-24a0c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:909256496140:android:a017e8d547bec89b1c4a29",
+        "android_client_info": {
+          "package_name": "com.example.baynona"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyApTq8JIopgQ7jLzr2AlKmD-f96-qqCuMc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
+import '../../../features/product/model/product.dart';
+import '../../../features/product/model/product_summary.dart';
+import '../../../features/product/view/product_details_view.dart';
 import '../aspect_ratio_calculator.dart';
 import '../navigation_helper.dart';
 import '../responsive_helper.dart';
-import '../../../features/product/view/product_details_view.dart';
-import '../../models/product_summary.dart';
-import '../../models/product.dart';
+
 import '../../models/offer.dart';
 import 'product_item.dart';
 

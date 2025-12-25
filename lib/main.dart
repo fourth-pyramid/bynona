@@ -1,3 +1,4 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -10,10 +11,14 @@ import 'core/service/service_locator.dart';
 
 import 'features/setting_profile/view_model/language_cubit/language_cubit.dart';
 import 'features/setting_profile/view_model/theme_cubit/theme_cubit.dart';
+import 'firebase_options.dart';
+import 'features/notification/service/push_notification_service.dart';
 import 'l10n/app_localizations.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  await PushNotificationService.initialize();
   await InternetStateManagerInitializer.initialize();
 
   await SystemChrome.setEnabledSystemUIMode(
@@ -35,6 +40,17 @@ Future<void> main() async {
       child: InternetStateManagerInitializer(
         options: InternetStateOptions(
           checkConnectionPeriodic: const Duration(seconds: 3),
+          labels: InternetStateLabels(
+            noInternetTitle: () => lookupAppLocalizations(
+              getIt<LanguageCubit>().state.locale,
+            ).no_internet_title,
+            descriptionText: () => lookupAppLocalizations(
+              getIt<LanguageCubit>().state.locale,
+            ).no_internet_description,
+            tryAgainText: () => lookupAppLocalizations(
+              getIt<LanguageCubit>().state.locale,
+            ).try_again_text,
+          ),
         ),
         child: AppContent(
           initialTokenValid: result.tokenValid,

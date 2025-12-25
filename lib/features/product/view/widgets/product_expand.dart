@@ -33,7 +33,7 @@ class _ProductAccordionState extends State<ProductAccordion>
     final theme = Theme.of(context);
 
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 16.toW, vertical: 6.toH),
+      padding: EdgeInsets.symmetric(horizontal: 8.toW, vertical: 6.toH),
       child: Container(
         decoration: BoxDecoration(borderRadius: BorderRadius.circular(10.toR)),
         child: Column(
