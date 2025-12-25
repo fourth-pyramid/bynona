@@ -41,35 +41,13 @@ class Cart {
   Cart({
     required this.id,
     required this.userId,
-    this.status,
     required this.total,
-    this.type,
     required this.items,
+    this.status,
+    this.type,
     this.createdAt,
     this.updatedAt,
   });
-
-  Cart copyWith({
-    int? id,
-    int? userId,
-    String? status,
-    double? total,
-    String? type,
-    DateTime? createdAt,
-    DateTime? updatedAt,
-    List<CartItem>? items,
-  }) {
-    return Cart(
-      id: id ?? this.id,
-      userId: userId ?? this.userId,
-      status: status ?? this.status,
-      total: total ?? this.total,
-      type: type ?? this.type,
-      createdAt: createdAt ?? this.createdAt,
-      updatedAt: updatedAt ?? this.updatedAt,
-      items: items ?? this.items,
-    );
-  }
 
   factory Cart.fromJson(Map<String, dynamic> json) => Cart(
     id: json['id'] as int,
@@ -88,6 +66,26 @@ class Cart {
             ?.map((e) => CartItem.fromJson(e as Map<String, dynamic>))
             .toList() ??
         [],
+  );
+
+  Cart copyWith({
+    int? id,
+    int? userId,
+    String? status,
+    double? total,
+    String? type,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    List<CartItem>? items,
+  }) => Cart(
+    id: id ?? this.id,
+    userId: userId ?? this.userId,
+    status: status ?? this.status,
+    total: total ?? this.total,
+    type: type ?? this.type,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    items: items ?? this.items,
   );
 
   final int id;
@@ -114,13 +112,13 @@ class Cart {
 class CartItem extends Product {
   CartItem({
     required super.id,
-    this.productId,
     required super.name,
     required super.desc,
     required super.price,
     required super.imagePath,
     required super.imagesPath,
     required this.quantity,
+    this.productId,
     this.lineTotal,
     super.minQuantity,
     super.stock,
@@ -133,55 +131,6 @@ class CartItem extends Product {
     super.properties,
     this.itemAttributes,
   });
-
-  final int? productId;
-  final int quantity;
-  final double? lineTotal;
-  final Map<String, String>? itemAttributes;
-
-  CartItem copyWith({
-    int? id,
-    int? productId,
-    String? name,
-    String? desc,
-    String? price,
-    String? imagePath,
-    List<String>? imagesPath,
-    int? quantity,
-    double? lineTotal,
-    int? minQuantity,
-    int? stock,
-    DateTime? createdAt,
-    DateTime? updatedAt,
-    int? brandId,
-    Brand? brand,
-    List<Category>? categories,
-    List<Offer>? offers,
-    Properties? properties,
-    Map<String, String>? itemAttributes,
-  }) {
-    return CartItem(
-      id: id ?? this.id,
-      productId: productId ?? this.productId,
-      name: name ?? this.name,
-      desc: desc ?? this.desc,
-      price: price ?? this.price,
-      imagePath: imagePath ?? this.imagePath,
-      imagesPath: imagesPath ?? this.imagesPath,
-      quantity: quantity ?? this.quantity,
-      lineTotal: lineTotal ?? this.lineTotal,
-      minQuantity: minQuantity ?? this.minQuantity,
-      stock: stock ?? this.stock,
-      createdAt: createdAt ?? this.createdAt,
-      updatedAt: updatedAt ?? this.updatedAt,
-      brandId: brandId ?? this.brandId,
-      brand: brand ?? this.brand,
-      categories: categories ?? this.categories,
-      offers: offers ?? this.offers,
-      properties: properties ?? this.properties,
-      itemAttributes: itemAttributes ?? this.itemAttributes,
-    );
-  }
 
   factory CartItem.fromJson(Map<String, dynamic> json) {
     final product = Product.fromJson(json);
@@ -213,6 +162,53 @@ class CartItem extends Product {
           : null,
     );
   }
+
+  final int? productId;
+  final int quantity;
+  final double? lineTotal;
+  final Map<String, String>? itemAttributes;
+
+  CartItem copyWith({
+    int? id,
+    int? productId,
+    String? name,
+    String? desc,
+    String? price,
+    String? imagePath,
+    List<String>? imagesPath,
+    int? quantity,
+    double? lineTotal,
+    int? minQuantity,
+    int? stock,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    int? brandId,
+    Brand? brand,
+    List<Category>? categories,
+    List<Offer>? offers,
+    Properties? properties,
+    Map<String, String>? itemAttributes,
+  }) => CartItem(
+    id: id ?? this.id,
+    productId: productId ?? this.productId,
+    name: name ?? this.name,
+    desc: desc ?? this.desc,
+    price: price ?? this.price,
+    imagePath: imagePath ?? this.imagePath,
+    imagesPath: imagesPath ?? this.imagesPath,
+    quantity: quantity ?? this.quantity,
+    lineTotal: lineTotal ?? this.lineTotal,
+    minQuantity: minQuantity ?? this.minQuantity,
+    stock: stock ?? this.stock,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    brandId: brandId ?? this.brandId,
+    brand: brand ?? this.brand,
+    categories: categories ?? this.categories,
+    offers: offers ?? this.offers,
+    properties: properties ?? this.properties,
+    itemAttributes: itemAttributes ?? this.itemAttributes,
+  );
 
   @override
   Map<String, dynamic> toJson() {

@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../features/notification/service/push_notification_service.dart';
 import '../../features/setting_profile/view_model/language_cubit/language_cubit.dart';
 import '../../features/setting_profile/view_model/theme_cubit/theme_cubit.dart';
 
@@ -13,7 +14,7 @@ import '../../features/wholesale_or_retail/wholesale_or_retail_view.dart';
 import '../service/cache_helper.dart';
 import '../theme/app_theme.dart';
 
-class AppContent extends StatelessWidget {
+class AppContent extends StatefulWidget {
   const AppContent({
     required this.localizationsDelegates,
     required this.supportedLocales,
@@ -24,6 +25,17 @@ class AppContent extends StatelessWidget {
   final bool initialTokenValid;
   final Iterable<LocalizationsDelegate<dynamic>> localizationsDelegates;
   final Iterable<Locale> supportedLocales;
+
+  @override
+  State<AppContent> createState() => _AppContentState();
+}
+
+class _AppContentState extends State<AppContent> {
+  @override
+  void initState() {
+    super.initState();
+    PushNotificationService.initialize();
+  }
 
   @override
   Widget build(BuildContext context) => ScreenUtilInit(
@@ -42,7 +54,7 @@ class AppContent extends StatelessWidget {
 
             final Widget homeScreen = isFirst
                 ? const OnboardingView()
-                : (initialTokenValid
+                : (widget.initialTokenValid
                       ? const PurchaseTypeView()
                       : const AuthView());
 
@@ -88,8 +100,8 @@ class AppContent extends StatelessWidget {
               themeMode: themeState.themeMode,
               theme: lightTheme,
               darkTheme: darkTheme,
-              localizationsDelegates: localizationsDelegates,
-              supportedLocales: supportedLocales,
+              localizationsDelegates: widget.localizationsDelegates,
+              supportedLocales: widget.supportedLocales,
               home: homeScreen,
             );
           },

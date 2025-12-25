@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/service/auth_service.dart';
 import '../../../core/service/service_locator.dart';
 import '../../../core/utils/navigation_helper.dart';
+import '../../../core/utils/widgets/logo.dart';
 import '../../auth/auth_view.dart';
 import '../../../l10n/app_localizations.dart';
 
@@ -27,7 +28,7 @@ class ProfileAppbar extends StatelessWidget {
 
         return Row(
           children: [
-            Image.asset('assets/images/logo.jpg', height: 20, cacheHeight: 20),
+            const Logo(height: 25),
             const SizedBox(width: 12),
             if (isLoggedIn)
               Column(

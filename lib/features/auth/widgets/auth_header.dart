@@ -31,7 +31,7 @@ class AuthHeader extends StatelessWidget {
               padding: EdgeInsetsDirectional.only(top: 70.toH, bottom: 25.toH),
               child: Column(
                 children: [
-                  const Logo(),
+                  const Logo(height: 60),
                   SizedBox(height: 60.toH),
                   Row(
                     children: [

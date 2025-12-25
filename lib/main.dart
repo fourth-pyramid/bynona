@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:internet_state_manager/internet_state_manager.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+// import 'package:splash_master/core/splash_master.dart';
 
 import 'core/main/app_content.dart';
 import 'core/main/app_initializer.dart';
@@ -12,13 +13,12 @@ import 'core/service/service_locator.dart';
 import 'features/setting_profile/view_model/language_cubit/language_cubit.dart';
 import 'features/setting_profile/view_model/theme_cubit/theme_cubit.dart';
 import 'firebase_options.dart';
-import 'features/notification/service/push_notification_service.dart';
 import 'l10n/app_localizations.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  await PushNotificationService.initialize();
   await InternetStateManagerInitializer.initialize();
 
   await SystemChrome.setEnabledSystemUIMode(
