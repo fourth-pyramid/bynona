@@ -12,13 +12,13 @@ class CartService {
   }
 
   Future<Response> addToCart({
-    required int productId,
+    required int propertyId,
     required int quantity,
   }) async {
     try {
       return await DioHelper.postData(
         url: 'carts',
-        data: {'product_id': productId, 'quantity': quantity},
+        data: {'property_id': propertyId, 'quantity': quantity},
       );
     } catch (e) {
       rethrow;

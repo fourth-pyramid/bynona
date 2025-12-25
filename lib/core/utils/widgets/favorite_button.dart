@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../features/product/model/product.dart';
 import '../responsive_helper.dart';
 import '../../../features/favorites/cubit/favorite_cubit.dart';
-import '../../models/product.dart';
 import '../../service/service_locator.dart';
 import '../../service/auth_service.dart';
 import '../show_login_dialog.dart';

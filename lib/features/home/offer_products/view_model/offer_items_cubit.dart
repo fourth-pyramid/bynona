@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../core/models/product.dart';
+import '../../../product/model/product.dart';
 
 import '../repo/offer_items_repo.dart';
 import 'offer_items_state.dart';

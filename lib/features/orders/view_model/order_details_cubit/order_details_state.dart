@@ -1,4 +1,4 @@
-import '../../../../../core/models/order_details_model.dart';
+import '../../model/order_details_model.dart';
 
 abstract class OrderDetailsState {}
 

@@ -669,4 +669,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get temporary_address_text => 'عنوان مؤقت لهذا الطلب فقط';
+
+  @override
+  String get no_internet_title => 'لا يوجد اتصال بالإنترنت';
+
+  @override
+  String get no_internet_description => 'يرجى التحقق من اتصالك بالإنترنت والمحاولة مرة أخرى.';
+
+  @override
+  String get try_again_text => 'إعادة المحاولة';
 }

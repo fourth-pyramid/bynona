@@ -102,6 +102,48 @@ class OrderDetailsView extends StatelessWidget {
                                               ?.copyWith(color: Colors.grey),
                                         ),
                                         SizedBox(height: 8.toH),
+                                        if (product.attributes != null &&
+                                            product.attributes!.isNotEmpty)
+                                          Wrap(
+                                            spacing: 8.toW,
+                                            runSpacing: 4.toH,
+                                            children: product
+                                                .attributes!
+                                                .entries
+                                                .map(
+                                                  (entry) => Container(
+                                                    padding:
+                                                        EdgeInsets.symmetric(
+                                                          horizontal: 6.toW,
+                                                          vertical: 2.toH,
+                                                        ),
+                                                    decoration: BoxDecoration(
+                                                      color: theme.primaryColor
+                                                          .withOpacity(0.1),
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                            4.toR,
+                                                          ),
+                                                    ),
+                                                    child: Text(
+                                                      '${entry.key}: ${entry.value ?? ""}',
+                                                      style: theme
+                                                          .textTheme
+                                                          .bodySmall
+                                                          ?.copyWith(
+                                                            color: theme
+                                                                .primaryColor,
+                                                            fontWeight:
+                                                                FontWeight.bold,
+                                                          ),
+                                                    ),
+                                                  ),
+                                                )
+                                                .toList(),
+                                          ),
+                                        if (product.attributes != null &&
+                                            product.attributes!.isNotEmpty)
+                                          SizedBox(height: 8.toH),
                                         Text(
                                           '${localizations.quantity_text}: ${product.quantity}',
                                           style: theme.textTheme.bodySmall,

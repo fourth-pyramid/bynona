@@ -16,12 +16,12 @@ import 'all_products/view_model/all_products_state.dart';
 import '../../core/utils/widgets/horizintal_products_list.dart';
 import 'offer_products/view_model/offer_items_cubit.dart';
 import 'offer_products/view_model/offer_items_state.dart';
-import '../../core/models/product.dart';
+import '../product/model/product.dart';
 import 'banner/view_model/banner_cubit.dart';
 import 'recently_products/view_model/recently_items_cubit.dart';
 import 'recently_products/view_model/recently_items_state.dart';
 import '../../core/utils/navigation_helper.dart';
-import '../../core/models/product_summary.dart';
+import '../product/model/product_summary.dart';
 import 'widgets/slider_widget.dart';
 
 class HomeView extends StatefulWidget {
@@ -181,7 +181,11 @@ class _HomeViewState extends State<HomeView> {
               ),
             ),
             Padding(
-              padding: EdgeInsetsDirectional.only(bottom: 16.0.toH),
+              padding: EdgeInsetsDirectional.only(
+                bottom: 16.0.toH,
+                start: 4.toW,
+                end: 4.toW,
+              ),
               child: VerticalProductsGrid<Product>(
                 theme: Theme.of(context),
                 products: state.products,
@@ -235,9 +239,9 @@ class _HomeViewState extends State<HomeView> {
   ProductSummary _extractProductSummary(Product product) => ProductSummary(
     id: product.id,
     name: product.name,
-    price: product.price,
+    price: product.displayPrice,
     description: product.desc,
-    imagePath: product.imagePath,
+    imagePath: product.displayImage,
     offers: (product.offers ?? [])
         .map((offer) => BaseOffer(discountPrice: offer.discountPrice.toInt()))
         .toList(),

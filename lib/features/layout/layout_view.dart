@@ -30,7 +30,7 @@ class _LayoutViewState extends State<LayoutView> {
   int _currentIndex = 4;
   DateTime? _lastBackPressTime;
 
-  late final List<Widget> _screens;
+  late final List<Widget?> _screens;
   final List<IconData> _icons = [
     Icons.menu,
     Icons.favorite_border,
@@ -42,30 +42,45 @@ class _LayoutViewState extends State<LayoutView> {
   @override
   void initState() {
     super.initState();
+    _screens = List.filled(_icons.length, null);
+  }
 
-    _screens = [
-      ProfileView(goToFavourte: () => setState(() => _currentIndex = 1)),
-      const FavoritesView(),
-      BlocProvider.value(
-        value: getIt<CartCubit>(),
-        child: ProductsCart(gnToHome: () => setState(() => _currentIndex = 4)),
-      ),
-      BlocProvider(
-        create: (context) => getIt<CategoryCubit>(),
-        child: const CategoriesView(),
-      ),
-      MultiBlocProvider(
-        providers: [
-          BlocProvider(create: (context) => getIt<AllProductsCubit>()),
-          BlocProvider(create: (context) => getIt<RecentlyItemsCubit>()),
-          BlocProvider(create: (context) => getIt<OfferItemsCubit>()),
-          BlocProvider(create: (context) => getIt<BannerCubit>()),
-        ],
-        child: HomeView(
-          onShowAllSections: () => setState(() => _currentIndex = 3),
-        ),
-      ),
-    ];
+  Widget _getScreen(int index) {
+    if (_screens[index] != null) return _screens[index]!;
+
+    switch (index) {
+      case 0:
+        _screens[0] = ProfileView(
+          goToFavourte: () => setState(() => _currentIndex = 1),
+        );
+      case 1:
+        _screens[1] = const FavoritesView();
+      case 2:
+        _screens[2] = BlocProvider.value(
+          value: getIt<CartCubit>(),
+          child: ProductsCart(
+            gnToHome: () => setState(() => _currentIndex = 4),
+          ),
+        );
+      case 3:
+        _screens[3] = BlocProvider(
+          create: (context) => getIt<CategoryCubit>(),
+          child: const CategoriesView(),
+        );
+      case 4:
+        _screens[4] = MultiBlocProvider(
+          providers: [
+            BlocProvider(create: (context) => getIt<AllProductsCubit>()),
+            BlocProvider(create: (context) => getIt<RecentlyItemsCubit>()),
+            BlocProvider(create: (context) => getIt<OfferItemsCubit>()),
+            BlocProvider(create: (context) => getIt<BannerCubit>()),
+          ],
+          child: HomeView(
+            onShowAllSections: () => setState(() => _currentIndex = 3),
+          ),
+        );
+    }
+    return _screens[index]!;
   }
 
   void showToast(String message) {
@@ -127,19 +142,23 @@ class _LayoutViewState extends State<LayoutView> {
       },
       child: Scaffold(
         body: Stack(
-          children: List.generate(
-            _screens.length,
-            (index) => Offstage(
-              offstage: _currentIndex != index,
+          children: List.generate(_icons.length, (index) {
+            final bool isCurrent = _currentIndex == index;
+            if (!isCurrent && _screens[index] == null) {
+              return const SizedBox.shrink();
+            }
+
+            return Offstage(
+              offstage: !isCurrent,
               child: TickerMode(
-                enabled: _currentIndex == index,
+                enabled: isCurrent,
                 child: KeyedSubtree(
                   key: ValueKey(index),
-                  child: _screens[index],
+                  child: _getScreen(index),
                 ),
               ),
-            ),
-          ),
+            );
+          }),
         ),
         bottomNavigationBar: Directionality(
           textDirection: TextDirection.ltr,

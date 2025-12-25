@@ -1,9 +1,9 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
+import '../../../features/product/model/product.dart';
 import '../../../l10n/app_localizations.dart';
 import '../responsive_helper.dart';
-import '../../models/product.dart';
 import 'favorite_button.dart';
 
 class ProductItem extends StatelessWidget {

@@ -73,8 +73,58 @@ class _ProductsCartState extends State<ProductsCart> {
 
             return Column(
               children: [
-                Expanded(child: CartItemsList(items: cart.items)),
-                CartInformation(cart: cart, gnToHome: widget.gnToHome),
+                Expanded(
+                  child: BlocBuilder<CartCubit, CartState>(
+                    buildWhen: (previous, current) {
+                      final prevCart = previous is CartLoaded
+                          ? previous.cart
+                          : previous is CartSuccess
+                          ? previous.cart
+                          : null;
+                      final currCart = current is CartLoaded
+                          ? current.cart
+                          : current is CartSuccess
+                          ? current.cart
+                          : null;
+
+                      if (prevCart == null || currCart == null) return true;
+
+                      // Only rebuild list if items count or IDs changed
+                      if (prevCart.items.length != currCart.items.length) {
+                        return true;
+                      }
+
+                      for (int i = 0; i < prevCart.items.length; i++) {
+                        if (prevCart.items[i].id != currCart.items[i].id) {
+                          return true;
+                        }
+                      }
+
+                      return false;
+                    },
+                    builder: (context, state) {
+                      final currentCart = state is CartLoaded
+                          ? state.cart
+                          : state is CartSuccess
+                          ? state.cart
+                          : cart; // fallback to parent cart
+                      return CartItemsList(items: currentCart!.items);
+                    },
+                  ),
+                ),
+                BlocBuilder<CartCubit, CartState>(
+                  builder: (context, state) {
+                    final currentCart = state is CartLoaded
+                        ? state.cart
+                        : state is CartSuccess
+                        ? state.cart
+                        : cart;
+                    return CartInformation(
+                      cart: currentCart!,
+                      gnToHome: widget.gnToHome,
+                    );
+                  },
+                ),
               ],
             );
           },

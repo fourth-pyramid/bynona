@@ -123,8 +123,8 @@ Future<void> setupServiceLocator({
     ..registerLazySingleton<CheckoutRepo>(() => CheckoutRepo(service: getIt()))
     ..registerLazySingleton<OrdersRepo>(() => OrdersRepo(getIt()))
     // Register Cubits
-    ..registerFactory<ThemeCubit>(() => ThemeCubit(initialThemeMode))
-    ..registerFactory<LanguageCubit>(() => LanguageCubit())
+    ..registerSingleton<ThemeCubit>(ThemeCubit(initialThemeMode))
+    ..registerLazySingleton<LanguageCubit>(() => LanguageCubit())
     ..registerFactory<LoginCubit>(() => LoginCubit(loginRepo: getIt()))
     ..registerFactory<SignupCubit>(() => SignupCubit(repository: getIt()))
     ..registerFactoryParam<OtpCubit, OtpFlowType, void>(

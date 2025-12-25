@@ -1,5 +1,5 @@
-import '../../../core/models/order_details_model.dart';
-import '../../../core/models/order_model.dart';
+import '../model/order_details_model.dart';
+import '../model/order_model.dart';
 import '../services/orders_service.dart';
 
 class OrdersRepo {

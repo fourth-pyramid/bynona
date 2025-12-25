@@ -12,10 +12,10 @@ class Offer {
   });
 
   factory Offer.fromJson(Map<String, dynamic> json) => Offer(
-    id: json['id'] as int,
+    id: json['id'] is int ? json['id'] as int : 0,
     start: json['start'] as String?,
     end: json['end'] as String?,
-    productId: json['product_id'] as int,
+    productId: json['product_id'] is int ? json['product_id'] as int : 0,
     createdAt: json['created_at'] as String?,
     updatedAt: json['updated_at'] as String?,
     // title: json['title'] as String,

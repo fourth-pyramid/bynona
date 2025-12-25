@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../core/models/cart_response.dart';
+import '../model/cart_response.dart';
 import '../../../core/utils/responsive_helper.dart';
 import '../cubit/cart_cubit.dart';
 import 'cart_item.dart';
@@ -85,6 +85,7 @@ class CartItemsList extends StatelessWidget {
               minQuantity: item.minQuantity ?? 1,
               stock: item.stock ?? 999999,
               offers: item.offers,
+              attributes: item.itemAttributes,
             ),
           ),
         );

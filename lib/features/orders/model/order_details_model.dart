@@ -63,18 +63,52 @@ class OrderProduct {
     required this.price,
     required this.total,
     required this.image,
+    this.attributes,
   });
 
-  factory OrderProduct.fromJson(Map<String, dynamic> json) => OrderProduct(
-    productName: json['product_name'],
-    quantity: json['quantity'],
-    price: json['price'],
-    total: (json['total'] as num).toDouble(),
-    image: json['image'],
-  );
+  factory OrderProduct.fromJson(Map<String, dynamic> json) {
+
+
+    if (json['attributes'] is Map) {
+      final map = json['attributes'] as Map;
+      // ignore: avoid_print
+      print('attributes keys: ${map.keys.toList()}');
+      // ignore: avoid_print
+      print('attributes values: ${map.values.toList()}');
+    }
+
+    Map<String, dynamic>? attributes;
+    if (json['attributes'] is Map) {
+      final rawMap = Map<String, dynamic>.from(json['attributes']);
+      attributes = Map<String, dynamic>.fromEntries(
+        rawMap.entries.where(
+          (entry) =>
+              entry.key.toString().trim().isNotEmpty && entry.value != null,
+        ),
+      );
+
+      if (attributes.isEmpty) {
+        attributes = null;
+      }
+    }
+
+    // ignore: avoid_print
+    print('attributes after filtering: $attributes');
+
+    return OrderProduct(
+      productName: json['product_name'] ?? '',
+      quantity: json['quantity'] ?? 0,
+      price: json['price'] ?? '',
+      total: (json['total'] as num?)?.toDouble() ?? 0.0,
+      image: json['image'] ?? '',
+      attributes: attributes,
+    );
+  }
+
   final String productName;
   final int quantity;
   final String price;
   final double total;
   final String image;
+  final Map<String, dynamic>? attributes;
 }

@@ -1,4 +1,4 @@
-import '../../../../core/models/product_list_response.dart';
+import '../../../product/model/product_list_response.dart';
 import '../../../../core/service/dio_helper.dart';
 
 class OfferItemsService {

@@ -1,4 +1,4 @@
-import '../../../core/models/product_list_response.dart';
+import '../../product/model/product_list_response.dart';
 import '../service/search_service.dart';
 
 class SearchRepo {

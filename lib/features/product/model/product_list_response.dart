@@ -41,7 +41,7 @@ class Data {
     this.from,
     this.lastPage,
     this.lastPageUrl,
-    // this.links,
+    this.links,
     this.nextPageUrl,
     this.path,
     this.perPage,
@@ -59,9 +59,9 @@ class Data {
     from: json['from'] as int?,
     lastPage: json['last_page'] as int?,
     lastPageUrl: json['last_page_url'] as String?,
-    // links: (json['links'] as List<dynamic>?)
-    //     ?.map((e) => Link.fromJson(e as Map<String, dynamic>))
-    //     .toList(),
+    links: (json['links'] as List<dynamic>?)
+        ?.map((e) => Link.fromJson(e as Map<String, dynamic>))
+        .toList(),
     nextPageUrl: json['next_page_url'] as String?,
     path: json['path'] as String?,
     perPage: json['per_page'] as int?,
@@ -76,7 +76,7 @@ class Data {
   int? from;
   int? lastPage;
   String? lastPageUrl;
-  // List<Link>? links;
+  List<Link>? links;
   String? nextPageUrl;
   String? path;
   int? perPage;
@@ -91,12 +91,32 @@ class Data {
     'from': from,
     'last_page': lastPage,
     'last_page_url': lastPageUrl,
-    // 'links': links?.map((e) => e.toJson()).toList(),
+    'links': links?.map((e) => e.toJson()).toList(),
     'next_page_url': nextPageUrl,
     'path': path,
     'per_page': perPage,
     'prev_page_url': prevPageUrl,
     'to': to,
     'total': total,
+  };
+}
+
+class Link {
+  Link({this.url, this.label, this.active});
+
+  factory Link.fromJson(Map<String, dynamic> json) => Link(
+    url: json['url'] as String?,
+    label: json['label'] as String?,
+    active: json['active'] as bool?,
+  );
+
+  String? url;
+  String? label;
+  bool? active;
+
+  Map<String, dynamic> toJson() => {
+    'url': url,
+    'label': label,
+    'active': active,
   };
 }

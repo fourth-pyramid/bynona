@@ -1414,6 +1414,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Temporary address for this order only'**
   String get temporary_address_text;
+
+  /// Title for no internet screen
+  ///
+  /// In en, this message translates to:
+  /// **'No Internet Connection'**
+  String get no_internet_title;
+
+  /// Description for no internet screen
+  ///
+  /// In en, this message translates to:
+  /// **'Please check your internet connection and try again.'**
+  String get no_internet_description;
+
+  /// Text for try again button
+  ///
+  /// In en, this message translates to:
+  /// **'Try Again'**
+  String get try_again_text;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

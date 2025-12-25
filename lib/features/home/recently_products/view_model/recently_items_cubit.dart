@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../core/models/product.dart';
+import '../../../product/model/product.dart';
 
 import '../repo/recently_items_repo.dart';
 import 'recently_items_state.dart';

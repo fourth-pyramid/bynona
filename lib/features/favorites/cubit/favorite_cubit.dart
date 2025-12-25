@@ -2,7 +2,7 @@
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../repo/favorite_repo.dart';
-import '../../../core/models/product.dart';
+import '../../product/model/product.dart';
 
 part 'favorite_state.dart';
 

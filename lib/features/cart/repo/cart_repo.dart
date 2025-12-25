@@ -1,4 +1,4 @@
-import '../../../core/models/cart_response.dart';
+import '../model/cart_response.dart';
 import '../../../core/service/cart_service.dart';
 
 class CartRepo {
@@ -11,11 +11,11 @@ class CartRepo {
   }
 
   Future<CartResponse> addToCart({
-    required int productId,
+    required int propertyId,
     required int quantity,
   }) async {
     final response = await service.addToCart(
-      productId: productId,
+      propertyId: propertyId,
       quantity: quantity,
     );
     return CartResponse.fromJson(response.data as Map<String, dynamic>);

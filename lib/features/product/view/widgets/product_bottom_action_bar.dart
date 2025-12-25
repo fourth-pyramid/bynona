@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../core/models/cart_response.dart';
+import '../../../cart/model/cart_response.dart';
 import '../../../../core/service/auth_service.dart';
 import '../../../../core/service/service_locator.dart';
 import '../../../../core/utils/responsive_helper.dart';
@@ -17,12 +17,14 @@ class ProductBottomActionBar extends StatefulWidget {
     required this.product,
     required this.selectedQuantity,
     required this.onQuantityChanged,
+    this.selectedVariant,
     super.key,
   });
 
   final ProductDetail product;
   final int selectedQuantity;
   final ValueChanged<int> onQuantityChanged;
+  final ProductVariant? selectedVariant;
 
   @override
   State<ProductBottomActionBar> createState() => _ProductBottomActionBarState();
@@ -38,6 +40,8 @@ class _ProductBottomActionBarState extends State<ProductBottomActionBar>
     final localizations = AppLocalizations.of(context)!;
 
     final int minQty = widget.product.minQuantity;
+    final int maxQty =
+        widget.selectedVariant?.stock ?? widget.product.displayStock;
     final int effectiveQuantity = widget.selectedQuantity < minQty
         ? minQty
         : widget.selectedQuantity;
@@ -50,38 +54,12 @@ class _ProductBottomActionBarState extends State<ProductBottomActionBar>
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             /// ================= Animated Quantity Selector =================
-            AnimatedSize(
-              duration: const Duration(milliseconds: 300),
-              curve: Curves.easeInOut,
-              child: AnimatedSwitcher(
-                duration: const Duration(milliseconds: 250),
-                switchInCurve: Curves.easeOut,
-                switchOutCurve: Curves.easeIn,
-                transitionBuilder: (child, animation) => FadeTransition(
-                  opacity: animation,
-                  child: SlideTransition(
-                    position: Tween<Offset>(
-                      begin: const Offset(0, 0.15),
-                      end: Offset.zero,
-                    ).animate(animation),
-                    child: child,
-                  ),
-                ),
-                child: showQuantitySelector
-                    ? Column(
-                        key: const ValueKey('quantity_selector'),
-                        children: [
-                          QuantitySelector(
-                            selectedQuantity: effectiveQuantity,
-                            minQuantity: minQty,
-                            maxQuantity: widget.product.stock,
-                            onQuantityChanged: widget.onQuantityChanged,
-                          ),
-                          SizedBox(height: 12.toH),
-                        ],
-                      )
-                    : const SizedBox(key: ValueKey('empty')),
-              ),
+            _AnimatedQuantitySelector(
+              showQuantitySelector: showQuantitySelector,
+              effectiveQuantity: effectiveQuantity,
+              minQty: minQty,
+              maxQty: maxQty,
+              onQuantityChanged: widget.onQuantityChanged,
             ),
 
             /// ================= Buttons Row =================
@@ -89,82 +67,28 @@ class _ProductBottomActionBarState extends State<ProductBottomActionBar>
               children: [
                 /// Add To Cart Button
                 Expanded(
-                  child: BlocBuilder<CartCubit, CartState>(
-                    bloc: getIt<CartCubit>(),
-                    builder: (context, cartState) {
-                      final bool isLoading = cartState is CartLoading;
-                      Cart? cart;
-
-                      if (cartState is CartLoaded) {
-                        cart = cartState.cart;
-                      } else if (cartState is CartSuccess) {
-                        cart = cartState.cart;
-                      }
-
-                      final bool isInCart =
-                          cart?.items.any(
-                            (item) => item.id == widget.product.id,
-                          ) ??
-                          false;
-
-                      return CustomButton(
-                        isLoading: isLoading,
-                        text: Text(
-                          isInCart
-                              ? localizations.product_added_text
-                              : localizations.add_to_cart_text,
-                        ),
-                        backgroundColor: isInCart
-                            ? Colors.grey
-                            : theme.primaryColor,
-                        onPressed: isInCart
-                            ? null
-                            : () {
-                                if (getIt<AuthService>().isLoggedIn) {
-                                  getIt<CartCubit>().addToCart(
-                                    productId: widget.product.id,
-                                    quantity: effectiveQuantity,
-                                  );
-                                } else {
-                                  showLoginDialog(context);
-                                }
-                              },
-                      );
-                    },
+                  child: _AddToCartButton(
+                    product: widget.product,
+                    selectedVariant: widget.selectedVariant,
+                    effectiveQuantity: effectiveQuantity,
+                    localizations: localizations,
+                    theme: theme,
                   ),
                 ),
 
                 const SizedBox(width: 6),
 
                 /// Quantity Toggle Button
-                GestureDetector(
+                _QuantityToggleButton(
+                  showQuantitySelector: showQuantitySelector,
+                  effectiveQuantity: effectiveQuantity,
+                  localizations: localizations,
+                  theme: theme,
                   onTap: () {
                     setState(() {
                       showQuantitySelector = !showQuantitySelector;
                     });
                   },
-                  child: Container(
-                    height: 52.toH,
-                    padding: EdgeInsets.symmetric(horizontal: 12.toW),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(10.toR),
-                      border: Border.all(color: theme.primaryColor),
-                    ),
-                    child: Center(
-                      child: AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 200),
-                        child: Text(
-                          '${localizations.quantity_text}: $effectiveQuantity',
-
-                          key: ValueKey(showQuantitySelector),
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            color: theme.primaryColor,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
                 ),
               ],
             ),
@@ -173,4 +97,154 @@ class _ProductBottomActionBarState extends State<ProductBottomActionBar>
       ),
     );
   }
+}
+
+class _AnimatedQuantitySelector extends StatelessWidget {
+  const _AnimatedQuantitySelector({
+    required this.showQuantitySelector,
+    required this.effectiveQuantity,
+    required this.minQty,
+    required this.maxQty,
+    required this.onQuantityChanged,
+  });
+
+  final bool showQuantitySelector;
+  final int effectiveQuantity;
+  final int minQty;
+  final int maxQty;
+  final ValueChanged<int> onQuantityChanged;
+
+  @override
+  Widget build(BuildContext context) => AnimatedSize(
+    duration: const Duration(milliseconds: 300),
+    curve: Curves.easeInOut,
+    child: AnimatedSwitcher(
+      duration: const Duration(milliseconds: 250),
+      switchInCurve: Curves.easeOut,
+      switchOutCurve: Curves.easeIn,
+      transitionBuilder: (child, animation) => FadeTransition(
+        opacity: animation,
+        child: SlideTransition(
+          position: Tween<Offset>(
+            begin: const Offset(0, 0.15),
+            end: Offset.zero,
+          ).animate(animation),
+          child: child,
+        ),
+      ),
+      child: showQuantitySelector
+          ? Column(
+              key: const ValueKey('quantity_selector'),
+              children: [
+                QuantitySelector(
+                  selectedQuantity: effectiveQuantity,
+                  minQuantity: minQty,
+                  maxQuantity: maxQty,
+                  onQuantityChanged: onQuantityChanged,
+                ),
+                SizedBox(height: 12.toH),
+              ],
+            )
+          : const SizedBox(key: ValueKey('empty')),
+    ),
+  );
+}
+
+class _AddToCartButton extends StatelessWidget {
+  const _AddToCartButton({
+    required this.product,
+    required this.selectedVariant,
+    required this.effectiveQuantity,
+    required this.localizations,
+    required this.theme,
+  });
+
+  final ProductDetail product;
+  final ProductVariant? selectedVariant;
+  final int effectiveQuantity;
+  final AppLocalizations localizations;
+  final ThemeData theme;
+
+  @override
+  Widget build(BuildContext context) => BlocBuilder<CartCubit, CartState>(
+    bloc: getIt<CartCubit>(),
+    builder: (context, cartState) {
+      final bool isLoading = cartState is CartLoading;
+      Cart? cart;
+
+      if (cartState is CartLoaded) {
+        cart = cartState.cart;
+      } else if (cartState is CartSuccess) {
+        cart = cartState.cart;
+      }
+
+      final int targetPropertyId = selectedVariant?.id ?? product.id;
+      final bool isInCart =
+          cart?.items.any((item) => item.id == targetPropertyId) ?? false;
+
+      return CustomButton(
+        isLoading: isLoading,
+        text: Text(
+          isInCart
+              ? localizations.product_added_text
+              : localizations.add_to_cart_text,
+        ),
+        backgroundColor: isInCart ? Colors.grey : theme.primaryColor,
+        onPressed: isInCart
+            ? null
+            : () {
+                if (getIt<AuthService>().isLoggedIn) {
+                  getIt<CartCubit>().addToCart(
+                    propertyId: selectedVariant?.id ?? product.id,
+                    quantity: effectiveQuantity,
+                  );
+                } else {
+                  showLoginDialog(context);
+                }
+              },
+      );
+    },
+  );
+}
+
+class _QuantityToggleButton extends StatelessWidget {
+  const _QuantityToggleButton({
+    required this.showQuantitySelector,
+    required this.effectiveQuantity,
+    required this.localizations,
+    required this.theme,
+    required this.onTap,
+  });
+
+  final bool showQuantitySelector;
+  final int effectiveQuantity;
+  final AppLocalizations localizations;
+  final ThemeData theme;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+    onTap: onTap,
+    child: Container(
+      height: 52.toH,
+      padding: EdgeInsets.symmetric(horizontal: 12.toW),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(10.toR),
+        border: Border.all(color: theme.primaryColor),
+      ),
+      child: Center(
+        child: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 200),
+          child: Text(
+            '${localizations.quantity_text}: $effectiveQuantity',
+            key: ValueKey(showQuantitySelector),
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.primaryColor,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
 }

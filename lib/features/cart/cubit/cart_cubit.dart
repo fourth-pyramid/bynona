@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../core/models/cart_response.dart';
+import '../model/cart_response.dart';
 import '../repo/cart_repo.dart';
 
 part 'cart_state.dart';
@@ -11,23 +11,27 @@ class CartCubit extends Cubit<CartState> {
   final CartRepo cartRepo;
   Cart? _currentCart;
 
-  Future<void> getCart() async {
-    emit(CartLoading());
+  Future<void> getCart({bool silent = false}) async {
+    if (!silent) {
+      emit(CartLoading());
+    }
     try {
       final response = await cartRepo.getCart();
       _currentCart = response.cart;
       emit(CartLoaded(_currentCart));
     } catch (e) {
-      emit(CartError(e.toString()));
+      if (!silent) {
+        emit(CartError(e.toString()));
+      }
     }
   }
 
   Future<void> addToCart({
-    required int productId,
+    required int propertyId,
     required int quantity,
   }) async {
     try {
-      await cartRepo.addToCart(productId: productId, quantity: quantity);
+      await cartRepo.addToCart(propertyId: propertyId, quantity: quantity);
       // Even if response contains cart, fetch fresh data to ensure consistency and full details
       await getCart();
       emit(CartSuccess(CartSuccessType.added, _currentCart));
@@ -49,56 +53,33 @@ class CartCubit extends Cubit<CartState> {
     try {
       // Optimistically update UI
       if (_currentCart != null) {
+        double newTotal = 0.0;
         final updatedItems = _currentCart!.items.map((item) {
           if (item.id == cartItemId) {
-            return CartItem(
-              id: item.id,
-              name: item.name,
-              desc: item.desc,
-              price: item.price,
-              imagePath: item.imagePath,
-              imagesPath: item.imagesPath,
-              quantity: quantity,
-              minQuantity: item.minQuantity,
-              stock: item.stock,
-              createdAt: item.createdAt,
-              updatedAt: item.updatedAt,
-              brandId: item.brandId,
-              brand: item.brand,
-              categories: item.categories,
-              offers: item.offers,
-              properties: item.properties,
-            );
+            final unitPrice = (double.tryParse(item.price) ?? 0.0);
+            final newLineTotal = unitPrice * quantity;
+            newTotal += newLineTotal;
+            return item.copyWith(quantity: quantity, lineTotal: newLineTotal);
           }
+          newTotal +=
+              item.lineTotal ??
+              ((double.tryParse(item.price) ?? 0.0) * item.quantity);
           return item;
         }).toList();
 
-        _currentCart = Cart(
-          id: _currentCart!.id,
-          userId: _currentCart!.userId,
-          status: _currentCart!.status,
-          total: _currentCart!.total,
-          type: _currentCart!.type,
-          createdAt: _currentCart!.createdAt,
-          updatedAt: _currentCart!.updatedAt,
+        _currentCart = _currentCart!.copyWith(
           items: updatedItems,
+          total: newTotal,
         );
         emit(CartLoaded(_currentCart));
       }
 
-      // Make API call (no need to emit again, optimistic update already done)
+      // Make API call
       await cartRepo.updateCartItem(cartItemId: cartItemId, quantity: quantity);
-      // Update internal cart reference for consistency
-      _currentCart = Cart(
-        id: _currentCart!.id,
-        userId: _currentCart!.userId,
-        status: _currentCart!.status,
-        total: _currentCart!.total,
-        type: _currentCart!.type,
-        createdAt: _currentCart!.createdAt,
-        updatedAt: _currentCart!.updatedAt,
-        items: _currentCart!.items,
-      );
+
+      // Fetch fresh data silent to ensure totals and line totals are correct without showing loader
+      await getCart(silent: true);
+      emit(CartSuccess(CartSuccessType.updated, _currentCart));
     } catch (e) {
       // Rollback on error
       _currentCart = previousCart;
@@ -116,22 +97,23 @@ class CartCubit extends Cubit<CartState> {
     try {
       // Optimistically update UI
       if (_currentCart != null) {
+        double newTotal = 0.0;
         final updatedItems = _currentCart!.items
             .where((item) => item.id != cartItemId)
+            .map((item) {
+              newTotal +=
+                  item.lineTotal ??
+                  ((double.tryParse(item.price) ?? 0.0) * item.quantity);
+              return item;
+            })
             .toList();
 
         if (updatedItems.isEmpty) {
           _currentCart = null;
         } else {
-          _currentCart = Cart(
-            id: _currentCart!.id,
-            userId: _currentCart!.userId,
-            status: _currentCart!.status,
-            total: _currentCart!.total,
-            type: _currentCart!.type,
-            createdAt: _currentCart!.createdAt,
-            updatedAt: _currentCart!.updatedAt,
+          _currentCart = _currentCart!.copyWith(
             items: updatedItems,
+            total: newTotal,
           );
         }
         emit(CartLoaded(_currentCart));
