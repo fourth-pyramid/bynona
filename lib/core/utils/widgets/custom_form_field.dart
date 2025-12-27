@@ -22,7 +22,7 @@ class CustomFormField extends StatelessWidget {
   });
 
   final TextEditingController? controller;
-  final FocusNode? focusNode; 
+  final FocusNode? focusNode;
   final String? label;
   final String? hint;
   final Widget? prefixIcon;

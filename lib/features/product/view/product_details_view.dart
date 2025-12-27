@@ -79,8 +79,9 @@ class _ProductDetailsContentState extends State<_ProductDetailsContent> {
             // Rebuild only if status changes (e.g. initial success, or error)
             // Do NOT rebuild on background success if we already have the controller
             if (previous.status != current.status) return true;
-            if (previous.product == null && current.product != null)
+            if (previous.product == null && current.product != null) {
               return true;
+            }
             return false;
           },
           listener: (context, state) {

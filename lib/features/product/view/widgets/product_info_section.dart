@@ -7,7 +7,6 @@ import '../../../../l10n/app_localizations.dart';
 import '../../model/product.dart' as core_product;
 import '../../model/product_details_response.dart';
 import 'product_image_carousel.dart';
-import 'stars_widget.dart';
 
 class ProductInfoSection extends StatelessWidget {
   const ProductInfoSection({
@@ -116,22 +115,6 @@ class _BrandAndRatingRow extends StatelessWidget {
                 fontWeight: FontWeight.bold,
                 color: theme.primaryColor,
               ),
-            ),
-            // CachedNetworkImage(
-            //   imageUrl: product.brand?.imagePath ?? '',
-            //   memCacheWidth: 50,
-            //   width: 50.toW,
-            //   fit: BoxFit.contain,
-            // ),
-          ],
-        ),
-        Row(
-          children: [
-            StarsWidget(rate: product.averageRating),
-            const SizedBox(width: 6),
-            Text(
-              '(${product.reviewsCount})',
-              style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey),
             ),
           ],
         ),

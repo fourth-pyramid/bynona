@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import '../../../core/service/service_locator.dart';
 import '../../../core/utils/navigation_helper.dart';
 import '../../../core/utils/responsive_helper.dart';
+import '../../../core/utils/widgets/custom_form_field.dart';
 import '../../../l10n/app_localizations.dart';
 import '../view_model/orders_cubit/orders_cubit.dart';
 import '../view_model/orders_cubit/orders_state.dart';
@@ -38,26 +39,13 @@ class OrderView extends StatelessWidget {
                         horizontal: 15.toW,
                         vertical: 10.toH,
                       ),
-                      child: TextField(
-                        onTapOutside: (event) {
-                          FocusScope.of(context).unfocus();
-                        },
+                      child: CustomFormField(
+                        theme: theme,
+                        prefixIcon: const Icon(Icons.search),
                         onChanged: (value) {
                           context.read<OrdersCubit>().updateSearchQuery(value);
                         },
-                        decoration: InputDecoration(
-                          hintText: localizations.search_text('Orders'),
-                          hintStyle: theme.textTheme.bodyLarge,
-                          prefixIcon: Icon(Icons.search, size: 25.toW),
-                          filled: true,
-                          contentPadding: EdgeInsetsDirectional.symmetric(
-                            horizontal: 25.toW,
-                          ),
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(12.toR),
-                            borderSide: BorderSide.none,
-                          ),
-                        ),
+                        hint: localizations.search_text('Orders'),
                       ),
                     ),
                   ),

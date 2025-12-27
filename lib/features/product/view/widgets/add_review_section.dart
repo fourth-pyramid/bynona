@@ -6,6 +6,7 @@ import '../../../../core/service/service_locator.dart';
 import '../../../../core/utils/responsive_helper.dart';
 import '../../../../core/utils/show_login_dialog.dart';
 import '../../../../core/utils/widgets/custom_button.dart';
+import '../../../../core/utils/widgets/custom_form_field.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../view_model/reviews_cubit/review_cubit.dart';
 import '../../view_model/reviews_cubit/review_state.dart';
@@ -21,7 +22,15 @@ class AddReviewSection extends StatefulWidget {
 
 class _AddReviewSectionState extends State<AddReviewSection> {
   final TextEditingController _commentController = TextEditingController();
+  final FocusNode _commentFocusNode = FocusNode();
   double _rate = 0;
+
+  @override
+  void dispose() {
+    _commentController.dispose();
+    _commentFocusNode.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -52,70 +61,69 @@ class _AddReviewSectionState extends State<AddReviewSection> {
           ),
           SizedBox(height: 8.toH),
 
-          /// comment field
-          TextField(
-            controller: _commentController,
-            maxLines: 3,
-            decoration: InputDecoration(
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8.toR),
+          /// comment field and submit button
+          Row(
+            children: [
+              Expanded(
+                child: CustomFormField(
+                  controller: _commentController,
+                  focusNode: _commentFocusNode,
+                  theme: theme,
+                  hint: localizations.write_comment_hint_text,
+                ),
               ),
-              hintText: localizations.write_comment_hint_text,
-            ),
-          ),
-          SizedBox(height: 12.toH),
+              SizedBox(width: 8.toW),
 
-          /// submit button
-          BlocBuilder<ReviewCubit, ReviewState>(
-            builder: (context, state) {
-              final bool isLoading = state is ReviewLoading;
-              return CustomButton(
-                onPressed: isLoading
-                    ? null
-                    : () {
-                        if (getIt<AuthService>().isLoggedIn) {
-                          if (_rate == 0) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                content: Text(
-                                  localizations.please_select_rating_text,
-                                ),
+              /// submit button
+              BlocBuilder<ReviewCubit, ReviewState>(
+                builder: (context, state) {
+                  final bool isLoading = state is ReviewLoading;
+                  return CustomButton(
+                    width: 60, // Set a smaller width for the icon/text button
+                    onPressed: isLoading
+                        ? null
+                        : () {
+                            if (getIt<AuthService>().isLoggedIn) {
+                              if (_rate == 0) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text(
+                                      localizations.please_select_rating_text,
+                                    ),
+                                  ),
+                                );
+                                return;
+                              }
+                              context.read<ReviewCubit>().addReview(
+                                productId: widget.productId,
+                                rate: _rate,
+                                comment: _commentController.text.trim(),
+                              );
+                              _commentController.clear();
+                              _commentFocusNode.unfocus();
+                              setState(() {
+                                _rate = 0;
+                              });
+                            } else {
+                              showLoginDialog(context);
+                            }
+                          },
+                    text: isLoading
+                        ? const Center(
+                            child: SizedBox(
+                              width: 20,
+                              height: 20,
+                              child: CircularProgressIndicator(
+                                color: Colors.white,
+                                strokeWidth: 2,
                               ),
-                            );
-                            return;
-                          }
-                          context.read<ReviewCubit>().addReview(
-                            productId: widget.productId,
-                            rate: _rate,
-                            comment: _commentController.text.trim(),
-                          );
-                          _commentController.clear();
-                          setState(() {
-                            _rate = 0;
-                          });
-                        } else {
-                          showLoginDialog(context);
-                        }
-                      },
-                text: isLoading
-                    ? Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const SizedBox(
-                            width: 20,
-                            height: 20,
-                            child: CircularProgressIndicator(
-                              color: Colors.white,
-                              strokeWidth: 2,
                             ),
-                          ),
-                          const SizedBox(width: 8),
-                          Text(localizations.sending_text),
-                        ],
-                      )
-                    : Text(localizations.submit_review_text),
-              );
-            },
+                          )
+                        : const Icon(Icons.send, color: Colors.white),
+                  );
+                },
+              ),
+            ],
           ),
         ],
       ),

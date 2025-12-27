@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../core/service/service_locator.dart';
+import '../notification/service/push_notification_service.dart';
 import '../../l10n/app_localizations.dart';
 import 'view_model/login_cubit/login_cubit.dart';
 import 'view_model/signup_cubit/signup_cubit.dart';
@@ -25,6 +26,9 @@ class _AuthViewState extends State<AuthView> {
   void initState() {
     super.initState();
     isLogin = widget.startWithLogin;
+
+    // Best Practice: Sync FCM token when entering the login/signup view
+    PushNotificationService.updateTokenToServer();
   }
 
   @override
