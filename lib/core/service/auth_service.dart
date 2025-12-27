@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import '../../../features/auth/model/user.dart';
+import '../../../features/notification/service/push_notification_service.dart';
 import 'cache_helper.dart';
 import 'dio_helper.dart';
 
@@ -59,6 +60,10 @@ class AuthService extends ChangeNotifier {
 
     await CacheHelper.clearAll();
     DioHelper.setToken('');
+
+    // Best Practice: Update FCM token to use unauthenticated endpoint immediately after logout
+    PushNotificationService.updateTokenToServer();
+
     notifyListeners();
   }
 

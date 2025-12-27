@@ -1,10 +1,12 @@
-import 'dart:io';
 import 'dart:math';
 
 import 'package:awesome_notifications/awesome_notifications.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:uuid/uuid.dart';
 
+import '../../../core/service/cache_helper.dart';
 import '../../../core/service/dio_helper.dart';
 
 /// ================= BACKGROUND HANDLER =================
@@ -21,17 +23,18 @@ class PushNotificationService {
   static Future<void> initialize() async {
     try {
       /// -------- Awesome Notifications --------
-      await AwesomeNotifications().initialize(null, [
-        NotificationChannel(
-          channelKey: 'basic_channel',
-          channelName: 'Basic Notifications',
-          channelDescription: 'Used for basic push notifications',
-          importance: NotificationImportance.High,
-          channelShowBadge: true,
-          defaultColor: const Color(0xFF9D50DD),
-          ledColor: Colors.white,
-        ),
-      ], debug: true);
+      await AwesomeNotifications()
+          .initialize('resource://drawable/ic_notification', [
+            NotificationChannel(
+              channelKey: 'basic_channel',
+              channelName: 'Basic Notifications',
+              channelDescription: 'Used for basic push notifications',
+              importance: NotificationImportance.High,
+              channelShowBadge: true,
+              defaultColor: Colors.black,
+              ledColor: Colors.white,
+            ),
+          ], debug: true);
 
       final isAllowed = await AwesomeNotifications().isNotificationAllowed();
       if (!isAllowed) {
@@ -56,8 +59,12 @@ class PushNotificationService {
             content: NotificationContent(
               id: Random().nextInt(2147483647),
               channelKey: 'basic_channel',
+              icon: 'resource://drawable/ic_notification',
               title: message.notification!.title,
               body: message.notification!.body,
+              payload: message.data.map(
+                (key, value) => MapEntry(key, value.toString()),
+              ),
             ),
           );
         }
@@ -87,16 +94,43 @@ class PushNotificationService {
     }
   }
 
+  static Future<void> updateTokenToServer() async {
+    try {
+      final token = await _fcm.getToken();
+      if (token != null) {
+        await sendTokenToBackend(token);
+      }
+    } catch (e) {
+      debugPrint('❌ Update Token To Server Error: $e');
+    }
+  }
+
+  static Future<String> _getDeviceId() async {
+    final prefs = await SharedPreferences.getInstance();
+
+    String? deviceId = prefs.getString('device_id');
+
+    if (deviceId == null) {
+      deviceId = const Uuid().v4();
+      await prefs.setString('device_id', deviceId);
+    }
+
+    return deviceId;
+  }
+
   static Future<void> sendTokenToBackend(String token) async {
     try {
-      debugPrint('🚀 Sending token to backend: $token');
+      final deviceId = await _getDeviceId();
+
+      final authToken = CacheHelper.getToken();
+      final endpoint = authToken != null ? 'fcm-token-user' : 'fcm-token';
+
+      debugPrint(
+        '🚀 Sending token to backend: $token with Device ID: $deviceId to endpoint: $endpoint',
+      );
 
       final response = await DioHelper.postData(
-        url: 'fcm-token',
-        query: {
-          'fcm_token': token,
-          'device_type': Platform.isAndroid ? 'android' : 'ios',
-        },
+        url: '$endpoint?fcm_token=$token&device_id=$deviceId',
         data: {},
       );
 

@@ -26,7 +26,8 @@ Future<T?> navigateWithTransition<T>(
 
   /// 🔥 هنا الإضافة الجديدة
   bool replace = false,
-}) {
+}) async {
+  FocusManager.instance.primaryFocus?.unfocus();
   final route = PageRouteBuilder<T>(
     transitionDuration: duration,
     pageBuilder: (_, _, _) => page,
@@ -43,7 +44,11 @@ Future<T?> navigateWithTransition<T>(
   );
 
   /// 🔥 هنا نقرر Push أو PushReplacement
-  return replace
+  final result = await (replace
       ? Navigator.of(context).pushAndRemoveUntil(route, (route) => false)
-      : Navigator.of(context).push(route);
+      : Navigator.of(context).push(route));
+
+  FocusManager.instance.primaryFocus?.unfocus();
+
+  return result;
 }
