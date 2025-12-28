@@ -8,7 +8,7 @@ part 'favorite_state.dart';
 
 class FavoriteCubit extends Cubit<FavoriteState> {
   FavoriteCubit(this.favoriteRepo) : super(FavoriteInitial()) {
-    // getFavorites();
+    getFavorites();
   }
   final FavoriteRepo favoriteRepo;
   Set<int> favoriteIds = {};
@@ -18,37 +18,24 @@ class FavoriteCubit extends Cubit<FavoriteState> {
   Future<void> getFavorites() async {
     try {
       final response = await favoriteRepo.getFavorites();
-      if (response != null && response['data'] != null) {
-        final List data = response['data'];
+      if (response != null &&
+          response['data'] != null &&
+          response['data']['data'] != null) {
+        final List data = response['data']['data'];
         final newFavoriteIds = <int>{};
         final newFavoriteProducts = <Product>[];
 
         for (var e in data) {
-          Map<String, dynamic>? productData;
-          int? id;
-
-          if (e['product'] != null && e['product']['id'] != null) {
-            productData = e['product'];
-            id = e['product']['id'];
-          } else if (e['product_id'] != null) {
-            id = e['product_id'];
-            if (e['product'] != null) {
-              productData = e['product'];
-            } else {}
-          } else if (e['id'] != null) {
-            id = e['id'];
-            productData = e;
-          }
-
-          if (id != null && id != 0) {
-            newFavoriteIds.add(id);
-          }
-
-          if (productData != null) {
+          if (e['id'] != null) {
+            newFavoriteIds.add(
+              e['id'] is int
+                  ? e['id'] as int
+                  : int.tryParse(e['id'].toString()) ?? 0,
+            );
             try {
-              newFavoriteProducts.add(Product.fromJson(productData));
-            } catch (e) {
-              // Handle parsing error for individual item if needed
+              newFavoriteProducts.add(Product.fromJson(e));
+            } catch (err) {
+              // Handle parsing error for individual item
             }
           }
         }
