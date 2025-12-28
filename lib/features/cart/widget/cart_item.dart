@@ -6,6 +6,7 @@ import '../../../core/models/offer.dart';
 import '../cubit/cart_cubit.dart';
 
 import '../../../core/utils/responsive_helper.dart';
+import '../../../l10n/app_localizations.dart';
 
 class CartItemWidget extends StatefulWidget {
   const CartItemWidget({
@@ -47,7 +48,7 @@ class _CartItemWidgetState extends State<CartItemWidget> {
   void initState() {
     super.initState();
     _quantityNotifier = ValueNotifier(widget.quantity);
-    _unitPrice = widget.price;
+    _unitPrice = _calculateUnitPrice();
   }
 
   @override
@@ -56,7 +57,15 @@ class _CartItemWidgetState extends State<CartItemWidget> {
     if (oldWidget.quantity != widget.quantity) {
       _quantityNotifier.value = widget.quantity;
     }
-    _unitPrice = widget.price;
+    _unitPrice = _calculateUnitPrice();
+  }
+
+  double _calculateUnitPrice() {
+    if (widget.offers != null && widget.offers!.isNotEmpty) {
+      final discountPercentage = widget.offers!.first.discountPrice;
+      return widget.price * (1 - (discountPercentage / 100));
+    }
+    return widget.price;
   }
 
   @override
@@ -68,6 +77,7 @@ class _CartItemWidgetState extends State<CartItemWidget> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final localizations = AppLocalizations.of(context)!;
 
     String? formattedAttributes;
     if (widget.attributes != null && widget.attributes!.isNotEmpty) {
@@ -219,18 +229,33 @@ class _CartItemWidgetState extends State<CartItemWidget> {
 
                 Padding(
                   padding: EdgeInsetsDirectional.only(top: 8.0.toH),
-                  child: Text(
-                    'سعر القطعة: ${_unitPrice.toStringAsFixed(2)} جنية',
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: Colors.grey,
-                    ),
+                  child: Row(
+                    children: [
+                      Text(
+                        '${localizations.piece_price_text}: ${_unitPrice.toStringAsFixed(2)} ${localizations.egp_text}',
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: Colors.grey,
+                        ),
+                      ),
+                      if (widget.offers != null &&
+                          widget.offers!.isNotEmpty) ...[
+                        SizedBox(width: 8.toW),
+                        Text(
+                          '${widget.price.toStringAsFixed(2)} ${localizations.egp_text}',
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: Colors.grey,
+                            decoration: TextDecoration.lineThrough,
+                          ),
+                        ),
+                      ],
+                    ],
                   ),
                 ),
 
                 ValueListenableBuilder<int>(
                   valueListenable: _quantityNotifier,
                   builder: (context, q, _) => Text(
-                    'الإجمالي: ${(_unitPrice * q).toStringAsFixed(2)} جنية',
+                    '${localizations.total_text}: ${(_unitPrice * q).toStringAsFixed(2)} ${localizations.egp_text}',
                     style: theme.textTheme.titleMedium?.copyWith(
                       color: theme.colorScheme.primary,
                       fontWeight: FontWeight.bold,

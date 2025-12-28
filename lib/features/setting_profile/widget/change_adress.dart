@@ -108,6 +108,7 @@ class _ChangeAddressState extends State<ChangeAddress> {
   }
 
   void _showAddressDialog({Address? address}) {
+    final localizations = AppLocalizations.of(context)!;
     final nameController = TextEditingController(
       text: address?.nameAddress ?? '',
     );
@@ -119,7 +120,11 @@ class _ChangeAddressState extends State<ChangeAddress> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(address == null ? 'إضافة عنوان جديد' : 'تعديل العنوان'),
+        title: Text(
+          address == null
+              ? localizations.add_new_address_text
+              : localizations.edit_address_title_text,
+        ),
         content: SingleChildScrollView(
           child: Form(
             key: formKey,
@@ -130,18 +135,20 @@ class _ChangeAddressState extends State<ChangeAddress> {
                   theme: Theme.of(context),
                   controller: nameController,
                   focusNode: _nameFocus,
-                  hint: 'اسم العنوان',
-                  validator: (value) =>
-                      value == null || value.isEmpty ? 'مطلوب' : null,
+                  hint: localizations.address_name_text,
+                  validator: (value) => value == null || value.isEmpty
+                      ? localizations.required_text
+                      : null,
                 ),
                 SizedBox(height: 12.toH),
                 CustomFormField(
                   theme: Theme.of(context),
                   controller: addressController,
                   focusNode: _addressFocus,
-                  hint: 'العنوان',
-                  validator: (value) =>
-                      value == null || value.isEmpty ? 'مطلوب' : null,
+                  hint: localizations.address_text,
+                  validator: (value) => value == null || value.isEmpty
+                      ? localizations.required_text
+                      : null,
                 ),
               ],
             ),
@@ -150,7 +157,7 @@ class _ChangeAddressState extends State<ChangeAddress> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('إلغاء'),
+            child: Text(localizations.cancel_text),
           ),
           ElevatedButton(
             onPressed: () async {
@@ -175,7 +182,11 @@ class _ChangeAddressState extends State<ChangeAddress> {
 
               if (success) _refreshAddresses();
             },
-            child: Text(address == null ? 'إضافة' : 'تعديل'),
+            child: Text(
+              address == null
+                  ? localizations.add_text
+                  : localizations.edit_text,
+            ),
           ),
         ],
       ),
@@ -183,15 +194,18 @@ class _ChangeAddressState extends State<ChangeAddress> {
   }
 
   void _confirmDeleteAddress(Address address) {
+    final localizations = AppLocalizations.of(context)!;
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('حذف العنوان'),
-        content: Text('هل أنت متأكد أنك تريد حذف "${address.nameAddress}"؟'),
+        title: Text(localizations.delete_address_title_text),
+        content: Text(
+          '${localizations.delete_confirmation_message_text} "${address.nameAddress}"?',
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('إلغاء'),
+            child: Text(localizations.cancel_text),
           ),
           ElevatedButton(
             onPressed: () async {
@@ -199,7 +213,7 @@ class _ChangeAddressState extends State<ChangeAddress> {
               final success = await deleteAddress(address.id);
               if (success) _refreshAddresses();
             },
-            child: const Text('حذف'),
+            child: Text(localizations.delete_text),
           ),
         ],
       ),

@@ -58,7 +58,9 @@ class OrderView extends StatelessWidget {
                           );
                         } else if (state is OrdersSuccess) {
                           if (state.orders.isEmpty) {
-                            return const Center(child: Text('No orders found'));
+                            return Center(
+                              child: Text(localizations.no_orders_found_text),
+                            );
                           }
                           return ListView.builder(
                             reverse: true,
@@ -86,7 +88,7 @@ class OrderView extends StatelessWidget {
                                   );
                                 },
                                 type:
-                                    'نوع الطلب : ${_getOrderTypeText(order.type, localizations)}',
+                                    '${localizations.order_type_label_text} : ${_getOrderTypeText(order.type, localizations)}',
                               );
                             },
                           );

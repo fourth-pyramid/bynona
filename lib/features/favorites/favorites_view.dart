@@ -10,6 +10,7 @@ import '../../core/utils/responsive_helper.dart';
 import '../product/model/product_summary.dart';
 import '../../core/utils/widgets/vertical_products_grid.dart';
 import '../product/view/product_details_view.dart';
+import '../../l10n/app_localizations.dart';
 
 class FavoritesView extends StatelessWidget {
   const FavoritesView({super.key});
@@ -18,7 +19,7 @@ class FavoritesView extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('المفضله')),
+      appBar: AppBar(title: Text(AppLocalizations.of(context)!.favorite_text)),
       body: SafeArea(
         child: InternetStateManager(
           onRestoreInternetConnection: () =>
@@ -48,12 +49,16 @@ class FavoritesView extends StatelessWidget {
                         ),
                         SizedBox(height: 16.toH),
                         Text(
-                          'لا يوجد منتجات في المفضلة',
+                          AppLocalizations.of(
+                            context,
+                          )!.no_favorite_products_text,
                           style: theme.textTheme.titleMedium,
                         ),
                         SizedBox(height: 8.toH),
                         Text(
-                          'المنتجات التي تضيفها إلى مفضلتك ستظهر هنا',
+                          AppLocalizations.of(
+                            context,
+                          )!.products_favorites_empty_text,
                           textAlign: TextAlign.center,
                           style: theme.textTheme.bodyMedium,
                         ),

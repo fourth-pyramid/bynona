@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import '../../../../core/utils/responsive_helper.dart';
 
 enum NotificationType {
@@ -8,6 +9,13 @@ enum NotificationType {
   reward,
   paymentSuccess,
   limitedStock,
+  // API Types
+  low_stock,
+  broadcast,
+  cart_offer,
+  order_status,
+  low_stock_favorite,
+  favorite_offer,
 }
 
 class NotificationItem extends StatelessWidget {
@@ -22,8 +30,13 @@ class NotificationItem extends StatelessWidget {
 
   final String title;
   final String subtitle;
-  final String time;
+  final DateTime time;
   final NotificationType type;
+
+  String _formatDateTime(BuildContext context) {
+    // Example: "28/12/2025 10:30 AM"
+    return DateFormat('dd/MM/yyyy hh:mm a').format(time);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -57,7 +70,12 @@ class NotificationItem extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                 ),
                 SizedBox(height: 8.toH),
-                Text(time, style: theme.textTheme.bodySmall?.copyWith()),
+                Text(
+                  _formatDateTime(context),
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.textTheme.bodySmall?.color?.withAlpha(150),
+                  ),
+                ),
               ],
             ),
           ),
@@ -69,22 +87,30 @@ class NotificationItem extends StatelessWidget {
   Widget _buildIcon(BuildContext context) {
     switch (type) {
       case NotificationType.orderConfirmed:
-        return _iconContainer(
-          icon: Icons.check_circle_outline,
-          backgroundColor: const Color(0xFFE8F5E9),
-          iconColor: Colors.green,
-        );
-      case NotificationType.specialOffer:
-        return _iconContainer(
-          icon: Icons.favorite,
-          backgroundColor: const Color(0xFFFFECB3),
-          iconColor: Colors.orange,
-        );
       case NotificationType.orderShipped:
+      case NotificationType.paymentSuccess:
+      case NotificationType.order_status:
+        final bool isCancelled =
+            subtitle.contains('إلغاء') || title.contains('إلغاء');
+        if (isCancelled) {
+          return _iconContainer(
+            icon: Icons.cancel_outlined,
+            backgroundColor: const Color(0xFFFFEBEE),
+            iconColor: Colors.red,
+          );
+        }
         return _iconContainer(
           icon: Icons.local_shipping_outlined,
           backgroundColor: const Color(0xFFE3F2FD),
           iconColor: Colors.blue,
+        );
+      case NotificationType.specialOffer:
+      case NotificationType.cart_offer:
+      case NotificationType.favorite_offer:
+        return _iconContainer(
+          icon: Icons.local_offer_outlined,
+          backgroundColor: const Color(0xFFFFECB3),
+          iconColor: Colors.orange,
         );
       case NotificationType.reward:
         return _iconContainer(
@@ -92,17 +118,19 @@ class NotificationItem extends StatelessWidget {
           backgroundColor: const Color(0xFFFFE0B2),
           iconColor: Colors.deepOrange,
         );
-      case NotificationType.paymentSuccess:
-        return _iconContainer(
-          icon: Icons.credit_card,
-          backgroundColor: const Color(0xFFE8F5E9),
-          iconColor: Colors.green,
-        );
       case NotificationType.limitedStock:
+      case NotificationType.low_stock:
+      case NotificationType.low_stock_favorite:
         return _iconContainer(
-          icon: Icons.access_time,
-          backgroundColor: const Color(0xFFFFCDD2),
-          iconColor: Colors.red,
+          icon: Icons.warning_amber_rounded,
+          backgroundColor: const Color(0xFFFFF3E0),
+          iconColor: Colors.amber[800]!,
+        );
+      case NotificationType.broadcast:
+        return _iconContainer(
+          icon: Icons.campaign_outlined,
+          backgroundColor: const Color(0xFFF3E5F5),
+          iconColor: Colors.purple,
         );
     }
   }

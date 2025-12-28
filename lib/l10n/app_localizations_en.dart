@@ -51,6 +51,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get welcome_back_text => 'Welcome back!';
 
   @override
+  String get welcome_text => 'Welcome';
+
+  @override
   String get welcome_start_text => 'Start shopping now';
 
   @override
@@ -241,6 +244,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get do_you_want_to_buy_wholesale_or_retail => 'Do you want to buy wholesale or retail?';
+
+  @override
+  String get change_purchase_type_confirmation_title => 'Change Purchase Type';
+
+  @override
+  String get change_purchase_type_confirmation_message => 'Are you sure you want to change the shopping type? This will refresh all data.';
 
   @override
   String get wholesale_text => 'Wholesale';
@@ -602,6 +611,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get offers_tab_text => 'Offers';
 
   @override
+  String get alerts_tab_text => 'Alerts';
+
+  @override
   String get today_section_text => 'Today';
 
   @override
@@ -621,6 +633,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get user_reviews_text => 'User Reviews';
+
+  @override
+  String get view_all_text => 'View All';
+
+  @override
+  String get reviews_title_text => 'Reviews';
 
   @override
   String get review_added_text => 'Review added successfully';
@@ -678,4 +696,60 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get try_again_text => 'Try Again';
+
+  @override
+  String get language_restart_title => 'Restart Required';
+
+  @override
+  String get language_restart_message => 'The app will restart to apply the language change.';
+
+  @override
+  String get add_new_address_text => 'Add New Address';
+
+  @override
+  String get edit_address_title_text => 'Edit Address';
+
+  @override
+  String get address_name_text => 'Address Name';
+
+  @override
+  String get add_text => 'Add';
+
+  @override
+  String get edit_text => 'Edit';
+
+  @override
+  String get delete_address_title_text => 'Delete Address';
+
+  @override
+  String delete_address_confirmation_text(Object name) {
+    return 'Are you sure you want to delete \"$name\"?';
+  }
+
+  @override
+  String get no_orders_found_text => 'No orders found';
+
+  @override
+  String get order_type_label_text => 'Order Type';
+
+  @override
+  String get enter_full_name_validation_text => 'Please enter full name';
+
+  @override
+  String get name_too_short_text => 'Name is too short';
+
+  @override
+  String get enter_phone_validation_text => 'Please enter phone number';
+
+  @override
+  String get invalid_phone_text => 'Invalid phone number';
+
+  @override
+  String get select_or_enter_address_text => 'Please select or enter address';
+
+  @override
+  String get order_confirmed_successfully_text => 'Order confirmed successfully';
+
+  @override
+  String get piece_price_text => 'Piece Price';
 }

@@ -58,7 +58,9 @@ class _ProductDetailsContentState extends State<_ProductDetailsContent> {
   void _initController(ProductDetail product) {
     if (_controller == null || _controller!.product.id != product.id) {
       _controller?.dispose();
-      _controller = ProductDetailsController(product);
+      setState(() {
+        _controller = ProductDetailsController(product);
+      });
     }
   }
 
@@ -76,8 +78,6 @@ class _ProductDetailsContentState extends State<_ProductDetailsContent> {
         },
         child: BlocConsumer<ProductCubit, ProductState>(
           buildWhen: (previous, current) {
-            // Rebuild only if status changes (e.g. initial success, or error)
-            // Do NOT rebuild on background success if we already have the controller
             if (previous.status != current.status) return true;
             if (previous.product == null && current.product != null) {
               return true;
@@ -112,76 +112,10 @@ class _ProductDetailsContentState extends State<_ProductDetailsContent> {
             if (state.status == ProductStatus.success &&
                 state.product != null &&
                 _controller != null) {
-              return ListenableBuilder(
-                listenable: _controller!,
-                builder: (context, _) {
-                  final product = _controller!.product;
-
-                  return CustomScrollView(
-                    slivers: [
-                      SliverToBoxAdapter(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            ProductInfoSection(
-                              product: product,
-                              selectedVariant: _controller!.selectedVariant,
-                            ),
-
-                            _ProductDescriptionSection(
-                              product: product,
-                              localizations: localizations,
-                              theme: theme,
-                            ),
-
-                            _ProductAttributesSection(
-                              controller: _controller!,
-                              localizations: localizations,
-                              theme: theme,
-                            ),
-
-                            _ProductReviewsHeader(
-                              product: product,
-                              theme: theme,
-                            ),
-
-                            _ProductReviewsSection(
-                              product: product,
-                              theme: theme,
-                            ),
-
-                            BlocListener<ReviewCubit, ReviewState>(
-                              listener: (context, state) {
-                                if (state is ReviewSuccess) {
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(
-                                      content: Text(
-                                        localizations.add_your_review_text,
-                                      ),
-                                    ),
-                                  );
-                                  context.read<ProductCubit>().refreshData(
-                                    showLoading: false,
-                                  );
-                                } else if (state is ReviewFailure) {
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(
-                                      content: Text(
-                                        localizations.error_occurred_text,
-                                      ),
-                                      backgroundColor: Colors.red,
-                                    ),
-                                  );
-                                }
-                              },
-                              child: AddReviewSection(productId: product.id),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  );
-                },
+              return _ProductDetailsScrollBody(
+                controller: _controller!,
+                localizations: localizations,
+                theme: theme,
               );
             }
 
@@ -189,32 +123,130 @@ class _ProductDetailsContentState extends State<_ProductDetailsContent> {
           },
         ),
       ),
-      bottomNavigationBar: BlocListener<CartCubit, CartState>(
-        bloc: getIt<CartCubit>(),
-        listener: _cartListener,
-        child: BlocBuilder<ProductCubit, ProductState>(
-          builder: (context, state) {
-            if (state.status == ProductStatus.success &&
-                state.product != null &&
-                _controller != null) {
-              return ListenableBuilder(
-                listenable: _controller!,
-                builder: (context, _) => ProductBottomActionBar(
-                  product: state.product!.data,
-                  selectedVariant: _controller!.selectedVariant,
-                  selectedQuantity: _controller!.selectedQuantity,
-                  onQuantityChanged: _controller!.updateQuantity,
-                ),
-              );
-            }
-            return const SizedBox.shrink();
-          },
-        ),
-      ),
+      bottomNavigationBar: _ProductBottomActionWrapper(controller: _controller),
     );
   }
+}
 
-  void _cartListener(BuildContext context, CartState cartState) {
+class _ProductDetailsScrollBody extends StatelessWidget {
+  const _ProductDetailsScrollBody({
+    required this.controller,
+    required this.localizations,
+    required this.theme,
+  });
+
+  final ProductDetailsController controller;
+  final AppLocalizations localizations;
+  final ThemeData theme;
+
+  @override
+  Widget build(BuildContext context) => CustomScrollView(
+    slivers: [
+      SliverToBoxAdapter(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            ListenableBuilder(
+              listenable: controller,
+              builder: (context, _) => ProductInfoSection(
+                product: controller.product,
+                selectedVariant: controller.selectedVariant,
+              ),
+            ),
+            _ProductDescriptionSection(
+              product: controller.product,
+              localizations: localizations,
+              theme: theme,
+            ),
+            _ProductAttributesSection(
+              controller: controller,
+              localizations: localizations,
+              theme: theme,
+            ),
+            ListenableBuilder(
+              listenable: controller,
+              builder: (context, _) => Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _ProductReviewsHeader(
+                    product: controller.product,
+                    theme: theme,
+                  ),
+                  _ProductReviewsSection(
+                    product: controller.product,
+                    theme: theme,
+                  ),
+                ],
+              ),
+            ),
+            _AddReviewWrapper(productId: controller.product.id),
+          ],
+        ),
+      ),
+    ],
+  );
+}
+
+class _AddReviewWrapper extends StatelessWidget {
+  const _AddReviewWrapper({required this.productId});
+
+  final int productId;
+
+  @override
+  Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
+    return BlocListener<ReviewCubit, ReviewState>(
+      listener: (context, state) {
+        if (state is ReviewSuccess) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(localizations.add_your_review_text)),
+          );
+          // Auto update reviews after successful submission
+          context.read<ProductCubit>().refreshData(showLoading: false);
+        } else if (state is ReviewFailure) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(localizations.error_occurred_text),
+              backgroundColor: Colors.red,
+            ),
+          );
+        }
+      },
+      child: AddReviewSection(productId: productId),
+    );
+  }
+}
+
+class _ProductBottomActionWrapper extends StatelessWidget {
+  const _ProductBottomActionWrapper({this.controller});
+
+  final ProductDetailsController? controller;
+
+  @override
+  Widget build(BuildContext context) => BlocListener<CartCubit, CartState>(
+    bloc: getIt<CartCubit>(),
+    listener: _handleCartState,
+    child: BlocBuilder<ProductCubit, ProductState>(
+      builder: (context, state) {
+        if (state.status == ProductStatus.success &&
+            state.product != null &&
+            controller != null) {
+          return ListenableBuilder(
+            listenable: controller!,
+            builder: (context, _) => ProductBottomActionBar(
+              product: state.product!.data,
+              selectedVariant: controller!.selectedVariant,
+              selectedQuantity: controller!.selectedQuantity,
+              onQuantityChanged: controller!.updateQuantity,
+            ),
+          );
+        }
+        return const SizedBox.shrink();
+      },
+    ),
+  );
+
+  void _handleCartState(BuildContext context, CartState cartState) {
     final localizations = AppLocalizations.of(context)!;
     if (cartState is CartSuccess) {
       String message = '';

@@ -4,6 +4,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../core/service/dio_helper.dart';
 
+import '../../../../core/service/service_locator.dart';
+import '../../../favorites/cubit/favorite_cubit.dart';
+import '../../../cart/cubit/cart_cubit.dart';
+
 class LanguageState {
   const LanguageState(this.locale);
   final Locale locale;
@@ -33,9 +37,14 @@ class LanguageCubit extends Cubit<LanguageState> {
 
   /// تغيير اللغة وتخزينها
   Future<void> changeLanguage(Locale newLocale) async {
-    emit(LanguageState(newLocale));
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_key, newLocale.languageCode);
     DioHelper.setLanguage(newLocale.languageCode);
+
+    // Refresh Favorites and Cart data to reflect new language translations
+    getIt<FavoriteCubit>().getFavorites();
+    getIt<CartCubit>().getCart();
+
+    emit(LanguageState(newLocale));
   }
 }

@@ -179,6 +179,12 @@ abstract class AppLocalizations {
   /// **'Welcome back!'**
   String get welcome_back_text;
 
+  /// Simple welcome greeting
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome'**
+  String get welcome_text;
+
   /// Start shopping welcome text
   ///
   /// In en, this message translates to:
@@ -562,6 +568,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Do you want to buy wholesale or retail?'**
   String get do_you_want_to_buy_wholesale_or_retail;
+
+  /// Confirmation dialog title for changing purchase type
+  ///
+  /// In en, this message translates to:
+  /// **'Change Purchase Type'**
+  String get change_purchase_type_confirmation_title;
+
+  /// Confirmation dialog message for changing purchase type
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to change the shopping type? This will refresh all data.'**
+  String get change_purchase_type_confirmation_message;
 
   /// Wholesale option text
   ///
@@ -1277,6 +1295,12 @@ abstract class AppLocalizations {
   /// **'Offers'**
   String get offers_tab_text;
 
+  /// Tab label for 'Alerts'
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts'**
+  String get alerts_tab_text;
+
   /// Today section header
   ///
   /// In en, this message translates to:
@@ -1318,6 +1342,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'User Reviews'**
   String get user_reviews_text;
+
+  /// View all reviews button
+  ///
+  /// In en, this message translates to:
+  /// **'View All'**
+  String get view_all_text;
+
+  /// Reviews section title
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews'**
+  String get reviews_title_text;
 
   /// Success message for submitting review
   ///
@@ -1432,6 +1468,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try Again'**
   String get try_again_text;
+
+  /// Title for language restart confirmation dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Restart Required'**
+  String get language_restart_title;
+
+  /// Message for language restart confirmation dialog
+  ///
+  /// In en, this message translates to:
+  /// **'The app will restart to apply the language change.'**
+  String get language_restart_message;
+
+  /// Title for adding new address
+  ///
+  /// In en, this message translates to:
+  /// **'Add New Address'**
+  String get add_new_address_text;
+
+  /// Title for editing address
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Address'**
+  String get edit_address_title_text;
+
+  /// Label for address name field
+  ///
+  /// In en, this message translates to:
+  /// **'Address Name'**
+  String get address_name_text;
+
+  /// Add button text
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get add_text;
+
+  /// Edit button text
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get edit_text;
+
+  /// Title for delete address dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Address'**
+  String get delete_address_title_text;
+
+  /// Confirmation message for deleting address
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete \"{name}\"?'**
+  String delete_address_confirmation_text(Object name);
+
+  /// Message when no orders are available
+  ///
+  /// In en, this message translates to:
+  /// **'No orders found'**
+  String get no_orders_found_text;
+
+  /// Label for order type
+  ///
+  /// In en, this message translates to:
+  /// **'Order Type'**
+  String get order_type_label_text;
+
+  /// Validation error for empty full name
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter full name'**
+  String get enter_full_name_validation_text;
+
+  /// Validation error for short name
+  ///
+  /// In en, this message translates to:
+  /// **'Name is too short'**
+  String get name_too_short_text;
+
+  /// Validation error for empty phone
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter phone number'**
+  String get enter_phone_validation_text;
+
+  /// Validation error for invalid phone format
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid phone number'**
+  String get invalid_phone_text;
+
+  /// Validation error for address selection
+  ///
+  /// In en, this message translates to:
+  /// **'Please select or enter address'**
+  String get select_or_enter_address_text;
+
+  /// Success message after order confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'Order confirmed successfully'**
+  String get order_confirmed_successfully_text;
+
+  /// Label for price per piece in cart
+  ///
+  /// In en, this message translates to:
+  /// **'Piece Price'**
+  String get piece_price_text;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

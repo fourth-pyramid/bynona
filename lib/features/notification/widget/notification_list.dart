@@ -5,102 +5,78 @@ import 'notification_item.dart';
 
 class NotificationModel {
   const NotificationModel({
+    required this.id,
     required this.title,
     required this.subtitle,
     required this.time,
     required this.type,
-    required this.isToday,
     this.isHighlighted = false,
   });
+
+  factory NotificationModel.fromJson(Map<String, dynamic> json) {
+    NotificationType getNotificationType(String? type) {
+      switch (type) {
+        case 'low_stock':
+          return NotificationType.low_stock;
+        case 'low_stock_favorite':
+          return NotificationType.low_stock_favorite;
+        case 'broadcast':
+          return NotificationType.broadcast;
+        case 'cart_offer':
+          return NotificationType.cart_offer;
+        case 'favorite_offer':
+          return NotificationType.favorite_offer;
+        case 'order_status':
+          return NotificationType.order_status;
+        default:
+          return NotificationType.broadcast;
+      }
+    }
+
+    return NotificationModel(
+      id: json['id'] as int,
+      title: json['title'] as String,
+      subtitle: json['body'] as String,
+      time: DateTime.parse(json['created_at'] as String),
+      type: getNotificationType(json['type'] as String?),
+    );
+  }
+
+  final int id;
   final String title;
   final String subtitle;
-  final String time;
+  final DateTime time;
   final NotificationType type;
   final bool isHighlighted;
-  final bool isToday;
 }
 
 class NotificationList extends StatelessWidget {
-  const NotificationList({required this.selectedIndex, super.key});
+  const NotificationList({
+    required this.selectedIndex,
+    required this.notifications,
+    super.key,
+  });
 
   final int selectedIndex;
-
-  static const List<NotificationModel> allNotifications = [
-    NotificationModel(
-      title: 'تم تأكيد الطلب',
-      subtitle:
-          'تم تأكيد طلبك #2847 وسيتم شحنه قريباً. يمكنك تتبع الشحنة من صفحة الطلبات.',
-      time: 'منذ 5 دقائق',
-      type: NotificationType.orderConfirmed,
-      isHighlighted: true,
-      isToday: true,
-    ),
-    NotificationModel(
-      title: 'عرض خاص على منتجاتك المفضلة',
-      subtitle:
-          'خصم 30% على سماعات Sony WH-1000XM5 من قائمتك المفضلة. العرض ينتهي خلال 24 ساعة!',
-      time: 'منذ ساعة واحدة',
-      type: NotificationType.specialOffer,
-      isHighlighted: true,
-      isToday: true,
-    ),
-    NotificationModel(
-      title: 'تم شحن الطلب',
-      subtitle: 'طلبك #2845 في الطريق إليك. التسليم المتوقع الأربعاء 20 نوفمبر',
-      time: 'منذ 3 ساعات',
-      type: NotificationType.orderShipped,
-      isHighlighted: true,
-      isToday: true,
-    ),
-    NotificationModel(
-      title: 'مكافأة عميل مميز',
-      subtitle: 'مبروك! حصلت على 500 نقطة كمكافأة استخدمها في طلبك القادم.',
-      time: 'أمس 09:30 ص',
-      type: NotificationType.reward,
-      isToday: false,
-    ),
-    NotificationModel(
-      title: 'تم الدفع بنجاح',
-      subtitle:
-          'تم خصم 1,199 ج.م من بطاقتك المنتهية بـ 4532. رقم المعاملة: TXN847392',
-      time: 'أمس 07:45 م',
-      type: NotificationType.paymentSuccess,
-      isToday: false,
-    ),
-    NotificationModel(
-      title: 'تم الدفع بنجاح',
-      subtitle:
-          'تم خصم 1,199 ج.م من بطاقتك المنتهية بـ 4532. رقم المعاملة: TXN847392',
-      time: 'أمس 07:45 م',
-      type: NotificationType.paymentSuccess,
-      isToday: false,
-    ),
-    NotificationModel(
-      title: 'كمية محدودة متبقية',
-      subtitle:
-          'المنتج في سلتك "AirPods Pro" لم يتبقى منه سوى 3 قطع. أكمل الطلب الآن!',
-      time: 'أمس 07:45 م',
-      type: NotificationType.limitedStock,
-      isToday: false,
-    ),
-  ];
+  final List<NotificationModel> notifications;
 
   List<NotificationModel> get _filteredNotifications {
-    if (selectedIndex == 0) return allNotifications;
+    if (selectedIndex == 0) return notifications;
 
-    return allNotifications.where((notification) {
-      final isOrder =
-          notification.type == NotificationType.orderConfirmed ||
-          notification.type == NotificationType.orderShipped ||
-          notification.type == NotificationType.paymentSuccess;
-
-      final isOffer =
-          notification.type == NotificationType.specialOffer ||
-          notification.type == NotificationType.reward ||
-          notification.type == NotificationType.limitedStock;
-
-      if (selectedIndex == 1) return isOrder;
-      if (selectedIndex == 2) return isOffer;
+    return notifications.where((notification) {
+      if (selectedIndex == 1) {
+        return notification.type == NotificationType.order_status;
+      }
+      if (selectedIndex == 2) {
+        return notification.type == NotificationType.cart_offer ||
+            notification.type == NotificationType.favorite_offer ||
+            notification.type == NotificationType.specialOffer;
+      }
+      if (selectedIndex == 3) {
+        return notification.type == NotificationType.low_stock ||
+            notification.type == NotificationType.low_stock_favorite ||
+            notification.type == NotificationType.limitedStock;
+      }
       return true;
     }).toList();
   }
@@ -109,67 +85,37 @@ class NotificationList extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final filtered = _filteredNotifications;
-    final todayNotifications = filtered.where((n) => n.isToday).toList();
-    final previousNotifications = filtered.where((n) => !n.isToday).toList();
     final localizations = AppLocalizations.of(context)!;
+
+    if (filtered.isEmpty) {
+      return Center(
+        child: Padding(
+          padding: EdgeInsets.all(32.toW),
+          child: Text(
+            localizations.no_notifications_message_text,
+            style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey),
+          ),
+        ),
+      );
+    }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (todayNotifications.isNotEmpty) ...[
-          _buildSectionHeader(theme, localizations.today_section_text),
-          ...todayNotifications.map(
-            (n) => NotificationItem(
-              title: n.title,
-              subtitle: n.subtitle,
-              time: n.time,
-              type: n.type,
-            ),
+        ...filtered.map(
+          (n) => NotificationItem(
+            title: n.title,
+            subtitle: n.subtitle,
+            time: n.time,
+            type: n.type,
           ),
-          SizedBox(height: 16.toH),
-        ],
-
-        if (previousNotifications.isNotEmpty) ...[
-          _buildSectionHeader(theme, localizations.earlier_section_text),
-          ...previousNotifications.map(
-            (n) => NotificationItem(
-              title: n.title,
-              subtitle: n.subtitle,
-              time: n.time,
-              type: n.type,
-            ),
-          ),
-          SizedBox(height: 24.toH),
-        ],
-
-        if (filtered.isNotEmpty)
-          _buildMarkAllReadButton(context)
-        else
-          Center(
-            child: Padding(
-              padding: EdgeInsets.all(32.toW),
-              child: Text(
-                localizations.no_notifications_message_text,
-                style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey),
-              ),
-            ),
-          ),
-
+        ),
+        SizedBox(height: 16.toH),
+        _buildMarkAllReadButton(context),
         SizedBox(height: 24.toH),
       ],
     );
   }
-
-  Widget _buildSectionHeader(ThemeData theme, String title) => Padding(
-    padding: EdgeInsets.symmetric(horizontal: 16.toW, vertical: 8.toH),
-    child: Text(
-      title,
-      style: theme.textTheme.titleMedium?.copyWith(
-        fontWeight: FontWeight.bold,
-        color: theme.textTheme.titleMedium?.color?.withAlpha(180),
-      ),
-    ),
-  );
 
   Widget _buildMarkAllReadButton(BuildContext context) {
     final theme = Theme.of(context);
@@ -185,13 +131,7 @@ class NotificationList extends StatelessWidget {
             decoration: BoxDecoration(
               color: isDark ? theme.cardColor : Colors.white,
               shape: BoxShape.circle,
-              boxShadow: [
-                BoxShadow(
-                  color: theme.primaryColor,
-                  blurRadius: 15,
-                  //offset: const Offset(0, 4),
-                ),
-              ],
+              boxShadow: [BoxShadow(color: theme.primaryColor, blurRadius: 15)],
             ),
             child: Icon(
               Icons.check,

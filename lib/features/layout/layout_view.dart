@@ -2,9 +2,11 @@ import 'package:circle_nav_bar/circle_nav_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../wholesale_or_retail/view_model/price_mode_cubit.dart';
 
 import '../../core/service/service_locator.dart';
 
+import '../setting_profile/view_model/language_cubit/language_cubit.dart';
 import '../../core/utils/responsive_helper.dart';
 import '../../l10n/app_localizations.dart';
 import '../cart/cubit/cart_cubit.dart';
@@ -19,6 +21,31 @@ import '../profile/profile_view.dart';
 import '../favorites/favorites_view.dart';
 import '../cart/cart_view.dart';
 
+enum LayoutTab {
+  profile,
+  favorites,
+  cart,
+  categories,
+  home;
+
+  static LayoutTab fromIndex(int index) => LayoutTab.values[index];
+
+  IconData get icon {
+    switch (this) {
+      case LayoutTab.profile:
+        return Icons.menu;
+      case LayoutTab.favorites:
+        return Icons.favorite_border;
+      case LayoutTab.cart:
+        return Icons.shopping_cart_outlined;
+      case LayoutTab.categories:
+        return Icons.grid_view;
+      case LayoutTab.home:
+        return Icons.home_outlined;
+    }
+  }
+}
+
 class LayoutView extends StatefulWidget {
   const LayoutView({super.key});
 
@@ -27,48 +54,48 @@ class LayoutView extends StatefulWidget {
 }
 
 class _LayoutViewState extends State<LayoutView> {
-  int _currentIndex = 4;
+  LayoutTab _currentTab = LayoutTab.home;
   DateTime? _lastBackPressTime;
 
   late final List<Widget?> _screens;
-  final List<IconData> _icons = [
-    Icons.menu,
-    Icons.favorite_border,
-    Icons.shopping_cart_outlined,
-    Icons.grid_view,
-    Icons.home_outlined,
-  ];
 
   @override
   void initState() {
     super.initState();
-    _screens = List.filled(_icons.length, null);
+    _screens = List.filled(LayoutTab.values.length, null);
+    // Pre-load all screens
+    for (var tab in LayoutTab.values) {
+      _getScreen(tab);
+    }
   }
 
-  Widget _getScreen(int index) {
+  Widget _getScreen(LayoutTab tab) {
+    final index = tab.index;
     if (_screens[index] != null) return _screens[index]!;
 
-    switch (index) {
-      case 0:
-        _screens[0] = ProfileView(
-          goToFavourte: () => setState(() => _currentIndex = 1),
+    switch (tab) {
+      case LayoutTab.profile:
+        _screens[index] = ProfileView(
+          key: const PageStorageKey('profile'),
+          goToFavourte: () => setState(() => _currentTab = LayoutTab.favorites),
         );
-      case 1:
-        _screens[1] = const FavoritesView();
-      case 2:
-        _screens[2] = BlocProvider.value(
+      case LayoutTab.favorites:
+        _screens[index] = const FavoritesView(key: PageStorageKey('favorites'));
+      case LayoutTab.cart:
+        _screens[index] = BlocProvider.value(
           value: getIt<CartCubit>(),
           child: ProductsCart(
-            gnToHome: () => setState(() => _currentIndex = 4),
+            key: const PageStorageKey('cart'),
+            gnToHome: () => setState(() => _currentTab = LayoutTab.home),
           ),
         );
-      case 3:
-        _screens[3] = BlocProvider(
+      case LayoutTab.categories:
+        _screens[index] = BlocProvider(
           create: (context) => getIt<CategoryCubit>(),
-          child: const CategoriesView(),
+          child: const CategoriesView(key: PageStorageKey('categories')),
         );
-      case 4:
-        _screens[4] = MultiBlocProvider(
+      case LayoutTab.home:
+        _screens[index] = MultiBlocProvider(
           providers: [
             BlocProvider(create: (context) => getIt<AllProductsCubit>()),
             BlocProvider(create: (context) => getIt<RecentlyItemsCubit>()),
@@ -76,7 +103,9 @@ class _LayoutViewState extends State<LayoutView> {
             BlocProvider(create: (context) => getIt<BannerCubit>()),
           ],
           child: HomeView(
-            onShowAllSections: () => setState(() => _currentIndex = 3),
+            key: const PageStorageKey('home'),
+            onShowAllSections: () =>
+                setState(() => _currentTab = LayoutTab.categories),
           ),
         );
     }
@@ -108,7 +137,9 @@ class _LayoutViewState extends State<LayoutView> {
     overlay.insert(overlayEntry);
 
     Future.delayed(const Duration(seconds: 2), () {
-      overlayEntry.remove();
+      if (overlayEntry.mounted) {
+        overlayEntry.remove();
+      }
     });
   }
 
@@ -117,68 +148,93 @@ class _LayoutViewState extends State<LayoutView> {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
-    return PopScope(
-      canPop: false,
-
-      onPopInvokedWithResult: (didPop, result) {
-        if (didPop) return;
-
-        if (_currentIndex != 4) {
-          setState(() {
-            _currentIndex = 4;
-          });
-          return;
-        }
-
-        final now = DateTime.now();
-        if (_lastBackPressTime == null ||
-            now.difference(_lastBackPressTime!) > const Duration(seconds: 2)) {
-          _lastBackPressTime = now;
-          final localizations = AppLocalizations.of(context)!;
-          showToast(localizations.press_again_to_exit_text);
-          return;
-        }
-        SystemNavigator.pop();
-      },
-      child: Scaffold(
-        body: Stack(
-          children: List.generate(_icons.length, (index) {
-            final bool isCurrent = _currentIndex == index;
-            if (!isCurrent && _screens[index] == null) {
-              return const SizedBox.shrink();
-            }
-
-            return Offstage(
-              offstage: !isCurrent,
-              child: TickerMode(
-                enabled: isCurrent,
-                child: KeyedSubtree(
-                  key: ValueKey(index),
-                  child: _getScreen(index),
-                ),
-              ),
-            );
-          }),
+    return MultiBlocListener(
+      listeners: [
+        BlocListener<PriceModeCubit, PriceModeState>(
+          listener: (context, state) {
+            // Clear cached screens to force refresh when price mode changes
+            _screens.fillRange(0, _screens.length, null);
+            if (mounted) setState(() {});
+          },
         ),
-        bottomNavigationBar: Directionality(
-          textDirection: TextDirection.ltr,
-          child: CircleNavBar(
-            activeIcons: _icons
-                .map((e) => Icon(e, color: theme.colorScheme.onPrimary))
-                .toList(),
-            inactiveIcons: _icons
-                .map(
-                  (e) => Icon(e, color: theme.iconTheme.color?.withAlpha(150)),
-                )
-                .toList(),
-            color: isDark ? const Color(0xff1E1E1E) : Colors.white,
-            circleColor: theme.primaryColor,
-            height: 70.toH,
-            activeIndex: _currentIndex,
-            onTap: (index) => setState(() => _currentIndex = index),
-            cornerRadius: BorderRadius.only(
-              bottomRight: Radius.circular(24.toR),
-              bottomLeft: Radius.circular(24.toR),
+        BlocListener<LanguageCubit, LanguageState>(
+          listener: (context, state) {
+            // Clear cached screens to force refresh when language changes
+            _screens.fillRange(0, _screens.length, null);
+            if (mounted) setState(() {});
+          },
+        ),
+      ],
+      child: PopScope(
+        canPop: false,
+        onPopInvokedWithResult: (didPop, result) {
+          if (didPop) return;
+
+          if (_currentTab != LayoutTab.home) {
+            setState(() {
+              _currentTab = LayoutTab.home;
+            });
+            return;
+          }
+
+          final now = DateTime.now();
+          if (_lastBackPressTime == null ||
+              now.difference(_lastBackPressTime!) >
+                  const Duration(seconds: 2)) {
+            _lastBackPressTime = now;
+            final localizations = AppLocalizations.of(context)!;
+            showToast(localizations.press_again_to_exit_text);
+            return;
+          }
+          SystemNavigator.pop();
+        },
+        child: Scaffold(
+          body: Stack(
+            children: LayoutTab.values.map((tab) {
+              final bool isCurrent = _currentTab == tab;
+              final index = tab.index;
+              if (!isCurrent && _screens[index] == null) {
+                return const SizedBox.shrink();
+              }
+
+              return Offstage(
+                offstage: !isCurrent,
+                child: TickerMode(
+                  enabled: isCurrent,
+                  child: KeyedSubtree(
+                    key: ValueKey(tab),
+                    child: _getScreen(tab),
+                  ),
+                ),
+              );
+            }).toList(),
+          ),
+          bottomNavigationBar: Directionality(
+            textDirection: TextDirection.ltr,
+            child: CircleNavBar(
+              activeIcons: LayoutTab.values
+                  .map(
+                    (tab) => Icon(tab.icon, color: theme.colorScheme.onPrimary),
+                  )
+                  .toList(),
+              inactiveIcons: LayoutTab.values
+                  .map(
+                    (tab) => Icon(
+                      tab.icon,
+                      color: theme.iconTheme.color?.withAlpha(150),
+                    ),
+                  )
+                  .toList(),
+              color: isDark ? const Color(0xff1E1E1E) : Colors.white,
+              circleColor: theme.primaryColor,
+              height: 70.toH,
+              activeIndex: _currentTab.index,
+              onTap: (index) =>
+                  setState(() => _currentTab = LayoutTab.fromIndex(index)),
+              cornerRadius: BorderRadius.only(
+                bottomRight: Radius.circular(24.toR),
+                bottomLeft: Radius.circular(24.toR),
+              ),
             ),
           ),
         ),

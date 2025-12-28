@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../../../core/utils/responsive_helper.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../model/product_models.dart';
+import '../../view_model/category_items_cubit.dart';
 import '../../../../core/utils/widgets/custom_button.dart';
 import '../../../../core/utils/widgets/custom_modal_sheet.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -16,10 +19,12 @@ class SortWidget extends StatelessWidget {
       child: InkWell(
         borderRadius: BorderRadius.circular(12.toR),
         onTap: () {
+          final cubit = context.read<CategoryItemsCubit>();
           showCustomModalBottomSheet(
             context: context,
             builder: (context) {
-              int selectedOption = 0;
+              final activeSort = cubit.state.activeSort;
+              int selectedOption = activeSort?.index ?? 0;
               final List<String> options = [
                 localizations.most_popular_text,
                 localizations.a_to_z_text,
@@ -65,7 +70,11 @@ class SortWidget extends StatelessWidget {
                       ),
                       child: CustomButton(
                         text: Text(localizations.apply_text),
-                        onPressed: () => Navigator.pop(context, selectedOption),
+                        onPressed: () {
+                          final sort = ProductSort.values[selectedOption];
+                          cubit.applySort(sort);
+                          Navigator.pop(context);
+                        },
                       ),
                     ),
                   ],
