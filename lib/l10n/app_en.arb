@@ -56,6 +56,10 @@
   "@welcome_back_text": {
     "description": "Welcome back message"
   },
+  "welcome_text": "Welcome",
+  "@welcome_text": {
+    "description": "Simple welcome greeting"
+  },
   "welcome_start_text": "Start shopping now",
   "@welcome_start_text": {
     "description": "Start shopping welcome text"
@@ -311,6 +315,14 @@
   "do_you_want_to_buy_wholesale_or_retail": "Do you want to buy wholesale or retail?",
   "@do_you_want_to_buy_wholesale_or_retail": {
     "description": "Shopping type choice question"
+  },
+  "change_purchase_type_confirmation_title": "Change Purchase Type",
+  "@change_purchase_type_confirmation_title": {
+    "description": "Confirmation dialog title for changing purchase type"
+  },
+  "change_purchase_type_confirmation_message": "Are you sure you want to change the shopping type? This will refresh all data.",
+  "@change_purchase_type_confirmation_message": {
+    "description": "Confirmation dialog message for changing purchase type"
   },
   "wholesale_text": "Wholesale",
   "@wholesale_text": {
@@ -791,6 +803,10 @@
   "@offers_tab_text": {
     "description": "Tab label for 'Offers'"
   },
+  "alerts_tab_text": "Alerts",
+  "@alerts_tab_text": {
+    "description": "Tab label for 'Alerts'"
+  },
   "today_section_text": "Today",
   "@today_section_text": {
     "description": "Today section header"
@@ -902,5 +918,80 @@
   "try_again_text": "Try Again",
   "@try_again_text": {
     "description": "Text for try again button"
+  },
+  "language_restart_title": "Restart Required",
+  "@language_restart_title": {
+    "description": "Title for language restart confirmation dialog"
+  },
+  "language_restart_message": "The app will restart to apply the language change.",
+  "@language_restart_message": {
+    "description": "Message for language restart confirmation dialog"
+  },
+  "add_new_address_text": "Add New Address",
+  "@add_new_address_text": {
+    "description": "Title for adding new address"
+  },
+  "edit_address_title_text": "Edit Address",
+  "@edit_address_title_text": {
+    "description": "Title for editing address"
+  },
+  "address_name_text": "Address Name",
+  "@address_name_text": {
+    "description": "Label for address name field"
+  },
+  "add_text": "Add",
+  "@add_text": {
+    "description": "Add button text"
+  },
+  "edit_text": "Edit",
+  "@edit_text": {
+    "description": "Edit button text"
+  },
+  "delete_address_title_text": "Delete Address",
+  "@delete_address_title_text": {
+    "description": "Title for delete address dialog"
+  },
+  "delete_address_confirmation_text": "Are you sure you want to delete \"{name}\"?",
+  "@delete_address_confirmation_text": {
+    "description": "Confirmation message for deleting address",
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "no_orders_found_text": "No orders found",
+  "@no_orders_found_text": {
+    "description": "Message when no orders are available"
+  },
+  "order_type_label_text": "Order Type",
+  "@order_type_label_text": {
+    "description": "Label for order type"
+  },
+  "enter_full_name_validation_text": "Please enter full name",
+  "@enter_full_name_validation_text": {
+    "description": "Validation error for empty full name"
+  },
+  "name_too_short_text": "Name is too short",
+  "@name_too_short_text": {
+    "description": "Validation error for short name"
+  },
+  "enter_phone_validation_text": "Please enter phone number",
+  "@enter_phone_validation_text": {
+    "description": "Validation error for empty phone"
+  },
+  "invalid_phone_text": "Invalid phone number",
+  "@invalid_phone_text": {
+    "description": "Validation error for invalid phone format"
+  },
+  "select_or_enter_address_text": "Please select or enter address",
+  "@select_or_enter_address_text": {
+    "description": "Validation error for address selection"
+  },
+  "order_confirmed_successfully_text": "Order confirmed successfully",
+  "@order_confirmed_successfully_text": {
+    "description": "Success message after order confirmation"
+  },
+  "piece_price_text": "Piece Price",
+  "@piece_price_text": {
+    "description": "Label for price per piece in cart"
   }
 }

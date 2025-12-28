@@ -35,7 +35,7 @@ class ProfileAppbar extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "Welcome",
+                    localizations.welcome_text,
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: Colors.white,
                     ),

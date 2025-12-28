@@ -9,37 +9,37 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get onboarding_title_1 => ' كل اللي يخص موبايلك في مكان واحد';
+  String get onboarding_title_1 => 'كل اللي يخص موبايلك في مكان واحد';
 
   @override
-  String get onboarding_desc_1 => ' من الموبايلات للإكسسوارات، كل المنتجات اللي محتاجاها متوفرة بسهولة وبأفضل جودة.';
+  String get onboarding_desc_1 => 'من الموبايلات للإكسسوارات، كل المنتجات اللي محتاجاها متوفرة بسهولة وبأفضل جودة.';
 
   @override
-  String get onboarding_title_2 => ' اختيارات كتير من كل الماركات المفضّلة ليك';
+  String get onboarding_title_2 => 'اختيارات كتير من كل الماركات المفضّلة ليك';
 
   @override
-  String get onboarding_desc_2 => ' اكتشف أحدث الموديلات والعروض من أشهر الماركات العالمية والمحلية';
+  String get onboarding_desc_2 => 'اكتشف أحدث الموديلات والعروض من أشهر الماركات العالمية والمحلية';
 
   @override
   String get onboarding_title_3 => 'مرحبًا بك';
 
   @override
-  String get onboarding_desc_3 => ' سجّل دخولك أو أنشئ حسابًا جديدًا لتبدأ التسوّق بسهولة.';
+  String get onboarding_desc_3 => 'سجّل دخولك أو أنشئ حسابًا جديدًا لتبدأ التسوّق بسهولة.';
 
   @override
-  String get next_button => ' التالي';
+  String get next_button => 'التالي';
 
   @override
-  String get send_button => ' إرسال';
+  String get send_button => 'إرسال';
 
   @override
-  String get get_started_button => ' ابدأ الآن';
+  String get get_started_button => 'ابدأ الآن';
 
   @override
-  String get login_button => ' تسجيل الدخول';
+  String get login_button => 'تسجيل الدخول';
 
   @override
-  String get sign_up_button => ' إنشاء حساب';
+  String get sign_up_button => 'إنشاء حساب';
 
   @override
   String get auth_register => 'قم بالتسجيل';
@@ -51,7 +51,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get welcome_back_text => 'مرحبا بك مرة أخرى!';
 
   @override
-  String get welcome_start_text => 'ابدأ التسويق الأن';
+  String get welcome_text => 'مرحبًا';
+
+  @override
+  String get welcome_start_text => 'ابدأ التسوق الآن';
 
   @override
   String get email_text => 'البريد الإلكتروني';
@@ -69,16 +72,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get skip_text => 'تخطى';
 
   @override
-  String get or_sign_in_with_text => ' أو سجّل الدخول بأستخدام';
+  String get or_sign_in_with_text => 'أو سجّل الدخول باستخدام';
 
   @override
-  String get first_name_text => ' الاسم الأول';
+  String get first_name_text => 'الاسم الأول';
 
   @override
-  String get last_name_text => ' الاسم الأخير';
+  String get last_name_text => 'الاسم الأخير';
 
   @override
-  String get phone_number_text => ' رقم الهاتف';
+  String get phone_number_text => 'رقم الهاتف';
 
   @override
   String get email_validation_error => 'يرجى إدخال بريد إلكتروني صالح.';
@@ -108,7 +111,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reset_password_text => 'تغيير كلمة المرور';
 
   @override
-  String get login_your_account => 'دخل إلى حسابك';
+  String get login_your_account => 'سجل دخولك إلى حسابك';
 
   @override
   String get account_text => 'الحساب';
@@ -123,7 +126,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get favorite_text => 'المفضله';
 
   @override
-  String get favorite_products_text => 'الطلبات المفضلة';
+  String get favorite_products_text => 'المنتجات المفضلة';
 
   @override
   String get orders_text => 'الطلبات';
@@ -150,7 +153,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mode_text => 'الوضع الليلي';
 
   @override
-  String get enable_dark_mode_text => 'تغير المظهر ';
+  String get enable_dark_mode_text => 'تغيير المظهر';
 
   @override
   String get call_us_text => 'اتصل بنا';
@@ -183,7 +186,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mail_account_text => 'البريد الإلكتروني';
 
   @override
-  String get chang_mail_account_one_text => 'تغيير البريد الالكنروني';
+  String get chang_mail_account_one_text => 'تغيير البريد الإلكتروني';
 
   @override
   String get change_phone_number_text => 'تغيير الهاتف';
@@ -201,7 +204,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get edit_password_text => 'تعديل كلمة المرور';
 
   @override
-  String get change_your_password_text => 'تغيير كلمه السر';
+  String get change_your_password_text => 'تغيير كلمة السر';
 
   @override
   String get password_old_text => 'كلمة المرور الحالية';
@@ -243,13 +246,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get do_you_want_to_buy_wholesale_or_retail => 'هل ترغب بالشراء بالجملة أم بالتجزئة؟  ';
 
   @override
+  String get change_purchase_type_confirmation_title => 'تغيير نوع التسوق';
+
+  @override
+  String get change_purchase_type_confirmation_message => 'هل أنت متأكد من تغيير نوع التسوق؟ سيؤدي ذلك إلى تحديث جميع البيانات.';
+
+  @override
   String get wholesale_text => 'جملة';
 
   @override
   String get retail_text => 'قطاعي';
 
   @override
-  String get continue_text => 'استمرار ';
+  String get continue_text => 'متابعة';
 
   @override
   String get choose_user => 'اختار المستخدم';
@@ -428,7 +437,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get name_updated_successfully_text => 'تم تغيير الاسم بنجاح';
 
   @override
-  String get required_text => ' مطلوب';
+  String get required_text => 'مطلوب';
 
   @override
   String get data_not_updated_text => 'لم يتم تعديل البيانات';
@@ -602,6 +611,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get offers_tab_text => 'العروض';
 
   @override
+  String get alerts_tab_text => 'التنبيهات';
+
+  @override
   String get today_section_text => 'اليوم';
 
   @override
@@ -621,6 +633,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get user_reviews_text => 'تقييمات المستخدمين';
+
+  @override
+  String get view_all_text => 'عرض الكل';
+
+  @override
+  String get reviews_title_text => 'المراجعات';
 
   @override
   String get review_added_text => 'تم إضافة التقييم';
@@ -678,4 +696,60 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get try_again_text => 'إعادة المحاولة';
+
+  @override
+  String get language_restart_title => 'إعادة تشغيل ضرورية';
+
+  @override
+  String get language_restart_message => 'سيتم إعادة تشغيل التطبيق لتطبيق تغيير اللغة.';
+
+  @override
+  String get add_new_address_text => 'إضافة عنوان جديد';
+
+  @override
+  String get edit_address_title_text => 'تعديل العنوان';
+
+  @override
+  String get address_name_text => 'اسم العنوان';
+
+  @override
+  String get add_text => 'إضافة';
+
+  @override
+  String get edit_text => 'تعديل';
+
+  @override
+  String get delete_address_title_text => 'حذف العنوان';
+
+  @override
+  String delete_address_confirmation_text(Object name) {
+    return 'هل أنت متأكد أنك تريد حذف \"$name\"؟';
+  }
+
+  @override
+  String get no_orders_found_text => 'لا توجد طلبات';
+
+  @override
+  String get order_type_label_text => 'نوع الطلب';
+
+  @override
+  String get enter_full_name_validation_text => 'برجاء ادخال الاسم بالكامل';
+
+  @override
+  String get name_too_short_text => 'الاسم قصير جدًا';
+
+  @override
+  String get enter_phone_validation_text => 'برجاء ادخال رقم الهاتف';
+
+  @override
+  String get invalid_phone_text => 'رقم الهاتف غير صالح';
+
+  @override
+  String get select_or_enter_address_text => 'برجاء اختيار او ادخال العنوان';
+
+  @override
+  String get order_confirmed_successfully_text => 'تم تأكيد الطلب بنجاح';
+
+  @override
+  String get piece_price_text => 'سعر القطعة';
 }

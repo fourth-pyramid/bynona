@@ -1,18 +1,18 @@
 {
   "@@locale": "ar",
-  "onboarding_title_1": " كل اللي يخص موبايلك في مكان واحد",
+  "onboarding_title_1": "كل اللي يخص موبايلك في مكان واحد",
   "@onboarding_title_1": {
     "description": "Title for the first onboarding screen"
   },
-  "onboarding_desc_1": " من الموبايلات للإكسسوارات، كل المنتجات اللي محتاجاها متوفرة بسهولة وبأفضل جودة.",
+  "onboarding_desc_1": "من الموبايلات للإكسسوارات، كل المنتجات اللي محتاجاها متوفرة بسهولة وبأفضل جودة.",
   "@onboarding_desc_1": {
     "description": "Description for the first onboarding screen"
   },
-  "onboarding_title_2": " اختيارات كتير من كل الماركات المفضّلة ليك",
+  "onboarding_title_2": "اختيارات كتير من كل الماركات المفضّلة ليك",
   "@onboarding_title_2": {
     "description": "Title for the second onboarding screen"
   },
-  "onboarding_desc_2": " اكتشف أحدث الموديلات والعروض من أشهر الماركات العالمية والمحلية",
+  "onboarding_desc_2": "اكتشف أحدث الموديلات والعروض من أشهر الماركات العالمية والمحلية",
   "@onboarding_desc_2": {
     "description": "Description for the second onboarding screen"
   },
@@ -20,27 +20,27 @@
   "@onboarding_title_3": {
     "description": "Title for the third onboarding screen"
   },
-  "onboarding_desc_3": " سجّل دخولك أو أنشئ حسابًا جديدًا لتبدأ التسوّق بسهولة.",
+  "onboarding_desc_3": "سجّل دخولك أو أنشئ حسابًا جديدًا لتبدأ التسوّق بسهولة.",
   "@onboarding_desc_3": {
     "description": "Description for the third onboarding screen"
   },
-  "next_button": " التالي",
+  "next_button": "التالي",
   "@next_button": {
     "description": "Text for the 'Next' button"
   },
-  "send_button": " إرسال",
+  "send_button": "إرسال",
   "@send_button": {
     "description": "Text for the 'Send' button"
   },
-  "get_started_button": " ابدأ الآن",
+  "get_started_button": "ابدأ الآن",
   "@get_started_button": {
     "description": "Text for the 'Get Started' button"
   },
-  "login_button": " تسجيل الدخول",
+  "login_button": "تسجيل الدخول",
   "@login_button": {
     "description": "Text for the 'Login' button"
   },
-  "sign_up_button": " إنشاء حساب",
+  "sign_up_button": "إنشاء حساب",
   "@sign_up_button": {
     "description": "Text for the 'Sign Up' button"
   },
@@ -56,7 +56,11 @@
   "@welcome_back_text": {
     "description": "Welcome back message"
   },
-  "welcome_start_text": "ابدأ التسويق الأن",
+  "welcome_text": "مرحبًا",
+  "@welcome_text": {
+    "description": "Simple welcome greeting"
+  },
+  "welcome_start_text": "ابدأ التسوق الآن",
   "@welcome_start_text": {
     "description": "Start shopping welcome text"
   },
@@ -80,19 +84,19 @@
   "@skip_text": {
     "description": "Text for skip button"
   },
-  "or_sign_in_with_text": " أو سجّل الدخول بأستخدام",
+  "or_sign_in_with_text": "أو سجّل الدخول باستخدام",
   "@or_sign_in_with_text": {
     "description": "Text for alternative login options"
   },
-  "first_name_text": " الاسم الأول",
+  "first_name_text": "الاسم الأول",
   "@first_name_text": {
     "description": "Label for first name field"
   },
-  "last_name_text": " الاسم الأخير",
+  "last_name_text": "الاسم الأخير",
   "@last_name_text": {
     "description": "Label for last name field"
   },
-  "phone_number_text": " رقم الهاتف",
+  "phone_number_text": "رقم الهاتف",
   "@phone_number_text": {
     "description": "Label for phone number field"
   },
@@ -132,7 +136,7 @@
   "@reset_password_text": {
     "description": "Text for reset password"
   },
-  "login_your_account": "دخل إلى حسابك",
+  "login_your_account": "سجل دخولك إلى حسابك",
   "@login_your_account": {
     "description": "Login to account title"
   },
@@ -152,7 +156,7 @@
   "@favorite_text": {
     "description": "Favorites menu text"
   },
-  "favorite_products_text": "الطلبات المفضلة",
+  "favorite_products_text": "المنتجات المفضلة",
   "@favorite_products_text": {
     "description": "Favorite products list title"
   },
@@ -188,7 +192,7 @@
   "@mode_text": {
     "description": "Dark mode toggle text"
   },
-  "enable_dark_mode_text": "تغير المظهر ",
+  "enable_dark_mode_text": "تغيير المظهر",
   "@enable_dark_mode_text": {
     "description": "Appearance settings text"
   },
@@ -232,7 +236,7 @@
   "@mail_account_text": {
     "description": "Email account label"
   },
-  "chang_mail_account_one_text": "تغيير البريد الالكنروني",
+  "chang_mail_account_one_text": "تغيير البريد الإلكتروني",
   "@chang_mail_account_one_text": {
     "description": "Change email process text"
   },
@@ -256,7 +260,7 @@
   "@edit_password_text": {
     "description": "Edit password title"
   },
-  "change_your_password_text": "تغيير كلمه السر",
+  "change_your_password_text": "تغيير كلمة السر",
   "@change_your_password_text": {
     "description": "Change password instruction"
   },
@@ -312,6 +316,14 @@
   "@do_you_want_to_buy_wholesale_or_retail": {
     "description": "Shopping type choice question"
   },
+  "change_purchase_type_confirmation_title": "تغيير نوع التسوق",
+  "@change_purchase_type_confirmation_title": {
+    "description": "Confirmation dialog title for changing purchase type"
+  },
+  "change_purchase_type_confirmation_message": "هل أنت متأكد من تغيير نوع التسوق؟ سيؤدي ذلك إلى تحديث جميع البيانات.",
+  "@change_purchase_type_confirmation_message": {
+    "description": "Confirmation dialog message for changing purchase type"
+  },
   "wholesale_text": "جملة",
   "@wholesale_text": {
     "description": "Wholesale option text"
@@ -320,7 +332,7 @@
   "@retail_text": {
     "description": "Retail option text"
   },
-  "continue_text": "استمرار ",
+  "continue_text": "متابعة",
   "@continue_text": {
     "description": "Continue button text"
   },
@@ -559,7 +571,7 @@
   "@name_updated_successfully_text": {
     "description": "Success message for name change"
   },
-  "required_text": " مطلوب",
+  "required_text": "مطلوب",
   "@required_text": {
     "description": "Required field suffix/text"
   },
@@ -791,6 +803,10 @@
   "@offers_tab_text": {
     "description": "Tab label for 'Offers'"
   },
+  "alerts_tab_text": "التنبيهات",
+  "@alerts_tab_text": {
+    "description": "Tab label for 'Alerts'"
+  },
   "today_section_text": "اليوم",
   "@today_section_text": {
     "description": "Today section header"
@@ -902,5 +918,80 @@
   "try_again_text": "إعادة المحاولة",
   "@try_again_text": {
     "description": "Text for try again button"
+  },
+  "language_restart_title": "إعادة تشغيل ضرورية",
+  "@language_restart_title": {
+    "description": "Title for language restart confirmation dialog"
+  },
+  "language_restart_message": "سيتم إعادة تشغيل التطبيق لتطبيق تغيير اللغة.",
+  "@language_restart_message": {
+    "description": "Message for language restart confirmation dialog"
+  },
+  "add_new_address_text": "إضافة عنوان جديد",
+  "@add_new_address_text": {
+    "description": "Title for adding new address"
+  },
+  "edit_address_title_text": "تعديل العنوان",
+  "@edit_address_title_text": {
+    "description": "Title for editing address"
+  },
+  "address_name_text": "اسم العنوان",
+  "@address_name_text": {
+    "description": "Label for address name field"
+  },
+  "add_text": "إضافة",
+  "@add_text": {
+    "description": "Add button text"
+  },
+  "edit_text": "تعديل",
+  "@edit_text": {
+    "description": "Edit button text"
+  },
+  "delete_address_title_text": "حذف العنوان",
+  "@delete_address_title_text": {
+    "description": "Title for delete address dialog"
+  },
+  "delete_address_confirmation_text": "هل أنت متأكد أنك تريد حذف \"{name}\"؟",
+  "@delete_address_confirmation_text": {
+    "description": "Confirmation message for deleting address",
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "no_orders_found_text": "لا توجد طلبات",
+  "@no_orders_found_text": {
+    "description": "Message when no orders are available"
+  },
+  "order_type_label_text": "نوع الطلب",
+  "@order_type_label_text": {
+    "description": "Label for order type"
+  },
+  "enter_full_name_validation_text": "برجاء ادخال الاسم بالكامل",
+  "@enter_full_name_validation_text": {
+    "description": "Validation error for empty full name"
+  },
+  "name_too_short_text": "الاسم قصير جدًا",
+  "@name_too_short_text": {
+    "description": "Validation error for short name"
+  },
+  "enter_phone_validation_text": "برجاء ادخال رقم الهاتف",
+  "@enter_phone_validation_text": {
+    "description": "Validation error for empty phone"
+  },
+  "invalid_phone_text": "رقم الهاتف غير صالح",
+  "@invalid_phone_text": {
+    "description": "Validation error for invalid phone format"
+  },
+  "select_or_enter_address_text": "برجاء اختيار او ادخال العنوان",
+  "@select_or_enter_address_text": {
+    "description": "Validation error for address selection"
+  },
+  "order_confirmed_successfully_text": "تم تأكيد الطلب بنجاح",
+  "@order_confirmed_successfully_text": {
+    "description": "Success message after order confirmation"
+  },
+  "piece_price_text": "سعر القطعة",
+  "@piece_price_text": {
+    "description": "Label for price per piece in cart"
   }
 }

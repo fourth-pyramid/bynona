@@ -1,6 +1,5 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:internet_state_manager/internet_state_manager.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -8,11 +7,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/main/app_content.dart';
 import 'core/main/app_initializer.dart';
+import 'core/main/restart_widget.dart';
 import 'core/service/service_locator.dart';
 
 import 'features/setting_profile/view_model/language_cubit/language_cubit.dart';
 import 'features/setting_profile/view_model/theme_cubit/theme_cubit.dart';
 import 'firebase_options.dart';
+import 'features/wholesale_or_retail/view_model/price_mode_cubit.dart';
 import 'l10n/app_localizations.dart';
 
 Future<void> main() async {
@@ -20,14 +21,7 @@ Future<void> main() async {
 
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await InternetStateManagerInitializer.initialize();
-
-  await SystemChrome.setEnabledSystemUIMode(
-    SystemUiMode.edgeToEdge,
-    overlays: [SystemUiOverlay.top],
-  );
-
   final prefs = await SharedPreferences.getInstance();
-
   final initializer = AppInitializer(prefs);
   final result = await initializer.initialize();
 
@@ -36,6 +30,7 @@ Future<void> main() async {
       providers: [
         BlocProvider(create: (context) => getIt<ThemeCubit>()),
         BlocProvider(create: (context) => getIt<LanguageCubit>()),
+        BlocProvider(create: (context) => getIt<PriceModeCubit>()),
       ],
       child: InternetStateManagerInitializer(
         options: InternetStateOptions(
@@ -52,10 +47,12 @@ Future<void> main() async {
             ).try_again_text,
           ),
         ),
-        child: AppContent(
-          initialTokenValid: result.tokenValid,
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
+        child: RestartWidget(
+          child: AppContent(
+            initialTokenValid: result.tokenValid,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+          ),
         ),
       ),
     ),

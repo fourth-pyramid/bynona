@@ -18,6 +18,13 @@ class DioHelper {
 
     dio.interceptors.add(
       InterceptorsWrapper(
+        onRequest: (options, handler) {
+          final priceMode = CacheHelper.getPriceMode();
+          if (priceMode != null) {
+            options.headers['Price-Mode'] = priceMode;
+          }
+          return handler.next(options);
+        },
         onError: (DioException e, handler) async {
           if (e.response?.statusCode == 401 &&
               !e.requestOptions.path.contains('refresh')) {

@@ -43,6 +43,11 @@ class LanguageSelectionSheet extends StatelessWidget {
     final isSelected = value.languageCode == groupValue.languageCode;
     return ListTile(
       onTap: () {
+        if (isSelected) {
+          Navigator.pop(context);
+          return;
+        }
+
         context.read<LanguageCubit>().changeLanguage(value);
         Navigator.pop(context);
       },

@@ -72,25 +72,28 @@ class _CashOnDelevryState extends State<CashOnDelevry> {
 
   /// ===================== Validators =====================
   String? validateName(String? value) {
+    final localizations = AppLocalizations.of(context)!;
     if (value == null || value.trim().isEmpty) {
-      return 'برجاء ادخال الاسم بالكامل';
+      return localizations.enter_full_name_validation_text;
     }
     if (value.trim().length < 3) {
-      return 'الاسم قصير جدًا';
+      return localizations.name_too_short_text;
     }
     return null;
   }
 
   String? validatePhone(String phone) {
-    if (phone.isEmpty) return 'برجاء ادخال رقم الهاتف';
+    final localizations = AppLocalizations.of(context)!;
+    if (phone.isEmpty) return localizations.enter_phone_validation_text;
     final regex = RegExp(r'^\+\d{8,15}$'); // E.164 format
-    if (!regex.hasMatch(phone)) return 'رقم الهاتف غير صالح';
+    if (!regex.hasMatch(phone)) return localizations.invalid_phone_text;
     return null;
   }
 
   String? validateAddress(String? value) {
+    final localizations = AppLocalizations.of(context)!;
     if (value == null || value.trim().isEmpty) {
-      return 'برجاء اختيار او ادخال العنوان';
+      return localizations.select_or_enter_address_text;
     }
     return null;
   }
@@ -328,7 +331,11 @@ class _CashOnDelevryState extends State<CashOnDelevry> {
             if (state is CheckoutSuccess) {
               getIt<CartCubit>().getCart();
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('تم تأكيد الطلب بنجاح')),
+                SnackBar(
+                  content: Text(
+                    localizations.order_confirmed_successfully_text,
+                  ),
+                ),
               );
               Navigator.pop(context);
             } else if (state is CheckoutError) {
@@ -349,7 +356,7 @@ class _CashOnDelevryState extends State<CashOnDelevry> {
             child: CustomButton(
               text: state is CheckoutLoading
                   ? const CustomLoadingIndicator()
-                  : const Text('تأكيد الطلب'),
+                  : Text(localizations.confirm_order_button_text),
               onPressed: state is CheckoutLoading
                   ? null
                   : () {

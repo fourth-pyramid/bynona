@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../model/product_models.dart';
+import '../../view_model/category_items_cubit.dart';
 import '../../../../core/utils/responsive_helper.dart';
 import '../../../../core/utils/widgets/custom_button.dart';
 import '../../../../core/utils/widgets/custom_modal_sheet.dart';
@@ -16,12 +19,16 @@ class FilterWidget extends StatelessWidget {
       child: InkWell(
         borderRadius: BorderRadius.circular(12.toR),
         onTap: () {
+          final cubit = context.read<CategoryItemsCubit>();
           showCustomModalBottomSheet(
             context: context,
             builder: (context) {
-              int selectedBrand = -1;
-              RangeValues priceRange = const RangeValues(1000, 15000);
-              int selectedColorIndex = -1;
+              final currentFilter = cubit.state.activeFilter;
+
+              int selectedBrand = currentFilter?.brandIndex ?? -1;
+              RangeValues priceRange =
+                  currentFilter?.priceRange ?? const RangeValues(1000, 15000);
+              int selectedColorIndex = currentFilter?.colorIndex ?? -1;
 
               final List<String> brands = [
                 'Samsung',
@@ -63,6 +70,9 @@ class FilterWidget extends StatelessWidget {
                           brands.length,
                           (index) => RadioListTile<int>(
                             value: index,
+                            groupValue: selectedBrand,
+                            onChanged: (value) =>
+                                setState(() => selectedBrand = value!),
                             title: Text(brands[index]),
                           ),
                         ),
@@ -147,13 +157,20 @@ class FilterWidget extends StatelessWidget {
                         vertical: 16.toH,
                       ),
                       child: CustomButton(
-                        text: const Text('تطبيق'),
+                        text: Text(localizations.apply_text),
                         onPressed: () {
-                          Navigator.pop(context, {
-                            'brand': selectedBrand,
-                            'price': priceRange,
-                            'color': selectedColorIndex,
-                          });
+                          cubit.applyFilter(
+                            ProductFilter(
+                              brandIndex: selectedBrand == -1
+                                  ? null
+                                  : selectedBrand,
+                              priceRange: priceRange,
+                              colorIndex: selectedColorIndex == -1
+                                  ? null
+                                  : selectedColorIndex,
+                            ),
+                          );
+                          Navigator.pop(context);
                         },
                       ),
                     ),

@@ -63,6 +63,10 @@ import '../../features/orders/services/orders_service.dart';
 import '../../features/orders/repos/orders_repo.dart';
 import '../../features/orders/view_model/orders_cubit/orders_cubit.dart';
 import '../../features/orders/view_model/order_details_cubit/order_details_cubit.dart';
+import '../../features/notification/service/notification_service.dart';
+import '../../features/notification/repo/notification_repo.dart';
+import '../../features/notification/view_model/notification_cubit.dart';
+import '../../features/wholesale_or_retail/view_model/price_mode_cubit.dart';
 
 /// Global service locator instance
 final getIt = GetIt.instance;
@@ -92,6 +96,7 @@ Future<void> setupServiceLocator({
     ..registerLazySingleton<BannerService>(() => BannerService())
     ..registerLazySingleton<CheckoutService>(() => CheckoutService())
     ..registerLazySingleton<OrdersService>(() => OrdersService())
+    ..registerLazySingleton<NotificationService>(() => NotificationService())
     // Register Repositories
     ..registerLazySingleton<LoginRepo>(() => LoginRepo(loginService: getIt()))
     ..registerLazySingleton<SignupRepo>(
@@ -122,8 +127,10 @@ Future<void> setupServiceLocator({
     ..registerLazySingleton<BannerRepo>(() => BannerRepo(getIt()))
     ..registerLazySingleton<CheckoutRepo>(() => CheckoutRepo(service: getIt()))
     ..registerLazySingleton<OrdersRepo>(() => OrdersRepo(getIt()))
+    ..registerLazySingleton<NotificationRepo>(() => NotificationRepo(getIt()))
     // Register Cubits
     ..registerSingleton<ThemeCubit>(ThemeCubit(initialThemeMode))
+    ..registerSingleton<PriceModeCubit>(PriceModeCubit())
     ..registerLazySingleton<LanguageCubit>(() => LanguageCubit())
     ..registerFactory<LoginCubit>(() => LoginCubit(loginRepo: getIt()))
     ..registerFactory<SignupCubit>(() => SignupCubit(repository: getIt()))
@@ -162,5 +169,6 @@ Future<void> setupServiceLocator({
     ..registerFactory<BannerCubit>(() => BannerCubit(getIt()))
     ..registerFactory<CheckoutCubit>(() => CheckoutCubit(getIt()))
     ..registerFactory<OrdersCubit>(() => OrdersCubit(getIt()))
-    ..registerFactory<OrderDetailsCubit>(() => OrderDetailsCubit(getIt()));
+    ..registerFactory<OrderDetailsCubit>(() => OrderDetailsCubit(getIt()))
+    ..registerFactory<NotificationCubit>(() => NotificationCubit(getIt()));
 }

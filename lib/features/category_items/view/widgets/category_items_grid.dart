@@ -60,7 +60,7 @@ class _CategoryItemsGridState extends State<CategoryItemsGrid> {
   @override
   Widget build(BuildContext context) => VerticalProductsGrid<CategoryProduct>(
     theme: widget.theme,
-    products: widget.state.products,
+    products: widget.state.filteredProducts,
     isLoading: widget.state.status == CategoryItemsStatus.loading,
     isError: widget.state.status == CategoryItemsStatus.failure,
     errorMessage: widget.state.errorMessage,

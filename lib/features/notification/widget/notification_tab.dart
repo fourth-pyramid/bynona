@@ -9,6 +9,7 @@ class NotificationTabs extends StatelessWidget {
     this.allCount = 0,
     this.ordersCount = 0,
     this.offersCount = 0,
+    this.alertsCount = 0,
     super.key,
   });
 
@@ -17,6 +18,7 @@ class NotificationTabs extends StatelessWidget {
   final int allCount;
   final int ordersCount;
   final int offersCount;
+  final int alertsCount;
 
   @override
   Widget build(BuildContext context) {
@@ -44,6 +46,13 @@ class NotificationTabs extends StatelessWidget {
             title: localizations.offers_tab_text,
             count: offersCount,
             index: 2,
+          ),
+          const SizedBox(width: 8),
+          _buildTab(
+            context: context,
+            title: localizations.alerts_tab_text,
+            count: alertsCount,
+            index: 3,
           ),
         ],
       ),

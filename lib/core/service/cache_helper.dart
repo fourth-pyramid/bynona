@@ -105,6 +105,17 @@ class CacheHelper {
     if (_prefs == null) return;
     await _prefs!.remove('user_data');
   }
+
+  // ======== Price Mode ========
+  static Future<bool> savePriceMode(String mode) async {
+    if (_prefs == null) return false;
+    return await _prefs!.setString('price_mode', mode);
+  }
+
+  static String? getPriceMode() {
+    if (_prefs == null) return null;
+    return _prefs!.getString('price_mode');
+  }
 }
 
 Future<bool> refreshAccessToken() async {

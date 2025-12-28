@@ -104,7 +104,12 @@ class AllReviewsSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final reviews = product.reviews ?? [];
+    final sortedReviews = List<ProductReview>.from(product.reviews ?? [])
+      ..sort((a, b) {
+        if (a.createdAt == null) return 1;
+        if (b.createdAt == null) return -1;
+        return b.createdAt!.compareTo(a.createdAt!);
+      });
 
     final isArabic = Localizations.localeOf(context).languageCode == 'ar';
     final reviewsTitle = isArabic ? 'المراجعات' : 'Reviews';
@@ -133,9 +138,9 @@ class AllReviewsSheet extends StatelessWidget {
           SizedBox(height: 16.toH),
           Expanded(
             child: ListView.builder(
-              itemCount: reviews.length,
+              itemCount: sortedReviews.length,
               itemBuilder: (context, index) =>
-                  _ReviewItem(review: reviews[index], theme: theme),
+                  _ReviewItem(review: sortedReviews[index], theme: theme),
             ),
           ),
         ],
