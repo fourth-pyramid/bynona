@@ -17,17 +17,17 @@ class NotificationModel {
     NotificationType getNotificationType(String? type) {
       switch (type) {
         case 'low_stock':
-          return NotificationType.low_stock;
+          return NotificationType.lowStock;
         case 'low_stock_favorite':
-          return NotificationType.low_stock_favorite;
+          return NotificationType.lowStockFavorite;
         case 'broadcast':
           return NotificationType.broadcast;
         case 'cart_offer':
-          return NotificationType.cart_offer;
+          return NotificationType.cartOffer;
         case 'favorite_offer':
-          return NotificationType.favorite_offer;
+          return NotificationType.favoriteOffer;
         case 'order_status':
-          return NotificationType.order_status;
+          return NotificationType.orderStatus;
         default:
           return NotificationType.broadcast;
       }
@@ -65,16 +65,16 @@ class NotificationList extends StatelessWidget {
 
     return notifications.where((notification) {
       if (selectedIndex == 1) {
-        return notification.type == NotificationType.order_status;
+        return notification.type == NotificationType.orderStatus;
       }
       if (selectedIndex == 2) {
-        return notification.type == NotificationType.cart_offer ||
-            notification.type == NotificationType.favorite_offer ||
+        return notification.type == NotificationType.cartOffer ||
+            notification.type == NotificationType.favoriteOffer ||
             notification.type == NotificationType.specialOffer;
       }
       if (selectedIndex == 3) {
-        return notification.type == NotificationType.low_stock ||
-            notification.type == NotificationType.low_stock_favorite ||
+        return notification.type == NotificationType.lowStock ||
+            notification.type == NotificationType.lowStockFavorite ||
             notification.type == NotificationType.limitedStock;
       }
       return true;

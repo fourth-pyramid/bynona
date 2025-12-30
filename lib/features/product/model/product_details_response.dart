@@ -352,10 +352,8 @@ class ProductVariant {
     imagePath: json['image_path'] as String? ?? '',
     imagesPath: List<String>.from((json['images_path'] ?? const []) as List),
     attributes: json['attributes'] is Map<String, dynamic>
-        ? Map<String, String>.from(
-            json['attributes'].map(
-              (k, v) => MapEntry(k.toString(), v.toString()),
-            ),
+        ? (json['attributes'] as Map<String, dynamic>).map(
+            (k, v) => MapEntry(k.toString(), v.toString()),
           )
         : null,
     offers: (json['offers'] as List<dynamic>? ?? [])

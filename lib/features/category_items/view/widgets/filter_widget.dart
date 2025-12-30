@@ -70,9 +70,6 @@ class FilterWidget extends StatelessWidget {
                           brands.length,
                           (index) => RadioListTile<int>(
                             value: index,
-                            groupValue: selectedBrand,
-                            onChanged: (value) =>
-                                setState(() => selectedBrand = value!),
                             title: Text(brands[index]),
                           ),
                         ),

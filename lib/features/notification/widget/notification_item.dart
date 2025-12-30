@@ -10,12 +10,12 @@ enum NotificationType {
   paymentSuccess,
   limitedStock,
   // API Types
-  low_stock,
+  lowStock,
   broadcast,
-  cart_offer,
-  order_status,
-  low_stock_favorite,
-  favorite_offer,
+  cartOffer,
+  orderStatus,
+  lowStockFavorite,
+  favoriteOffer,
 }
 
 class NotificationItem extends StatelessWidget {
@@ -33,10 +33,8 @@ class NotificationItem extends StatelessWidget {
   final DateTime time;
   final NotificationType type;
 
-  String _formatDateTime(BuildContext context) {
-    // Example: "28/12/2025 10:30 AM"
-    return DateFormat('dd/MM/yyyy hh:mm a').format(time);
-  }
+  String _formatDateTime(BuildContext context) =>
+      DateFormat('dd/MM/yyyy hh:mm a').format(time);
 
   @override
   Widget build(BuildContext context) {
@@ -89,7 +87,7 @@ class NotificationItem extends StatelessWidget {
       case NotificationType.orderConfirmed:
       case NotificationType.orderShipped:
       case NotificationType.paymentSuccess:
-      case NotificationType.order_status:
+      case NotificationType.orderStatus:
         final bool isCancelled =
             subtitle.contains('إلغاء') || title.contains('إلغاء');
         if (isCancelled) {
@@ -105,8 +103,8 @@ class NotificationItem extends StatelessWidget {
           iconColor: Colors.blue,
         );
       case NotificationType.specialOffer:
-      case NotificationType.cart_offer:
-      case NotificationType.favorite_offer:
+      case NotificationType.cartOffer:
+      case NotificationType.favoriteOffer:
         return _iconContainer(
           icon: Icons.local_offer_outlined,
           backgroundColor: const Color(0xFFFFECB3),
@@ -119,8 +117,8 @@ class NotificationItem extends StatelessWidget {
           iconColor: Colors.deepOrange,
         );
       case NotificationType.limitedStock:
-      case NotificationType.low_stock:
-      case NotificationType.low_stock_favorite:
+      case NotificationType.lowStock:
+      case NotificationType.lowStockFavorite:
         return _iconContainer(
           icon: Icons.warning_amber_rounded,
           backgroundColor: const Color(0xFFFFF3E0),
