@@ -43,6 +43,8 @@ class CategoryItemsCubit extends Cubit<CategoryItemsState> {
       final currentPage = response.data?.currentPage ?? 1;
       final lastPage = response.data?.lastPage ?? 1;
 
+      final extraction = _extractAttributes(products);
+
       emit(
         state.copyWith(
           status: CategoryItemsStatus.success,
@@ -50,6 +52,10 @@ class CategoryItemsCubit extends Cubit<CategoryItemsState> {
           currentPage: currentPage,
           lastPage: lastPage,
           hasReachedMax: currentPage >= lastPage,
+          availableBrands: _extractBrands(products),
+          availableAttributes: extraction.attributes,
+          minPrice: extraction.minPrice,
+          maxPrice: extraction.maxPrice,
         ),
       );
       _applyCurrentFilterAndSort();
@@ -86,6 +92,8 @@ class CategoryItemsCubit extends Cubit<CategoryItemsState> {
       final currentPage = response.data?.currentPage ?? nextPage;
       final lastPage = response.data?.lastPage ?? state.lastPage;
 
+      final extraction = _extractAttributes(updatedProducts);
+
       emit(
         state.copyWith(
           products: updatedProducts,
@@ -93,6 +101,10 @@ class CategoryItemsCubit extends Cubit<CategoryItemsState> {
           lastPage: lastPage,
           hasReachedMax: currentPage >= lastPage,
           isLoadingMore: false,
+          availableBrands: _extractBrands(updatedProducts),
+          availableAttributes: extraction.attributes,
+          minPrice: extraction.minPrice,
+          maxPrice: extraction.maxPrice,
         ),
       );
       _applyCurrentFilterAndSort();
@@ -103,17 +115,17 @@ class CategoryItemsCubit extends Cubit<CategoryItemsState> {
   }
 
   void applyFilter(ProductFilter filter) {
-    emit(state.copyWith(activeFilter: filter));
+    emit(state.copyWith(activeFilter: () => filter));
     _applyCurrentFilterAndSort();
   }
 
   void applySort(ProductSort sort) {
-    emit(state.copyWith(activeSort: sort));
+    emit(state.copyWith(activeSort: () => sort));
     _applyCurrentFilterAndSort();
   }
 
   void resetFilter() {
-    emit(state.copyWith());
+    emit(state.copyWith(activeFilter: () => null));
     _applyCurrentFilterAndSort();
   }
 
@@ -121,20 +133,52 @@ class CategoryItemsCubit extends Cubit<CategoryItemsState> {
     List<CategoryProduct> filtered = List.from(state.products);
 
     // Filter
+    // Filter
     final filter = state.activeFilter;
     if (filter != null && !filter.isEmpty) {
       filtered = filtered.where((product) {
-        final matchesBrand =
-            filter.brandIndex == null || product.brandId == filter.brandIndex;
-        // Note: Color filtering skipped for now as CategoryProduct doesn't have colorIndex directly.
-        // Assuming price filtering uses product.displayPrice
+        // Brand Filtering
+        bool matchesBrand = true;
+        if (filter.brandName != null) {
+          matchesBrand =
+              product.brand?.name?.trim().toLowerCase() ==
+              filter.brandName!.trim().toLowerCase();
+        }
+
+        // Price Filtering
         final price = double.tryParse(product.displayPrice) ?? 0.0;
         final matchesPrice =
             filter.priceRange == null ||
             (price >= filter.priceRange!.start &&
                 price <= filter.priceRange!.end);
 
-        return matchesBrand && matchesPrice;
+        // Attributes Filtering (Internal to Product)
+        bool matchesAttributes = true;
+        if (filter.selectedAttributes != null &&
+            filter.selectedAttributes!.isNotEmpty) {
+          for (final entry in filter.selectedAttributes!.entries) {
+            final key = entry.key;
+            final value = entry.value;
+            final productValue = product.attributes?[key];
+            if (productValue is List) {
+              if (!productValue.any(
+                (v) =>
+                    v.toString().trim().toLowerCase() ==
+                    value.trim().toLowerCase(),
+              )) {
+                matchesAttributes = false;
+                break;
+              }
+            } else if (productValue == null ||
+                productValue.toString().trim().toLowerCase() !=
+                    value.trim().toLowerCase()) {
+              matchesAttributes = false;
+              break;
+            }
+          }
+        }
+
+        return matchesBrand && matchesPrice && matchesAttributes;
       }).toList();
     }
 
@@ -195,5 +239,51 @@ class CategoryItemsCubit extends Cubit<CategoryItemsState> {
     }
 
     emit(state.copyWith(filteredProducts: filtered));
+  }
+
+  List<String> _extractBrands(List<CategoryProduct> products) =>
+      products.map((p) => p.brand?.name).whereType<String>().toSet().toList()
+        ..sort();
+
+  ({Map<String, List<String>> attributes, double minPrice, double maxPrice})
+  _extractAttributes(List<CategoryProduct> products) {
+    final Map<String, Set<String>> attributesMap = {};
+    double minPrice = double.infinity;
+    double maxPrice = -double.infinity;
+
+    for (final product in products) {
+      // Calculate price bounds
+      final double price = double.tryParse(product.displayPrice) ?? 0.0;
+      if (price < minPrice) minPrice = price;
+      if (price > maxPrice) maxPrice = price;
+
+      if (product.attributes != null) {
+        product.attributes!.forEach((key, value) {
+          if (value != null) {
+            final targetSet = attributesMap.putIfAbsent(key, () => {});
+            if (value is List) {
+              for (final v in value) {
+                targetSet.add(v.toString().trim());
+              }
+            } else {
+              targetSet.add(value.toString().trim());
+            }
+          }
+        });
+      }
+    }
+
+    // Fallback if no products or infinite values
+    if (products.isEmpty || minPrice == double.infinity) {
+      minPrice = 0;
+      maxPrice = 100000;
+    }
+
+    final attributes = attributesMap.map((key, values) {
+      final sortedValues = values.toList()..sort();
+      return MapEntry(key, sortedValues);
+    });
+
+    return (attributes: attributes, minPrice: minPrice, maxPrice: maxPrice);
   }
 }

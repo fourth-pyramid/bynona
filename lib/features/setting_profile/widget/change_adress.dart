@@ -1,24 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:internet_state_manager/internet_state_manager.dart';
+
 import '../../../core/service/dio_helper.dart';
+import '../../../core/utils/navigation_helper.dart';
 import '../../../core/utils/responsive_helper.dart';
-import '../../../core/utils/widgets/custom_form_field.dart';
 import '../../../core/utils/widgets/custom_loading_indicator.dart';
+
 import '../../../l10n/app_localizations.dart';
+import '../../../core/utils/governorates_data.dart';
+import 'add_new_address.dart';
+import '../model/address_model.dart';
 
-class Address {
-  Address({required this.id, required this.nameAddress, required this.address});
-
-  factory Address.fromJson(Map<String, dynamic> json) => Address(
-    id: json['id'],
-    nameAddress: json['name_address'],
-    address: json['address'],
-  );
-
-  final int id;
-  final String nameAddress;
-  final String address;
-}
+final List<String> egyptGovernorates = egyptGovernoratesList
+    .map((e) => e.name)
+    .toList();
 
 class ChangeAddress extends StatefulWidget {
   const ChangeAddress({super.key});
@@ -30,8 +25,8 @@ class ChangeAddress extends StatefulWidget {
 class _ChangeAddressState extends State<ChangeAddress> {
   late Future<List<Address>> addressesFuture;
 
-  final FocusNode _nameFocus = FocusNode();
-  final FocusNode _addressFocus = FocusNode();
+  List<String> governorates = egyptGovernorates;
+  bool isGovernoratesLoading = false;
 
   @override
   void initState() {
@@ -41,8 +36,6 @@ class _ChangeAddressState extends State<ChangeAddress> {
 
   @override
   void dispose() {
-    _nameFocus.dispose();
-    _addressFocus.dispose();
     super.dispose();
   }
 
@@ -60,11 +53,16 @@ class _ChangeAddressState extends State<ChangeAddress> {
   Future<bool> createAddress({
     required String nameAddress,
     required String address,
+    required String governorate,
   }) async {
     try {
       await DioHelper.postData(
         url: 'address/create',
-        data: {'name_address': nameAddress, 'address': address},
+        data: {
+          'name_address': nameAddress,
+          'address': address,
+          'governorate': governorate,
+        },
       );
       return true;
     } catch (e) {
@@ -76,6 +74,7 @@ class _ChangeAddressState extends State<ChangeAddress> {
     required int id,
     required String nameAddress,
     required String address,
+    required String governorate,
   }) async {
     try {
       await DioHelper.putData(
@@ -84,6 +83,7 @@ class _ChangeAddressState extends State<ChangeAddress> {
           'address_id': id.toString(),
           'name_address': nameAddress,
           'address': address,
+          'governorate': governorate,
         },
       );
       return true;
@@ -105,92 +105,6 @@ class _ChangeAddressState extends State<ChangeAddress> {
     setState(() {
       addressesFuture = fetchAddresses();
     });
-  }
-
-  void _showAddressDialog({Address? address}) {
-    final localizations = AppLocalizations.of(context)!;
-    final nameController = TextEditingController(
-      text: address?.nameAddress ?? '',
-    );
-    final addressController = TextEditingController(
-      text: address?.address ?? '',
-    );
-    final formKey = GlobalKey<FormState>();
-
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(
-          address == null
-              ? localizations.add_new_address_text
-              : localizations.edit_address_title_text,
-        ),
-        content: SingleChildScrollView(
-          child: Form(
-            key: formKey,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                CustomFormField(
-                  theme: Theme.of(context),
-                  controller: nameController,
-                  focusNode: _nameFocus,
-                  hint: localizations.address_name_text,
-                  validator: (value) => value == null || value.isEmpty
-                      ? localizations.required_text
-                      : null,
-                ),
-                SizedBox(height: 12.toH),
-                CustomFormField(
-                  theme: Theme.of(context),
-                  controller: addressController,
-                  focusNode: _addressFocus,
-                  hint: localizations.address_text,
-                  validator: (value) => value == null || value.isEmpty
-                      ? localizations.required_text
-                      : null,
-                ),
-              ],
-            ),
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(localizations.cancel_text),
-          ),
-          ElevatedButton(
-            onPressed: () async {
-              if (!formKey.currentState!.validate()) return;
-              Navigator.pop(context);
-
-              bool success;
-              if (address == null) {
-                // إنشاء جديد
-                success = await createAddress(
-                  nameAddress: nameController.text,
-                  address: addressController.text,
-                );
-              } else {
-                // تعديل
-                success = await updateAddress(
-                  id: address.id,
-                  nameAddress: nameController.text,
-                  address: addressController.text,
-                );
-              }
-
-              if (success) _refreshAddresses();
-            },
-            child: Text(
-              address == null
-                  ? localizations.add_text
-                  : localizations.edit_text,
-            ),
-          ),
-        ],
-      ),
-    );
   }
 
   void _confirmDeleteAddress(Address address) {
@@ -227,7 +141,16 @@ class _ChangeAddressState extends State<ChangeAddress> {
 
     return Scaffold(
       floatingActionButton: FloatingActionButton(
-        onPressed: () => _showAddressDialog(),
+        onPressed: () async {
+          final result = await navigateWithTransition<bool>(
+            context,
+            const AddNewAddress(),
+            type: TransitionType.fade,
+          );
+          if (result == true) {
+            _refreshAddresses();
+          }
+        },
         child: const Icon(Icons.add),
       ),
       appBar: AppBar(title: Text(localizations.your_addresses_text)),
@@ -273,21 +196,33 @@ class _ChangeAddressState extends State<ChangeAddress> {
                       horizontal: 8.toW,
                       vertical: 6.toH,
                     ),
-                    child: ListTile(
-                      leading: Icon(
-                        Icons.location_on,
-                        size: 30.toW,
-                        color: theme.colorScheme.primary,
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(vertical: 10.0.toH),
+                      child: ListTile(
+                        leading: Icon(
+                          Icons.location_on,
+                          size: 30.toW,
+                          color: theme.colorScheme.primary,
+                        ),
+                        title: Text(
+                          address.nameAddress,
+                          style: theme.textTheme.titleMedium,
+                        ),
+                        subtitle: Text(
+                          address.address,
+                          style: theme.textTheme.bodyMedium,
+                        ),
+                        onTap: () async {
+                          final result = await navigateWithTransition<bool>(
+                            context,
+                            AddNewAddress(address: address),
+                            type: TransitionType.fade,
+                          );
+                          if (result == true) {
+                            _refreshAddresses();
+                          }
+                        },
                       ),
-                      title: Text(
-                        address.nameAddress,
-                        style: theme.textTheme.titleMedium,
-                      ),
-                      subtitle: Text(
-                        address.address,
-                        style: theme.textTheme.bodyMedium,
-                      ),
-                      onTap: () => _showAddressDialog(address: address),
                     ),
                   ),
                 );

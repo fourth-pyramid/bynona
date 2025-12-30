@@ -209,31 +209,34 @@ class _LayoutViewState extends State<LayoutView> {
               );
             }).toList(),
           ),
-          bottomNavigationBar: Directionality(
-            textDirection: TextDirection.ltr,
-            child: CircleNavBar(
-              activeIcons: LayoutTab.values
-                  .map(
-                    (tab) => Icon(tab.icon, color: theme.colorScheme.onPrimary),
-                  )
-                  .toList(),
-              inactiveIcons: LayoutTab.values
-                  .map(
-                    (tab) => Icon(
-                      tab.icon,
-                      color: theme.iconTheme.color?.withAlpha(150),
-                    ),
-                  )
-                  .toList(),
-              color: isDark ? const Color(0xff1E1E1E) : Colors.white,
-              circleColor: theme.primaryColor,
-              height: 70.toH,
-              activeIndex: _currentTab.index,
-              onTap: (index) =>
-                  setState(() => _currentTab = LayoutTab.fromIndex(index)),
-              cornerRadius: BorderRadius.only(
-                bottomRight: Radius.circular(24.toR),
-                bottomLeft: Radius.circular(24.toR),
+          bottomNavigationBar: SafeArea(
+            child: Directionality(
+              textDirection: TextDirection.ltr,
+              child: CircleNavBar(
+                activeIcons: LayoutTab.values
+                    .map(
+                      (tab) =>
+                          Icon(tab.icon, color: theme.colorScheme.onPrimary),
+                    )
+                    .toList(),
+                inactiveIcons: LayoutTab.values
+                    .map(
+                      (tab) => Icon(
+                        tab.icon,
+                        color: theme.iconTheme.color?.withAlpha(150),
+                      ),
+                    )
+                    .toList(),
+                color: isDark ? const Color(0xff1E1E1E) : Colors.white,
+                circleColor: theme.primaryColor,
+                height: 70.toH,
+                activeIndex: _currentTab.index,
+                onTap: (index) =>
+                    setState(() => _currentTab = LayoutTab.fromIndex(index)),
+                cornerRadius: BorderRadius.only(
+                  bottomRight: Radius.circular(24.toR),
+                  bottomLeft: Radius.circular(24.toR),
+                ),
               ),
             ),
           ),

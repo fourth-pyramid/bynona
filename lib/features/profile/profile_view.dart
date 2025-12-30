@@ -111,18 +111,19 @@ class ProfileView extends StatelessWidget {
                         {
                           'title': localizations.settings_text,
                           'items': [
-                            {
-                              'title': localizations.notifications_text,
-                              'subtitle': localizations.notifications_text,
-                              'image': 'assets/icons/notification.png',
-                              'onTap': () {
-                                navigateWithTransition(
-                                  context,
-                                  const NotificationView(),
-                                  type: TransitionType.fade,
-                                );
+                            if (isLoggedIn)
+                              {
+                                'title': localizations.notifications_text,
+                                'subtitle': localizations.notifications_text,
+                                'image': 'assets/icons/notification.png',
+                                'onTap': () {
+                                  navigateWithTransition(
+                                    context,
+                                    const NotificationView(),
+                                    type: TransitionType.fade,
+                                  );
+                                },
                               },
-                            },
                             {
                               'title': localizations.change_language_text,
                               'subtitle': languageText,

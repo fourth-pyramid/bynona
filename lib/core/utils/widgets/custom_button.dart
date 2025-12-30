@@ -75,7 +75,10 @@ class _CustomButtonState extends State<CustomButton> {
               });
 
               try {
-                widget.onPressed!();
+                final dynamic result = (widget.onPressed as dynamic)?.call();
+                if (result is Future) {
+                  await result;
+                }
               } finally {
                 if (mounted) {
                   setState(() {

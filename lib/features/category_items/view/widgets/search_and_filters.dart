@@ -34,14 +34,12 @@ class SearchAndFilters extends StatelessWidget {
           child: Row(
             children: [
               const FilterWidget(),
-
               Container(
                 width: 1,
                 height: 28.toH,
                 color: Colors.grey.withAlpha((0.5 * 255).toInt()),
                 margin: EdgeInsetsDirectional.symmetric(horizontal: 8.toW),
               ),
-
               const SortWidget(),
             ],
           ),

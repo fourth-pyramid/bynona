@@ -34,11 +34,13 @@ enum ProductSort {
 }
 
 class ProductFilter {
-  ProductFilter({this.brandIndex, this.priceRange, this.colorIndex});
-  final int? brandIndex;
+  ProductFilter({this.brandName, this.priceRange, this.selectedAttributes});
+  final String? brandName;
   final RangeValues? priceRange;
-  final int? colorIndex;
+  final Map<String, String>? selectedAttributes;
 
   bool get isEmpty =>
-      brandIndex == null && priceRange == null && colorIndex == null;
+      brandName == null &&
+      priceRange == null &&
+      (selectedAttributes == null || selectedAttributes!.isEmpty);
 }

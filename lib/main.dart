@@ -3,11 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:internet_state_manager/internet_state_manager.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-// import 'package:splash_master/core/splash_master.dart';
 
 import 'core/main/app_content.dart';
 import 'core/main/app_initializer.dart';
-import 'core/main/restart_widget.dart';
 import 'core/service/service_locator.dart';
 
 import 'features/setting_profile/view_model/language_cubit/language_cubit.dart';
@@ -34,7 +32,7 @@ Future<void> main() async {
       ],
       child: InternetStateManagerInitializer(
         options: InternetStateOptions(
-          checkConnectionPeriodic: const Duration(seconds: 3),
+          checkConnectionPeriodic: const Duration(seconds: 5),
           labels: InternetStateLabels(
             noInternetTitle: () => lookupAppLocalizations(
               getIt<LanguageCubit>().state.locale,
@@ -47,12 +45,11 @@ Future<void> main() async {
             ).try_again_text,
           ),
         ),
-        child: RestartWidget(
-          child: AppContent(
-            initialTokenValid: result.tokenValid,
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-          ),
+
+        child: AppContent(
+          initialTokenValid: result.tokenValid,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
         ),
       ),
     ),

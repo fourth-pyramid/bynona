@@ -12,6 +12,7 @@ class CheckoutCubit extends Cubit<CheckoutState> {
     required String userAddress,
     required String userName,
     required String userPhone,
+    int? governorateId,
   }) async {
     emit(CheckoutLoading());
     try {
@@ -19,6 +20,7 @@ class CheckoutCubit extends Cubit<CheckoutState> {
         userAddress: userAddress,
         userName: userName,
         userPhone: userPhone,
+        governorateId: governorateId,
       );
       emit(CheckoutSuccess());
     } catch (e) {
@@ -26,11 +28,13 @@ class CheckoutCubit extends Cubit<CheckoutState> {
     }
   }
 
-  Future<void> getShippingFee() async {
+  Future<void> getShippingFee({int? governorateId}) async {
     emit(ShippingFeeLoading());
     try {
-      final shippingFee = await checkoutRepo.getShippingFee();
-      emit(ShippingFeeSuccess(shippingFee));
+      final result = await checkoutRepo.getShippingFee(
+        governorateId: governorateId,
+      );
+      emit(ShippingFeeSuccess(result));
     } catch (e) {
       emit(ShippingFeeError(e.toString()));
     }
