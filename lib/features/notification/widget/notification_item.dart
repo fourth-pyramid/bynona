@@ -1,95 +1,262 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
+import '../../../../core/service/service_locator.dart';
 import '../../../../core/utils/responsive_helper.dart';
-
-enum NotificationType {
-  orderConfirmed,
-  specialOffer,
-  orderShipped,
-  reward,
-  paymentSuccess,
-  limitedStock,
-  // API Types
-  lowStock,
-  broadcast,
-  cartOffer,
-  orderStatus,
-  lowStockFavorite,
-  favoriteOffer,
-}
+import '../../cart/model/cart_response.dart';
+import '../../cart/repo/cart_repo.dart';
+import '../../favorites/repo/favorite_repo.dart';
+import '../../orders/view/widgets/order_details_view.dart';
+import '../../product/view/product_details_view.dart';
+import '../model/notification_model.dart';
+import '../view_model/notification_cubit.dart';
 
 class NotificationItem extends StatelessWidget {
-  const NotificationItem({
-    required this.title,
-    required this.subtitle,
-    required this.time,
-    required this.type,
+  const NotificationItem({required this.notification, super.key});
 
-    super.key,
-  });
-
-  final String title;
-  final String subtitle;
-  final DateTime time;
-  final NotificationType type;
+  final NotificationModel notification;
 
   String _formatDateTime(BuildContext context) =>
-      DateFormat('dd/MM/yyyy hh:mm a').format(time);
+      DateFormat('dd/MM/yyyy hh:mm a').format(notification.time);
+
+  Future<void> _handleNotificationTap(BuildContext context) async {
+    // Clear any active SnackBars for a cleaner experience
+    ScaffoldMessenger.of(context).clearSnackBars();
+
+    // Mark as read locally for immediate UI update
+    final cubit = context.read<NotificationCubit>();
+    if (!notification.isRead && !cubit.isNotificationRead(notification.id)) {
+      cubit.markAsReadLocally(notification.id);
+    }
+
+    // Navigate based on notification type and data
+    if (notification.data != null) {
+      // Handle both String and int types from API
+      final productIdRaw = notification.data!['product_id'];
+      final orderIdRaw = notification.data!['order_id'];
+
+      final productId = productIdRaw is int
+          ? productIdRaw
+          : (productIdRaw is String ? int.tryParse(productIdRaw) : null);
+
+      final orderId = orderIdRaw is int
+          ? orderIdRaw
+          : (orderIdRaw is String ? int.tryParse(orderIdRaw) : null);
+
+      // Check if product exists in Cart or Favorites for product-related notifications
+      if (productId != null && _shouldNavigateToProduct(notification.type)) {
+        try {
+          // Run both checks in parallel for better performance
+          final results = await Future.wait([
+            getIt<CartRepo>().getCart(),
+            getIt<FavoriteRepo>().getFavorites(),
+          ]);
+
+          final cartResponse = results[0];
+          final favoritesResponse = results[1] as Map<String, dynamic>?;
+
+          bool isInCart = false;
+          if (cartResponse != null && cartResponse is CartResponse) {
+            final cart = cartResponse.cart;
+            if (cart != null) {
+              isInCart = cart.items.any((item) => item.productId == productId);
+            }
+          }
+
+          bool isInFavorites = false;
+          if (favoritesResponse != null &&
+              (favoritesResponse['data'] as Map<String, dynamic>?) != null &&
+              ((favoritesResponse['data'] as Map<String, dynamic>)['data']
+                      as List?) !=
+                  null) {
+            final List data =
+                (favoritesResponse['data'] as Map<String, dynamic>)['data']
+                    as List;
+            for (var e in data) {
+              final item = e as Map<String, dynamic>;
+              final id = item['id'] is int
+                  ? item['id']
+                  : (item['id'] is String ? int.tryParse(item['id']) : null);
+              if (id == productId) {
+                isInFavorites = true;
+                break;
+              }
+            }
+          }
+
+          // Case 1: Cart-related alerts
+          if ((notification.type == NotificationType.cartOffer ||
+                  notification.type == NotificationType.lowStock) &&
+              !isInCart) {
+            if (context.mounted) {
+              _showErrorMessage(
+                context,
+                customMessage: 'هذا المنتج غير موجود في السلة حالياً',
+              );
+            }
+            return;
+          }
+
+          // Case 2: Favorite-related alerts
+          if ((notification.type == NotificationType.favoriteOffer ||
+                  notification.type == NotificationType.lowStockFavorite) &&
+              !isInFavorites) {
+            if (context.mounted) {
+              _showErrorMessage(
+                context,
+                customMessage: 'هذا المنتج غير موجود في المفضلة حالياً',
+              );
+            }
+            return;
+          }
+
+          // Case 3: General stock alerts (checking both)
+          if (notification.type == NotificationType.limitedStock &&
+              !isInCart &&
+              !isInFavorites) {
+            if (context.mounted) {
+              _showErrorMessage(
+                context,
+                customMessage:
+                    'هذا المنتج غير موجود في السلة أو المفضلة حالياً',
+              );
+            }
+            return;
+          }
+        } catch (e) {
+          // If error fetching, assume it might not be available or show error
+          if (context.mounted) _showErrorMessage(context);
+          return;
+        }
+      }
+
+      if (!context.mounted) return;
+
+      // Navigate to product details for product-related notifications
+      if (productId != null && _shouldNavigateToProduct(notification.type)) {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => ProductDetailsView(productId: productId),
+          ),
+        );
+      }
+      // Navigate to order details for order-related notifications
+      else if (orderId != null &&
+          notification.type == NotificationType.orderStatus) {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => OrderDetailsView(orderId: orderId),
+          ),
+        );
+      }
+      // Show error message if no valid data
+      else {
+        _showErrorMessage(context);
+      }
+    } else {
+      // No data in notification
+      _showErrorMessage(context);
+    }
+  }
+
+  void _showErrorMessage(BuildContext context, {String? customMessage}) {
+    final message =
+        customMessage ??
+        (notification.type == NotificationType.favoriteOffer ||
+                notification.type == NotificationType.cartOffer
+            ? 'عذراً، هذا العرض لم يعد متاحاً'
+            : notification.type == NotificationType.orderStatus
+            ? 'عذراً، لا يمكن عرض تفاصيل هذا الطلب'
+            : 'عذراً، هذا المحتوى غير متاح حالياً');
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message),
+        //  backgroundColor: Colors.orange,
+        duration: const Duration(seconds: 3),
+      ),
+    );
+  }
+
+  bool _shouldNavigateToProduct(NotificationType type) =>
+      type == NotificationType.favoriteOffer ||
+      type == NotificationType.cartOffer ||
+      type == NotificationType.lowStock ||
+      type == NotificationType.lowStockFavorite ||
+      type == NotificationType.limitedStock;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final cubit = context.read<NotificationCubit>();
+    final isUnread =
+        !notification.isRead && !cubit.isNotificationRead(notification.id);
 
-    return Container(
-      margin: EdgeInsets.symmetric(horizontal: 16.toW, vertical: 6.toH),
-      padding: EdgeInsets.all(14.toW),
-      decoration: BoxDecoration(borderRadius: BorderRadius.circular(16.toR)),
-
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _buildIcon(context),
-          SizedBox(width: 12.toW),
-          Expanded(
-            child: Column(
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 16.toW, vertical: 6.toH),
+      child: Material(
+        color: isUnread
+            ? theme.primaryColor.withAlpha((0.5 * 255).toInt())
+            : Colors.transparent,
+        borderRadius: BorderRadius.circular(16.toR),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: () => _handleNotificationTap(context),
+          child: Padding(
+            padding: EdgeInsets.all(14.toW),
+            child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  title,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                SizedBox(height: 4.toH),
-                Text(
-                  subtitle,
-                  style: theme.textTheme.bodySmall?.copyWith(),
-                  maxLines: 3,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                SizedBox(height: 8.toH),
-                Text(
-                  _formatDateTime(context),
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.textTheme.bodySmall?.color?.withAlpha(150),
+                _buildIcon(context),
+                SizedBox(width: 12.toW),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        notification.title,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      SizedBox(height: 4.toH),
+                      Text(
+                        notification.subtitle,
+                        style: theme.textTheme.bodySmall?.copyWith(),
+                        maxLines: 3,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      SizedBox(height: 8.toH),
+                      Text(
+                        _formatDateTime(context),
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: theme.textTheme.bodySmall?.color?.withAlpha(
+                            150,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],
             ),
           ),
-        ],
+        ),
       ),
     );
   }
 
   Widget _buildIcon(BuildContext context) {
-    switch (type) {
+    switch (notification.type) {
       case NotificationType.orderConfirmed:
       case NotificationType.orderShipped:
       case NotificationType.paymentSuccess:
       case NotificationType.orderStatus:
         final bool isCancelled =
-            subtitle.contains('إلغاء') || title.contains('إلغاء');
+            notification.subtitle.contains('إلغاء') ||
+            notification.title.contains('إلغاء');
         if (isCancelled) {
           return _iconContainer(
             icon: Icons.cancel_outlined,

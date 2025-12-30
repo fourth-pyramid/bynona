@@ -20,42 +20,47 @@ class CategoryProduct {
     this.categories,
     this.offers,
     this.variants,
+    this.attributes,
   });
 
-  factory CategoryProduct.fromJson(Map<String, dynamic> json) =>
-      CategoryProduct(
-        id: json['id'] is int
-            ? json['id'] as int
-            : int.tryParse(json['id']?.toString() ?? '0'),
-        minQuantity: json['min_quantity'] as int?,
-        stock: json['stock'] as int?,
-        createdAt: json['created_at'] == null
-            ? null
-            : DateTime.tryParse(json['created_at'] as String),
-        updatedAt: json['updated_at'] == null
-            ? null
-            : DateTime.tryParse(json['updated_at'] as String),
-        brandId: json['brand_id'] as int?,
-        name: json['name'] as String? ?? json['title'] as String?,
-        desc: json['description'] as String? ?? json['desc'] as String?,
-        price: json['price']?.toString(),
-        imagePath: json['image_path'] as String?,
-        imagesPath: (json['images_path'] as List<dynamic>?)
-            ?.map((e) => e.toString())
-            .toList(),
-        brand: json['brand'] is Map<String, dynamic>
-            ? Brand.fromJson(json['brand'] as Map<String, dynamic>)
-            : null,
-        categories: (json['categories'] as List<dynamic>?)
-            ?.map((e) => ItemCategory.fromJson(e as Map<String, dynamic>))
-            .toList(),
-        offers: (json['offers'] as List<dynamic>?)
-            ?.map((e) => Offer.fromJson(e as Map<String, dynamic>))
-            .toList(),
-        variants: (json['variants'] as List<dynamic>?)
-            ?.map((e) => Variant.fromJson(e as Map<String, dynamic>))
-            .toList(),
-      );
+  factory CategoryProduct.fromJson(Map<String, dynamic> json) {
+    final brandData = json['brand'] is Map<String, dynamic>
+        ? Brand.fromJson(json['brand'] as Map<String, dynamic>)
+        : null;
+
+    return CategoryProduct(
+      id: json['id'] is int
+          ? json['id'] as int
+          : int.tryParse(json['id']?.toString() ?? '0'),
+      minQuantity: json['min_quantity'] as int?,
+      stock: json['stock'] as int?,
+      createdAt: json['created_at'] == null
+          ? null
+          : DateTime.tryParse(json['created_at'] as String),
+      updatedAt: json['updated_at'] == null
+          ? null
+          : DateTime.tryParse(json['updated_at'] as String),
+      brandId: json['brand_id'] as int? ?? brandData?.id,
+      name: json['name'] as String? ?? json['title'] as String?,
+      desc: json['description'] as String? ?? json['desc'] as String?,
+      price: json['price']?.toString(),
+      imagePath: json['image_path'] as String?,
+      imagesPath: (json['images_path'] as List<dynamic>?)
+          ?.map((e) => e.toString())
+          .toList(),
+      brand: brandData,
+      categories: (json['categories'] as List<dynamic>?)
+          ?.map((e) => ItemCategory.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      offers: (json['offers'] as List<dynamic>?)
+          ?.map((e) => Offer.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      variants: (json['variants'] as List<dynamic>?)
+          ?.map((e) => Variant.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      attributes: json['attributes'] as Map<String, dynamic>?,
+    );
+  }
   int? id;
   int? minQuantity;
   int? stock;
@@ -71,6 +76,7 @@ class CategoryProduct {
   List<ItemCategory>? categories;
   List<Offer>? offers;
   List<Variant>? variants;
+  Map<String, dynamic>? attributes;
 
   String get displayPrice => price != null && price != '0'
       ? price!
@@ -98,5 +104,6 @@ class CategoryProduct {
     'categories': categories?.map((e) => e.toJson()).toList(),
     'offers': offers?.map((e) => e.toJson()).toList(),
     'variants': variants?.map((e) => e.toJson()).toList(),
+    'attributes': attributes,
   };
 }

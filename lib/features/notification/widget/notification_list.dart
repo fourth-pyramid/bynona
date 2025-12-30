@@ -1,119 +1,62 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/utils/responsive_helper.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../model/notification_model.dart';
+import '../view_model/notification_cubit.dart';
+import '../view_model/notification_state.dart';
 import 'notification_item.dart';
 
-class NotificationModel {
-  const NotificationModel({
-    required this.id,
-    required this.title,
-    required this.subtitle,
-    required this.time,
-    required this.type,
-    this.isHighlighted = false,
-  });
-
-  factory NotificationModel.fromJson(Map<String, dynamic> json) {
-    NotificationType getNotificationType(String? type) {
-      switch (type) {
-        case 'low_stock':
-          return NotificationType.lowStock;
-        case 'low_stock_favorite':
-          return NotificationType.lowStockFavorite;
-        case 'broadcast':
-          return NotificationType.broadcast;
-        case 'cart_offer':
-          return NotificationType.cartOffer;
-        case 'favorite_offer':
-          return NotificationType.favoriteOffer;
-        case 'order_status':
-          return NotificationType.orderStatus;
-        default:
-          return NotificationType.broadcast;
-      }
-    }
-
-    return NotificationModel(
-      id: json['id'] as int,
-      title: json['title'] as String,
-      subtitle: json['body'] as String,
-      time: DateTime.parse(json['created_at'] as String),
-      type: getNotificationType(json['type'] as String?),
-    );
-  }
-
-  final int id;
-  final String title;
-  final String subtitle;
-  final DateTime time;
-  final NotificationType type;
-  final bool isHighlighted;
-}
-
 class NotificationList extends StatelessWidget {
-  const NotificationList({
-    required this.selectedIndex,
-    required this.notifications,
-    super.key,
-  });
-
-  final int selectedIndex;
-  final List<NotificationModel> notifications;
-
-  List<NotificationModel> get _filteredNotifications {
-    if (selectedIndex == 0) return notifications;
-
-    return notifications.where((notification) {
-      if (selectedIndex == 1) {
-        return notification.type == NotificationType.orderStatus;
-      }
-      if (selectedIndex == 2) {
-        return notification.type == NotificationType.cartOffer ||
-            notification.type == NotificationType.favoriteOffer ||
-            notification.type == NotificationType.specialOffer;
-      }
-      if (selectedIndex == 3) {
-        return notification.type == NotificationType.lowStock ||
-            notification.type == NotificationType.lowStockFavorite ||
-            notification.type == NotificationType.limitedStock;
-      }
-      return true;
-    }).toList();
-  }
+  const NotificationList({super.key});
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final filtered = _filteredNotifications;
     final localizations = AppLocalizations.of(context)!;
 
-    if (filtered.isEmpty) {
-      return Center(
-        child: Padding(
-          padding: EdgeInsets.all(32.toW),
-          child: Text(
-            localizations.no_notifications_message_text,
-            style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey),
-          ),
-        ),
-      );
-    }
+    return BlocSelector<
+      NotificationCubit,
+      NotificationState,
+      List<NotificationModel>
+    >(
+      selector: (state) {
+        if (state is NotificationSuccess) {
+          return state.filteredNotifications;
+        }
+        return [];
+      },
+      builder: (context, filtered) {
+        if (filtered.isEmpty) {
+          return Center(
+            child: Padding(
+              padding: EdgeInsets.all(32.toW),
+              child: Text(
+                localizations.no_notifications_message_text,
+                style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey),
+              ),
+            ),
+          );
+        }
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        ...filtered.map(
-          (n) => NotificationItem(
-            title: n.title,
-            subtitle: n.subtitle,
-            time: n.time,
-            type: n.type,
-          ),
-        ),
-        SizedBox(height: 16.toH),
-        _buildMarkAllReadButton(context),
-        SizedBox(height: 24.toH),
-      ],
+        return ListView.builder(
+          padding: EdgeInsets.zero,
+          itemCount: filtered.length + 1,
+          itemBuilder: (context, index) {
+            if (index == filtered.length) {
+              return Column(
+                children: [
+                  SizedBox(height: 16.toH),
+                  _buildMarkAllReadButton(context),
+                  SizedBox(height: 24.toH),
+                ],
+              );
+            }
+            final n = filtered[index];
+            return NotificationItem(key: ValueKey(n.id), notification: n);
+          },
+        );
+      },
     );
   }
 
@@ -142,7 +85,7 @@ class NotificationList extends StatelessWidget {
           SizedBox(height: 12.toH),
           Text(
             localizations.all_caught_up_message_text,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+            style: theme.textTheme.bodyMedium?.copyWith(
               color: theme.textTheme.bodyMedium?.color?.withAlpha(150),
             ),
           ),

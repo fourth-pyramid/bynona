@@ -1,5 +1,5 @@
+import '../model/notification_model.dart';
 import '../service/notification_service.dart';
-import '../widget/notification_list.dart';
 
 class NotificationRepo {
   NotificationRepo(this._service);
@@ -14,4 +14,8 @@ class NotificationRepo {
       rethrow;
     }
   }
+
+  // Future<void> markAsRead(int notificationId) async {
+  //   await _service.markAsRead(notificationId);
+  // }
 }

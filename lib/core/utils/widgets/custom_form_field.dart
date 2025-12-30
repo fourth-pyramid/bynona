@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../responsive_helper.dart';
@@ -19,6 +20,7 @@ class CustomFormField extends StatelessWidget {
     this.keyboardType = TextInputType.text,
     this.obscureText = false,
     this.readOnly = false,
+    this.inputFormatters,
   });
 
   final TextEditingController? controller;
@@ -34,6 +36,7 @@ class CustomFormField extends StatelessWidget {
   final bool obscureText;
   final bool readOnly;
   final ThemeData theme;
+  final List<TextInputFormatter>? inputFormatters;
 
   @override
   Widget build(BuildContext context) {

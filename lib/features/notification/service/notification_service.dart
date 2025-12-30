@@ -9,4 +9,15 @@ class NotificationService {
       rethrow;
     }
   }
+
+  // Future<void> markAsRead(int notificationId) async {
+  //   try {
+  //     await DioHelper.postData(
+  //       url: 'notifications/$notificationId/read',
+  //       data: {},
+  //     );
+  //   } catch (e) {
+  //     // Silently fail - not critical if marking as read fails
+  //   }
+  // }
 }

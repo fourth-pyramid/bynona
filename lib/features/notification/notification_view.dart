@@ -1,84 +1,93 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:internet_state_manager/internet_state_manager.dart';
 import '../../../core/service/service_locator.dart';
 import '../../../l10n/app_localizations.dart';
 import 'view_model/notification_cubit.dart';
 import 'view_model/notification_state.dart';
-import 'widget/notification_item.dart';
 import 'widget/notification_list.dart';
 import 'widget/notification_tab.dart';
 
-class NotificationView extends StatefulWidget {
+class NotificationView extends StatelessWidget {
   const NotificationView({super.key});
-
-  @override
-  State<NotificationView> createState() => _NotificationViewState();
-}
-
-class _NotificationViewState extends State<NotificationView> {
-  int selectedIndex = 0;
 
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
     return BlocProvider(
       create: (context) => getIt<NotificationCubit>()..getNotifications(),
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(localizations.notifications_text),
-          centerTitle: true,
-        ),
-        body: BlocBuilder<NotificationCubit, NotificationState>(
-          builder: (context, state) {
-            if (state is NotificationLoading) {
-              return const Center(child: CircularProgressIndicator());
-            } else if (state is NotificationError) {
-              return Center(child: Text(state.message));
-            } else if (state is NotificationSuccess) {
-              final notifications = state.notifications;
-              return Column(
-                children: [
-                  NotificationTabs(
-                    selectedIndex: selectedIndex,
-                    allCount: notifications.length,
-                    ordersCount: notifications
-                        .where((n) => n.type == NotificationType.orderStatus)
-                        .length,
-                    offersCount: notifications
-                        .where(
-                          (n) =>
-                              n.type == NotificationType.cartOffer ||
-                              n.type == NotificationType.favoriteOffer ||
-                              n.type == NotificationType.specialOffer,
-                        )
-                        .length,
-                    alertsCount: notifications
-                        .where(
-                          (n) =>
-                              n.type == NotificationType.lowStock ||
-                              n.type == NotificationType.lowStockFavorite ||
-                              n.type == NotificationType.limitedStock,
-                        )
-                        .length,
-                    onChanged: (index) {
-                      setState(() {
-                        selectedIndex = index;
-                      });
-                    },
-                  ),
-                  Expanded(
-                    child: SingleChildScrollView(
-                      child: NotificationList(
-                        selectedIndex: selectedIndex,
-                        notifications: notifications,
+      child: Builder(
+        builder: (context) => Scaffold(
+          appBar: AppBar(
+            title: Text(localizations.notifications_text),
+            centerTitle: true,
+          ),
+          body: InternetStateManager(
+            noInternetScreen: const NoInternetScreen(),
+            onRestoreInternetConnection: () =>
+                context.read<NotificationCubit>().getNotifications(),
+            child: BlocBuilder<NotificationCubit, NotificationState>(
+              buildWhen: (previous, current) =>
+                  previous is NotificationLoading ||
+                  current is NotificationLoading,
+              builder: (context, state) {
+                if (state is NotificationLoading) {
+                  return const Center(child: CircularProgressIndicator());
+                } else if (state is NotificationError) {
+                  return Center(child: Text(state.message));
+                } else if (state is NotificationSuccess) {
+                  return Column(
+                    children: [
+                      BlocSelector<
+                        NotificationCubit,
+                        NotificationState,
+                        ({
+                          int index,
+                          int all,
+                          int orders,
+                          int offers,
+                          int alerts,
+                        })
+                      >(
+                        selector: (state) {
+                          if (state is NotificationSuccess) {
+                            return (
+                              index: state.selectedIndex,
+                              all: state.allCount,
+                              orders: state.ordersCount,
+                              offers: state.offersCount,
+                              alerts: state.alertsCount,
+                            );
+                          }
+                          return (
+                            index: 0,
+                            all: 0,
+                            orders: 0,
+                            offers: 0,
+                            alerts: 0,
+                          );
+                        },
+                        builder: (context, data) => NotificationTabs(
+                          selectedIndex: data.index,
+                          allCount: data.all,
+                          ordersCount: data.orders,
+                          offersCount: data.offers,
+                          alertsCount: data.alerts,
+                          onChanged: (index) {
+                            context.read<NotificationCubit>().setSelectedIndex(
+                              index,
+                            );
+                          },
+                        ),
                       ),
-                    ),
-                  ),
-                ],
-              );
-            }
-            return const SizedBox.shrink();
-          },
+                      const Expanded(child: NotificationList()),
+                    ],
+                  );
+                }
+                return const SizedBox.shrink();
+              },
+            ),
+          ),
         ),
       ),
     );

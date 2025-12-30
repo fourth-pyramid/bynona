@@ -97,7 +97,10 @@ class _HomeViewState extends State<HomeView> {
                   const SliderWidget(),
                   _buildRecentlyItemsSection(localizations),
                   _buildOffersSection(localizations),
-                  _buildAllProductsSection(localizations),
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 6.0.toH),
+                    child: _buildAllProductsSection(localizations),
+                  ),
                 ],
               ),
             ),

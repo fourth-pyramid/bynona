@@ -6,6 +6,7 @@ class CheckoutService {
     required String userAddress,
     required String userName,
     required String userPhone,
+    int? governorateId,
   }) async {
     try {
       return await DioHelper.postData(
@@ -14,6 +15,7 @@ class CheckoutService {
           'user_address': userAddress,
           'user_name': userName,
           'user_phone': userPhone,
+          'governorate_id': governorateId,
         },
       );
     } catch (e) {

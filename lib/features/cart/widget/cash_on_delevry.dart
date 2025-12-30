@@ -5,13 +5,16 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/service/dio_helper.dart';
 import '../../../core/service/service_locator.dart';
+import '../../../core/utils/address_formatter.dart';
 import '../../../core/utils/responsive_helper.dart';
 import '../../../core/utils/widgets/custom_button.dart';
 import '../../../core/utils/widgets/custom_form_field.dart';
 import '../../../core/utils/widgets/custom_loading_indicator.dart';
 import '../../../core/utils/widgets/divider.dart';
+import '../../../core/utils/governorates_data.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../setting_profile/widget/change_adress.dart';
+import '../../setting_profile/model/address_model.dart';
 import '../cubit/checkout_cubit.dart';
 import '../cubit/cart_cubit.dart';
 
@@ -28,8 +31,10 @@ class _CashOnDelevryState extends State<CashOnDelevry> {
 
   Address? selectedAddress;
   bool isTemporaryAddress = false;
+  String? selectedGovernorate;
 
-  final TextEditingController _tempAddressController = TextEditingController();
+  final TextEditingController _tempCityController = TextEditingController();
+  final TextEditingController _tempStreetController = TextEditingController();
   final TextEditingController _fullNameController = TextEditingController();
   String _phoneNumber = '';
 
@@ -45,7 +50,8 @@ class _CashOnDelevryState extends State<CashOnDelevry> {
 
   @override
   void dispose() {
-    _tempAddressController.dispose();
+    _tempCityController.dispose();
+    _tempStreetController.dispose();
     _fullNameController.dispose();
     super.dispose();
   }
@@ -59,10 +65,6 @@ class _CashOnDelevryState extends State<CashOnDelevry> {
       final addresses = listData
           .map((e) => Address.fromJson(e as Map<String, dynamic>))
           .toList();
-
-      if (addresses.isNotEmpty) {
-        selectedAddress = addresses.first;
-      }
 
       return addresses;
     } catch (e) {
@@ -104,221 +106,364 @@ class _CashOnDelevryState extends State<CashOnDelevry> {
     final theme = Theme.of(context);
 
     return BlocProvider(
-      create: (context) => getIt<CheckoutCubit>()..getShippingFee(),
+      create: (context) => getIt<CheckoutCubit>(),
       child: Scaffold(
         appBar: AppBar(title: Text(localizations.cash_on_delivery_text)),
         body: InternetStateManager(
           onRestoreInternetConnection: () => setState(() {}),
-          child: SafeArea(
-            child: Form(
-              key: _formKey,
-              child: SingleChildScrollView(
-                padding: EdgeInsetsDirectional.symmetric(
-                  horizontal: 10.toW,
-                  vertical: 18.toH,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    /// ================= ADDRESS =================
-                    Text(
-                      localizations.address_text,
-                      style: theme.textTheme.titleMedium,
-                    ),
-                    SizedBox(height: 8.toH),
-
-                    FutureBuilder<List<Address>>(
-                      future: addressesFuture,
-                      builder: (context, snapshot) {
-                        if (snapshot.connectionState ==
-                            ConnectionState.waiting) {
-                          return const Center(child: CustomLoadingIndicator());
-                        }
-
-                        final addresses = snapshot.data ?? [];
-
-                        return Column(
-                          children: [
-                            RadioGroup<Address>(
-                              groupValue: isTemporaryAddress
-                                  ? null
-                                  : selectedAddress,
-                              onChanged: (value) {
-                                setState(() {
-                                  selectedAddress = value;
-                                  isTemporaryAddress = false;
-                                });
-                              },
-                              child: Column(
-                                children: addresses
-                                    .map(
-                                      (address) => RadioListTile<Address>(
-                                        contentPadding: EdgeInsets.zero,
-                                        title: Text(address.nameAddress),
-                                        subtitle: Text(address.address),
-                                        value: address,
-                                      ),
-                                    )
-                                    .toList(),
-                              ),
-                            ),
-
-                            RadioGroup<bool>(
-                              groupValue: isTemporaryAddress,
-                              onChanged: (value) {
-                                setState(() {
-                                  isTemporaryAddress = value ?? false;
-                                  selectedAddress = null;
-                                });
-                              },
-                              child: RadioListTile<bool>(
-                                contentPadding: EdgeInsets.zero,
-                                title: Text(
-                                  localizations.temporary_address_text,
-                                ),
-                                value: true,
-                              ),
-                            ),
-
-                            if (isTemporaryAddress)
-                              Padding(
-                                padding: EdgeInsets.only(top: 8.toH),
-                                child: CustomFormField(
-                                  controller: _tempAddressController,
-                                  hint: localizations.enter_address_text,
-                                  theme: theme,
-                                  validator: validateAddress,
-                                ),
-                              ),
-                          ],
-                        );
-                      },
-                    ),
-
-                    SizedBox(height: 12.toH),
-
-                    /// ================= NAME =================
-                    CustomFormField(
-                      controller: _fullNameController,
-                      hint: localizations.enter_full_name_text,
-                      theme: theme,
-                      validator: validateName,
-                    ),
-
-                    SizedBox(height: 12.toH),
-
-                    /// ================= PHONE =================
-                    PhoneTextField(
-                      invalidNumberMessage:
-                          localizations.phone_number_validation_error,
-                      dialogTitle: '',
-                      initialCountryCode: 'EG',
-                      searchTextStyle: theme.textTheme.titleMedium,
-                      decoration: InputDecoration(
-                        labelText: localizations.phone_number_text,
-                        border: theme.inputDecorationTheme.border,
+          child: Builder(
+            builder: (context) => SafeArea(
+              child: Form(
+                key: _formKey,
+                child: SingleChildScrollView(
+                  padding: EdgeInsetsDirectional.symmetric(
+                    horizontal: 10.toW,
+                    vertical: 18.toH,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      /// ================= ADDRESS =================
+                      Text(
+                        localizations.address_text,
+                        style: theme.textTheme.titleMedium,
                       ),
-                      searchFieldInputDecoration: InputDecoration(
-                        hintText: localizations.search_country_text,
-                        border: theme.inputDecorationTheme.border,
-                        suffixIcon: const Icon(Icons.search),
-                      ),
-                      onChanged: (phoneNumber) {
-                        final countryCode = phoneNumber.countryCode;
-                        var localNumber = phoneNumber.number;
-                        if (localNumber.startsWith('0')) {
-                          localNumber = localNumber.substring(1);
-                        }
-                        _phoneNumber = '$countryCode$localNumber';
-                      },
-                    ),
+                      SizedBox(height: 8.toH),
 
-                    SizedBox(height: 16.toH),
+                      FutureBuilder<List<Address>>(
+                        future: addressesFuture,
+                        builder: (context, snapshot) {
+                          if (snapshot.connectionState ==
+                              ConnectionState.waiting) {
+                            return const Center(
+                              child: CustomLoadingIndicator(),
+                            );
+                          }
 
-                    /// ================= PRICES =================
-                    Text(
-                      localizations.prices_text,
-                      style: theme.textTheme.titleMedium,
-                    ),
-                    SizedBox(height: 12.toH),
+                          final addresses = snapshot.data ?? [];
 
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          localizations.price_before_shipping_text,
-                          style: theme.textTheme.bodyMedium,
-                        ),
-                        Text(
-                          '${widget.totalPrice} ${localizations.egp_text}',
-                          style: theme.textTheme.bodyMedium,
-                        ),
-                      ],
-                    ),
+                          // Pre-select first valid address and fetch shipping
+                          if (selectedAddress == null && !isTemporaryAddress) {
+                            WidgetsBinding.instance.addPostFrameCallback((_) {
+                              if (mounted) {
+                                if (addresses.isNotEmpty) {
+                                  selectedAddress = addresses.first;
+                                  String? govName =
+                                      selectedAddress!.governorate;
+                                  if (govName == null &&
+                                      selectedAddress!.address.contains(
+                                        ' - ',
+                                      )) {
+                                    final parts = selectedAddress!.address
+                                        .split(' - ');
+                                    if (getGovernorateIdByName(parts[0]) !=
+                                        null) {
+                                      govName = parts[0];
+                                    }
+                                  }
+                                  final govId = govName != null
+                                      ? getGovernorateIdByName(govName)
+                                      : null;
+                                  context.read<CheckoutCubit>().getShippingFee(
+                                    governorateId: govId,
+                                  );
+                                } else {
+                                  // No addresses, fetch default shipping (0)
+                                  context
+                                      .read<CheckoutCubit>()
+                                      .getShippingFee();
+                                }
+                                setState(() {});
+                              }
+                            });
+                          }
 
-                    SizedBox(height: 6.toH),
-                    BlocConsumer<CheckoutCubit, CheckoutState>(
-                      listener: (context, state) {
-                        if (state is ShippingFeeSuccess) {
-                          setState(() {
-                            _shippingFee = state.shippingFee;
-                            _isLoadingShipping = false;
-                          });
-                        } else if (state is ShippingFeeError) {
-                          setState(() {
-                            _isLoadingShipping = false;
-                          });
-                        }
-                      },
-                      builder: (context, state) {
-                        final double subtotal =
-                            double.tryParse(widget.totalPrice) ?? 0;
-                        final double shipping =
-                            double.tryParse(_shippingFee) ?? 0;
-                        final double total = subtotal + shipping;
-
-                        return Column(
-                          children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  localizations.shipping_fee_text,
-                                  style: theme.textTheme.bodyMedium,
-                                ),
-                                _isLoadingShipping
-                                    ? const SizedBox(
-                                        height: 20,
-                                        width: 20,
-                                        child: CircularProgressIndicator(
-                                          strokeWidth: 2,
+                          return Column(
+                            children: [
+                              RadioGroup<Address>(
+                                groupValue: isTemporaryAddress
+                                    ? null
+                                    : selectedAddress,
+                                onChanged: (value) {
+                                  setState(() {
+                                    selectedAddress = value;
+                                    isTemporaryAddress = false;
+                                  });
+                                  if (value != null) {
+                                    String? govName = value.governorate;
+                                    if (govName == null &&
+                                        value.address.contains(' - ')) {
+                                      final parts = value.address.split(' - ');
+                                      if (getGovernorateIdByName(parts[0]) !=
+                                          null) {
+                                        govName = parts[0];
+                                      }
+                                    }
+                                    final govId = govName != null
+                                        ? getGovernorateIdByName(govName)
+                                        : null;
+                                    context
+                                        .read<CheckoutCubit>()
+                                        .getShippingFee(governorateId: govId);
+                                  }
+                                },
+                                child: Column(
+                                  children: addresses
+                                      .map(
+                                        (address) => RadioListTile<Address>(
+                                          contentPadding: EdgeInsets.zero,
+                                          title: Text(address.nameAddress),
+                                          subtitle: Text(address.address),
+                                          value: address,
                                         ),
                                       )
-                                    : Text(
-                                        '$_shippingFee ${localizations.egp_text}',
-                                        style: theme.textTheme.bodyMedium,
+                                      .toList(),
+                                ),
+                              ),
+
+                              RadioGroup<bool>(
+                                groupValue: isTemporaryAddress,
+                                onChanged: (value) {
+                                  setState(() {
+                                    isTemporaryAddress = value ?? false;
+                                    selectedAddress = null;
+                                  });
+                                  // Reset shipping or keep previous?
+                                  // If temporary, user hasn't selected governorate yet, so maybe reset to default?
+                                  if (isTemporaryAddress &&
+                                      selectedGovernorate != null) {
+                                    final govId = getGovernorateIdByName(
+                                      selectedGovernorate!,
+                                    );
+                                    context
+                                        .read<CheckoutCubit>()
+                                        .getShippingFee(governorateId: govId);
+                                  } else {
+                                    context
+                                        .read<CheckoutCubit>()
+                                        .getShippingFee();
+                                  }
+                                },
+                                child: RadioListTile<bool>(
+                                  contentPadding: EdgeInsets.zero,
+                                  title: Text(
+                                    localizations.temporary_address_text,
+                                  ),
+                                  value: true,
+                                ),
+                              ),
+
+                              if (isTemporaryAddress)
+                                Padding(
+                                  padding: EdgeInsets.only(top: 8.toH),
+                                  child: Column(
+                                    children: [
+                                      DropdownButtonFormField<String>(
+                                        initialValue: selectedGovernorate,
+                                        hint: const Text('اختر المحافظة'),
+                                        decoration: InputDecoration(
+                                          contentPadding: EdgeInsets.symmetric(
+                                            horizontal: 16.toW,
+                                            vertical: 12.toH,
+                                          ),
+                                          border: OutlineInputBorder(
+                                            borderRadius: BorderRadius.circular(
+                                              8.0,
+                                            ),
+                                          ),
+                                        ),
+                                        items: egyptGovernorates
+                                            .map(
+                                              (String value) =>
+                                                  DropdownMenuItem<String>(
+                                                    value: value,
+                                                    child: Text(value),
+                                                  ),
+                                            )
+                                            .toList(),
+                                        onChanged: (val) {
+                                          setState(() {
+                                            selectedGovernorate = val;
+                                          });
+                                          if (val != null) {
+                                            final govId =
+                                                getGovernorateIdByName(val);
+                                            context
+                                                .read<CheckoutCubit>()
+                                                .getShippingFee(
+                                                  governorateId: govId,
+                                                );
+                                          }
+                                        },
+                                        validator: (value) =>
+                                            isTemporaryAddress &&
+                                                (value == null || value.isEmpty)
+                                            ? localizations.required_text
+                                            : null,
                                       ),
-                              ],
-                            ),
-                            const CustomDivier(),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  localizations.total_price_text,
-                                  style: theme.textTheme.titleMedium,
+                                      SizedBox(height: 12.toH),
+                                      Row(
+                                        children: [
+                                          Expanded(
+                                            child: CustomFormField(
+                                              controller: _tempCityController,
+                                              hint: 'المدينه',
+                                              theme: theme,
+                                              inputFormatters: [
+                                                AddressFormatter(),
+                                              ],
+                                              validator: validateAddress,
+                                            ),
+                                          ),
+                                          SizedBox(width: 6.toW),
+                                          Expanded(
+                                            child: CustomFormField(
+                                              controller: _tempStreetController,
+                                              hint: 'الشارع',
+                                              theme: theme,
+                                              inputFormatters: [
+                                                AddressFormatter(),
+                                              ],
+                                              validator: validateAddress,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                  ),
                                 ),
-                                Text(
-                                  '$total ${localizations.egp_text}',
-                                  style: theme.textTheme.titleMedium,
-                                ),
-                              ],
-                            ),
-                          ],
-                        );
-                      },
-                    ),
-                  ],
+                            ],
+                          );
+                        },
+                      ),
+
+                      SizedBox(height: 12.toH),
+
+                      /// ================= NAME =================
+                      CustomFormField(
+                        controller: _fullNameController,
+                        hint: localizations.enter_full_name_text,
+                        theme: theme,
+                        validator: validateName,
+                      ),
+
+                      SizedBox(height: 12.toH),
+
+                      /// ================= PHONE =================
+                      PhoneTextField(
+                        invalidNumberMessage:
+                            localizations.phone_number_validation_error,
+                        dialogTitle: '',
+                        initialCountryCode: 'EG',
+                        searchTextStyle: theme.textTheme.titleMedium,
+                        decoration: InputDecoration(
+                          labelText: localizations.phone_number_text,
+                          border: theme.inputDecorationTheme.border,
+                        ),
+                        searchFieldInputDecoration: InputDecoration(
+                          hintText: localizations.search_country_text,
+                          border: theme.inputDecorationTheme.border,
+                          suffixIcon: const Icon(Icons.search),
+                        ),
+                        onChanged: (phoneNumber) {
+                          final countryCode = phoneNumber.countryCode;
+                          var localNumber = phoneNumber.number;
+                          if (localNumber.startsWith('0')) {
+                            localNumber = localNumber.substring(1);
+                          }
+                          _phoneNumber = '$countryCode$localNumber';
+                        },
+                      ),
+
+                      SizedBox(height: 16.toH),
+
+                      /// ================= PRICES =================
+                      Text(
+                        localizations.prices_text,
+                        style: theme.textTheme.titleMedium,
+                      ),
+                      SizedBox(height: 12.toH),
+
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            localizations.price_before_shipping_text,
+                            style: theme.textTheme.bodyMedium,
+                          ),
+                          Text(
+                            '${widget.totalPrice} ${localizations.egp_text}',
+                            style: theme.textTheme.bodyMedium,
+                          ),
+                        ],
+                      ),
+
+                      SizedBox(height: 6.toH),
+                      BlocConsumer<CheckoutCubit, CheckoutState>(
+                        listener: (context, state) {
+                          if (state is ShippingFeeSuccess) {
+                            setState(() {
+                              _shippingFee = state.shippingFee;
+                              _isLoadingShipping = false;
+                            });
+                          } else if (state is ShippingFeeError) {
+                            setState(() {
+                              _isLoadingShipping = false;
+                            });
+                          }
+                        },
+                        builder: (context, state) {
+                          final double subtotal =
+                              double.tryParse(widget.totalPrice) ?? 0;
+                          final double shipping =
+                              double.tryParse(_shippingFee) ?? 0;
+                          final double total = subtotal + shipping;
+
+                          return Column(
+                            children: [
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    localizations.shipping_fee_text,
+                                    style: theme.textTheme.bodyMedium,
+                                  ),
+                                  _isLoadingShipping
+                                      ? const SizedBox(
+                                          height: 20,
+                                          width: 20,
+                                          child: CircularProgressIndicator(
+                                            strokeWidth: 2,
+                                          ),
+                                        )
+                                      : Text(
+                                          '$_shippingFee ${localizations.egp_text}',
+                                          style: theme.textTheme.bodyMedium,
+                                        ),
+                                ],
+                              ),
+                              const CustomDivier(),
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    localizations.total_price_text,
+                                    style: theme.textTheme.titleMedium,
+                                  ),
+                                  Text(
+                                    '$total ${localizations.egp_text}',
+                                    style: theme.textTheme.titleMedium,
+                                  ),
+                                ],
+                              ),
+                            ],
+                          );
+                        },
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -347,34 +492,55 @@ class _CashOnDelevryState extends State<CashOnDelevry> {
               );
             }
           },
-          builder: (context, state) => Padding(
-            padding: EdgeInsetsDirectional.only(
-              start: 16.toW,
-              end: 16.toW,
-              bottom: 8.toH,
-            ),
-            child: CustomButton(
-              text: state is CheckoutLoading
-                  ? const CustomLoadingIndicator()
-                  : Text(localizations.confirm_order_button_text),
-              onPressed: state is CheckoutLoading
-                  ? null
-                  : () {
-                      if (!_formKey.currentState!.validate()) return;
+          builder: (context, state) => SafeArea(
+            child: Padding(
+              padding: EdgeInsetsDirectional.only(
+                start: 16.toW,
+                end: 16.toW,
+                bottom: 6.toH,
+              ),
+              child: CustomButton(
+                text: state is CheckoutLoading
+                    ? const CustomLoadingIndicator()
+                    : Text(localizations.confirm_order_button_text),
+                onPressed: state is CheckoutLoading
+                    ? null
+                    : () {
+                        if (!_formKey.currentState!.validate()) return;
 
-                      String address = '';
-                      if (isTemporaryAddress) {
-                        address = _tempAddressController.text;
-                      } else if (selectedAddress != null) {
-                        address = selectedAddress!.address;
-                      }
+                        String address = '';
+                        int? govId;
 
-                      context.read<CheckoutCubit>().checkout(
-                        userAddress: address,
-                        userName: _fullNameController.text,
-                        userPhone: _phoneNumber,
-                      );
-                    },
+                        if (isTemporaryAddress) {
+                          address =
+                              '$selectedGovernorate - ${_tempCityController.text} - ${_tempStreetController.text}';
+                          if (selectedGovernorate != null) {
+                            govId = getGovernorateIdByName(
+                              selectedGovernorate!,
+                            );
+                          }
+                        } else if (selectedAddress != null) {
+                          address = selectedAddress!.address;
+                          String? govName = selectedAddress!.governorate;
+                          if (govName == null && address.contains(' - ')) {
+                            final parts = address.split(' - ');
+                            if (getGovernorateIdByName(parts[0]) != null) {
+                              govName = parts[0];
+                            }
+                          }
+                          if (govName != null) {
+                            govId = getGovernorateIdByName(govName);
+                          }
+                        }
+
+                        context.read<CheckoutCubit>().checkout(
+                          userAddress: address,
+                          userName: _fullNameController.text,
+                          userPhone: _phoneNumber,
+                          governorateId: govId,
+                        );
+                      },
+              ),
             ),
           ),
         ),
