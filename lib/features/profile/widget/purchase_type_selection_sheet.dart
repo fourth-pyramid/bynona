@@ -23,18 +23,26 @@ class PurchaseTypeSelectionSheet extends StatelessWidget {
               style: theme.textTheme.titleLarge,
             ),
             SizedBox(height: 20.toH),
-            _buildOption(
-              context,
-              title: localizations.wholesale_text,
-              mode: PriceMode.wholesale,
-              currentMode: state.mode,
-            ),
-            SizedBox(height: 10.toH),
-            _buildOption(
-              context,
-              title: localizations.retail_text,
-              mode: PriceMode.retail,
-              currentMode: state.mode,
+            RadioGroup<PriceMode>(
+              groupValue: state.mode,
+              onChanged: (value) {}, // Managed by individual options
+              child: Column(
+                children: [
+                  _buildOption(
+                    context,
+                    title: localizations.wholesale_text,
+                    mode: PriceMode.wholesale,
+                    currentMode: state.mode,
+                  ),
+                  SizedBox(height: 10.toH),
+                  _buildOption(
+                    context,
+                    title: localizations.retail_text,
+                    mode: PriceMode.retail,
+                    currentMode: state.mode,
+                  ),
+                ],
+              ),
             ),
             SizedBox(height: 20.toH),
           ],
@@ -61,15 +69,7 @@ class PurchaseTypeSelectionSheet extends StatelessWidget {
         padding: EdgeInsets.symmetric(vertical: 2.toH),
         child: Row(
           children: [
-            Radio<PriceMode>(
-              value: mode,
-              groupValue: currentMode,
-              onChanged: isSelected
-                  ? null
-                  : (_) =>
-                        _showConfirmationDialog(context, mode, localizations),
-              activeColor: theme.primaryColor,
-            ),
+            Radio<PriceMode>(value: mode, activeColor: theme.primaryColor),
             Expanded(
               child: Text(
                 title,

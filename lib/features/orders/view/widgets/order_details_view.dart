@@ -119,7 +119,9 @@ class OrderDetailsView extends StatelessWidget {
                                                         ),
                                                     decoration: BoxDecoration(
                                                       color: theme.primaryColor
-                                                          .withOpacity(0.1),
+                                                          .withAlpha(
+                                                            (0.1 * 255).toInt(),
+                                                          ),
                                                       borderRadius:
                                                           BorderRadius.circular(
                                                             4.toR,

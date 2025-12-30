@@ -42,21 +42,21 @@ class _NotificationViewState extends State<NotificationView> {
                     selectedIndex: selectedIndex,
                     allCount: notifications.length,
                     ordersCount: notifications
-                        .where((n) => n.type == NotificationType.order_status)
+                        .where((n) => n.type == NotificationType.orderStatus)
                         .length,
                     offersCount: notifications
                         .where(
                           (n) =>
-                              n.type == NotificationType.cart_offer ||
-                              n.type == NotificationType.favorite_offer ||
+                              n.type == NotificationType.cartOffer ||
+                              n.type == NotificationType.favoriteOffer ||
                               n.type == NotificationType.specialOffer,
                         )
                         .length,
                     alertsCount: notifications
                         .where(
                           (n) =>
-                              n.type == NotificationType.low_stock ||
-                              n.type == NotificationType.low_stock_favorite ||
+                              n.type == NotificationType.lowStock ||
+                              n.type == NotificationType.lowStockFavorite ||
                               n.type == NotificationType.limitedStock,
                         )
                         .length,
