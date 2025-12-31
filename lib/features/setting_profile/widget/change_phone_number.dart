@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:phone_text_field/phone_text_field.dart';
+import '../../../core/utils/custom_snack_bar.dart';
 
 import '../../../core/service/cache_helper.dart';
 import '../../../core/utils/responsive_helper.dart';
@@ -27,8 +28,14 @@ class _ChangePhoneNumberBody extends StatefulWidget {
 }
 
 class _ChangePhoneNumberBodyState extends State<_ChangePhoneNumberBody> {
-  String _phoneNumber = '';
+  final ValueNotifier<String> _phoneNumberNotifier = ValueNotifier<String>('');
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+
+  @override
+  void dispose() {
+    _phoneNumberNotifier.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -38,16 +45,13 @@ class _ChangePhoneNumberBodyState extends State<_ChangePhoneNumberBody> {
     return BlocConsumer<ProfileCubit, ProfileState>(
       listener: (context, state) {
         if (state is ProfileUpdated) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(localizations.phone_number_changed_success_text),
-            ),
+          CustomSnackBar.show(
+            context,
+            localizations.phone_number_changed_success_text,
           );
           Navigator.pop(context);
         } else if (state is ProfileError) {
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text(state.message)));
+          CustomSnackBar.show(context, state.message);
         }
       },
       builder: (context, state) {
@@ -80,9 +84,8 @@ class _ChangePhoneNumberBodyState extends State<_ChangePhoneNumberBody> {
                           suffixIcon: const Icon(Icons.search),
                         ),
                         onChanged: (phoneNumber) {
-                          setState(() {
-                            _phoneNumber = phoneNumber.completeNumber;
-                          });
+                          _phoneNumberNotifier.value =
+                              phoneNumber.completeNumber;
                         },
                       ),
                     ],
@@ -107,12 +110,11 @@ class _ChangePhoneNumberBodyState extends State<_ChangePhoneNumberBody> {
                     final currentUser = CacheHelper.getUser();
 
                     if (currentUser != null) {
-                      cubit.updatePhone(phone: _phoneNumber);
+                      cubit.updatePhone(phone: _phoneNumberNotifier.value);
                     } else {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(localizations.error_occurred_text),
-                        ),
+                      CustomSnackBar.show(
+                        context,
+                        localizations.error_occurred_text,
                       );
                     }
                   }

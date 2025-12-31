@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../model/cart_response.dart';
 import '../../../core/utils/responsive_helper.dart';
 import '../cubit/cart_cubit.dart';
+import '../../../core/utils/custom_snack_bar.dart';
 import 'cart_item.dart';
 import '../../../l10n/app_localizations.dart';
 
@@ -64,15 +65,9 @@ class CartItemsList extends StatelessWidget {
                 false,
             onDismissed: (direction) {
               context.read<CartCubit>().removeItem(cartItemId: item.id);
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(
-                    '${localizations.removed_text} ${item.name} ${localizations.from_cart_text}',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  duration: const Duration(seconds: 2),
-                ),
+              CustomSnackBar.show(
+                context,
+                '${localizations.removed_text} ${item.name} ${localizations.from_cart_text}',
               );
             },
             child: CartItemWidget(

@@ -32,7 +32,15 @@ class ProductBottomActionBar extends StatefulWidget {
 
 class _ProductBottomActionBarState extends State<ProductBottomActionBar>
     with TickerProviderStateMixin {
-  bool showQuantitySelector = false;
+  final ValueNotifier<bool> _showQuantitySelectorNotifier = ValueNotifier<bool>(
+    false,
+  );
+
+  @override
+  void dispose() {
+    _showQuantitySelectorNotifier.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -49,50 +57,52 @@ class _ProductBottomActionBarState extends State<ProductBottomActionBar>
     return SafeArea(
       child: Padding(
         padding: EdgeInsets.only(left: 16.toW, right: 16.toW, bottom: 10.toH),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            /// ================= Animated Quantity Selector =================
-            _AnimatedQuantitySelector(
-              showQuantitySelector: showQuantitySelector,
-              effectiveQuantity: effectiveQuantity,
-              minQty: minQty,
-              maxQty: maxQty,
-              onQuantityChanged: widget.onQuantityChanged,
-            ),
+        child: ValueListenableBuilder<bool>(
+          valueListenable: _showQuantitySelectorNotifier,
+          builder: (context, showQuantitySelector, _) => Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              /// ================= Animated Quantity Selector =================
+              _AnimatedQuantitySelector(
+                showQuantitySelector: showQuantitySelector,
+                effectiveQuantity: effectiveQuantity,
+                minQty: minQty,
+                maxQty: maxQty,
+                onQuantityChanged: widget.onQuantityChanged,
+              ),
 
-            /// ================= Buttons Row =================
-            Row(
-              children: [
-                /// Add To Cart Button
-                Expanded(
-                  child: _AddToCartButton(
-                    product: widget.product,
-                    selectedVariant: widget.selectedVariant,
+              /// ================= Buttons Row =================
+              Row(
+                children: [
+                  /// Add To Cart Button
+                  Expanded(
+                    child: _AddToCartButton(
+                      product: widget.product,
+                      selectedVariant: widget.selectedVariant,
+                      effectiveQuantity: effectiveQuantity,
+                      localizations: localizations,
+                      theme: theme,
+                    ),
+                  ),
+
+                  const SizedBox(width: 6),
+
+                  /// Quantity Toggle Button
+                  _QuantityToggleButton(
+                    showQuantitySelector: showQuantitySelector,
                     effectiveQuantity: effectiveQuantity,
                     localizations: localizations,
                     theme: theme,
+                    onTap: () {
+                      _showQuantitySelectorNotifier.value =
+                          !_showQuantitySelectorNotifier.value;
+                    },
                   ),
-                ),
-
-                const SizedBox(width: 6),
-
-                /// Quantity Toggle Button
-                _QuantityToggleButton(
-                  showQuantitySelector: showQuantitySelector,
-                  effectiveQuantity: effectiveQuantity,
-                  localizations: localizations,
-                  theme: theme,
-                  onTap: () {
-                    setState(() {
-                      showQuantitySelector = !showQuantitySelector;
-                    });
-                  },
-                ),
-              ],
-            ),
-          ],
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );

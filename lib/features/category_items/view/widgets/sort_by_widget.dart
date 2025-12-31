@@ -24,7 +24,8 @@ class SortWidget extends StatelessWidget {
             context: context,
             builder: (context) {
               final activeSort = cubit.state.activeSort;
-              int selectedOption = activeSort?.index ?? 0;
+              final ValueNotifier<int> selectedOptionNotifier =
+                  ValueNotifier<int>(activeSort?.index ?? 0);
               final List<String> options = [
                 localizations.most_popular_text,
                 localizations.a_to_z_text,
@@ -35,8 +36,9 @@ class SortWidget extends StatelessWidget {
                 localizations.featured_discounts_text,
               ];
 
-              return StatefulBuilder(
-                builder: (context, setState) => Column(
+              return ValueListenableBuilder<int>(
+                valueListenable: selectedOptionNotifier,
+                builder: (context, selectedOption, _) => Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -52,7 +54,7 @@ class SortWidget extends StatelessWidget {
                     RadioGroup<int>(
                       groupValue: selectedOption,
                       onChanged: (value) =>
-                          setState(() => selectedOption = value!),
+                          selectedOptionNotifier.value = value!,
                       child: Column(
                         children: List.generate(
                           options.length,

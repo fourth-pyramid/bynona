@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/service/auth_service.dart';
 import '../../../../core/service/service_locator.dart';
 import '../../../../core/utils/responsive_helper.dart';
+import '../../../../core/utils/custom_snack_bar.dart';
 import '../../../../core/utils/show_login_dialog.dart';
 import '../../../../core/utils/widgets/custom_button.dart';
 import '../../../../core/utils/widgets/custom_form_field.dart';
@@ -23,12 +24,13 @@ class AddReviewSection extends StatefulWidget {
 class _AddReviewSectionState extends State<AddReviewSection> {
   final TextEditingController _commentController = TextEditingController();
   final FocusNode _commentFocusNode = FocusNode();
-  double _rate = 0;
+  final ValueNotifier<double> _rateNotifier = ValueNotifier<double>(0);
 
   @override
   void dispose() {
     _commentController.dispose();
     _commentFocusNode.dispose();
+    _rateNotifier.dispose();
     super.dispose();
   }
 
@@ -51,13 +53,14 @@ class _AddReviewSectionState extends State<AddReviewSection> {
           SizedBox(height: 8.toH),
 
           /// stars input
-          _StarsInput(
-            initialRate: _rate,
-            onRateChanged: (rate) {
-              setState(() {
-                _rate = rate;
-              });
-            },
+          ValueListenableBuilder<double>(
+            valueListenable: _rateNotifier,
+            builder: (context, rate, _) => _StarsInput(
+              initialRate: rate,
+              onRateChanged: (newRate) {
+                _rateNotifier.value = newRate;
+              },
+            ),
           ),
           SizedBox(height: 8.toH),
 
@@ -84,26 +87,21 @@ class _AddReviewSectionState extends State<AddReviewSection> {
                         ? null
                         : () {
                             if (getIt<AuthService>().isLoggedIn) {
-                              if (_rate == 0) {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                    content: Text(
-                                      localizations.please_select_rating_text,
-                                    ),
-                                  ),
+                              if (_rateNotifier.value == 0) {
+                                CustomSnackBar.show(
+                                  context,
+                                  localizations.please_select_rating_text,
                                 );
                                 return;
                               }
                               context.read<ReviewCubit>().addReview(
                                 productId: widget.productId,
-                                rate: _rate,
+                                rate: _rateNotifier.value,
                                 comment: _commentController.text.trim(),
                               );
                               _commentController.clear();
                               _commentFocusNode.unfocus();
-                              setState(() {
-                                _rate = 0;
-                              });
+                              _rateNotifier.value = 0;
                             } else {
                               showLoginDialog(context);
                             }

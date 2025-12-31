@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/service/service_locator.dart';
 import '../../../core/utils/responsive_helper.dart';
+import '../../../core/utils/custom_snack_bar.dart';
 import '../../../core/utils/widgets/custom_loading_indicator.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../search/view/widgets/search_text_field.dart';
@@ -47,20 +48,21 @@ class _ProductDetailsContent extends StatefulWidget {
 }
 
 class _ProductDetailsContentState extends State<_ProductDetailsContent> {
-  ProductDetailsController? _controller;
+  final ValueNotifier<ProductDetailsController?> _controllerNotifier =
+      ValueNotifier<ProductDetailsController?>(null);
 
   @override
   void dispose() {
-    _controller?.dispose();
+    _controllerNotifier.value?.dispose();
+    _controllerNotifier.dispose();
     super.dispose();
   }
 
   void _initController(ProductDetail product) {
-    if (_controller == null || _controller!.product.id != product.id) {
-      _controller?.dispose();
-      setState(() {
-        _controller = ProductDetailsController(product);
-      });
+    if (_controllerNotifier.value == null ||
+        _controllerNotifier.value!.product.id != product.id) {
+      _controllerNotifier.value?.dispose();
+      _controllerNotifier.value = ProductDetailsController(product);
     }
   }
 
@@ -69,61 +71,66 @@ class _ProductDetailsContentState extends State<_ProductDetailsContent> {
     final theme = Theme.of(context);
     final localizations = AppLocalizations.of(context)!;
 
-    return Scaffold(
-      appBar: AppBar(title: SearchTextField(theme: theme)),
-      body: InternetStateManager(
-        noInternetScreen: const NoInternetScreen(),
-        onRestoreInternetConnection: () {
-          context.read<ProductCubit>().refreshData();
-        },
-        child: BlocConsumer<ProductCubit, ProductState>(
-          buildWhen: (previous, current) {
-            if (previous.status != current.status) return true;
-            if (previous.product == null && current.product != null) {
-              return true;
-            }
-            return false;
+    return ValueListenableBuilder<ProductDetailsController?>(
+      valueListenable: _controllerNotifier,
+      builder: (context, controller, _) => Scaffold(
+        appBar: AppBar(title: SearchTextField(theme: theme)),
+        body: InternetStateManager(
+          noInternetScreen: const NoInternetScreen(),
+          onRestoreInternetConnection: () {
+            context.read<ProductCubit>().refreshData();
           },
-          listener: (context, state) {
-            if (state.status == ProductStatus.success &&
-                state.product != null) {
-              if (_controller == null) {
-                _initController(state.product!.data);
-              } else {
-                _controller!.updateProduct(state.product!.data);
+          child: BlocConsumer<ProductCubit, ProductState>(
+            buildWhen: (previous, current) {
+              if (previous.status != current.status) return true;
+              if (previous.product == null && current.product != null) {
+                return true;
               }
-            }
-          },
-          builder: (context, state) {
-            if (state.status == ProductStatus.loading) {
-              return Center(
-                child: CustomLoadingIndicator(color: theme.primaryColor),
-              );
-            }
+              return false;
+            },
+            listener: (context, state) {
+              if (state.status == ProductStatus.success &&
+                  state.product != null) {
+                if (controller == null) {
+                  _initController(state.product!.data);
+                } else {
+                  controller.updateProduct(state.product!.data);
+                }
+              }
+            },
+            builder: (context, state) {
+              if (state.status == ProductStatus.loading) {
+                return Center(
+                  child: CustomLoadingIndicator(color: theme.primaryColor),
+                );
+              }
 
-            if (state.status == ProductStatus.failure) {
-              return _ErrorPlaceholder(
-                errorMessage: state.errorMessage,
-                localizations: localizations,
-                theme: theme,
-              );
-            }
+              if (state.status == ProductStatus.failure) {
+                return _ErrorPlaceholder(
+                  errorMessage: state.errorMessage,
+                  localizations: localizations,
+                  theme: theme,
+                );
+              }
 
-            if (state.status == ProductStatus.success &&
-                state.product != null &&
-                _controller != null) {
-              return _ProductDetailsScrollBody(
-                controller: _controller!,
-                localizations: localizations,
-                theme: theme,
-              );
-            }
+              if (state.status == ProductStatus.success &&
+                  state.product != null &&
+                  controller != null) {
+                return _ProductDetailsScrollBody(
+                  controller: controller,
+                  localizations: localizations,
+                  theme: theme,
+                );
+              }
 
-            return Center(child: Text(localizations.no_data_text));
-          },
+              return Center(child: Text(localizations.no_data_text));
+            },
+          ),
+        ),
+        bottomNavigationBar: _ProductBottomActionWrapper(
+          controller: controller,
         ),
       ),
-      bottomNavigationBar: _ProductBottomActionWrapper(controller: _controller),
     );
   }
 }
@@ -198,18 +205,11 @@ class _AddReviewWrapper extends StatelessWidget {
     return BlocListener<ReviewCubit, ReviewState>(
       listener: (context, state) {
         if (state is ReviewSuccess) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(localizations.add_your_review_text)),
-          );
+          CustomSnackBar.show(context, localizations.add_your_review_text);
           // Auto update reviews after successful submission
           context.read<ProductCubit>().refreshData(showLoading: false);
         } else if (state is ReviewFailure) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(localizations.error_occurred_text),
-              backgroundColor: Colors.red,
-            ),
-          );
+          CustomSnackBar.show(context, localizations.error_occurred_text);
         }
       },
       child: AddReviewSection(productId: productId),
@@ -258,16 +258,10 @@ class _ProductBottomActionWrapper extends StatelessWidget {
         case CartSuccessType.updated:
           message = localizations.product_added_to_cart_text;
       }
-      _showSnackBar(context, message);
+      CustomSnackBar.show(context, message);
     } else if (cartState is CartError) {
-      _showSnackBar(context, cartState.message);
+      CustomSnackBar.show(context, cartState.message);
     }
-  }
-
-  void _showSnackBar(BuildContext context, String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message), duration: const Duration(seconds: 2)),
-    );
   }
 }
 

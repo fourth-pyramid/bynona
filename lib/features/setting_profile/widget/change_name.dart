@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/utils/responsive_helper.dart';
+import '../../../core/utils/custom_snack_bar.dart';
 import '../service/profile_service.dart';
 import '../view_model/profile_cubit/profile_cubit.dart';
 
@@ -45,16 +46,13 @@ class _ChangeNameState extends State<ChangeName> {
       child: BlocConsumer<ProfileCubit, ProfileState>(
         listener: (context, state) {
           if (state is ProfileUpdated) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(localizations.name_updated_successfully_text),
-              ),
+            CustomSnackBar.show(
+              context,
+              localizations.name_updated_successfully_text,
             );
             Navigator.pop(context);
           } else if (state is ProfileError) {
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(SnackBar(content: Text(state.message)));
+            CustomSnackBar.show(context, state.message);
           }
         },
         builder: (context, state) {
@@ -133,10 +131,9 @@ class _ChangeNameState extends State<ChangeName> {
 
                       if (firstNameToSend == widget.firstName &&
                           lastNameToSend == widget.lastName) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text(localizations.data_not_updated_text),
-                          ),
+                        CustomSnackBar.show(
+                          context,
+                          localizations.data_not_updated_text,
                         );
                         return;
                       }

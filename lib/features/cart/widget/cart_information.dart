@@ -22,12 +22,8 @@ class CartInformation extends StatelessWidget {
       (sum, item) => sum + item.quantity,
     );
 
-    // Calculate total from items instead of using cart.total
-    // Apply percentage discount if available
-    final totalPrice = cart.items.fold<double>(0.0, (sum, item) {
-      final unitPrice = (double.tryParse(item.price) ?? 0.0);
-      return sum + (unitPrice * item.quantity);
-    });
+    // Use total directly from backend response to respect offers/discounts
+    final totalPrice = cart.total;
     return Container(
       padding: EdgeInsetsDirectional.symmetric(
         horizontal: 16.toW,
@@ -90,64 +86,6 @@ class CartInformation extends StatelessWidget {
                         ),
                         type: TransitionType.fade,
                       );
-                      // showCustomModalBottomSheet(
-                      //   context: context,
-                      //   builder: (context) => Padding(
-                      //     padding: EdgeInsetsDirectional.symmetric(
-                      //       horizontal: 10.toW,
-                      //     ),
-                      //     child: Column(
-                      //       mainAxisSize: MainAxisSize.min,
-                      //       crossAxisAlignment: CrossAxisAlignment.start,
-                      //       children: [
-                      //         Text(
-                      //           'الدفع ب',
-                      //           style: theme.textTheme.titleLarge,
-                      //         ),
-                      //         SizedBox(height: 8.toH),
-
-                      //         ListTile(
-                      //           leading: Image.asset(
-                      //             'assets/images/visa.png',
-                      //             height: 35.toH,
-                      //             width: 35.toW,
-                      //             cacheHeight: 35,
-                      //             color: theme.colorScheme.onSurface,
-                      //           ),
-                      //           title: const Text('6587************'),
-
-                      //           onTap: () {},
-                      //         ),
-                      //         Divider(color: theme.colorScheme.onSurface),
-                      //         ListTile(
-                      //           leading: Image.asset(
-                      //             'assets/images/wallet.png',
-                      //             width: 25.toW,
-                      //             height: 25.toH,
-                      //             color: theme.colorScheme.onSurface,
-                      //           ),
-                      //           title: const Text('الدفع عند الوصول'),
-                      //           onTap: () {},
-                      //         ),
-                      //         Padding(
-                      //           padding: EdgeInsetsDirectional.symmetric(
-                      //             vertical: 12.toH,
-                      //           ),
-                      //           child: CustomButton(
-                      //             text: const Text('ادفع'),
-                      //             onPressed: () {
-                      //               // navigateWithTransition(
-                      //               //   context,
-                      //               //   const PaymentView(),
-                      //               //   type: TransitionType.fade,
-                      //               // );
-                      //             },
-                      //           ),
-                      //         ),
-                      //       ],
-                      //     ),
-                      //   ),
-                      // );
                     },
                   ),
                 ),

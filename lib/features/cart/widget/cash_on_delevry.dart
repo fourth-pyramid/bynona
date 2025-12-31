@@ -7,6 +7,7 @@ import '../../../core/service/dio_helper.dart';
 import '../../../core/service/service_locator.dart';
 import '../../../core/utils/address_formatter.dart';
 import '../../../core/utils/responsive_helper.dart';
+import '../../../core/utils/custom_snack_bar.dart';
 import '../../../core/utils/widgets/custom_button.dart';
 import '../../../core/utils/widgets/custom_form_field.dart';
 import '../../../core/utils/widgets/custom_loading_indicator.dart';
@@ -29,9 +30,17 @@ class CashOnDelevry extends StatefulWidget {
 class _CashOnDelevryState extends State<CashOnDelevry> {
   late Future<List<Address>> addressesFuture;
 
-  Address? selectedAddress;
-  bool isTemporaryAddress = false;
-  String? selectedGovernorate;
+  final ValueNotifier<Address?> _selectedAddressNotifier =
+      ValueNotifier<Address?>(null);
+  final ValueNotifier<bool> _isTemporaryAddressNotifier = ValueNotifier<bool>(
+    false,
+  );
+  final ValueNotifier<String?> _selectedGovernorateNotifier =
+      ValueNotifier<String?>(null);
+  final ValueNotifier<String> _shippingFeeNotifier = ValueNotifier<String>('0');
+  final ValueNotifier<bool> _isLoadingShippingNotifier = ValueNotifier<bool>(
+    true,
+  );
 
   final TextEditingController _tempCityController = TextEditingController();
   final TextEditingController _tempStreetController = TextEditingController();
@@ -39,8 +48,6 @@ class _CashOnDelevryState extends State<CashOnDelevry> {
   String _phoneNumber = '';
 
   final _formKey = GlobalKey<FormState>();
-  String _shippingFee = '0';
-  bool _isLoadingShipping = true;
 
   @override
   void initState() {
@@ -53,6 +60,11 @@ class _CashOnDelevryState extends State<CashOnDelevry> {
     _tempCityController.dispose();
     _tempStreetController.dispose();
     _fullNameController.dispose();
+    _selectedAddressNotifier.dispose();
+    _isTemporaryAddressNotifier.dispose();
+    _selectedGovernorateNotifier.dispose();
+    _shippingFeeNotifier.dispose();
+    _isLoadingShippingNotifier.dispose();
     super.dispose();
   }
 
@@ -110,7 +122,10 @@ class _CashOnDelevryState extends State<CashOnDelevry> {
       child: Scaffold(
         appBar: AppBar(title: Text(localizations.cash_on_delivery_text)),
         body: InternetStateManager(
-          onRestoreInternetConnection: () => setState(() {}),
+          onRestoreInternetConnection: () {
+            addressesFuture = fetchAddresses();
+            _isLoadingShippingNotifier.value = true;
+          },
           child: Builder(
             builder: (context) => SafeArea(
               child: Form(
@@ -143,19 +158,21 @@ class _CashOnDelevryState extends State<CashOnDelevry> {
                           final addresses = snapshot.data ?? [];
 
                           // Pre-select first valid address and fetch shipping
-                          if (selectedAddress == null && !isTemporaryAddress) {
+                          if (_selectedAddressNotifier.value == null &&
+                              !_isTemporaryAddressNotifier.value) {
                             WidgetsBinding.instance.addPostFrameCallback((_) {
                               if (mounted) {
                                 if (addresses.isNotEmpty) {
-                                  selectedAddress = addresses.first;
-                                  String? govName =
-                                      selectedAddress!.governorate;
+                                  _selectedAddressNotifier.value =
+                                      addresses.first;
+                                  final selectedAddress =
+                                      _selectedAddressNotifier.value!;
+                                  String? govName = selectedAddress.governorate;
                                   if (govName == null &&
-                                      selectedAddress!.address.contains(
-                                        ' - ',
-                                      )) {
-                                    final parts = selectedAddress!.address
-                                        .split(' - ');
+                                      selectedAddress.address.contains(' - ')) {
+                                    final parts = selectedAddress.address.split(
+                                      ' - ',
+                                    );
                                     if (getGovernorateIdByName(parts[0]) !=
                                         null) {
                                       govName = parts[0];
@@ -173,121 +190,47 @@ class _CashOnDelevryState extends State<CashOnDelevry> {
                                       .read<CheckoutCubit>()
                                       .getShippingFee();
                                 }
-                                setState(() {});
                               }
                             });
                           }
 
-                          return Column(
-                            children: [
-                              RadioGroup<Address>(
-                                groupValue: isTemporaryAddress
-                                    ? null
-                                    : selectedAddress,
-                                onChanged: (value) {
-                                  setState(() {
-                                    selectedAddress = value;
-                                    isTemporaryAddress = false;
-                                  });
-                                  if (value != null) {
-                                    String? govName = value.governorate;
-                                    if (govName == null &&
-                                        value.address.contains(' - ')) {
-                                      final parts = value.address.split(' - ');
-                                      if (getGovernorateIdByName(parts[0]) !=
-                                          null) {
-                                        govName = parts[0];
-                                      }
-                                    }
-                                    final govId = govName != null
-                                        ? getGovernorateIdByName(govName)
-                                        : null;
-                                    context
-                                        .read<CheckoutCubit>()
-                                        .getShippingFee(governorateId: govId);
-                                  }
-                                },
-                                child: Column(
-                                  children: addresses
-                                      .map(
-                                        (address) => RadioListTile<Address>(
-                                          contentPadding: EdgeInsets.zero,
-                                          title: Text(address.nameAddress),
-                                          subtitle: Text(address.address),
-                                          value: address,
-                                        ),
-                                      )
-                                      .toList(),
-                                ),
-                              ),
-
-                              RadioGroup<bool>(
-                                groupValue: isTemporaryAddress,
-                                onChanged: (value) {
-                                  setState(() {
-                                    isTemporaryAddress = value ?? false;
-                                    selectedAddress = null;
-                                  });
-                                  // Reset shipping or keep previous?
-                                  // If temporary, user hasn't selected governorate yet, so maybe reset to default?
-                                  if (isTemporaryAddress &&
-                                      selectedGovernorate != null) {
-                                    final govId = getGovernorateIdByName(
-                                      selectedGovernorate!,
-                                    );
-                                    context
-                                        .read<CheckoutCubit>()
-                                        .getShippingFee(governorateId: govId);
-                                  } else {
-                                    context
-                                        .read<CheckoutCubit>()
-                                        .getShippingFee();
-                                  }
-                                },
-                                child: RadioListTile<bool>(
-                                  contentPadding: EdgeInsets.zero,
-                                  title: Text(
-                                    localizations.temporary_address_text,
-                                  ),
-                                  value: true,
-                                ),
-                              ),
-
-                              if (isTemporaryAddress)
-                                Padding(
-                                  padding: EdgeInsets.only(top: 8.toH),
-                                  child: Column(
+                          return ValueListenableBuilder<bool>(
+                            valueListenable: _isTemporaryAddressNotifier,
+                            builder: (context, isTemporaryAddress, _) {
+                              return ValueListenableBuilder<Address?>(
+                                valueListenable: _selectedAddressNotifier,
+                                builder: (context, selectedAddress, _) {
+                                  return Column(
                                     children: [
-                                      DropdownButtonFormField<String>(
-                                        initialValue: selectedGovernorate,
-                                        hint: const Text('اختر المحافظة'),
-                                        decoration: InputDecoration(
-                                          contentPadding: EdgeInsets.symmetric(
-                                            horizontal: 16.toW,
-                                            vertical: 12.toH,
-                                          ),
-                                          border: OutlineInputBorder(
-                                            borderRadius: BorderRadius.circular(
-                                              8.0,
-                                            ),
-                                          ),
-                                        ),
-                                        items: egyptGovernorates
-                                            .map(
-                                              (String value) =>
-                                                  DropdownMenuItem<String>(
-                                                    value: value,
-                                                    child: Text(value),
-                                                  ),
-                                            )
-                                            .toList(),
-                                        onChanged: (val) {
-                                          setState(() {
-                                            selectedGovernorate = val;
-                                          });
-                                          if (val != null) {
-                                            final govId =
-                                                getGovernorateIdByName(val);
+                                      RadioGroup<Address>(
+                                        groupValue: isTemporaryAddress
+                                            ? null
+                                            : selectedAddress,
+                                        onChanged: (value) {
+                                          _selectedAddressNotifier.value =
+                                              value;
+                                          _isTemporaryAddressNotifier.value =
+                                              false;
+
+                                          if (value != null) {
+                                            String? govName = value.governorate;
+                                            if (govName == null &&
+                                                value.address.contains(' - ')) {
+                                              final parts = value.address.split(
+                                                ' - ',
+                                              );
+                                              if (getGovernorateIdByName(
+                                                    parts[0],
+                                                  ) !=
+                                                  null) {
+                                                govName = parts[0];
+                                              }
+                                            }
+                                            final govId = govName != null
+                                                ? getGovernorateIdByName(
+                                                    govName,
+                                                  )
+                                                : null;
                                             context
                                                 .read<CheckoutCubit>()
                                                 .getShippingFee(
@@ -295,44 +238,177 @@ class _CashOnDelevryState extends State<CashOnDelevry> {
                                                 );
                                           }
                                         },
-                                        validator: (value) =>
-                                            isTemporaryAddress &&
-                                                (value == null || value.isEmpty)
-                                            ? localizations.required_text
-                                            : null,
+                                        child: Column(
+                                          children: addresses
+                                              .map(
+                                                (address) =>
+                                                    RadioListTile<Address>(
+                                                      contentPadding:
+                                                          EdgeInsets.zero,
+                                                      title: Text(
+                                                        address.nameAddress,
+                                                      ),
+                                                      subtitle: Text(
+                                                        address.address,
+                                                      ),
+                                                      value: address,
+                                                    ),
+                                              )
+                                              .toList(),
+                                        ),
                                       ),
-                                      SizedBox(height: 12.toH),
-                                      Row(
-                                        children: [
-                                          Expanded(
-                                            child: CustomFormField(
-                                              controller: _tempCityController,
-                                              hint: 'المدينه',
-                                              theme: theme,
-                                              inputFormatters: [
-                                                AddressFormatter(),
-                                              ],
-                                              validator: validateAddress,
-                                            ),
+
+                                      RadioGroup<bool>(
+                                        groupValue: isTemporaryAddress,
+                                        onChanged: (value) {
+                                          _isTemporaryAddressNotifier.value =
+                                              value ?? false;
+                                          _selectedAddressNotifier.value = null;
+
+                                          // Reset shipping or keep previous?
+                                          // If temporary, user hasn't selected governorate yet, so maybe reset to default?
+                                          if (_isTemporaryAddressNotifier
+                                                  .value &&
+                                              _selectedGovernorateNotifier
+                                                      .value !=
+                                                  null) {
+                                            final govId =
+                                                getGovernorateIdByName(
+                                                  _selectedGovernorateNotifier
+                                                      .value!,
+                                                );
+                                            context
+                                                .read<CheckoutCubit>()
+                                                .getShippingFee(
+                                                  governorateId: govId,
+                                                );
+                                          } else {
+                                            context
+                                                .read<CheckoutCubit>()
+                                                .getShippingFee();
+                                          }
+                                        },
+                                        child: RadioListTile<bool>(
+                                          contentPadding: EdgeInsets.zero,
+                                          title: Text(
+                                            localizations
+                                                .temporary_address_text,
                                           ),
-                                          SizedBox(width: 6.toW),
-                                          Expanded(
-                                            child: CustomFormField(
-                                              controller: _tempStreetController,
-                                              hint: 'الشارع',
-                                              theme: theme,
-                                              inputFormatters: [
-                                                AddressFormatter(),
-                                              ],
-                                              validator: validateAddress,
-                                            ),
-                                          ),
-                                        ],
+                                          value: true,
+                                        ),
                                       ),
+
+                                      if (isTemporaryAddress)
+                                        Padding(
+                                          padding: EdgeInsets.only(top: 8.toH),
+                                          child: ValueListenableBuilder<String?>(
+                                            valueListenable:
+                                                _selectedGovernorateNotifier,
+                                            builder: (context, selectedGovernorate, _) {
+                                              return Column(
+                                                children: [
+                                                  DropdownButtonFormField<
+                                                    String
+                                                  >(
+                                                    value: selectedGovernorate,
+                                                    hint: const Text(
+                                                      'اختر المحافظة',
+                                                    ),
+                                                    decoration: InputDecoration(
+                                                      contentPadding:
+                                                          EdgeInsets.symmetric(
+                                                            horizontal: 16.toW,
+                                                            vertical: 12.toH,
+                                                          ),
+                                                      border: OutlineInputBorder(
+                                                        borderRadius:
+                                                            BorderRadius.circular(
+                                                              8.0,
+                                                            ),
+                                                      ),
+                                                    ),
+                                                    items: egyptGovernorates
+                                                        .map(
+                                                          (String value) =>
+                                                              DropdownMenuItem<
+                                                                String
+                                                              >(
+                                                                value: value,
+                                                                child: Text(
+                                                                  value,
+                                                                ),
+                                                              ),
+                                                        )
+                                                        .toList(),
+                                                    onChanged: (val) {
+                                                      _selectedGovernorateNotifier
+                                                              .value =
+                                                          val;
+                                                      if (val != null) {
+                                                        final govId =
+                                                            getGovernorateIdByName(
+                                                              val,
+                                                            );
+                                                        context
+                                                            .read<
+                                                              CheckoutCubit
+                                                            >()
+                                                            .getShippingFee(
+                                                              governorateId:
+                                                                  govId,
+                                                            );
+                                                      }
+                                                    },
+                                                    validator: (value) =>
+                                                        isTemporaryAddress &&
+                                                            (value == null ||
+                                                                value.isEmpty)
+                                                        ? localizations
+                                                              .required_text
+                                                        : null,
+                                                  ),
+                                                  SizedBox(height: 12.toH),
+                                                  Row(
+                                                    children: [
+                                                      Expanded(
+                                                        child: CustomFormField(
+                                                          controller:
+                                                              _tempCityController,
+                                                          hint: 'المدينه',
+                                                          theme: theme,
+                                                          inputFormatters: [
+                                                            AddressFormatter(),
+                                                          ],
+                                                          validator:
+                                                              validateAddress,
+                                                        ),
+                                                      ),
+                                                      SizedBox(width: 6.toW),
+                                                      Expanded(
+                                                        child: CustomFormField(
+                                                          controller:
+                                                              _tempStreetController,
+                                                          hint: 'الشارع',
+                                                          theme: theme,
+                                                          inputFormatters: [
+                                                            AddressFormatter(),
+                                                          ],
+                                                          validator:
+                                                              validateAddress,
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ],
+                                              );
+                                            },
+                                          ),
+                                        ),
                                     ],
-                                  ),
-                                ),
-                            ],
+                                  );
+                                },
+                              );
+                            },
                           );
                         },
                       ),
@@ -402,63 +478,72 @@ class _CashOnDelevryState extends State<CashOnDelevry> {
                       BlocConsumer<CheckoutCubit, CheckoutState>(
                         listener: (context, state) {
                           if (state is ShippingFeeSuccess) {
-                            setState(() {
-                              _shippingFee = state.shippingFee;
-                              _isLoadingShipping = false;
-                            });
+                            _shippingFeeNotifier.value = state.shippingFee;
+                            _isLoadingShippingNotifier.value = false;
                           } else if (state is ShippingFeeError) {
-                            setState(() {
-                              _isLoadingShipping = false;
-                            });
+                            _isLoadingShippingNotifier.value = false;
                           }
                         },
                         builder: (context, state) {
-                          final double subtotal =
-                              double.tryParse(widget.totalPrice) ?? 0;
-                          final double shipping =
-                              double.tryParse(_shippingFee) ?? 0;
-                          final double total = subtotal + shipping;
+                          return ValueListenableBuilder<bool>(
+                            valueListenable: _isLoadingShippingNotifier,
+                            builder: (context, isLoadingShipping, _) {
+                              return ValueListenableBuilder<String>(
+                                valueListenable: _shippingFeeNotifier,
+                                builder: (context, shippingFee, _) {
+                                  final double subtotal =
+                                      double.tryParse(widget.totalPrice) ?? 0;
+                                  final double shipping =
+                                      double.tryParse(shippingFee) ?? 0;
+                                  final double total = subtotal + shipping;
 
-                          return Column(
-                            children: [
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Text(
-                                    localizations.shipping_fee_text,
-                                    style: theme.textTheme.bodyMedium,
-                                  ),
-                                  _isLoadingShipping
-                                      ? const SizedBox(
-                                          height: 20,
-                                          width: 20,
-                                          child: CircularProgressIndicator(
-                                            strokeWidth: 2,
+                                  return Column(
+                                    children: [
+                                      Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Text(
+                                            localizations.shipping_fee_text,
+                                            style: theme.textTheme.bodyMedium,
                                           ),
-                                        )
-                                      : Text(
-                                          '$_shippingFee ${localizations.egp_text}',
-                                          style: theme.textTheme.bodyMedium,
-                                        ),
-                                ],
-                              ),
-                              const CustomDivier(),
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Text(
-                                    localizations.total_price_text,
-                                    style: theme.textTheme.titleMedium,
-                                  ),
-                                  Text(
-                                    '$total ${localizations.egp_text}',
-                                    style: theme.textTheme.titleMedium,
-                                  ),
-                                ],
-                              ),
-                            ],
+                                          isLoadingShipping
+                                              ? const SizedBox(
+                                                  height: 20,
+                                                  width: 20,
+                                                  child:
+                                                      CircularProgressIndicator(
+                                                        strokeWidth: 2,
+                                                      ),
+                                                )
+                                              : Text(
+                                                  '$shippingFee ${localizations.egp_text}',
+                                                  style: theme
+                                                      .textTheme
+                                                      .bodyMedium,
+                                                ),
+                                        ],
+                                      ),
+                                      const CustomDivier(),
+                                      Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Text(
+                                            localizations.total_price_text,
+                                            style: theme.textTheme.titleMedium,
+                                          ),
+                                          Text(
+                                            '$total ${localizations.egp_text}',
+                                            style: theme.textTheme.titleMedium,
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                  );
+                                },
+                              );
+                            },
                           );
                         },
                       ),
@@ -475,21 +560,13 @@ class _CashOnDelevryState extends State<CashOnDelevry> {
           listener: (context, state) {
             if (state is CheckoutSuccess) {
               getIt<CartCubit>().getCart();
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(
-                    localizations.order_confirmed_successfully_text,
-                  ),
-                ),
+              CustomSnackBar.show(
+                context,
+                localizations.order_confirmed_successfully_text,
               );
               Navigator.pop(context);
             } else if (state is CheckoutError) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(state.message),
-                  backgroundColor: Colors.red,
-                ),
-              );
+              CustomSnackBar.show(context, state.message);
             }
           },
           builder: (context, state) => SafeArea(
@@ -511,17 +588,19 @@ class _CashOnDelevryState extends State<CashOnDelevry> {
                         String address = '';
                         int? govId;
 
-                        if (isTemporaryAddress) {
+                        if (_isTemporaryAddressNotifier.value) {
                           address =
-                              '$selectedGovernorate - ${_tempCityController.text} - ${_tempStreetController.text}';
-                          if (selectedGovernorate != null) {
+                              '${_selectedGovernorateNotifier.value} - ${_tempCityController.text} - ${_tempStreetController.text}';
+                          if (_selectedGovernorateNotifier.value != null) {
                             govId = getGovernorateIdByName(
-                              selectedGovernorate!,
+                              _selectedGovernorateNotifier.value!,
                             );
                           }
-                        } else if (selectedAddress != null) {
-                          address = selectedAddress!.address;
-                          String? govName = selectedAddress!.governorate;
+                        } else if (_selectedAddressNotifier.value != null) {
+                          final selectedAddress =
+                              _selectedAddressNotifier.value!;
+                          address = selectedAddress.address;
+                          String? govName = selectedAddress.governorate;
                           if (govName == null && address.contains(' - ')) {
                             final parts = address.split(' - ');
                             if (getGovernorateIdByName(parts[0]) != null) {

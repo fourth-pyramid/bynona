@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/utils/responsive_helper.dart';
+import '../../../core/utils/custom_snack_bar.dart';
 import '../service/profile_service.dart';
 import '../view_model/profile_cubit/profile_cubit.dart';
 
@@ -23,15 +24,18 @@ class _ChangePasswordSettingState extends State<ChangePasswordSetting> {
       TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
-  bool _obscureOld = true;
-  bool _obscureNew = true;
-  bool _obscureConfirm = true;
+  final ValueNotifier<bool> _obscureOldNotifier = ValueNotifier<bool>(true);
+  final ValueNotifier<bool> _obscureNewNotifier = ValueNotifier<bool>(true);
+  final ValueNotifier<bool> _obscureConfirmNotifier = ValueNotifier<bool>(true);
 
   @override
   void dispose() {
     _oldPasswordController.dispose();
     _newPasswordController.dispose();
     _confirmPasswordController.dispose();
+    _obscureOldNotifier.dispose();
+    _obscureNewNotifier.dispose();
+    _obscureConfirmNotifier.dispose();
     super.dispose();
   }
 
@@ -42,17 +46,15 @@ class _ChangePasswordSettingState extends State<ChangePasswordSetting> {
       listener: (context, state) {
         final localizations = AppLocalizations.of(context)!;
         if (state is ProfileUpdated) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(localizations.password_changed_success_text),
-            ),
+          CustomSnackBar.show(
+            context,
+            localizations.password_changed_success_text,
           );
           Navigator.pop(context);
         } else if (state is ProfileError) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(localizations.current_password_incorrect_text),
-            ),
+          CustomSnackBar.show(
+            context,
+            localizations.current_password_incorrect_text,
           );
         }
       },
@@ -75,78 +77,97 @@ class _ChangePasswordSettingState extends State<ChangePasswordSetting> {
                   Column(
                     children: [
                       /// Old Password
-                      CustomFormField(
-                        controller: _oldPasswordController,
-                        hint: localizations.password_old_text,
-                        theme: theme,
-                        suffixIcon: IconButton(
-                          icon: Icon(
-                            _obscureOld
-                                ? Icons.visibility_off
-                                : Icons.visibility,
-                            color: Colors.grey.shade400,
-                          ),
-                          onPressed: () {
-                            setState(() => _obscureOld = !_obscureOld);
-                          },
-                        ),
-                        obscureText: _obscureOld,
+                      ValueListenableBuilder<bool>(
+                        valueListenable: _obscureOldNotifier,
+                        builder: (context, obscureOld, _) {
+                          return CustomFormField(
+                            controller: _oldPasswordController,
+                            hint: localizations.password_old_text,
+                            theme: theme,
+                            suffixIcon: IconButton(
+                              icon: Icon(
+                                obscureOld
+                                    ? Icons.visibility_off
+                                    : Icons.visibility,
+                                color: Colors.grey.shade400,
+                              ),
+                              onPressed: () {
+                                _obscureOldNotifier.value =
+                                    !_obscureOldNotifier.value;
+                              },
+                            ),
+                            obscureText: obscureOld,
+                          );
+                        },
                       ),
 
                       SizedBox(height: 16.toH),
 
                       /// New Password
-                      CustomFormField(
-                        controller: _newPasswordController,
-                        hint: localizations.password_new_text,
-                        theme: theme,
-                        suffixIcon: IconButton(
-                          icon: Icon(
-                            _obscureNew
-                                ? Icons.visibility_off
-                                : Icons.visibility,
-                            color: Colors.grey.shade400,
-                          ),
-                          onPressed: () {
-                            setState(() => _obscureNew = !_obscureNew);
-                          },
-                        ),
-                        obscureText: _obscureNew,
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return localizations.password_new_text;
-                          }
-                          if (value.length < 8) {
-                            return localizations.password_min_8_chars_text;
-                          }
-                          return null;
+                      ValueListenableBuilder<bool>(
+                        valueListenable: _obscureNewNotifier,
+                        builder: (context, obscureNew, _) {
+                          return CustomFormField(
+                            controller: _newPasswordController,
+                            hint: localizations.password_new_text,
+                            theme: theme,
+                            suffixIcon: IconButton(
+                              icon: Icon(
+                                obscureNew
+                                    ? Icons.visibility_off
+                                    : Icons.visibility,
+                                color: Colors.grey.shade400,
+                              ),
+                              onPressed: () {
+                                _obscureNewNotifier.value =
+                                    !_obscureNewNotifier.value;
+                              },
+                            ),
+                            obscureText: obscureNew,
+                            validator: (value) {
+                              if (value == null || value.isEmpty) {
+                                return localizations.password_new_text;
+                              }
+                              if (value.length < 8) {
+                                return localizations.password_min_8_chars_text;
+                              }
+                              return null;
+                            },
+                          );
                         },
                       ),
 
                       SizedBox(height: 16.toH),
 
                       /// Confirm Password
-                      CustomFormField(
-                        controller: _confirmPasswordController,
-                        hint: localizations.password_confirm_text,
-                        theme: theme,
-                        suffixIcon: IconButton(
-                          icon: Icon(
-                            _obscureConfirm
-                                ? Icons.visibility_off
-                                : Icons.visibility,
-                            color: Colors.grey.shade400,
-                          ),
-                          onPressed: () {
-                            setState(() => _obscureConfirm = !_obscureConfirm);
-                          },
-                        ),
-                        obscureText: _obscureConfirm,
-                        validator: (value) {
-                          if (value != _newPasswordController.text) {
-                            return localizations.passwords_do_not_match_text;
-                          }
-                          return null;
+                      ValueListenableBuilder<bool>(
+                        valueListenable: _obscureConfirmNotifier,
+                        builder: (context, obscureConfirm, _) {
+                          return CustomFormField(
+                            controller: _confirmPasswordController,
+                            hint: localizations.password_confirm_text,
+                            theme: theme,
+                            suffixIcon: IconButton(
+                              icon: Icon(
+                                obscureConfirm
+                                    ? Icons.visibility_off
+                                    : Icons.visibility,
+                                color: Colors.grey.shade400,
+                              ),
+                              onPressed: () {
+                                _obscureConfirmNotifier.value =
+                                    !_obscureConfirmNotifier.value;
+                              },
+                            ),
+                            obscureText: obscureConfirm,
+                            validator: (value) {
+                              if (value != _newPasswordController.text) {
+                                return localizations
+                                    .passwords_do_not_match_text;
+                              }
+                              return null;
+                            },
+                          );
                         },
                       ),
                     ],

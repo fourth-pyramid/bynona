@@ -14,9 +14,15 @@ class ProductImageCarousel extends StatefulWidget {
 }
 
 class _ProductImageCarouselState extends State<ProductImageCarousel> {
-  int _currentImageIndex = 0;
+  final ValueNotifier<int> _currentImageIndexNotifier = ValueNotifier<int>(0);
   final CarouselSliderController _carouselController =
       CarouselSliderController();
+
+  @override
+  void dispose() {
+    _currentImageIndexNotifier.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +46,7 @@ class _ProductImageCarouselState extends State<ProductImageCarousel> {
             viewportFraction: 1,
             enableInfiniteScroll: widget.images.length > 1,
             onPageChanged: (index, reason) {
-              setState(() => _currentImageIndex = index);
+              _currentImageIndexNotifier.value = index;
             },
           ),
           items: widget.images
@@ -60,45 +66,48 @@ class _ProductImageCarouselState extends State<ProductImageCarousel> {
         /// الصور الصغيرة (Thumbnails)
         if (widget.images.length > 1) ...[
           SizedBox(height: 12.toH),
-          Center(
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: List.generate(widget.images.length, (index) {
-                final isSelected = _currentImageIndex == index;
+          ValueListenableBuilder<int>(
+            valueListenable: _currentImageIndexNotifier,
+            builder: (context, currentImageIndex, _) => Center(
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: List.generate(widget.images.length, (index) {
+                  final isSelected = currentImageIndex == index;
 
-                return GestureDetector(
-                  onTap: () {
-                    _carouselController.animateToPage(index);
-                    setState(() => _currentImageIndex = index);
-                  },
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 10.toW),
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 200),
-                      padding: EdgeInsets.all(2.toW),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(8.toR),
-                        border: Border.all(
-                          color: isSelected
-                              ? theme.primaryColor
-                              : Colors.transparent,
-                          width: 2,
+                  return GestureDetector(
+                    onTap: () {
+                      _carouselController.animateToPage(index);
+                      _currentImageIndexNotifier.value = index;
+                    },
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 10.toW),
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 200),
+                        padding: EdgeInsets.all(2.toW),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(8.toR),
+                          border: Border.all(
+                            color: isSelected
+                                ? theme.primaryColor
+                                : Colors.transparent,
+                            width: 2,
+                          ),
                         ),
-                      ),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(6.toR),
-                        child: CachedNetworkImage(
-                          imageUrl: widget.images[index],
-                          width: 60.toW,
-                          height: 60.toH,
-                          memCacheHeight: 60,
-                          fit: BoxFit.cover,
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(6.toR),
+                          child: CachedNetworkImage(
+                            imageUrl: widget.images[index],
+                            width: 60.toW,
+                            height: 60.toH,
+                            memCacheHeight: 60,
+                            fit: BoxFit.cover,
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                );
-              }),
+                  );
+                }),
+              ),
             ),
           ),
         ],
