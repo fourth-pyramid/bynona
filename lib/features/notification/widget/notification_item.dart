@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import '../../../../core/service/service_locator.dart';
 import '../../../../core/utils/responsive_helper.dart';
+import '../../../../core/utils/custom_snack_bar.dart';
 import '../../cart/model/cart_response.dart';
 import '../../cart/repo/cart_repo.dart';
 import '../../favorites/repo/favorite_repo.dart';
@@ -21,7 +22,6 @@ class NotificationItem extends StatelessWidget {
 
   Future<void> _handleNotificationTap(BuildContext context) async {
     // Clear any active SnackBars for a cleaner experience
-    ScaffoldMessenger.of(context).clearSnackBars();
 
     // Mark as read locally for immediate UI update
     final cubit = context.read<NotificationCubit>();
@@ -171,13 +171,7 @@ class NotificationItem extends StatelessWidget {
             ? 'عذراً، لا يمكن عرض تفاصيل هذا الطلب'
             : 'عذراً، هذا المحتوى غير متاح حالياً');
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(message),
-        //  backgroundColor: Colors.orange,
-        duration: const Duration(seconds: 3),
-      ),
-    );
+    CustomSnackBar.show(context, message);
   }
 
   bool _shouldNavigateToProduct(NotificationType type) =>

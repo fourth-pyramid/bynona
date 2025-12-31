@@ -54,7 +54,10 @@ class LayoutView extends StatefulWidget {
 }
 
 class _LayoutViewState extends State<LayoutView> {
-  LayoutTab _currentTab = LayoutTab.home;
+  final ValueNotifier<LayoutTab> _currentTabNotifier = ValueNotifier<LayoutTab>(
+    LayoutTab.home,
+  );
+  final ValueNotifier<int> _rebuildNotifier = ValueNotifier<int>(0);
   DateTime? _lastBackPressTime;
 
   late final List<Widget?> _screens;
@@ -69,6 +72,13 @@ class _LayoutViewState extends State<LayoutView> {
     }
   }
 
+  @override
+  void dispose() {
+    _currentTabNotifier.dispose();
+    _rebuildNotifier.dispose();
+    super.dispose();
+  }
+
   Widget _getScreen(LayoutTab tab) {
     final index = tab.index;
     if (_screens[index] != null) return _screens[index]!;
@@ -77,7 +87,7 @@ class _LayoutViewState extends State<LayoutView> {
       case LayoutTab.profile:
         _screens[index] = ProfileView(
           key: const PageStorageKey('profile'),
-          goToFavourte: () => setState(() => _currentTab = LayoutTab.favorites),
+          goToFavourte: () => _currentTabNotifier.value = LayoutTab.favorites,
         );
       case LayoutTab.favorites:
         _screens[index] = const FavoritesView(key: PageStorageKey('favorites'));
@@ -86,7 +96,7 @@ class _LayoutViewState extends State<LayoutView> {
           value: getIt<CartCubit>(),
           child: ProductsCart(
             key: const PageStorageKey('cart'),
-            gnToHome: () => setState(() => _currentTab = LayoutTab.home),
+            gnToHome: () => _currentTabNotifier.value = LayoutTab.home,
           ),
         );
       case LayoutTab.categories:
@@ -105,7 +115,7 @@ class _LayoutViewState extends State<LayoutView> {
           child: HomeView(
             key: const PageStorageKey('home'),
             onShowAllSections: () =>
-                setState(() => _currentTab = LayoutTab.categories),
+                _currentTabNotifier.value = LayoutTab.categories,
           ),
         );
     }
@@ -143,6 +153,11 @@ class _LayoutViewState extends State<LayoutView> {
     });
   }
 
+  void _clearCache() {
+    _screens.fillRange(0, _screens.length, null);
+    _rebuildNotifier.value++;
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -152,90 +167,92 @@ class _LayoutViewState extends State<LayoutView> {
       listeners: [
         BlocListener<PriceModeCubit, PriceModeState>(
           listener: (context, state) {
-            // Clear cached screens to force refresh when price mode changes
-            _screens.fillRange(0, _screens.length, null);
-            if (mounted) setState(() {});
+            _clearCache();
           },
         ),
         BlocListener<LanguageCubit, LanguageState>(
           listener: (context, state) {
-            // Clear cached screens to force refresh when language changes
-            _screens.fillRange(0, _screens.length, null);
-            if (mounted) setState(() {});
+            _clearCache();
           },
         ),
       ],
-      child: PopScope(
-        canPop: false,
-        onPopInvokedWithResult: (didPop, result) {
-          if (didPop) return;
+      child: ValueListenableBuilder<int>(
+        valueListenable: _rebuildNotifier,
+        builder: (context, _, __) => ValueListenableBuilder<LayoutTab>(
+          valueListenable: _currentTabNotifier,
+          builder: (context, currentTab, _) => PopScope(
+            canPop: false,
+            onPopInvokedWithResult: (didPop, result) {
+              if (didPop) return;
 
-          if (_currentTab != LayoutTab.home) {
-            setState(() {
-              _currentTab = LayoutTab.home;
-            });
-            return;
-          }
-
-          final now = DateTime.now();
-          if (_lastBackPressTime == null ||
-              now.difference(_lastBackPressTime!) >
-                  const Duration(seconds: 2)) {
-            _lastBackPressTime = now;
-            final localizations = AppLocalizations.of(context)!;
-            showToast(localizations.press_again_to_exit_text);
-            return;
-          }
-          SystemNavigator.pop();
-        },
-        child: Scaffold(
-          body: Stack(
-            children: LayoutTab.values.map((tab) {
-              final bool isCurrent = _currentTab == tab;
-              final index = tab.index;
-              if (!isCurrent && _screens[index] == null) {
-                return const SizedBox.shrink();
+              if (currentTab != LayoutTab.home) {
+                _currentTabNotifier.value = LayoutTab.home;
+                return;
               }
 
-              return Offstage(
-                offstage: !isCurrent,
-                child: TickerMode(
-                  enabled: isCurrent,
-                  child: KeyedSubtree(
-                    key: ValueKey(tab),
-                    child: _getScreen(tab),
-                  ),
-                ),
-              );
-            }).toList(),
-          ),
-          bottomNavigationBar: SafeArea(
-            child: Directionality(
-              textDirection: TextDirection.ltr,
-              child: CircleNavBar(
-                activeIcons: LayoutTab.values
-                    .map(
-                      (tab) =>
-                          Icon(tab.icon, color: theme.colorScheme.onPrimary),
-                    )
-                    .toList(),
-                inactiveIcons: LayoutTab.values
-                    .map(
-                      (tab) => Icon(
-                        tab.icon,
-                        color: theme.iconTheme.color?.withAlpha(150),
+              final now = DateTime.now();
+              if (_lastBackPressTime == null ||
+                  now.difference(_lastBackPressTime!) >
+                      const Duration(seconds: 2)) {
+                _lastBackPressTime = now;
+                final localizations = AppLocalizations.of(context)!;
+                showToast(localizations.press_again_to_exit_text);
+                return;
+              }
+              SystemNavigator.pop();
+            },
+            child: Scaffold(
+              body: Stack(
+                children: LayoutTab.values.map((tab) {
+                  final bool isCurrent = currentTab == tab;
+                  final index = tab.index;
+                  if (!isCurrent && _screens[index] == null) {
+                    return const SizedBox.shrink();
+                  }
+
+                  return Offstage(
+                    offstage: !isCurrent,
+                    child: TickerMode(
+                      enabled: isCurrent,
+                      child: KeyedSubtree(
+                        key: ValueKey(tab),
+                        child: _getScreen(tab),
                       ),
-                    )
-                    .toList(),
-                color: isDark ? const Color(0xff1E1E1E) : Colors.white,
-                circleColor: theme.primaryColor,
-                height: 70.toH,
-                activeIndex: _currentTab.index,
-                onTap: (index) =>
-                    setState(() => _currentTab = LayoutTab.fromIndex(index)),
-                cornerRadius: BorderRadius.only(
-                  bottomRight: Radius.circular(24.toR),
-                  bottomLeft: Radius.circular(24.toR),
+                    ),
+                  );
+                }).toList(),
+              ),
+              bottomNavigationBar: SafeArea(
+                child: Directionality(
+                  textDirection: TextDirection.ltr,
+                  child: CircleNavBar(
+                    activeIcons: LayoutTab.values
+                        .map(
+                          (tab) => Icon(
+                            tab.icon,
+                            color: theme.colorScheme.onPrimary,
+                          ),
+                        )
+                        .toList(),
+                    inactiveIcons: LayoutTab.values
+                        .map(
+                          (tab) => Icon(
+                            tab.icon,
+                            color: theme.iconTheme.color?.withAlpha(150),
+                          ),
+                        )
+                        .toList(),
+                    color: isDark ? const Color(0xff1E1E1E) : Colors.white,
+                    circleColor: theme.primaryColor,
+                    height: 70.toH,
+                    activeIndex: currentTab.index,
+                    onTap: (index) =>
+                        _currentTabNotifier.value = LayoutTab.fromIndex(index),
+                    cornerRadius: BorderRadius.only(
+                      bottomRight: Radius.circular(24.toR),
+                      bottomLeft: Radius.circular(24.toR),
+                    ),
+                  ),
                 ),
               ),
             ),

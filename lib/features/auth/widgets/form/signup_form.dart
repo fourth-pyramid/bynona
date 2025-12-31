@@ -4,6 +4,7 @@ import 'package:phone_text_field/phone_text_field.dart';
 
 import '../../../../core/utils/navigation_helper.dart';
 import '../../../../core/utils/responsive_helper.dart';
+import '../../../../core/utils/custom_snack_bar.dart';
 import '../../../../core/utils/widgets/custom_form_field.dart';
 import '../../../../core/utils/widgets/custom_button.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -29,8 +30,11 @@ class _SignupFormState extends State<SignupForm> {
       TextEditingController();
   final TextEditingController _phoneController = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-  bool _obscurePassword = true;
-  bool _obscureConfirmPassword = true;
+  final ValueNotifier<bool> _obscurePasswordNotifier = ValueNotifier<bool>(
+    true,
+  );
+  final ValueNotifier<bool> _obscureConfirmPasswordNotifier =
+      ValueNotifier<bool>(true);
 
   @override
   void dispose() {
@@ -40,7 +44,8 @@ class _SignupFormState extends State<SignupForm> {
     _passwordController.dispose();
     _confirmPasswordController.dispose();
     _phoneController.dispose();
-    _formKey.currentState?.dispose();
+    _obscurePasswordNotifier.dispose();
+    _obscureConfirmPasswordNotifier.dispose();
     super.dispose();
   }
 
@@ -53,12 +58,9 @@ class _SignupFormState extends State<SignupForm> {
     return BlocConsumer<SignupCubit, SignupState>(
       listener: (context, state) {
         if (state.status == SignupStatus.success) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(
-                state.response?.message ?? localizations.success_text,
-              ),
-            ),
+          CustomSnackBar.show(
+            context,
+            state.response?.message ?? localizations.success_text,
           );
           navigateWithTransition(
             type: TransitionType.fade,
@@ -66,10 +68,9 @@ class _SignupFormState extends State<SignupForm> {
             OtpView(email: _emailController.text.trim()),
           );
         } else if (state.status == SignupStatus.failure) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(state.errorMessage ?? localizations.error_text),
-            ),
+          CustomSnackBar.show(
+            context,
+            state.errorMessage ?? localizations.error_text,
           );
         }
       },
@@ -146,62 +147,69 @@ class _SignupFormState extends State<SignupForm> {
                   ),
                 ),
                 SizedBox(height: 16.toH),
-                CustomFormField(
-                  controller: _passwordController,
-                  hint: localizations.password_text,
-                  obscureText: _obscurePassword,
-                  suffixIcon: IconButton(
-                    icon: Icon(
-                      _obscurePassword
-                          ? Icons.visibility_off
-                          : Icons.visibility,
-                      color: Colors.grey,
+                ValueListenableBuilder<bool>(
+                  valueListenable: _obscurePasswordNotifier,
+                  builder: (context, obscurePassword, _) => CustomFormField(
+                    controller: _passwordController,
+                    hint: localizations.password_text,
+                    obscureText: obscurePassword,
+                    suffixIcon: IconButton(
+                      icon: Icon(
+                        obscurePassword
+                            ? Icons.visibility_off
+                            : Icons.visibility,
+                        color: Colors.grey,
+                      ),
+                      onPressed: () {
+                        _obscurePasswordNotifier.value =
+                            !_obscurePasswordNotifier.value;
+                      },
                     ),
-                    onPressed: () {
-                      setState(() {
-                        _obscurePassword = !_obscurePassword;
-                      });
+                    theme: theme,
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return localizations.password_validation_error;
+                      }
+                      if (value.length < 8) {
+                        return localizations.password_validation_error;
+                      }
+                      return null;
                     },
                   ),
-                  theme: theme,
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return localizations.password_validation_error;
-                    }
-                    if (value.length < 8) {
-                      return localizations.password_validation_error;
-                    }
-                    return null;
-                  },
                 ),
                 SizedBox(height: 16.toH),
-                CustomFormField(
-                  controller: _confirmPasswordController,
-                  hint: localizations.confirm_password_text,
-                  obscureText: _obscureConfirmPassword,
-                  suffixIcon: IconButton(
-                    icon: Icon(
-                      _obscureConfirmPassword
-                          ? Icons.visibility_off
-                          : Icons.visibility,
-                      color: Colors.grey,
-                    ),
-                    onPressed: () {
-                      setState(() {
-                        _obscureConfirmPassword = !_obscureConfirmPassword;
-                      });
-                    },
-                  ),
-                  theme: theme,
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return localizations.confirm_password_validation_error;
-                    }
-                    if (value != _passwordController.text) {
-                      return localizations.confirm_password_validation_error;
-                    }
-                    return null;
-                  },
+                ValueListenableBuilder<bool>(
+                  valueListenable: _obscureConfirmPasswordNotifier,
+                  builder: (context, obscureConfirmPassword, _) =>
+                      CustomFormField(
+                        controller: _confirmPasswordController,
+                        hint: localizations.confirm_password_text,
+                        obscureText: obscureConfirmPassword,
+                        suffixIcon: IconButton(
+                          icon: Icon(
+                            obscureConfirmPassword
+                                ? Icons.visibility_off
+                                : Icons.visibility,
+                            color: Colors.grey,
+                          ),
+                          onPressed: () {
+                            _obscureConfirmPasswordNotifier.value =
+                                !_obscureConfirmPasswordNotifier.value;
+                          },
+                        ),
+                        theme: theme,
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return localizations
+                                .confirm_password_validation_error;
+                          }
+                          if (value != _passwordController.text) {
+                            return localizations
+                                .confirm_password_validation_error;
+                          }
+                          return null;
+                        },
+                      ),
                 ),
                 SizedBox(height: 20.toH),
 

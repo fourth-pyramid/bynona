@@ -20,12 +20,18 @@ class ProductAccordion extends StatefulWidget {
 
 class _ProductAccordionState extends State<ProductAccordion>
     with SingleTickerProviderStateMixin {
-  late bool _isExpanded;
+  late final ValueNotifier<bool> _isExpandedNotifier;
 
   @override
   void initState() {
     super.initState();
-    _isExpanded = widget.initiallyExpanded;
+    _isExpandedNotifier = ValueNotifier<bool>(widget.initiallyExpanded);
+  }
+
+  @override
+  void dispose() {
+    _isExpandedNotifier.dispose();
+    super.dispose();
   }
 
   @override
@@ -36,55 +42,58 @@ class _ProductAccordionState extends State<ProductAccordion>
       padding: EdgeInsets.symmetric(horizontal: 8.toW, vertical: 6.toH),
       child: Container(
         decoration: BoxDecoration(borderRadius: BorderRadius.circular(10.toR)),
-        child: Column(
-          children: [
-            /// Header
-            InkWell(
-              borderRadius: BorderRadius.circular(10.toR),
-              onTap: () {
-                setState(() => _isExpanded = !_isExpanded);
-              },
-              child: Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: 16.toW,
-                  vertical: 14.toH,
-                ),
-                child: Row(
-                  children: [
-                    Text(
-                      widget.title,
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
+        child: ValueListenableBuilder<bool>(
+          valueListenable: _isExpandedNotifier,
+          builder: (context, isExpanded, _) => Column(
+            children: [
+              /// Header
+              InkWell(
+                borderRadius: BorderRadius.circular(10.toR),
+                onTap: () {
+                  _isExpandedNotifier.value = !_isExpandedNotifier.value;
+                },
+                child: Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 16.toW,
+                    vertical: 14.toH,
+                  ),
+                  child: Row(
+                    children: [
+                      Text(
+                        widget.title,
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
-                    ),
-                    const Spacer(),
-                    AnimatedRotation(
-                      turns: _isExpanded ? 0.5 : 0,
-                      duration: const Duration(milliseconds: 200),
-                      child: const Icon(Icons.keyboard_arrow_down),
-                    ),
-                  ],
+                      const Spacer(),
+                      AnimatedRotation(
+                        turns: isExpanded ? 0.5 : 0,
+                        duration: const Duration(milliseconds: 200),
+                        child: const Icon(Icons.keyboard_arrow_down),
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
 
-            /// Content
-            AnimatedCrossFade(
-              duration: const Duration(milliseconds: 250),
-              crossFadeState: _isExpanded
-                  ? CrossFadeState.showFirst
-                  : CrossFadeState.showSecond,
-              firstChild: Padding(
-                padding: EdgeInsets.only(
-                  left: 16.toW,
-                  right: 16.toW,
-                  bottom: 16.toH,
+              /// Content
+              AnimatedCrossFade(
+                duration: const Duration(milliseconds: 250),
+                crossFadeState: isExpanded
+                    ? CrossFadeState.showFirst
+                    : CrossFadeState.showSecond,
+                firstChild: Padding(
+                  padding: EdgeInsets.only(
+                    left: 16.toW,
+                    right: 16.toW,
+                    bottom: 16.toH,
+                  ),
+                  child: widget.child,
                 ),
-                child: widget.child,
+                secondChild: const SizedBox.shrink(),
               ),
-              secondChild: const SizedBox.shrink(),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

@@ -11,7 +11,14 @@ class OnboardingView extends StatefulWidget {
 
 class _OnboardingViewState extends State<OnboardingView> {
   final PageController _controller = PageController();
-  bool isLastPage = false;
+  final ValueNotifier<bool> _isLastPageNotifier = ValueNotifier<bool>(false);
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    _isLastPageNotifier.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -20,42 +27,45 @@ class _OnboardingViewState extends State<OnboardingView> {
     return Scaffold(
       body: Directionality(
         textDirection: TextDirection.ltr,
-        child: PageView(
-          controller: _controller,
-          onPageChanged: (index) {
-            setState(() => isLastPage = index == 2);
-          },
-          children: [
-            OnboardingPage(
-              controller: _controller,
-              image: 'assets/on_boarding/on_boarding1.jpg',
-              title: localization.onboarding_title_1,
-              description: localization.onboarding_desc_1,
-              isLastPage: isLastPage,
-              theme: theme,
-              localization: localization,
-            ),
+        child: ValueListenableBuilder<bool>(
+          valueListenable: _isLastPageNotifier,
+          builder: (context, isLastPage, _) => PageView(
+            controller: _controller,
+            onPageChanged: (index) {
+              _isLastPageNotifier.value = index == 2;
+            },
+            children: [
+              OnboardingPage(
+                controller: _controller,
+                image: 'assets/on_boarding/on_boarding1.jpg',
+                title: localization.onboarding_title_1,
+                description: localization.onboarding_desc_1,
+                isLastPage: isLastPage,
+                theme: theme,
+                localization: localization,
+              ),
 
-            OnboardingPage(
-              controller: _controller,
-              image: 'assets/on_boarding/on_boarding2.jpg',
-              title: localization.onboarding_title_2,
-              description: localization.onboarding_desc_2,
-              isLastPage: isLastPage,
-              theme: theme,
-              localization: localization,
-            ),
+              OnboardingPage(
+                controller: _controller,
+                image: 'assets/on_boarding/on_boarding2.jpg',
+                title: localization.onboarding_title_2,
+                description: localization.onboarding_desc_2,
+                isLastPage: isLastPage,
+                theme: theme,
+                localization: localization,
+              ),
 
-            OnboardingPage(
-              controller: _controller,
-              image: 'assets/on_boarding/on_boarding3.jpg',
-              title: localization.onboarding_title_3,
-              description: localization.onboarding_desc_3,
-              isLastPage: isLastPage,
-              theme: theme,
-              localization: localization,
-            ),
-          ],
+              OnboardingPage(
+                controller: _controller,
+                image: 'assets/on_boarding/on_boarding3.jpg',
+                title: localization.onboarding_title_3,
+                description: localization.onboarding_desc_3,
+                isLastPage: isLastPage,
+                theme: theme,
+                localization: localization,
+              ),
+            ],
+          ),
         ),
       ),
     );

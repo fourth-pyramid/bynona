@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/utils/responsive_helper.dart';
+import '../../../../core/utils/custom_snack_bar.dart';
 import '../../../../core/utils/widgets/custom_faded_button.dart';
 import '../../../../core/utils/widgets/custom_form_field.dart';
 import '../../../../core/utils/widgets/custom_button.dart';
@@ -26,12 +27,15 @@ class _LoginFormState extends State<LoginForm> {
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-  bool _obscurePassword = true;
+  final ValueNotifier<bool> _obscurePasswordNotifier = ValueNotifier<bool>(
+    true,
+  );
 
   @override
   void dispose() {
     _emailController.dispose();
     _passwordController.dispose();
+    _obscurePasswordNotifier.dispose();
     super.dispose();
   }
 
@@ -62,10 +66,9 @@ class _LoginFormState extends State<LoginForm> {
                 type: TransitionType.fade,
               );
             } else if (state.status == LoginStatus.failure) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(state.error ?? localizations.login_failed_text),
-                ),
+              CustomSnackBar.show(
+                context,
+                state.error ?? localizations.login_failed_text,
               );
             }
           },
@@ -93,33 +96,34 @@ class _LoginFormState extends State<LoginForm> {
                 ),
                 SizedBox(height: 16.toH),
 
-                CustomFormField(
-                  controller: _passwordController,
-                  hint: localizations.password_text,
-                  obscureText: _obscurePassword,
-                  suffixIcon: IconButton(
-                    icon: Icon(
-                      _obscurePassword
-                          ? Icons.visibility_off
-                          : Icons.visibility,
-                      color: Colors.grey.shade400,
+                ValueListenableBuilder<bool>(
+                  valueListenable: _obscurePasswordNotifier,
+                  builder: (context, obscurePassword, _) => CustomFormField(
+                    controller: _passwordController,
+                    hint: localizations.password_text,
+                    obscureText: obscurePassword,
+                    suffixIcon: IconButton(
+                      icon: Icon(
+                        obscurePassword
+                            ? Icons.visibility_off
+                            : Icons.visibility,
+                        color: Colors.grey.shade400,
+                      ),
+                      onPressed: () {
+                        _obscurePasswordNotifier.value = !obscurePassword;
+                      },
                     ),
-                    onPressed: () {
-                      setState(() {
-                        _obscurePassword = !_obscurePassword;
-                      });
+                    theme: theme,
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return localizations.password_validation_error;
+                      }
+                      if (value.length < 8) {
+                        return localizations.password_validation_error;
+                      }
+                      return null;
                     },
                   ),
-                  theme: theme,
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return localizations.password_validation_error;
-                    }
-                    if (value.length < 8) {
-                      return localizations.password_validation_error;
-                    }
-                    return null;
-                  },
                 ),
 
                 SizedBox(height: 8.toH),

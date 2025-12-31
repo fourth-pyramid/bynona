@@ -7,6 +7,7 @@ import 'package:otp_text_field/style.dart';
 import '../../../../core/service/service_locator.dart';
 import '../../../../core/utils/navigation_helper.dart';
 import '../../../../core/utils/responsive_helper.dart';
+import '../../../../core/utils/custom_snack_bar.dart';
 import '../../../../core/utils/widgets/custom_button.dart';
 import '../../../../l10n/app_localizations.dart';
 
@@ -56,13 +57,9 @@ class OtpView extends StatelessWidget {
                       resetToken: state.resetToken ?? '',
                     ),
                   );
-                } else {
-                  Navigator.pop(context);
                 }
               } else if (state.status == OtpStatus.error) {
-                ScaffoldMessenger.of(
-                  context,
-                ).showSnackBar(SnackBar(content: Text(state.message)));
+                CustomSnackBar.show(context, state.message);
               }
             },
             builder: (context, state) {

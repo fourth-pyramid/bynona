@@ -34,67 +34,70 @@ class CustomButton extends StatefulWidget {
 }
 
 class _CustomButtonState extends State<CustomButton> {
-  late bool _isLoading;
+  late final ValueNotifier<bool> _isLoadingNotifier;
 
   @override
   void initState() {
     super.initState();
-    _isLoading = widget.isLoading;
+    _isLoadingNotifier = ValueNotifier<bool>(widget.isLoading);
   }
 
   @override
   void didUpdateWidget(CustomButton oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.isLoading != widget.isLoading) {
-      setState(() {
-        _isLoading = widget.isLoading;
-      });
+      _isLoadingNotifier.value = widget.isLoading;
     }
   }
 
   @override
-  Widget build(BuildContext context) => SizedBox(
-    width: widget.width.toW,
-    height: widget.height.toH,
-    child: ElevatedButton(
-      style: ElevatedButton.styleFrom(
-        backgroundColor: widget.backgroundColor,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(widget.borderRadius.toR),
+  void dispose() {
+    _isLoadingNotifier.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder<bool>(
+    valueListenable: _isLoadingNotifier,
+    builder: (context, isLoading, _) => SizedBox(
+      width: widget.width.toW,
+      height: widget.height.toH,
+      child: ElevatedButton(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: widget.backgroundColor,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(widget.borderRadius.toR),
+          ),
         ),
+        onPressed: isLoading || widget.onPressed == null
+            ? null
+            : () async {
+                if (widget.controller != null) {
+                  debugPrint('Controller value: ${widget.controller!.text}');
+                }
+
+                _isLoadingNotifier.value = true;
+
+                try {
+                  final dynamic result = (widget.onPressed as dynamic)?.call();
+                  if (result is Future) {
+                    await result;
+                  }
+                } finally {
+                  if (mounted) {
+                    _isLoadingNotifier.value = false;
+                  }
+                }
+              },
+        child: isLoading
+            ? const CustomLoadingIndicator()
+            : widget.icon == null
+            ? widget.text
+            : Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [widget.text, widget.icon!],
+              ),
       ),
-      onPressed: _isLoading || widget.onPressed == null
-          ? null
-          : () async {
-              if (widget.controller != null) {
-                debugPrint('Controller value: ${widget.controller!.text}');
-              }
-
-              setState(() {
-                _isLoading = true;
-              });
-
-              try {
-                final dynamic result = (widget.onPressed as dynamic)?.call();
-                if (result is Future) {
-                  await result;
-                }
-              } finally {
-                if (mounted) {
-                  setState(() {
-                    _isLoading = false;
-                  });
-                }
-              }
-            },
-      child: _isLoading
-          ? const CustomLoadingIndicator()
-          : widget.icon == null
-          ? widget.text
-          : Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [widget.text, widget.icon!],
-            ),
     ),
   );
 }

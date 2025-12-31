@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../features/product/model/product.dart';
 import '../responsive_helper.dart';
+import '../custom_snack_bar.dart';
 import '../../../features/favorites/cubit/favorite_cubit.dart';
 import '../../service/service_locator.dart';
 import '../../service/auth_service.dart';
@@ -71,16 +72,11 @@ class _FavoriteButtonState extends State<FavoriteButton> {
                   product: widget.product,
                 );
 
-                ScaffoldMessenger.of(context).hideCurrentSnackBar();
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(
-                      _isFavoriteNotifier.value
-                          ? localizations.product_added_to_favorites_text
-                          : localizations.product_removed_from_favorites_text,
-                    ),
-                    duration: const Duration(seconds: 1),
-                  ),
+                CustomSnackBar.show(
+                  context,
+                  _isFavoriteNotifier.value
+                      ? localizations.product_added_to_favorites_text
+                      : localizations.product_removed_from_favorites_text,
                 );
               } else {
                 showLoginDialog(context);

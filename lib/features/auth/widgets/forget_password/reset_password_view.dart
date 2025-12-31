@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/service/service_locator.dart';
 import '../../../../core/utils/responsive_helper.dart';
+import '../../../../core/utils/custom_snack_bar.dart';
 import '../../../../core/utils/widgets/custom_button.dart';
 import '../../../../core/utils/widgets/custom_form_field.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -23,8 +24,8 @@ class ResetPasswordView extends StatefulWidget {
 }
 
 class _ResetPasswordViewState extends State<ResetPasswordView> {
-  bool _obscureNew = true;
-  bool _obscureConfirm = true;
+  final ValueNotifier<bool> _obscureNewNotifier = ValueNotifier<bool>(true);
+  final ValueNotifier<bool> _obscureConfirmNotifier = ValueNotifier<bool>(true);
   final TextEditingController _newPasswordController = TextEditingController();
   final TextEditingController _confirmPasswordController =
       TextEditingController();
@@ -34,6 +35,8 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
   void dispose() {
     _newPasswordController.dispose();
     _confirmPasswordController.dispose();
+    _obscureNewNotifier.dispose();
+    _obscureConfirmNotifier.dispose();
     super.dispose();
   }
 
@@ -47,15 +50,11 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
       child: BlocConsumer<ResetPasswordCubit, ResetPasswordState>(
         listener: (context, state) {
           if (state.status == ResetPasswordStatus.success) {
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(SnackBar(content: Text(state.message)));
+            CustomSnackBar.show(context, state.message);
             // Navigate back to login screen
             Navigator.of(context).popUntil((route) => route.isFirst);
           } else if (state.status == ResetPasswordStatus.failure) {
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(SnackBar(content: Text(state.message)));
+            CustomSnackBar.show(context, state.message);
           }
         },
         builder: (context, state) {
@@ -77,63 +76,71 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           /// New Password
-                          CustomFormField(
-                            controller: _newPasswordController,
-                            hint: localizations.password_new_text,
-                            theme: theme,
-                            suffixIcon: IconButton(
-                              icon: Icon(
-                                _obscureNew
-                                    ? Icons.visibility_off
-                                    : Icons.visibility,
-                                color: Colors.grey.shade400,
+                          ValueListenableBuilder<bool>(
+                            valueListenable: _obscureNewNotifier,
+                            builder: (context, obscureNew, _) => CustomFormField(
+                              controller: _newPasswordController,
+                              hint: localizations.password_new_text,
+                              theme: theme,
+                              suffixIcon: IconButton(
+                                icon: Icon(
+                                  obscureNew
+                                      ? Icons.visibility_off
+                                      : Icons.visibility,
+                                  color: Colors.grey.shade400,
+                                ),
+                                onPressed: () {
+                                  _obscureNewNotifier.value = !obscureNew;
+                                },
                               ),
-                              onPressed: () {
-                                setState(() => _obscureNew = !_obscureNew);
+                              obscureText: obscureNew,
+                              validator: (value) {
+                                if (value == null || value.isEmpty) {
+                                  return localizations
+                                      .password_validation_error;
+                                }
+                                if (value.length < 8) {
+                                  return 'Password must be at least 8 characters';
+                                }
+                                return null;
                               },
                             ),
-                            obscureText: _obscureNew,
-                            validator: (value) {
-                              if (value == null || value.isEmpty) {
-                                return localizations.password_validation_error;
-                              }
-                              if (value.length < 8) {
-                                return 'Password must be at least 8 characters';
-                              }
-                              return null;
-                            },
                           ),
 
                           SizedBox(height: 16.toH),
 
                           /// Confirm Password
-                          CustomFormField(
-                            controller: _confirmPasswordController,
-                            hint: localizations.password_confirm_text,
-                            theme: theme,
-                            suffixIcon: IconButton(
-                              icon: Icon(
-                                _obscureConfirm
-                                    ? Icons.visibility_off
-                                    : Icons.visibility,
-                                color: Colors.grey.shade400,
-                              ),
-                              onPressed: () {
-                                setState(
-                                  () => _obscureConfirm = !_obscureConfirm,
-                                );
-                              },
-                            ),
-                            obscureText: _obscureConfirm,
-                            validator: (value) {
-                              if (value == null || value.isEmpty) {
-                                return localizations.password_validation_error;
-                              }
-                              if (value != _newPasswordController.text) {
-                                return 'Passwords do not match';
-                              }
-                              return null;
-                            },
+                          ValueListenableBuilder<bool>(
+                            valueListenable: _obscureConfirmNotifier,
+                            builder: (context, obscureConfirm, _) =>
+                                CustomFormField(
+                                  controller: _confirmPasswordController,
+                                  hint: localizations.password_confirm_text,
+                                  theme: theme,
+                                  suffixIcon: IconButton(
+                                    icon: Icon(
+                                      obscureConfirm
+                                          ? Icons.visibility_off
+                                          : Icons.visibility,
+                                      color: Colors.grey.shade400,
+                                    ),
+                                    onPressed: () {
+                                      _obscureConfirmNotifier.value =
+                                          !obscureConfirm;
+                                    },
+                                  ),
+                                  obscureText: obscureConfirm,
+                                  validator: (value) {
+                                    if (value == null || value.isEmpty) {
+                                      return localizations
+                                          .password_validation_error;
+                                    }
+                                    if (value != _newPasswordController.text) {
+                                      return 'Passwords do not match';
+                                    }
+                                    return null;
+                                  },
+                                ),
                           ),
                         ],
                       ),

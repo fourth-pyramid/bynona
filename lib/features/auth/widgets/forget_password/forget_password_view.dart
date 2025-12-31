@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/service/service_locator.dart';
 import '../../../../core/utils/navigation_helper.dart';
 import '../../../../core/utils/responsive_helper.dart';
+import '../../../../core/utils/custom_snack_bar.dart';
 import '../../../../core/utils/widgets/custom_button.dart';
 import '../../../../core/utils/widgets/custom_form_field.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -57,9 +58,7 @@ class _ForgetPasswordViewState extends State<ForgetPasswordView> {
                     ),
                   );
                 } else if (state.status == ForgotPasswordStatus.failure) {
-                  ScaffoldMessenger.of(
-                    context,
-                  ).showSnackBar(SnackBar(content: Text(state.message)));
+                  CustomSnackBar.show(context, state.message);
                 }
               },
               builder: (context, state) {

@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../core/utils/navigation_helper.dart';
 import '../../core/utils/responsive_helper.dart';
+import '../../core/utils/custom_snack_bar.dart';
 import '../../l10n/app_localizations.dart';
 import 'service/profile_service.dart';
 import 'view_model/profile_cubit/profile_cubit.dart';
@@ -51,13 +52,9 @@ class _SettingProfileViewBodyState extends State<_SettingProfileViewBody> {
             if (state is ProfileLoaded) {
               // No local state to update anymore
             } else if (state is ProfileUpdated) {
-              ScaffoldMessenger.of(
-                context,
-              ).showSnackBar(SnackBar(content: Text(state.message)));
+              CustomSnackBar.show(context, state.message);
             } else if (state is ProfileError) {
-              ScaffoldMessenger.of(
-                context,
-              ).showSnackBar(SnackBar(content: Text(state.message)));
+              CustomSnackBar.show(context, state.message);
             }
           },
           builder: (context, state) {

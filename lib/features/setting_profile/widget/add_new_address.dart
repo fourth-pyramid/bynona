@@ -21,8 +21,10 @@ class _AddNewAddressState extends State<AddNewAddress> {
   late TextEditingController _nameController;
   late TextEditingController _cityController;
   late TextEditingController _streetController;
-  String? _selectedGovernorate;
-  bool _isLoading = false;
+
+  final ValueNotifier<String?> _selectedGovernorateNotifier =
+      ValueNotifier<String?>(null);
+  final ValueNotifier<bool> _isLoadingNotifier = ValueNotifier<bool>(false);
 
   final FocusNode _nameFocus = FocusNode();
   final FocusNode _cityFocus = FocusNode();
@@ -61,7 +63,7 @@ class _AddNewAddressState extends State<AddNewAddress> {
     _nameController = TextEditingController(text: widget.address?.nameAddress);
     _cityController = TextEditingController();
     _streetController = TextEditingController();
-    _selectedGovernorate = initialGovernorate;
+    _selectedGovernorateNotifier.value = initialGovernorate;
   }
 
   @override
@@ -72,15 +74,17 @@ class _AddNewAddressState extends State<AddNewAddress> {
     _nameFocus.dispose();
     _cityFocus.dispose();
     _streetFocus.dispose();
+    _selectedGovernorateNotifier.dispose();
+    _isLoadingNotifier.dispose();
     super.dispose();
   }
 
   Future<bool> _submitForm() async {
     if (!_formKey.currentState!.validate()) return false;
-    if (_selectedGovernorate == null) return false;
+    if (_selectedGovernorateNotifier.value == null) return false;
 
     final fullAddress =
-        '$_selectedGovernorate - ${_cityController.text} - ${_streetController.text}';
+        '${_selectedGovernorateNotifier.value} - ${_cityController.text} - ${_streetController.text}';
 
     try {
       if (widget.address == null) {
@@ -89,7 +93,7 @@ class _AddNewAddressState extends State<AddNewAddress> {
           data: {
             'name_address': _nameController.text,
             'address': fullAddress,
-            'governorate': _selectedGovernorate,
+            'governorate': _selectedGovernorateNotifier.value,
           },
         );
       } else {
@@ -99,7 +103,7 @@ class _AddNewAddressState extends State<AddNewAddress> {
             'address_id': widget.address!.id.toString(),
             'name_address': _nameController.text,
             'address': fullAddress,
-            'governorate': _selectedGovernorate,
+            'governorate': _selectedGovernorateNotifier.value,
           },
         );
       }
@@ -143,34 +147,36 @@ class _AddNewAddressState extends State<AddNewAddress> {
                   ),
                   SizedBox(width: 8.toW),
                   Expanded(
-                    child: DropdownButtonFormField<String>(
-                      initialValue: _selectedGovernorate,
-                      decoration: InputDecoration(
-                        labelText: 'المحافظة',
-                        contentPadding: EdgeInsets.symmetric(
-                          horizontal: 16.toW,
-                          vertical: 12.toH,
-                        ),
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(8.0),
-                        ),
-                      ),
-                      items: governorates
-                          .map(
-                            (String value) => DropdownMenuItem<String>(
-                              value: value,
-                              child: Text(value),
+                    child: ValueListenableBuilder<String?>(
+                      valueListenable: _selectedGovernorateNotifier,
+                      builder: (context, selectedGovernorate, _) =>
+                          DropdownButtonFormField<String>(
+                            initialValue: selectedGovernorate,
+                            decoration: InputDecoration(
+                              labelText: 'المحافظة',
+                              contentPadding: EdgeInsets.symmetric(
+                                horizontal: 16.toW,
+                                vertical: 12.toH,
+                              ),
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(8.0),
+                              ),
                             ),
-                          )
-                          .toList(),
-                      onChanged: (val) {
-                        setState(() {
-                          _selectedGovernorate = val;
-                        });
-                      },
-                      validator: (value) => value == null || value.isEmpty
-                          ? localizations.required_text
-                          : null,
+                            items: governorates
+                                .map(
+                                  (String value) => DropdownMenuItem<String>(
+                                    value: value,
+                                    child: Text(value),
+                                  ),
+                                )
+                                .toList(),
+                            onChanged: (val) {
+                              _selectedGovernorateNotifier.value = val;
+                            },
+                            validator: (value) => value == null || value.isEmpty
+                                ? localizations.required_text
+                                : null,
+                          ),
                     ),
                   ),
                 ],
@@ -206,30 +212,27 @@ class _AddNewAddressState extends State<AddNewAddress> {
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: const EdgeInsets.only(left: 16.0, right: 16.0, bottom: 16.0),
-          child: CustomButton(
-            isLoading: _isLoading,
-            onPressed: () async {
-              setState(() {
-                _isLoading = true;
-              });
+          child: ValueListenableBuilder<bool>(
+            valueListenable: _isLoadingNotifier,
+            builder: (context, isLoading, _) => CustomButton(
+              isLoading: isLoading,
+              onPressed: () async {
+                _isLoadingNotifier.value = true;
 
-              try {
-                final success = await _submitForm();
-                if (success && context.mounted) {
-                  Navigator.pop(context, true);
+                try {
+                  final success = await _submitForm();
+                  if (success && context.mounted) {
+                    Navigator.pop(context, true);
+                  }
+                } finally {
+                  _isLoadingNotifier.value = false;
                 }
-              } finally {
-                if (mounted) {
-                  setState(() {
-                    _isLoading = false;
-                  });
-                }
-              }
-            },
-            text: Text(
-              widget.address == null
-                  ? localizations.add_text
-                  : localizations.edit_text,
+              },
+              text: Text(
+                widget.address == null
+                    ? localizations.add_text
+                    : localizations.edit_text,
+              ),
             ),
           ),
         ),

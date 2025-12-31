@@ -42,272 +42,329 @@ class FilterWidget extends StatelessWidget {
                       final minPossible = cubit.state.minPrice;
                       final maxPossible = cubit.state.maxPrice;
 
-                      String? selectedBrand = currentFilter?.brandName;
-                      RangeValues priceRange =
-                          currentFilter?.priceRange ??
-                          RangeValues(minPossible, maxPossible);
-                      final Map<String, String> selectedAttributes =
-                          Map<String, String>.from(
-                            currentFilter?.selectedAttributes ?? {},
+                      final ValueNotifier<String?> selectedBrandNotifier =
+                          ValueNotifier<String?>(currentFilter?.brandName);
+                      final ValueNotifier<RangeValues> priceRangeNotifier =
+                          ValueNotifier<RangeValues>(
+                            currentFilter?.priceRange ??
+                                RangeValues(minPossible, maxPossible),
+                          );
+                      final ValueNotifier<Map<String, String>>
+                      selectedAttributesNotifier =
+                          ValueNotifier<Map<String, String>>(
+                            Map<String, String>.from(
+                              currentFilter?.selectedAttributes ?? {},
+                            ),
                           );
 
-                      return StatefulBuilder(
-                        builder: (context, setState) => Column(
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            /// Brands
-                            Padding(
-                              padding: EdgeInsetsDirectional.symmetric(
-                                horizontal: 12.toW,
-                              ),
-                              child: Text(
-                                localizations.brand_text,
-                                style: theme.textTheme.titleLarge,
-                              ),
-                            ),
-                            RadioGroup<String?>(
-                              groupValue: selectedBrand,
-                              onChanged: (value) =>
-                                  setState(() => selectedBrand = value),
+                      return ValueListenableBuilder<String?>(
+                        valueListenable: selectedBrandNotifier,
+                        builder: (context, selectedBrand, _) => ValueListenableBuilder<RangeValues>(
+                          valueListenable: priceRangeNotifier,
+                          builder: (context, priceRange, _) => ValueListenableBuilder<Map<String, String>>(
+                            valueListenable: selectedAttributesNotifier,
+                            builder: (context, selectedAttributes, _) => SingleChildScrollView(
                               child: Column(
-                                children: List.generate(
-                                  availableBrands.length,
-                                  (index) => RadioListTile<String?>(
-                                    value: availableBrands[index],
-                                    title: Text(availableBrands[index]),
-                                  ),
-                                ),
-                              ),
-                            ),
-
-                            /// Price
-                            Padding(
-                              padding: EdgeInsetsDirectional.symmetric(
-                                horizontal: 12.toW,
-                                vertical: 8.toH,
-                              ),
-                              child: Text(
-                                localizations.prices_text,
-                                style: theme.textTheme.titleLarge,
-                              ),
-                            ),
-                            RangeSlider(
-                              values: priceRange,
-                              min: minPossible,
-                              max: maxPossible,
-                              divisions: (maxPossible - minPossible) > 0
-                                  ? 20
-                                  : null,
-                              labels: RangeLabels(
-                                priceRange.start.toInt().toString(),
-                                priceRange.end.toInt().toString(),
-                              ),
-                              onChanged: (values) =>
-                                  setState(() => priceRange = values),
-                            ),
-
-                            /// Dynamic Attributes
-                            ...availableAttributes.entries.map((entry) {
-                              final String key = entry.key;
-                              final List<String> values = entry.value;
-
-                              // Special case for Color
-                              if (key.toLowerCase() == 'color') {
-                                return Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Padding(
-                                      padding: EdgeInsetsDirectional.symmetric(
-                                        horizontal: 12.toW,
-                                        vertical: 8.toH,
-                                      ),
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            localizations
-                                                .product_properties_text,
-                                            style: theme.textTheme.titleLarge,
-                                          ),
-                                          Text(
-                                            localizations.product_colors_text,
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                    SingleChildScrollView(
-                                      scrollDirection: Axis.horizontal,
-                                      padding: EdgeInsetsDirectional.symmetric(
-                                        horizontal: 12.toW,
-                                      ),
-                                      child: Row(
-                                        children: List.generate(values.length, (
-                                          index,
-                                        ) {
-                                          final colorName = values[index];
-                                          final Color color = _getColorFromName(
-                                            colorName,
-                                          );
-                                          final isSelected =
-                                              selectedAttributes[key] ==
-                                              colorName;
-
-                                          return GestureDetector(
-                                            onTap: () => setState(() {
-                                              if (isSelected) {
-                                                selectedAttributes.remove(key);
-                                              } else {
-                                                selectedAttributes[key] =
-                                                    colorName;
-                                              }
-                                            }),
-                                            child: Container(
-                                              margin:
-                                                  const EdgeInsetsDirectional.only(
-                                                    end: 12,
-                                                  ),
-                                              width: 36.toW,
-                                              height: 36.toW,
-                                              decoration: BoxDecoration(
-                                                color: color,
-                                                shape: BoxShape.circle,
-                                                border: Border.all(
-                                                  color: isSelected
-                                                      ? theme.primaryColor
-                                                      : Colors.grey.shade300,
-                                                  width: isSelected ? 3 : 1,
-                                                ),
-                                                boxShadow: [
-                                                  if (isSelected)
-                                                    BoxShadow(
-                                                      color: theme.primaryColor
-                                                          .withOpacity(0.3),
-                                                      blurRadius: 8,
-                                                      spreadRadius: 2,
-                                                    ),
-                                                ],
-                                              ),
-                                              child: isSelected
-                                                  ? Icon(
-                                                      Icons.check,
-                                                      size: 20.toR,
-                                                      color:
-                                                          color.computeLuminance() >
-                                                              0.5
-                                                          ? Colors.black
-                                                          : Colors.white,
-                                                    )
-                                                  : null,
-                                            ),
-                                          );
-                                        }),
-                                      ),
-                                    ),
-                                  ],
-                                );
-                              }
-
-                              // Generic Case (Horizontal Wrap)
-                              return Column(
+                                mainAxisSize: MainAxisSize.min,
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
+                                  /// Brands
                                   Padding(
                                     padding: EdgeInsetsDirectional.symmetric(
                                       horizontal: 12.toW,
-                                      vertical: 12.toH,
                                     ),
                                     child: Text(
-                                      key[0].toUpperCase() + key.substring(1),
+                                      localizations.brand_text,
                                       style: theme.textTheme.titleLarge,
                                     ),
                                   ),
+                                  RadioGroup<String?>(
+                                    groupValue: selectedBrand,
+                                    onChanged: (value) =>
+                                        selectedBrandNotifier.value = value,
+                                    child: Column(
+                                      children: List.generate(
+                                        availableBrands.length,
+                                        (index) => RadioListTile<String?>(
+                                          value: availableBrands[index],
+                                          title: Text(availableBrands[index]),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+
+                                  /// Price
                                   Padding(
                                     padding: EdgeInsetsDirectional.symmetric(
                                       horizontal: 12.toW,
+                                      vertical: 8.toH,
                                     ),
-                                    child: Wrap(
-                                      spacing: 8.toW,
-                                      runSpacing: 8.toH,
-                                      children: values.map((value) {
-                                        final isSelected =
-                                            selectedAttributes[key] == value;
+                                    child: Text(
+                                      localizations.prices_text,
+                                      style: theme.textTheme.titleLarge,
+                                    ),
+                                  ),
+                                  RangeSlider(
+                                    values: priceRange,
+                                    min: minPossible,
+                                    max: maxPossible,
+                                    divisions: (maxPossible - minPossible) > 0
+                                        ? 20
+                                        : null,
+                                    labels: RangeLabels(
+                                      priceRange.start.toInt().toString(),
+                                      priceRange.end.toInt().toString(),
+                                    ),
+                                    onChanged: (values) =>
+                                        priceRangeNotifier.value = values,
+                                  ),
 
-                                        return GestureDetector(
-                                          onTap: () => setState(() {
-                                            if (isSelected) {
-                                              selectedAttributes.remove(key);
-                                            } else {
-                                              selectedAttributes[key] = value;
-                                            }
-                                          }),
-                                          child: AnimatedContainer(
-                                            duration: const Duration(
-                                              milliseconds: 200,
-                                            ),
+                                  /// Dynamic Attributes
+                                  ...availableAttributes.entries.map((entry) {
+                                    final String key = entry.key;
+                                    final List<String> values = entry.value;
+
+                                    // Special case for Color
+                                    if (key.toLowerCase() == 'color') {
+                                      return Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Padding(
                                             padding:
                                                 EdgeInsetsDirectional.symmetric(
-                                                  horizontal: 16.toW,
+                                                  horizontal: 12.toW,
                                                   vertical: 8.toH,
                                                 ),
-                                            decoration: BoxDecoration(
-                                              color: isSelected
-                                                  ? theme.primaryColor
-                                                  : Colors.transparent,
-                                              borderRadius:
-                                                  BorderRadius.circular(8.toR),
-                                              border: Border.all(
-                                                color: isSelected
-                                                    ? theme.primaryColor
-                                                    : Colors.grey.shade300,
-                                              ),
-                                            ),
-                                            child: Text(
-                                              value,
-                                              style: theme.textTheme.bodyMedium
-                                                  ?.copyWith(
-                                                    color: isSelected
-                                                        ? Colors.white
-                                                        : null,
-                                                    fontWeight: isSelected
-                                                        ? FontWeight.bold
-                                                        : null,
-                                                  ),
+                                            child: Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                Text(
+                                                  localizations
+                                                      .product_properties_text,
+                                                  style: theme
+                                                      .textTheme
+                                                      .titleLarge,
+                                                ),
+                                                Text(
+                                                  localizations
+                                                      .product_colors_text,
+                                                ),
+                                              ],
                                             ),
                                           ),
+                                          SingleChildScrollView(
+                                            scrollDirection: Axis.horizontal,
+                                            padding:
+                                                EdgeInsetsDirectional.symmetric(
+                                                  horizontal: 12.toW,
+                                                ),
+                                            child: Row(
+                                              children: List.generate(values.length, (
+                                                index,
+                                              ) {
+                                                final colorName = values[index];
+                                                final Color color =
+                                                    _getColorFromName(
+                                                      colorName,
+                                                    );
+                                                final isSelected =
+                                                    selectedAttributes[key] ==
+                                                    colorName;
+
+                                                return GestureDetector(
+                                                  onTap: () {
+                                                    final newAttributes =
+                                                        Map<
+                                                          String,
+                                                          String
+                                                        >.from(
+                                                          selectedAttributes,
+                                                        );
+                                                    if (isSelected) {
+                                                      newAttributes.remove(key);
+                                                    } else {
+                                                      newAttributes[key] =
+                                                          colorName;
+                                                    }
+                                                    selectedAttributesNotifier
+                                                            .value =
+                                                        newAttributes;
+                                                  },
+                                                  child: Container(
+                                                    margin:
+                                                        const EdgeInsetsDirectional.only(
+                                                          end: 12,
+                                                        ),
+                                                    width: 36.toW,
+                                                    height: 36.toW,
+                                                    decoration: BoxDecoration(
+                                                      color: color,
+                                                      shape: BoxShape.circle,
+                                                      border: Border.all(
+                                                        color: isSelected
+                                                            ? theme.primaryColor
+                                                            : Colors
+                                                                  .grey
+                                                                  .shade300,
+                                                        width: isSelected
+                                                            ? 3
+                                                            : 1,
+                                                      ),
+                                                      boxShadow: [
+                                                        if (isSelected)
+                                                          BoxShadow(
+                                                            color: theme
+                                                                .primaryColor
+                                                                .withOpacity(
+                                                                  0.3,
+                                                                ),
+                                                            blurRadius: 8,
+                                                            spreadRadius: 2,
+                                                          ),
+                                                      ],
+                                                    ),
+                                                    child: isSelected
+                                                        ? Icon(
+                                                            Icons.check,
+                                                            size: 20.toR,
+                                                            color:
+                                                                color.computeLuminance() >
+                                                                    0.5
+                                                                ? Colors.black
+                                                                : Colors.white,
+                                                          )
+                                                        : null,
+                                                  ),
+                                                );
+                                              }),
+                                            ),
+                                          ),
+                                        ],
+                                      );
+                                    }
+
+                                    // Generic Case (Horizontal Wrap)
+                                    return Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Padding(
+                                          padding:
+                                              EdgeInsetsDirectional.symmetric(
+                                                horizontal: 12.toW,
+                                                vertical: 12.toH,
+                                              ),
+                                          child: Text(
+                                            key[0].toUpperCase() +
+                                                key.substring(1),
+                                            style: theme.textTheme.titleLarge,
+                                          ),
+                                        ),
+                                        Padding(
+                                          padding:
+                                              EdgeInsetsDirectional.symmetric(
+                                                horizontal: 12.toW,
+                                              ),
+                                          child: Wrap(
+                                            spacing: 8.toW,
+                                            runSpacing: 8.toH,
+                                            children: values.map((value) {
+                                              final isSelected =
+                                                  selectedAttributes[key] ==
+                                                  value;
+
+                                              return GestureDetector(
+                                                onTap: () {
+                                                  final newAttributes =
+                                                      Map<String, String>.from(
+                                                        selectedAttributes,
+                                                      );
+                                                  if (isSelected) {
+                                                    newAttributes.remove(key);
+                                                  } else {
+                                                    newAttributes[key] = value;
+                                                  }
+                                                  selectedAttributesNotifier
+                                                          .value =
+                                                      newAttributes;
+                                                },
+                                                child: AnimatedContainer(
+                                                  duration: const Duration(
+                                                    milliseconds: 200,
+                                                  ),
+                                                  padding:
+                                                      EdgeInsetsDirectional.symmetric(
+                                                        horizontal: 16.toW,
+                                                        vertical: 8.toH,
+                                                      ),
+                                                  decoration: BoxDecoration(
+                                                    color: isSelected
+                                                        ? theme.primaryColor
+                                                        : Colors.transparent,
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                          8.toR,
+                                                        ),
+                                                    border: Border.all(
+                                                      color: isSelected
+                                                          ? theme.primaryColor
+                                                          : Colors
+                                                                .grey
+                                                                .shade300,
+                                                    ),
+                                                  ),
+                                                  child: Text(
+                                                    value,
+                                                    style: theme
+                                                        .textTheme
+                                                        .bodyMedium
+                                                        ?.copyWith(
+                                                          color: isSelected
+                                                              ? Colors.white
+                                                              : null,
+                                                          fontWeight: isSelected
+                                                              ? FontWeight.bold
+                                                              : null,
+                                                        ),
+                                                  ),
+                                                ),
+                                              );
+                                            }).toList(),
+                                          ),
+                                        ),
+                                      ],
+                                    );
+                                  }),
+
+                                  /// Apply Button
+                                  Padding(
+                                    padding: EdgeInsetsDirectional.symmetric(
+                                      horizontal: 16.toW,
+                                      vertical: 16.toH,
+                                    ),
+                                    child: CustomButton(
+                                      text: Text(localizations.apply_text),
+                                      onPressed: () {
+                                        cubit.applyFilter(
+                                          ProductFilter(
+                                            brandName: selectedBrand,
+                                            priceRange: priceRange,
+                                            selectedAttributes:
+                                                selectedAttributes.isNotEmpty
+                                                ? selectedAttributes
+                                                : null,
+                                          ),
                                         );
-                                      }).toList(),
+                                        Navigator.pop(context);
+                                      },
                                     ),
                                   ),
                                 ],
-                              );
-                            }),
-
-                            /// Apply Button
-                            Padding(
-                              padding: EdgeInsetsDirectional.symmetric(
-                                horizontal: 16.toW,
-                                vertical: 16.toH,
-                              ),
-                              child: CustomButton(
-                                text: Text(localizations.apply_text),
-                                onPressed: () {
-                                  cubit.applyFilter(
-                                    ProductFilter(
-                                      brandName: selectedBrand,
-                                      priceRange: priceRange,
-                                      selectedAttributes:
-                                          selectedAttributes.isNotEmpty
-                                          ? selectedAttributes
-                                          : null,
-                                    ),
-                                  );
-                                  Navigator.pop(context);
-                                },
                               ),
                             ),
-                          ],
+                          ),
                         ),
                       );
                     },
