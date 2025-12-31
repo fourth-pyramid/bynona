@@ -178,7 +178,7 @@ class _LayoutViewState extends State<LayoutView> {
       ],
       child: ValueListenableBuilder<int>(
         valueListenable: _rebuildNotifier,
-        builder: (context, _, __) => ValueListenableBuilder<LayoutTab>(
+        builder: (context, _, _) => ValueListenableBuilder<LayoutTab>(
           valueListenable: _currentTabNotifier,
           builder: (context, currentTab, _) => PopScope(
             canPop: false,

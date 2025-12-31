@@ -217,8 +217,8 @@ class FilterWidget extends StatelessWidget {
                                                           BoxShadow(
                                                             color: theme
                                                                 .primaryColor
-                                                                .withOpacity(
-                                                                  0.3,
+                                                                .withAlpha(
+                                                                  (0.3*255).toInt(),
                                                                 ),
                                                             blurRadius: 8,
                                                             spreadRadius: 2,
