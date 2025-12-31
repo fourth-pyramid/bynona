@@ -31,6 +31,11 @@ class OrderDetailsView extends StatelessWidget {
           } else if (state is OrderDetailsSuccess) {
             final order = state.orderDetails.order;
             final products = state.orderDetails.product;
+            // Calculate subtotal from products list to ensure consistency with backend's logic for individual items
+            final computedSubtotal = products.fold<double>(
+              0.0,
+              (sum, product) => sum + product.total,
+            );
             final theme = Theme.of(context);
             final localizations = AppLocalizations.of(context)!;
 
@@ -212,7 +217,7 @@ class OrderDetailsView extends StatelessWidget {
                             ),
                             SizedBox(height: 12.toH),
                             _buildPriceRow(
-                              subtotal: double.parse(order.totalPrice),
+                              subtotal: computedSubtotal,
                               shipping: double.parse(order.shipping),
                               theme: theme,
                               localizations: localizations,
