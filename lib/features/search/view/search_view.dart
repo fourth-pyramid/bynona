@@ -25,10 +25,12 @@ class _SearchViewState extends State<SearchView> {
   Timer? _debounceTimer;
   final TextEditingController _searchController = TextEditingController();
   final FocusNode _focusNode = FocusNode();
+  final ScrollController _scrollController = ScrollController();
 
   @override
   void initState() {
     super.initState();
+    _scrollController.addListener(_onScroll);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       Future.delayed(const Duration(milliseconds: 250), () {
         _focusNode.requestFocus();
@@ -41,7 +43,21 @@ class _SearchViewState extends State<SearchView> {
     _debounceTimer?.cancel();
     _searchController.dispose();
     _focusNode.dispose();
+    _scrollController.dispose();
     super.dispose();
+  }
+
+  void _onScroll() {
+    if (_isBottom) {
+      context.read<SearchCubit>().loadMoreProducts();
+    }
+  }
+
+  bool get _isBottom {
+    if (!_scrollController.hasClients) return false;
+    final maxScroll = _scrollController.position.maxScrollExtent;
+    final currentScroll = _scrollController.offset;
+    return currentScroll >= (maxScroll * 0.9);
   }
 
   void _onSearchChanged(String query) {
@@ -104,37 +120,52 @@ class _SearchViewState extends State<SearchView> {
           },
           child: BlocBuilder<SearchCubit, SearchState>(
             builder: (context, searchState) {
-              if (searchState is SearchLoading) {
+              if (searchState.status == SearchStatus.loading) {
                 return Center(
                   child: CustomLoadingIndicator(color: theme.primaryColor),
                 );
               }
 
-              if (searchState is SearchSuccess) {
+              if (searchState.status == SearchStatus.success) {
                 return SingleChildScrollView(
-                  child: Padding(
-                    padding: EdgeInsetsDirectional.symmetric(
-                      horizontal: 4.0.toW,
-                      vertical: 8.0.toH,
-                    ),
-                    child: VerticalProductsGrid<Product>(
-                      theme: theme,
-                      products: searchState.products,
-                      isLoading: false,
-                      isError: false,
-                      extractProductSummary: _extractProductSummary,
-                      onProductTap: (product) {
-                        navigateWithTransition(
-                          context,
-                          ProductDetailsView(productId: product.id),
-                        );
-                      },
-                    ),
+                  controller: _scrollController,
+                  child: Column(
+                    children: [
+                      Padding(
+                        padding: EdgeInsetsDirectional.symmetric(
+                          horizontal: 4.0.toW,
+                          vertical: 8.0.toH,
+                        ),
+                        child: VerticalProductsGrid<Product>(
+                          theme: theme,
+                          products: searchState.products,
+                          isLoading: false,
+                          isError: false,
+                          physics: const NeverScrollableScrollPhysics(),
+                          extractProductSummary: _extractProductSummary,
+                          onProductTap: (product) {
+                            navigateWithTransition(
+                              context,
+                              ProductDetailsView(productId: product.id),
+                            );
+                          },
+                        ),
+                      ),
+                      if (searchState.isLoadingMore)
+                        Padding(
+                          padding: EdgeInsetsDirectional.symmetric(
+                            vertical: 18.toH,
+                          ),
+                          child: CustomLoadingIndicator(
+                            color: theme.primaryColor,
+                          ),
+                        ),
+                    ],
                   ),
                 );
               }
 
-              if (searchState is SearchEmpty) {
+              if (searchState.status == SearchStatus.empty) {
                 return Center(
                   child: Text(
                     'لا توجد نتائج',
@@ -143,16 +174,16 @@ class _SearchViewState extends State<SearchView> {
                 );
               }
 
-              if (searchState is SearchFailure) {
+              if (searchState.status == SearchStatus.failure) {
                 return Center(
                   child: Text(
-                    searchState.errorMessage,
+                    searchState.errorMessage ?? 'فشل البحث',
                     style: theme.textTheme.titleMedium,
                   ),
                 );
               }
 
-              // SearchInitial - show search suggestions or empty state
+              // SearchStatus.initial - show search suggestions or empty state
               return Center(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,

@@ -4,24 +4,29 @@ import '../../repos/orders_repo.dart';
 import 'orders_state.dart';
 
 class OrdersCubit extends Cubit<OrdersState> {
-  OrdersCubit(this._ordersRepo) : super(OrdersInitial());
+  OrdersCubit(this._ordersRepo) : super(const OrdersState());
   final OrdersRepo _ordersRepo;
 
   List<OrderModel> _allOrders = [];
 
   Future<void> getOrders() async {
-    emit(OrdersLoading());
+    emit(state.copyWith(status: OrdersStatus.loading));
     try {
       _allOrders = await _ordersRepo.getOrders();
-      emit(OrdersSuccess(_allOrders));
+      emit(state.copyWith(status: OrdersStatus.success, orders: _allOrders));
     } catch (e) {
-      emit(OrdersError(e.toString()));
+      emit(
+        state.copyWith(
+          status: OrdersStatus.failure,
+          errorMessage: e.toString(),
+        ),
+      );
     }
   }
 
   void updateSearchQuery(String query) {
     if (query.isEmpty) {
-      emit(OrdersSuccess(_allOrders));
+      emit(state.copyWith(orders: _allOrders));
     } else {
       final filteredOrders = _allOrders
           .where(
@@ -29,7 +34,7 @@ class OrdersCubit extends Cubit<OrdersState> {
                 order.orderNumber.toLowerCase().contains(query.toLowerCase()),
           )
           .toList();
-      emit(OrdersSuccess(filteredOrders));
+      emit(state.copyWith(orders: filteredOrders));
     }
   }
 }

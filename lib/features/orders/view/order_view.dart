@@ -52,11 +52,11 @@ class OrderView extends StatelessWidget {
                   SliverToBoxAdapter(
                     child: BlocBuilder<OrdersCubit, OrdersState>(
                       builder: (context, state) {
-                        if (state is OrdersLoading) {
+                        if (state.status == OrdersStatus.loading) {
                           return const Center(
                             child: CircularProgressIndicator(),
                           );
-                        } else if (state is OrdersSuccess) {
+                        } else if (state.status == OrdersStatus.success) {
                           if (state.orders.isEmpty) {
                             return Center(
                               child: Text(localizations.no_orders_found_text),
@@ -92,8 +92,8 @@ class OrderView extends StatelessWidget {
                               );
                             },
                           );
-                        } else if (state is OrdersError) {
-                          return Center(child: Text(state.message));
+                        } else if (state.status == OrdersStatus.failure) {
+                          return Center(child: Text(state.errorMessage ?? ''));
                         }
                         return const SizedBox.shrink();
                       },

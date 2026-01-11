@@ -1,22 +1,22 @@
+import 'package:equatable/equatable.dart';
 import '../model/notification_model.dart';
 
-abstract class NotificationState {}
+enum NotificationStatus { initial, loading, success, failure }
 
-class NotificationInitial extends NotificationState {}
-
-class NotificationLoading extends NotificationState {}
-
-class NotificationSuccess extends NotificationState {
-  NotificationSuccess({
-    required this.notifications,
-    required this.filteredNotifications,
-    required this.selectedIndex,
-    required this.allCount,
-    required this.ordersCount,
-    required this.offersCount,
-    required this.alertsCount,
+class NotificationState extends Equatable {
+  const NotificationState({
+    this.status = NotificationStatus.initial,
+    this.notifications = const [],
+    this.filteredNotifications = const [],
+    this.selectedIndex = 0,
+    this.allCount = 0,
+    this.ordersCount = 0,
+    this.offersCount = 0,
+    this.alertsCount = 0,
+    this.errorMessage,
   });
 
+  final NotificationStatus status;
   final List<NotificationModel> notifications;
   final List<NotificationModel> filteredNotifications;
   final int selectedIndex;
@@ -24,8 +24,10 @@ class NotificationSuccess extends NotificationState {
   final int ordersCount;
   final int offersCount;
   final int alertsCount;
+  final String? errorMessage;
 
-  NotificationSuccess copyWith({
+  NotificationState copyWith({
+    NotificationStatus? status,
     List<NotificationModel>? notifications,
     List<NotificationModel>? filteredNotifications,
     int? selectedIndex,
@@ -33,7 +35,8 @@ class NotificationSuccess extends NotificationState {
     int? ordersCount,
     int? offersCount,
     int? alertsCount,
-  }) => NotificationSuccess(
+    String? errorMessage,
+  }) => NotificationState(
     notifications: notifications ?? this.notifications,
     filteredNotifications: filteredNotifications ?? this.filteredNotifications,
     selectedIndex: selectedIndex ?? this.selectedIndex,
@@ -41,10 +44,20 @@ class NotificationSuccess extends NotificationState {
     ordersCount: ordersCount ?? this.ordersCount,
     offersCount: offersCount ?? this.offersCount,
     alertsCount: alertsCount ?? this.alertsCount,
+    status: status ?? this.status,
+    errorMessage: errorMessage ?? this.errorMessage,
   );
-}
 
-class NotificationError extends NotificationState {
-  NotificationError(this.message);
-  final String message;
+  @override
+  List<Object?> get props => [
+    status,
+    notifications,
+    filteredNotifications,
+    selectedIndex,
+    allCount,
+    ordersCount,
+    offersCount,
+    alertsCount,
+    errorMessage,
+  ];
 }

@@ -707,6 +707,12 @@ abstract class AppLocalizations {
   /// **'Privacy'**
   String get privacy_text;
 
+  /// Full Privacy Policy text
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get privacy_policy_text;
+
   /// Logout button text
   ///
   /// In en, this message translates to:

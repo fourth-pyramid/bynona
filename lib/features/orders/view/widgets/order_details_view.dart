@@ -26,11 +26,12 @@ class OrderDetailsView extends StatelessWidget {
       ),
       body: BlocBuilder<OrderDetailsCubit, OrderDetailsState>(
         builder: (context, state) {
-          if (state is OrderDetailsLoading) {
+          if (state.status == OrderDetailsStatus.loading) {
             return const Center(child: CircularProgressIndicator());
-          } else if (state is OrderDetailsSuccess) {
-            final order = state.orderDetails.order;
-            final products = state.orderDetails.product;
+          } else if (state.status == OrderDetailsStatus.success &&
+              state.orderDetails != null) {
+            final order = state.orderDetails!.order;
+            final products = state.orderDetails!.product;
             // Calculate subtotal from products list to ensure consistency with backend's logic for individual items
             final computedSubtotal = products.fold<double>(
               0.0,
@@ -230,8 +231,8 @@ class OrderDetailsView extends StatelessWidget {
                 ),
               ),
             );
-          } else if (state is OrderDetailsError) {
-            return Center(child: Text(state.message));
+          } else if (state.status == OrderDetailsStatus.failure) {
+            return Center(child: Text(state.errorMessage ?? ''));
           }
           return const SizedBox.shrink();
         },

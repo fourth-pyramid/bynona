@@ -317,6 +317,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get privacy_text => 'Privacy';
 
   @override
+  String get privacy_policy_text => 'Privacy Policy';
+
+  @override
   String get logout_text => 'Logout';
 
   @override

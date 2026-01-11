@@ -1,9 +1,10 @@
+import 'package:equatable/equatable.dart';
 import '../../model/signup_response.dart';
 
 enum SignupStatus { initial, loading, success, failure }
 
-class SignupState {
-  SignupState({
+class SignupState extends Equatable {
+  const SignupState({
     this.status = SignupStatus.initial,
     this.response,
     this.errorMessage,
@@ -21,4 +22,7 @@ class SignupState {
     response: result ?? response,
     errorMessage: errorMessage ?? this.errorMessage,
   );
+
+  @override
+  List<Object?> get props => [status, response, errorMessage];
 }

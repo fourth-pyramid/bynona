@@ -411,6 +411,10 @@
   "@privacy_text": {
     "description": "Privacy policy menu text"
   },
+  "privacy_policy_text": "سياسة الخصوصية",
+  "@privacy_policy_text": {
+    "description": "Full Privacy Policy text"
+  },
   "logout_text": "تسجيل الخروج",
   "@logout_text": {
     "description": "Logout button text"

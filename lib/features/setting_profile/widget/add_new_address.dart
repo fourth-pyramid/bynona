@@ -211,7 +211,11 @@ class _AddNewAddressState extends State<AddNewAddress> {
       ),
       bottomNavigationBar: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.only(left: 16.0, right: 16.0, bottom: 16.0),
+          padding: const EdgeInsetsDirectional.only(
+            start: 16.0,
+            end: 16.0,
+            bottom: 16.0,
+          ),
           child: ValueListenableBuilder<bool>(
             valueListenable: _isLoadingNotifier,
             builder: (context, isLoading, _) => CustomButton(

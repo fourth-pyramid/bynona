@@ -1,6 +1,8 @@
+import 'package:equatable/equatable.dart';
+
 enum ForgotPasswordStatus { initial, loading, success, failure }
 
-class ForgotPasswordState {
+class ForgotPasswordState extends Equatable {
   const ForgotPasswordState({
     this.status = ForgotPasswordStatus.initial,
     this.message = '',
@@ -20,4 +22,7 @@ class ForgotPasswordState {
     message: message ?? this.message,
     email: email ?? this.email,
   );
+
+  @override
+  List<Object?> get props => [status, message, email];
 }

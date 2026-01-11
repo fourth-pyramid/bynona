@@ -1,8 +1,9 @@
+import 'package:equatable/equatable.dart';
 import '../../model/login_response.dart';
 
 enum LoginStatus { initial, loading, success, failure, emailNotVerified }
 
-class LoginState {
+class LoginState extends Equatable {
   const LoginState({this.status = LoginStatus.initial, this.error, this.data});
   final LoginStatus status;
   final String? error;
@@ -17,4 +18,7 @@ class LoginState {
     error: error,
     data: data ?? this.data,
   );
+
+  @override
+  List<Object?> get props => [status, error, data];
 }

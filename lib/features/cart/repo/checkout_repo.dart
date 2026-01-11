@@ -4,18 +4,29 @@ class CheckoutRepo {
   CheckoutRepo({required this.service});
   final CheckoutService service;
 
-  Future<void> checkout({
+  Future<String> checkout({
     required String userAddress,
     required String userName,
     required String userPhone,
     int? governorateId,
   }) async {
-    await service.postCheckout(
+    final response = await service.postCheckout(
       userAddress: userAddress,
       userName: userName,
       userPhone: userPhone,
       governorateId: governorateId,
     );
+
+    final data = response.data as Map<String, dynamic>;
+
+    if (data.containsKey('order')) {
+      // Scenario 1: Success
+      return data['message'] ?? 'Order created successfully';
+    } else {
+      // Scenario 2: Out of stock or other issues with success: true but no order
+      final message = data['message'] ?? 'Something went wrong';
+      throw Exception(message);
+    }
   }
 
   Future<String> getShippingFee({int? governorateId}) async {

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../model/category_items_response/brand.dart';
 import '../model/category_items_response/category_product.dart';
 import '../model/product_models.dart';
 import '../repo/category_items_repo.dart';
@@ -33,6 +34,7 @@ class CategoryItemsCubit extends Cubit<CategoryItemsState> {
     );
 
     try {
+      // Fetch products
       final response = await repository.getItems(
         fetchType: fetchType,
         categoryId: categoryId,
@@ -43,7 +45,23 @@ class CategoryItemsCubit extends Cubit<CategoryItemsState> {
       final currentPage = response.data?.currentPage ?? 1;
       final lastPage = response.data?.lastPage ?? 1;
 
+      // Extract attributes from products (for price range and fallback)
       final extraction = _extractAttributes(products);
+
+      // Fetch global attributes and brands only once if empty
+      Map<String, List<String>> globalAttrs = state.globalAttributes;
+      List<Brand> globalBrnds = state.globalBrands;
+      if (globalAttrs.isEmpty) {
+        try {
+          final attrResponse = await repository.getGlobalAttributes();
+          globalAttrs = attrResponse.toMap();
+          globalBrnds = attrResponse.data.brands;
+        } catch (e) {
+          debugPrint('Error fetching global attributes: $e');
+          // Fallback to extracted attributes if global fetch fails
+          globalAttrs = extraction.attributes;
+        }
+      }
 
       emit(
         state.copyWith(
@@ -54,6 +72,8 @@ class CategoryItemsCubit extends Cubit<CategoryItemsState> {
           hasReachedMax: currentPage >= lastPage,
           availableBrands: _extractBrands(products),
           availableAttributes: extraction.attributes,
+          globalAttributes: globalAttrs,
+          globalBrands: globalBrnds,
           minPrice: extraction.minPrice,
           maxPrice: extraction.maxPrice,
         ),

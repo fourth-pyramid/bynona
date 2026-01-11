@@ -1,10 +1,12 @@
+import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
+import '../model/category_items_response/brand.dart';
 import '../model/category_items_response/category_product.dart';
 import '../model/product_models.dart';
 
 enum CategoryItemsStatus { initial, loading, success, failure }
 
-class CategoryItemsState {
+class CategoryItemsState extends Equatable {
   const CategoryItemsState({
     this.status = CategoryItemsStatus.initial,
     this.products = const [],
@@ -18,6 +20,8 @@ class CategoryItemsState {
     this.activeSort,
     this.availableBrands = const [],
     this.availableAttributes = const {},
+    this.globalAttributes = const {},
+    this.globalBrands = const [],
     this.minPrice = 0,
     this.maxPrice = 100000,
   });
@@ -26,6 +30,8 @@ class CategoryItemsState {
   final List<CategoryProduct> filteredProducts;
   final List<String> availableBrands;
   final Map<String, List<String>> availableAttributes;
+  final Map<String, List<String>> globalAttributes;
+  final List<Brand> globalBrands;
   final double minPrice;
   final double maxPrice;
   final ProductFilter? activeFilter;
@@ -47,6 +53,8 @@ class CategoryItemsState {
     List<CategoryProduct>? filteredProducts,
     List<String>? availableBrands,
     Map<String, List<String>>? availableAttributes,
+    Map<String, List<String>>? globalAttributes,
+    List<Brand>? globalBrands,
     ValueGetter<ProductFilter?>? activeFilter,
     ValueGetter<ProductSort?>? activeSort,
     double? minPrice,
@@ -57,6 +65,8 @@ class CategoryItemsState {
     filteredProducts: filteredProducts ?? this.filteredProducts,
     availableBrands: availableBrands ?? this.availableBrands,
     availableAttributes: availableAttributes ?? this.availableAttributes,
+    globalAttributes: globalAttributes ?? this.globalAttributes,
+    globalBrands: globalBrands ?? this.globalBrands,
     minPrice: minPrice ?? this.minPrice,
     maxPrice: maxPrice ?? this.maxPrice,
     activeFilter: activeFilter != null ? activeFilter() : this.activeFilter,
@@ -67,4 +77,24 @@ class CategoryItemsState {
     hasReachedMax: hasReachedMax ?? this.hasReachedMax,
     isLoadingMore: isLoadingMore ?? this.isLoadingMore,
   );
+
+  @override
+  List<Object?> get props => [
+    status,
+    products,
+    filteredProducts,
+    availableBrands,
+    availableAttributes,
+    globalAttributes,
+    globalBrands,
+    minPrice,
+    maxPrice,
+    activeFilter,
+    activeSort,
+    errorMessage,
+    currentPage,
+    lastPage,
+    hasReachedMax,
+    isLoadingMore,
+  ];
 }

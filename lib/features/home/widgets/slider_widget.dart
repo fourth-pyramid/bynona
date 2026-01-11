@@ -17,14 +17,14 @@ class SliderWidget extends StatelessWidget {
 
     return BlocBuilder<BannerCubit, BannerState>(
       builder: (context, state) {
-        if (state is BannerLoading) {
+        if (state.status == BannerStatus.loading) {
           return SizedBox(
             height: 150.toH,
             child: const Center(child: CustomLoadingIndicator()),
           );
         }
 
-        if (state is BannerLoaded) {
+        if (state.status == BannerStatus.success) {
           final banners = state.banners;
           if (banners.isEmpty) {
             return const SizedBox.shrink();

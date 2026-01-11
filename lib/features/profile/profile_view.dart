@@ -21,6 +21,8 @@ import 'widget/theme_selection_sheet.dart';
 import 'widget/purchase_type_selection_sheet.dart';
 import '../wholesale_or_retail/view_model/price_mode_cubit.dart';
 import 'widget/profile_app_bar.dart';
+import 'privacy_policy_view.dart';
+import 'contact_us_view.dart';
 
 class ProfileView extends StatelessWidget {
   const ProfileView({super.key, this.goToFavourte});
@@ -163,6 +165,28 @@ class ProfileView extends StatelessWidget {
                         sections.add({
                           'title': localizations.privacy_text,
                           'items': [
+                            {
+                              'title': localizations.contact_us_text,
+                              'image': 'assets/icons/personal.png',
+                              'onTap': () {
+                                navigateWithTransition(
+                                  context,
+                                  const ContactUsView(),
+                                  type: TransitionType.fade,
+                                );
+                              },
+                            },
+                            {
+                              'title': localizations.privacy_policy_text,
+                              'image': 'assets/icons/personal.png',
+                              'onTap': () {
+                                navigateWithTransition(
+                                  context,
+                                  const PrivacyPolicyView(),
+                                  type: TransitionType.fade,
+                                );
+                              },
+                            },
                             {
                               'title': localizations.logout_text,
                               'image': 'assets/icons/logout.png',

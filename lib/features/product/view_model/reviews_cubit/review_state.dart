@@ -1,14 +1,19 @@
-abstract class ReviewState {
-  const ReviewState();
-}
+import 'package:equatable/equatable.dart';
 
-class ReviewInitial extends ReviewState {}
+enum ReviewStatus { initial, loading, success, failure }
 
-class ReviewLoading extends ReviewState {}
+class ReviewState extends Equatable {
+  const ReviewState({this.status = ReviewStatus.initial, this.errorMessage});
 
-class ReviewSuccess extends ReviewState {}
+  final ReviewStatus status;
+  final String? errorMessage;
 
-class ReviewFailure extends ReviewState {
-  const ReviewFailure(this.errorMessage);
-  final String errorMessage;
+  ReviewState copyWith({ReviewStatus? status, String? errorMessage}) =>
+      ReviewState(
+        status: status ?? this.status,
+        errorMessage: errorMessage ?? this.errorMessage,
+      );
+
+  @override
+  List<Object?> get props => [status, errorMessage];
 }

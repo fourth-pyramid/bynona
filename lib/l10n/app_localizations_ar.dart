@@ -317,6 +317,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get privacy_text => 'الخصوصية';
 
   @override
+  String get privacy_policy_text => 'سياسة الخصوصية';
+
+  @override
   String get logout_text => 'تسجيل الخروج';
 
   @override

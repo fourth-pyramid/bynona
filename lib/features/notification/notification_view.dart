@@ -28,14 +28,13 @@ class NotificationView extends StatelessWidget {
                 context.read<NotificationCubit>().getNotifications(),
             child: BlocBuilder<NotificationCubit, NotificationState>(
               buildWhen: (previous, current) =>
-                  previous is NotificationLoading ||
-                  current is NotificationLoading,
+                  previous.status != current.status,
               builder: (context, state) {
-                if (state is NotificationLoading) {
+                if (state.status == NotificationStatus.loading) {
                   return const Center(child: CircularProgressIndicator());
-                } else if (state is NotificationError) {
-                  return Center(child: Text(state.message));
-                } else if (state is NotificationSuccess) {
+                } else if (state.status == NotificationStatus.failure) {
+                  return Center(child: Text(state.errorMessage ?? ''));
+                } else if (state.status == NotificationStatus.success) {
                   return Column(
                     children: [
                       BlocSelector<
@@ -50,7 +49,7 @@ class NotificationView extends StatelessWidget {
                         })
                       >(
                         selector: (state) {
-                          if (state is NotificationSuccess) {
+                          if (state.status == NotificationStatus.success) {
                             return (
                               index: state.selectedIndex,
                               all: state.allCount,

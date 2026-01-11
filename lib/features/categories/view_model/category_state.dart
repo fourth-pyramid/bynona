@@ -1,8 +1,9 @@
+import 'package:equatable/equatable.dart';
 import '../model/category.dart';
 
 enum CategoryStatus { initial, loading, success, error }
 
-class CategoryState {
+class CategoryState extends Equatable {
   const CategoryState({
     this.status = CategoryStatus.initial,
     this.categories = const [],
@@ -21,4 +22,7 @@ class CategoryState {
     categories: categories ?? this.categories,
     errorMessage: errorMessage ?? this.errorMessage,
   );
+
+  @override
+  List<Object?> get props => [status, categories, errorMessage];
 }

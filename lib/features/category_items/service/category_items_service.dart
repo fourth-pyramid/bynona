@@ -1,6 +1,7 @@
 import '../../../../../core/service/dio_helper.dart';
 
 import '../model/category_items_response/category_items_response.dart';
+import '../model/attribute_model.dart';
 
 enum ItemFetchType { category, recently, offers }
 
@@ -38,5 +39,11 @@ class CategoryItemsService {
     } catch (e) {
       rethrow;
     }
+  }
+
+  /// Get static global attributes for filtering
+  Future<AttributeResponse> getGlobalAttributes() async {
+    final response = await DioHelper.getData(url: 'attributes');
+    return AttributeResponse.fromJson(response.data);
   }
 }

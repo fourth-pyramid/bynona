@@ -1,5 +1,5 @@
-
 import '../model/category_items_response/category_items_response.dart';
+import '../model/attribute_model.dart';
 import '../service/category_items_service.dart';
 
 class CategoryItemsRepo {
@@ -17,4 +17,7 @@ class CategoryItemsRepo {
     page: page,
     perPage: perPage,
   );
+
+  Future<AttributeResponse> getGlobalAttributes() async =>
+      await service.getGlobalAttributes();
 }

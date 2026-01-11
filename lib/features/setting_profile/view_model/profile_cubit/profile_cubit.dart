@@ -1,3 +1,4 @@
+import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/service/auth_service.dart';
 import '../../../../core/service/service_locator.dart';

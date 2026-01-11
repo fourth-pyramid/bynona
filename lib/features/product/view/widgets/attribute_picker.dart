@@ -16,35 +16,6 @@ class AttributePicker extends StatelessWidget {
   final String? selectedValue;
   final ValueChanged<String> onValueSelected;
 
-  String _getDisplayName(String value) {
-    final name = value.toLowerCase().trim();
-    final Map<String, String> translations = {
-      'red': 'أحمر',
-      'blue': 'أزرق',
-      'green': 'أخضر',
-      'yellow': 'أصفر',
-      'orange': 'برتقالي',
-      'purple': 'بنفسجي',
-      'pink': 'وردي',
-      'black': 'أسود',
-      'white': 'أبيض',
-      'grey': 'رمادي',
-      'gray': 'رمادي',
-      'brown': 'بني',
-      'gold': 'ذهبي',
-      'silver': 'فضي',
-      'rose gold': 'روز جولد',
-      'navy': 'كحلي',
-      'teal': 'تركواز',
-      'cyan': 'سماوي',
-      'lime': 'ليموني',
-      'indigo': 'نيلي',
-      'amber': 'عنبري',
-    };
-
-    return translations[name] ?? value;
-  }
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -58,9 +29,8 @@ class AttributePicker extends StatelessWidget {
         itemBuilder: (context, index) {
           final value = values[index];
           final isSelected = selectedValue == value;
-          final isAvailable =
-              availableValues.isEmpty || availableValues.contains(value);
-          final displayName = _getDisplayName(value);
+          final isAvailable = availableValues.contains(value);
+          final displayName = value;
 
           return GestureDetector(
             onTap: isAvailable ? () => onValueSelected(value) : null,

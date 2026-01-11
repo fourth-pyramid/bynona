@@ -80,7 +80,7 @@ class _AddReviewSectionState extends State<AddReviewSection> {
               /// submit button
               BlocBuilder<ReviewCubit, ReviewState>(
                 builder: (context, state) {
-                  final bool isLoading = state is ReviewLoading;
+                  final bool isLoading = state.status == ReviewStatus.loading;
                   return CustomButton(
                     width: 60, // Set a smaller width for the icon/text button
                     onPressed: isLoading

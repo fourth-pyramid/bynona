@@ -1,10 +1,13 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../repo/search_repo.dart';
 import 'search_state.dart';
+import '../../product/model/product.dart';
 
 class SearchCubit extends Cubit<SearchState> {
-  SearchCubit(this._searchRepo) : super(SearchInitial());
+  SearchCubit(this._searchRepo) : super(const SearchState());
   final SearchRepo _searchRepo;
+  final int perPage = 10;
+  String lastQuery = '';
 
   Future<void> search(String query) async {
     if (query.isEmpty) {
@@ -12,24 +15,85 @@ class SearchCubit extends Cubit<SearchState> {
       return;
     }
 
-    emit(SearchLoading());
+    lastQuery = query;
+    emit(
+      state.copyWith(
+        status: SearchStatus.loading,
+        currentPage: 1,
+        hasReachedMax: false,
+      ),
+    );
 
     try {
-      final response = await _searchRepo.searchProducts(query);
+      final response = await _searchRepo.searchProducts(
+        query,
+        perPage: perPage,
+      );
 
       final products = response.data?.data ?? [];
+      final currentPage = response.data?.currentPage ?? 1;
+      final lastPage = response.data?.lastPage ?? 1;
 
       if (products.isEmpty) {
-        emit(SearchEmpty());
+        emit(state.copyWith(status: SearchStatus.empty));
       } else {
-        emit(SearchSuccess(products));
+        emit(
+          state.copyWith(
+            status: SearchStatus.success,
+            products: products,
+            currentPage: currentPage,
+            lastPage: lastPage,
+            hasReachedMax: currentPage >= lastPage,
+          ),
+        );
       }
     } catch (e) {
-      emit(SearchFailure(e.toString()));
+      emit(
+        state.copyWith(
+          status: SearchStatus.failure,
+          errorMessage: e.toString(),
+        ),
+      );
+    }
+  }
+
+  Future<void> loadMoreProducts() async {
+    if (state.hasReachedMax || state.isLoadingMore || lastQuery.isEmpty) return;
+
+    emit(state.copyWith(isLoadingMore: true));
+
+    try {
+      final nextPage = state.currentPage + 1;
+
+      final response = await _searchRepo.searchProducts(
+        lastQuery,
+        page: nextPage,
+        perPage: perPage,
+      );
+
+      final newProducts = response.data?.data ?? [];
+      final currentPage = response.data?.currentPage ?? state.currentPage;
+      final lastPage = response.data?.lastPage ?? state.lastPage;
+
+      final updatedProducts = List<Product>.from(state.products)
+        ..addAll(newProducts);
+
+      emit(
+        state.copyWith(
+          products: updatedProducts,
+          currentPage: currentPage,
+          lastPage: lastPage,
+          hasReachedMax: currentPage >= lastPage,
+          isLoadingMore: false,
+        ),
+      );
+    } catch (e) {
+      emit(state.copyWith(isLoadingMore: false, errorMessage: e.toString()));
     }
   }
 
   void clearSearch() {
-    emit(SearchInitial());
+    lastQuery = '';
+    emit(const SearchState());
   }
 }

@@ -1,17 +1,29 @@
+import 'package:equatable/equatable.dart';
 import '../../model/order_details_model.dart';
 
-abstract class OrderDetailsState {}
+enum OrderDetailsStatus { initial, loading, success, failure }
 
-class OrderDetailsInitial extends OrderDetailsState {}
+class OrderDetailsState extends Equatable {
+  const OrderDetailsState({
+    this.status = OrderDetailsStatus.initial,
+    this.orderDetails,
+    this.errorMessage,
+  });
 
-class OrderDetailsLoading extends OrderDetailsState {}
+  final OrderDetailsStatus status;
+  final OrderDetailsData? orderDetails;
+  final String? errorMessage;
 
-class OrderDetailsSuccess extends OrderDetailsState {
-  OrderDetailsSuccess(this.orderDetails);
-  final OrderDetailsData orderDetails;
-}
+  OrderDetailsState copyWith({
+    OrderDetailsStatus? status,
+    OrderDetailsData? orderDetails,
+    String? errorMessage,
+  }) => OrderDetailsState(
+    status: status ?? this.status,
+    orderDetails: orderDetails ?? this.orderDetails,
+    errorMessage: errorMessage ?? this.errorMessage,
+  );
 
-class OrderDetailsError extends OrderDetailsState {
-  OrderDetailsError(this.message);
-  final String message;
+  @override
+  List<Object?> get props => [status, orderDetails, errorMessage];
 }

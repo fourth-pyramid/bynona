@@ -411,6 +411,10 @@
   "@privacy_text": {
     "description": "Privacy policy menu text"
   },
+  "privacy_policy_text": "Privacy Policy",
+  "@privacy_policy_text": {
+    "description": "Full Privacy Policy text"
+  },
   "logout_text": "Logout",
   "@logout_text": {
     "description": "Logout button text"

@@ -5,7 +5,7 @@ import '../repo/notification_repo.dart';
 import 'notification_state.dart';
 
 class NotificationCubit extends Cubit<NotificationState> {
-  NotificationCubit(this._repo) : super(NotificationInitial()) {
+  NotificationCubit(this._repo) : super(const NotificationState()) {
     _loadReadNotifications();
   }
   final NotificationRepo _repo;
@@ -37,20 +37,23 @@ class NotificationCubit extends Cubit<NotificationState> {
     if (_isFetching) return;
     _isFetching = true;
 
-    final currentIndex = state is NotificationSuccess
-        ? (state as NotificationSuccess).selectedIndex
-        : 0;
+    final currentIndex = state.selectedIndex;
 
-    if (state is! NotificationSuccess) {
-      emit(NotificationLoading());
+    if (state.status != NotificationStatus.success) {
+      emit(state.copyWith(status: NotificationStatus.loading));
     }
 
     try {
       final notifications = await _repo.getNotifications();
       emit(_createSuccessState(notifications, currentIndex));
     } catch (e) {
-      if (state is! NotificationSuccess) {
-        emit(NotificationError(e.toString()));
+      if (state.status != NotificationStatus.success) {
+        emit(
+          state.copyWith(
+            status: NotificationStatus.failure,
+            errorMessage: e.toString(),
+          ),
+        );
       }
     } finally {
       _isFetching = false;
@@ -58,18 +61,16 @@ class NotificationCubit extends Cubit<NotificationState> {
   }
 
   void setSelectedIndex(int index) {
-    if (state is NotificationSuccess) {
-      final currentState = state as NotificationSuccess;
-      emit(_createSuccessState(currentState.notifications, index));
-    }
+    emit(_createSuccessState(state.notifications, index));
   }
 
-  NotificationSuccess _createSuccessState(
+  NotificationState _createSuccessState(
     List<NotificationModel> notifications,
     int index,
   ) {
     final filtered = _filterNotifications(notifications, index);
-    return NotificationSuccess(
+    return NotificationState(
+      status: NotificationStatus.success,
       notifications: notifications,
       filteredNotifications: filtered,
       selectedIndex: index,
@@ -123,15 +124,12 @@ class NotificationCubit extends Cubit<NotificationState> {
     _readNotificationIds.add(notificationId);
     _saveReadNotifications();
 
-    if (state is NotificationSuccess) {
-      final currentState = state as NotificationSuccess;
-      emit(
-        currentState.copyWith(
-          notifications: List.from(currentState.notifications),
-          filteredNotifications: List.from(currentState.filteredNotifications),
-        ),
-      ); // Trigger UI update by providing new list instances
-    }
+    emit(
+      state.copyWith(
+        notifications: List.from(state.notifications),
+        filteredNotifications: List.from(state.filteredNotifications),
+      ),
+    ); // Trigger UI update by providing new list instances
   }
 
   bool isNotificationRead(int notificationId) =>

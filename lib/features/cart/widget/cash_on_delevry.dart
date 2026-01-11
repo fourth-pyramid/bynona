@@ -549,10 +549,7 @@ class _CashOnDelevryState extends State<CashOnDelevry> {
           listener: (context, state) {
             if (state is CheckoutSuccess) {
               getIt<CartCubit>().getCart();
-              CustomSnackBar.show(
-                context,
-                localizations.order_confirmed_successfully_text,
-              );
+              CustomSnackBar.show(context, state.message);
               Navigator.pop(context);
             } else if (state is CheckoutError) {
               CustomSnackBar.show(context, state.message);

@@ -3,7 +3,7 @@ import '../../repo/review_repo.dart';
 import 'review_state.dart';
 
 class ReviewCubit extends Cubit<ReviewState> {
-  ReviewCubit(this._reviewRepo) : super(ReviewInitial());
+  ReviewCubit(this._reviewRepo) : super(const ReviewState());
 
   final ReviewRepo _reviewRepo;
 
@@ -12,16 +12,21 @@ class ReviewCubit extends Cubit<ReviewState> {
     required double rate,
     required String comment,
   }) async {
-    emit(ReviewLoading());
+    emit(state.copyWith(status: ReviewStatus.loading));
     try {
       await _reviewRepo.addReview(
         productId: productId,
         rate: rate,
         comment: comment,
       );
-      emit(ReviewSuccess());
+      emit(state.copyWith(status: ReviewStatus.success));
     } catch (e) {
-      emit(ReviewFailure(e.toString()));
+      emit(
+        state.copyWith(
+          status: ReviewStatus.failure,
+          errorMessage: e.toString(),
+        ),
+      );
     }
   }
 }
