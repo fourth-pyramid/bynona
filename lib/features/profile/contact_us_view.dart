@@ -96,7 +96,8 @@ class _ContactUsContent extends StatelessWidget {
                         icon: Icons.phone_android_rounded,
                         title: localizations.phone_text,
                         subtitle: contact?.phone ?? 'Loading...',
-                        onTap: () => _launchUrl(contact?.phone, scheme: 'tel'),
+                        onTap: () =>
+                            _launchUrl('+20${contact?.phone}', scheme: 'tel'),
                       ),
                     SizedBox(height: 16.toH),
                     if (contact?.email != null || isLoading)
@@ -124,19 +125,19 @@ class _ContactUsContent extends StatelessWidget {
                       children: [
                         if (contact?.facebook != null || isLoading)
                           _buildSocialIcon(
-                            theme,
-                            Icons.facebook,
-                            Colors.blue[800]!,
-                            () => _launchUrl(contact?.facebook),
+                            theme: theme,
+                            icon: Icons.facebook,
+                            color: Colors.blue[800]!,
+                            onTap: () => _launchUrl(contact?.facebook),
                           ),
                         if (contact?.whatsapp != null || isLoading) ...[
                           SizedBox(width: 30.toW),
                           _buildSocialIcon(
-                            theme,
-                            Icons.phone,
-                            Colors.green,
-                            () => _launchUrl(
-                              'https://wa.me/${contact?.whatsapp}',
+                            theme: theme,
+                            imagePath: 'assets/icons/whatsapp_icon.png',
+                            color: Colors.green,
+                            onTap: () => _launchUrl(
+                              'https://wa.me/+20${contact?.whatsapp}',
                             ),
                           ),
                         ],
@@ -200,12 +201,13 @@ class _ContactUsContent extends StatelessWidget {
     ),
   );
 
-  Widget _buildSocialIcon(
-    ThemeData theme,
-    IconData icon,
-    Color color,
-    VoidCallback onTap,
-  ) => Material(
+  Widget _buildSocialIcon({
+    required ThemeData theme,
+    required Color color,
+    required VoidCallback onTap,
+    IconData? icon,
+    String? imagePath,
+  }) => Material(
     color: Colors.transparent,
     child: InkWell(
       onTap: onTap,
@@ -216,7 +218,9 @@ class _ContactUsContent extends StatelessWidget {
           color: color.withAlpha((0.1 * 255).toInt()),
           shape: BoxShape.circle,
         ),
-        child: Icon(icon, color: color, size: 32.toR),
+        child: icon != null
+            ? Icon(icon, color: color, size: 32.toR)
+            : Image.asset(imagePath!, width: 32.toR, height: 32.toR),
       ),
     ),
   );
