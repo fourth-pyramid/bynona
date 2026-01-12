@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../model/attribute_model.dart';
 import '../model/category_items_response/brand.dart';
 import '../model/category_items_response/category_product.dart';
 import '../model/product_models.dart';
@@ -39,6 +40,11 @@ class CategoryItemsCubit extends Cubit<CategoryItemsState> {
         fetchType: fetchType,
         categoryId: categoryId,
         perPage: perPage,
+        brandId: state.activeFilter?.brandId,
+        attributeIds: state.activeFilter?.attributeIds,
+        minPrice: state.activeFilter?.priceRange?.start,
+        maxPrice: state.activeFilter?.priceRange?.end,
+        sort: _getSortString(state.activeSort),
       );
 
       final products = response.data?.data ?? [];
@@ -49,18 +55,31 @@ class CategoryItemsCubit extends Cubit<CategoryItemsState> {
       final extraction = _extractAttributes(products);
 
       // Fetch global attributes and brands only once if empty
-      Map<String, List<String>> globalAttrs = state.globalAttributes;
+      List<AttributeData> globalAttrs = state.globalAttributes;
       List<Brand> globalBrnds = state.globalBrands;
+      double minPrice = extraction.minPrice;
+      double maxPrice = extraction.maxPrice;
+
       if (globalAttrs.isEmpty) {
         try {
           final attrResponse = await repository.getGlobalAttributes();
-          globalAttrs = attrResponse.toMap();
+          globalAttrs = attrResponse.data.attributes;
           globalBrnds = attrResponse.data.brands;
+          minPrice =
+              double.tryParse(attrResponse.data.minPrice) ??
+              extraction.minPrice;
+          maxPrice =
+              double.tryParse(attrResponse.data.maxPrice) ??
+              extraction.maxPrice;
         } catch (e) {
           debugPrint('Error fetching global attributes: $e');
-          // Fallback to extracted attributes if global fetch fails
-          globalAttrs = extraction.attributes;
         }
+      } else {
+        // If already loaded, use existing global prices if available, otherwise fallback to extraction
+        minPrice = state.minPrice != 0 ? state.minPrice : extraction.minPrice;
+        maxPrice = state.maxPrice != 100000
+            ? state.maxPrice
+            : extraction.maxPrice;
       }
 
       emit(
@@ -74,8 +93,8 @@ class CategoryItemsCubit extends Cubit<CategoryItemsState> {
           availableAttributes: extraction.attributes,
           globalAttributes: globalAttrs,
           globalBrands: globalBrnds,
-          minPrice: extraction.minPrice,
-          maxPrice: extraction.maxPrice,
+          minPrice: minPrice,
+          maxPrice: maxPrice,
         ),
       );
       _applyCurrentFilterAndSort();
@@ -103,6 +122,11 @@ class CategoryItemsCubit extends Cubit<CategoryItemsState> {
         categoryId: categoryId,
         page: nextPage,
         perPage: perPage,
+        brandId: state.activeFilter?.brandId,
+        attributeIds: state.activeFilter?.attributeIds,
+        minPrice: state.activeFilter?.priceRange?.start,
+        maxPrice: state.activeFilter?.priceRange?.end,
+        sort: _getSortString(state.activeSort),
       );
 
       final List<CategoryProduct> newProducts = response.data?.data ?? [];
@@ -136,129 +160,42 @@ class CategoryItemsCubit extends Cubit<CategoryItemsState> {
 
   void applyFilter(ProductFilter filter) {
     emit(state.copyWith(activeFilter: () => filter));
-    _applyCurrentFilterAndSort();
+    // Refetch items from API with filter
+    fetchItems();
   }
 
   void applySort(ProductSort sort) {
     emit(state.copyWith(activeSort: () => sort));
-    _applyCurrentFilterAndSort();
+    fetchItems();
+  }
+
+  String? _getSortString(ProductSort? sort) {
+    if (sort == null) return null;
+    switch (sort) {
+      case ProductSort.nameAZ:
+        return 'a_z';
+      case ProductSort.nameZA:
+        return 'z_a';
+      case ProductSort.priceLowHigh:
+        return 'low_high';
+      case ProductSort.priceHighLow:
+        return 'high_low';
+      case ProductSort.latest:
+        return 'latest';
+      default:
+        return null;
+    }
   }
 
   void resetFilter() {
     emit(state.copyWith(activeFilter: () => null));
-    _applyCurrentFilterAndSort();
+    // Refetch items without filter
+    fetchItems();
   }
 
   void _applyCurrentFilterAndSort() {
-    List<CategoryProduct> filtered = List.from(state.products);
-
-    // Filter
-    // Filter
-    final filter = state.activeFilter;
-    if (filter != null && !filter.isEmpty) {
-      filtered = filtered.where((product) {
-        // Brand Filtering
-        bool matchesBrand = true;
-        if (filter.brandName != null) {
-          matchesBrand =
-              product.brand?.name?.trim().toLowerCase() ==
-              filter.brandName!.trim().toLowerCase();
-        }
-
-        // Price Filtering
-        final price = double.tryParse(product.displayPrice) ?? 0.0;
-        final matchesPrice =
-            filter.priceRange == null ||
-            (price >= filter.priceRange!.start &&
-                price <= filter.priceRange!.end);
-
-        // Attributes Filtering (Internal to Product)
-        bool matchesAttributes = true;
-        if (filter.selectedAttributes != null &&
-            filter.selectedAttributes!.isNotEmpty) {
-          for (final entry in filter.selectedAttributes!.entries) {
-            final key = entry.key;
-            final value = entry.value;
-            final productValue = product.attributes?[key];
-            if (productValue is List) {
-              if (!productValue.any(
-                (v) =>
-                    v.toString().trim().toLowerCase() ==
-                    value.trim().toLowerCase(),
-              )) {
-                matchesAttributes = false;
-                break;
-              }
-            } else if (productValue == null ||
-                productValue.toString().trim().toLowerCase() !=
-                    value.trim().toLowerCase()) {
-              matchesAttributes = false;
-              break;
-            }
-          }
-        }
-
-        return matchesBrand && matchesPrice && matchesAttributes;
-      }).toList();
-    }
-
-    // Sort
-    final sort = state.activeSort;
-    if (sort != null) {
-      switch (sort) {
-        case ProductSort.mostPopular:
-          // CategoryProduct doesn't have popularity, using id as fallback or skipping
-          break;
-        case ProductSort.nameAZ:
-          filtered.sort(
-            (a, b) => (a.name ?? '').toLowerCase().compareTo(
-              (b.name ?? '').toLowerCase(),
-            ),
-          );
-          break;
-        case ProductSort.nameZA:
-          filtered.sort(
-            (a, b) => (b.name ?? '').toLowerCase().compareTo(
-              (a.name ?? '').toLowerCase(),
-            ),
-          );
-          break;
-        case ProductSort.priceLowHigh:
-          filtered.sort(
-            (a, b) => (double.tryParse(a.displayPrice) ?? 0.0).compareTo(
-              double.tryParse(b.displayPrice) ?? 0.0,
-            ),
-          );
-          break;
-        case ProductSort.priceHighLow:
-          filtered.sort(
-            (a, b) => (double.tryParse(b.displayPrice) ?? 0.0).compareTo(
-              double.tryParse(a.displayPrice) ?? 0.0,
-            ),
-          );
-          break;
-        case ProductSort.latest:
-          filtered.sort(
-            (a, b) => (b.createdAt ?? DateTime.now()).compareTo(
-              a.createdAt ?? DateTime.now(),
-            ),
-          );
-          break;
-        case ProductSort.featuredDiscounts:
-          filtered.sort((a, b) {
-            final discountA = a.offers?.isNotEmpty == true
-                ? (a.offers!.first.discountPrice)
-                : 0.0;
-            final discountB = b.offers?.isNotEmpty == true
-                ? (b.offers!.first.discountPrice)
-                : 0.0;
-            return discountB.compareTo(discountA);
-          });
-          break;
-      }
-    }
-
-    emit(state.copyWith(filteredProducts: filtered));
+    // Note: Filtering and sorting are now handled by API
+    emit(state.copyWith(filteredProducts: state.products));
   }
 
   List<String> _extractBrands(List<CategoryProduct> products) =>

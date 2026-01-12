@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
+import '../model/attribute_model.dart';
 import '../model/category_items_response/brand.dart';
 import '../model/category_items_response/category_product.dart';
 import '../model/product_models.dart';
@@ -17,10 +18,10 @@ class CategoryItemsState extends Equatable {
     this.isLoadingMore = false,
     this.filteredProducts = const [],
     this.activeFilter,
-    this.activeSort,
+    this.activeSort = ProductSort.nameAZ,
     this.availableBrands = const [],
     this.availableAttributes = const {},
-    this.globalAttributes = const {},
+    this.globalAttributes = const [],
     this.globalBrands = const [],
     this.minPrice = 0,
     this.maxPrice = 100000,
@@ -30,7 +31,7 @@ class CategoryItemsState extends Equatable {
   final List<CategoryProduct> filteredProducts;
   final List<String> availableBrands;
   final Map<String, List<String>> availableAttributes;
-  final Map<String, List<String>> globalAttributes;
+  final List<AttributeData> globalAttributes;
   final List<Brand> globalBrands;
   final double minPrice;
   final double maxPrice;
@@ -53,7 +54,7 @@ class CategoryItemsState extends Equatable {
     List<CategoryProduct>? filteredProducts,
     List<String>? availableBrands,
     Map<String, List<String>>? availableAttributes,
-    Map<String, List<String>>? globalAttributes,
+    List<AttributeData>? globalAttributes,
     List<Brand>? globalBrands,
     ValueGetter<ProductFilter?>? activeFilter,
     ValueGetter<ProductSort?>? activeSort,

@@ -755,4 +755,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get piece_price_text => 'سعر القطعة';
+
+  @override
+  String get no_orders_text => 'لا توجد طلبات بعد';
+
+  @override
+  String get orders_empty_desc_text => 'سجل طلباتك سيظهر هنا بمجرد قيامك بعملية شراء';
 }

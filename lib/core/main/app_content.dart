@@ -3,11 +3,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../features/auth/auth_view.dart';
 import '../../features/notification/service/push_notification_service.dart';
+import '../../features/product/view/product_details_view.dart';
 import '../../features/setting_profile/view_model/language_cubit/language_cubit.dart';
 import '../../features/setting_profile/view_model/theme_cubit/theme_cubit.dart';
 
-import '../../features/auth/auth_view.dart';
 import '../../features/onboarding/on_boarding_view.dart';
 
 import '../../features/wholesale_or_retail/wholesale_or_retail_view.dart';
@@ -16,12 +17,14 @@ import '../theme/app_theme.dart';
 
 class AppContent extends StatefulWidget {
   const AppContent({
+    required this.navigatorKey,
     required this.localizationsDelegates,
     required this.supportedLocales,
     required this.initialTokenValid,
     super.key,
   });
 
+  final GlobalKey<NavigatorState> navigatorKey;
   final bool initialTokenValid;
   final Iterable<LocalizationsDelegate<dynamic>> localizationsDelegates;
   final Iterable<Locale> supportedLocales;
@@ -83,6 +86,7 @@ class _AppContentState extends State<AppContent> {
             });
 
             return MaterialApp(
+              navigatorKey: widget.navigatorKey,
               locale: languageState.locale,
               builder: (context, widget) => MediaQuery(
                 data: MediaQuery.of(
@@ -103,10 +107,23 @@ class _AppContentState extends State<AppContent> {
               localizationsDelegates: widget.localizationsDelegates,
               supportedLocales: widget.supportedLocales,
               home: homeScreen,
+              onGenerateRoute: _onGenerateRoute,
             );
           },
         );
       },
     ),
   );
+
+  Route<dynamic>? _onGenerateRoute(RouteSettings settings) {
+    if (settings.name == '/product') {
+      final productId = settings.arguments as int?;
+      if (productId != null) {
+        return MaterialPageRoute(
+          builder: (_) => ProductDetailsView(productId: productId),
+        );
+      }
+    }
+    return null;
+  }
 }

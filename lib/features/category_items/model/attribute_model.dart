@@ -1,5 +1,28 @@
 import 'category_items_response/brand.dart';
 
+/// Represents a single attribute value with its ID and display value
+class AttributeValue {
+  AttributeValue({required this.id, required this.value});
+
+  factory AttributeValue.fromJson(Map<String, dynamic> json) =>
+      AttributeValue(id: json['id'] as int, value: json['value'] as String);
+
+  final int id;
+  final String value;
+
+  Map<String, dynamic> toJson() => {'id': id, 'value': value};
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is AttributeValue &&
+          runtimeType == other.runtimeType &&
+          id == other.id;
+
+  @override
+  int get hashCode => id.hashCode;
+}
+
 class AttributeResponse {
   AttributeResponse({
     required this.success,
@@ -25,13 +48,15 @@ class AttributeResponse {
     'message': message,
     'data': data.toJson(),
   };
-
-  /// Helper to convert list of attributes to a map for the UI
-  Map<String, List<String>> toMap() => data.toMap();
 }
 
 class AttributeResponseData {
-  AttributeResponseData({required this.attributes, required this.brands});
+  AttributeResponseData({
+    required this.attributes,
+    required this.brands,
+    required this.minPrice,
+    required this.maxPrice,
+  });
 
   factory AttributeResponseData.fromJson(Map<String, dynamic> json) =>
       AttributeResponseData(
@@ -41,56 +66,38 @@ class AttributeResponseData {
         brands: (json['brands'] as List<dynamic>)
             .map((e) => Brand.fromJson(e as Map<String, dynamic>))
             .toList(),
+        minPrice: json['min_price'] as String,
+        maxPrice: json['max_price'] as String,
       );
 
   final List<AttributeData> attributes;
   final List<Brand> brands;
+  final String minPrice;
+  final String maxPrice;
 
   Map<String, dynamic> toJson() => {
     'attributes': attributes.map((e) => e.toJson()).toList(),
     'brands': brands.map((e) => e.toJson()).toList(),
+    'min_price': minPrice,
+    'max_price': maxPrice,
   };
-
-  Map<String, List<String>> toMap() {
-    final Map<String, List<String>> map = {};
-
-    // Convert to map
-    for (final attr in attributes) {
-      map[attr.key] = attr.value;
-    }
-
-    // Return a sorted map by keys (but keeping 'Color' or 'اللون' at the top)
-    final sortedKeys = map.keys.toList()
-      ..sort((a, b) {
-        final aKey = a.trim().toLowerCase();
-        final bKey = b.trim().toLowerCase();
-        final isAColor = aKey == 'color' || aKey == 'اللون';
-        final isBColor = bKey == 'color' || bKey == 'اللون';
-
-        if (isAColor && !isBColor) return -1;
-        if (!isAColor && isBColor) return 1;
-        return 0; // Maintain original order for others or sort alphabetically
-      });
-
-    final Map<String, List<String>> sortedMap = {};
-    for (final key in sortedKeys) {
-      sortedMap[key] = map[key]!;
-    }
-
-    return sortedMap;
-  }
 }
 
 class AttributeData {
-  AttributeData({required this.key, required this.value});
+  AttributeData({required this.key, required this.values});
 
   factory AttributeData.fromJson(Map<String, dynamic> json) => AttributeData(
     key: json['key'] as String,
-    value: List<String>.from((json['value'] ?? []) as List),
+    values: (json['values'] as List<dynamic>)
+        .map((e) => AttributeValue.fromJson(e as Map<String, dynamic>))
+        .toList(),
   );
 
   final String key;
-  final List<String> value;
+  final List<AttributeValue> values;
 
-  Map<String, dynamic> toJson() => {'key': key, 'value': value};
+  Map<String, dynamic> toJson() => {
+    'key': key,
+    'values': values.map((e) => e.toJson()).toList(),
+  };
 }

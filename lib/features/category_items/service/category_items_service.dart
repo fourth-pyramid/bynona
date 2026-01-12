@@ -12,9 +12,15 @@ class CategoryItemsService {
     int? categoryId,
     int page = 1,
     int perPage = 20,
+    int? brandId,
+    List<int>? attributeIds,
+    String? sort,
+    double? minPrice,
+    double? maxPrice,
   }) async {
     try {
       String url;
+      final queryParams = <String, dynamic>{};
 
       switch (fetchType) {
         case ItemFetchType.category:
@@ -23,18 +29,39 @@ class CategoryItemsService {
               'categoryId is required for category fetch type',
             );
           }
-          url =
-              "filter/product?category_id=$categoryId&page=$page&per_page=$perPage";
+          url = "filter/product";
+          queryParams['category_id'] = categoryId;
+
+          // Add filter parameters
+          if (brandId != null) {
+            queryParams['brand_id'] = brandId;
+          }
+          if (attributeIds != null && attributeIds.isNotEmpty) {
+            queryParams['attribute_ids[]'] = attributeIds;
+          }
+          if (minPrice != null) {
+            queryParams['min_price'] = minPrice;
+          }
+          if (maxPrice != null) {
+            queryParams['max_price'] = maxPrice;
+          }
+          if (sort != null) {
+            queryParams['sort'] = sort;
+          }
           break;
         case ItemFetchType.recently:
-          url = "latset-product?page=$page";
+          url = "latset-product";
           break;
         case ItemFetchType.offers:
-          url = "filter/product?sort=offers&page=$page";
+          url = "filter/product";
+          queryParams['sort'] = 'offers';
           break;
       }
 
-      final response = await DioHelper.getData(url: url);
+      queryParams['page'] = page;
+      queryParams['per_page'] = perPage;
+
+      final response = await DioHelper.getData(url: url, query: queryParams);
       return CategoryItemsResponse.fromJson(response.data);
     } catch (e) {
       rethrow;

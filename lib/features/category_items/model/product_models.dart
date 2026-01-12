@@ -34,13 +34,17 @@ enum ProductSort {
 }
 
 class ProductFilter {
-  ProductFilter({this.brandName, this.priceRange, this.selectedAttributes});
-  final String? brandName;
+  ProductFilter({this.brandId, this.priceRange, this.attributeIds});
+  final int? brandId;
   final RangeValues? priceRange;
-  final Map<String, String>? selectedAttributes;
+  final List<int>? attributeIds;
 
   bool get isEmpty =>
-      brandName == null &&
+      brandId == null &&
       priceRange == null &&
-      (selectedAttributes == null || selectedAttributes!.isEmpty);
+      (attributeIds == null || attributeIds!.isEmpty);
+
+  @override
+  String toString() =>
+      'ProductFilter(brandId: $brandId, priceRange: $priceRange, attributeIds: $attributeIds)';
 }

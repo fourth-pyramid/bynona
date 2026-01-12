@@ -26,39 +26,39 @@
 
 ## 1. Project Architecture
 
-### 1.1 Clean Architecture Layers
+### 1.1 MVVM Layers (Model-View-ViewModel + Repository & Service)
 
 ```
 Feature/
-├── model/          # Data models (JSON serialization)
-├── service/        # API calls (Dio integration)
-├── repo/           # Repository (business logic abstraction)
-├── view_model/     # BLoC (Cubit + State)
-├── view/           # UI (Widgets)
-└── widgets/        # Feature-specific widgets
+├── model/          # Data models (JSON serialization, Entity definitions)
+├── service/        # API calls (Dio integration, Endpoint definitions)
+├── repo/           # Repository (Business logic, Data validation, Data transformation)
+├── view_model/     # ViewModel (BLoC/Cubit + State, UI logic, User actions handling)
+└── view/           # UI (Main View, Widgets, Presentation logic)
 ```
 
 ### 1.2 Layer Responsibilities
 
 | Layer | Responsibility | Example |
 |-------|---------------|---------|
-| **Model** | Data structure and serialization | `Product`, `User`, `Order` |
-| **Service** | HTTP requests, API endpoints | `AuthService`, `CartService` |
-| **Repository** | Business logic, data validation | `AllProductsRepo` |
-| **ViewModel (BLoC)** | State management, UI logic | `AllProductsCubit` |
-| **View** | UI rendering, user interaction | `HomeView`, `ProductDetailsView` |
+| **Model** | Defines the data structure and handles JSON serialization. | `Product`, `User`, `Order` |
+| **Service** | Handles raw HTTP requests and returns raw data or responses. | `AuthService`, `CartService` |
+| **Repository** | Acts as a bridge between Service and ViewModel. Handles business logic and validation. | `AllProductsRepo` |
+| **ViewModel (Cubit)** | Manages UI state and handles user interactions. Emits immutable states. | `AllProductsCubit` |
+| **View** | Renders the UI based on the ViewModel's state. No business logic here. | `HomeView`, `ProductDetailsView` |
 
-### 1.3 Dependency Flow
+### 1.3 Dependency & Data Flow
 
 ```
 View → ViewModel (Cubit) → Repository → Service → API
 ```
 
-**Critical Rules**:
-- ❌ **NEVER** call services directly from views
-- ❌ **NEVER** access models directly from services
-- ✅ **ALWAYS** use repositories as the single source of truth
-- ✅ **ALWAYS** emit immutable states from cubits
+**Strict Compliance Rules**:
+- ✅ **Model**: Must only contain data and serialization logic (`fromJson`/`toJson`).
+- ✅ **Service**: Must only handle network communication. No business logic.
+- ✅ **Repository**: **MUST** be the only layer the ViewModel talks to for data. It transforms raw service output into usable models.
+- ✅ **ViewModel**: Listens to business logic from Repo and updates state. **NEVER** talk to Service directly.
+- ✅ **View**: Must be "dumb". It only displays state and sends events/commands to ViewModel.
 
 ---
 
@@ -507,19 +507,22 @@ class HomeView extends StatelessWidget {
 
 ### 7.2 Responsive Design
 
-**ALWAYS** use `flutter_screenutil` for responsive sizing:
+**ALWAYS** use `responsive_helper.dart` for responsive sizing (based on `flutter_screenutil`):
 
 ```dart
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../../../../core/utils/responsive_helper.dart'; // Example path
 
-// ✅ Use .w for width, .h for height, .sp for font size
+// ✅ Use .toW for width, .toH for height, .toSp for font size, .toR for radius
 Container(
-  width: 100.w,
-  height: 50.h,
-  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+  width: 100.toW,
+  height: 50.toH,
+  padding: EdgeInsets.symmetric(horizontal: 16.toW, vertical: 8.toH),
+  decoration: BoxDecoration(
+    borderRadius: BorderRadius.circular(12.toR),
+  ),
   child: Text(
     'Hello',
-    style: TextStyle(fontSize: 14.sp),
+    style: TextStyle(fontSize: 14.toSp),
   ),
 )
 ```
@@ -560,8 +563,8 @@ if (state.products.isEmpty) {
     child: Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Icon(Icons.inbox_outlined, size: 64.sp),
-        SizedBox(height: 16.h),
+        Icon(Icons.inbox_outlined, size: 64.toW),
+        SizedBox(height: 16.toH),
         Text('No products found'),
       ],
     ),
@@ -676,7 +679,7 @@ Text('Static text')  // Missing const
 // ✅ Use CachedNetworkImage for network images
 CachedNetworkImage(
   imageUrl: product.imageUrl,
-  placeholder: (_, __) => const ShimmerPlaceholder(),
+  memCacheHeight: 100,
   errorWidget: (_, __, ___) => const Icon(Icons.error),
   fit: BoxFit.cover,
 )
@@ -866,19 +869,20 @@ git commit -m "changes"
 
 Before committing code, ensure:
 
-- [ ] Code follows clean architecture layers
-- [ ] All imports are organized correctly
+- [ ] Code follows strict MVVM layers (View -> VM -> Repo -> Service)
+- [ ] All imports are organized correctly (Dart -> Packages -> Internal)
 - [ ] Used const constructors where possible
-- [ ] Implemented proper error handling
-- [ ] Added loading and empty states
-- [ ] Used localization for all strings
-- [ ] Followed naming conventions
+- [ ] Implemented proper error handling at Service and VM levels
+- [ ] Added loading and empty states in Views
+- [ ] Used localization for all user-facing strings
+- [ ] Followed naming conventions for all layers
 - [ ] Removed all debug print statements
 - [ ] No lint warnings
-- [ ] Code is properly formatted (`flutter format .`)
+- [ ] Code is properly formatted (`dart format .`)
 - [ ] Dependencies are properly injected via GetIt
 - [ ] BLoC states are immutable with copyWith
-- [ ] Used responsive sizing (.w, .h, .sp)
+- [ ] Used responsive helper sizing (.toW, .toH, .toSp, .toR)
+- [ ] Image optimization used (memCacheHeight, CachedNetworkImage)
 
 ---
 

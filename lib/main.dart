@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/main/app_content.dart';
 import 'core/main/app_initializer.dart';
+import 'core/service/deep_link_service.dart';
 import 'core/service/service_locator.dart';
 
 import 'features/setting_profile/view_model/language_cubit/language_cubit.dart';
@@ -13,6 +14,9 @@ import 'features/setting_profile/view_model/theme_cubit/theme_cubit.dart';
 import 'firebase_options.dart';
 import 'features/wholesale_or_retail/view_model/price_mode_cubit.dart';
 import 'l10n/app_localizations.dart';
+
+// Global navigator key for deep linking
+final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -22,6 +26,9 @@ Future<void> main() async {
   final prefs = await SharedPreferences.getInstance();
   final initializer = AppInitializer(prefs);
   final result = await initializer.initialize();
+
+  // Initialize deep link service
+  DeepLinkService.instance.initialize(navigatorKey);
 
   runApp(
     MultiBlocProvider(
@@ -47,6 +54,7 @@ Future<void> main() async {
         ),
 
         child: AppContent(
+          navigatorKey: navigatorKey,
           initialTokenValid: result.tokenValid,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
