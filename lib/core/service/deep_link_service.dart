@@ -2,6 +2,10 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:app_links/app_links.dart';
 
+import '../../features/wholesale_or_retail/view_model/price_mode_cubit.dart';
+import 'cache_helper.dart';
+import 'service_locator.dart';
+
 class DeepLinkService {
   DeepLinkService._();
   static final DeepLinkService instance = DeepLinkService._();
@@ -55,6 +59,12 @@ class DeepLinkService {
     }
 
     if (_navigatorKey?.currentContext == null) return;
+
+    // Ensure price mode is set to retail if not already set to prevent errors
+    if (CacheHelper.getPriceMode() == null) {
+      getIt<PriceModeCubit>().setPriceMode(PriceMode.retail);
+    }
+
     // Handle product deep links
     // Formats supported:
     // - bynona://product/123 (host: product, path: /123)

@@ -11,6 +11,7 @@ import '../../../../core/utils/custom_snack_bar.dart';
 import '../../../../core/utils/widgets/custom_button.dart';
 import '../../../../l10n/app_localizations.dart';
 
+import '../../auth_view.dart';
 import '../../view_model/otp_cubit/otp_cubit.dart';
 import '../../view_model/otp_cubit/otp_state.dart';
 import 'reset_password_view.dart';
@@ -56,6 +57,14 @@ class OtpView extends StatelessWidget {
                       email: email,
                       resetToken: state.resetToken ?? '',
                     ),
+                  );
+                } else if (state.flowType == OtpFlowType.signup) {
+                  CustomSnackBar.show(context, state.message);
+                  navigateWithTransition(
+                    context,
+                    const AuthView(),
+                    type: TransitionType.fade,
+                    replace: true,
                   );
                 }
               } else if (state.status == OtpStatus.error) {
