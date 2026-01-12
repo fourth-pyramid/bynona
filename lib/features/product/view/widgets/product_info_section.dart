@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'product_share_helper.dart';
 
 import '../../../../core/models/offer.dart' as core_offer;
 import '../../../../core/utils/responsive_helper.dart';
@@ -166,7 +167,16 @@ class _ActionsRow extends StatelessWidget {
           backgroundColor: theme.cardColor,
           child: IconButton(
             icon: Icon(Icons.share, color: theme.primaryColor),
-            onPressed: () {},
+            onPressed: () {
+              ProductShareHelper.shareProduct(
+                context,
+                product: product,
+                selectedVariant: selectedVariant,
+                discountedPrice: discountedPrice,
+                displayPrice: displayPrice,
+                discountPercentage: activeOffer?.disscountPrice.toInt(),
+              );
+            },
           ),
         ),
         SizedBox(width: 8.toW),
