@@ -1,17 +1,29 @@
+import 'package:equatable/equatable.dart';
 import '../../model/banner_data.dart';
 
-abstract class BannerState {}
+enum BannerStatus { initial, loading, success, failure }
 
-class BannerInitial extends BannerState {}
+class BannerState extends Equatable {
+  const BannerState({
+    this.status = BannerStatus.initial,
+    this.banners = const [],
+    this.errorMessage,
+  });
 
-class BannerLoading extends BannerState {}
-
-class BannerLoaded extends BannerState {
-  BannerLoaded(this.banners);
+  final BannerStatus status;
   final List<BannerData> banners;
-}
+  final String? errorMessage;
 
-class BannerError extends BannerState {
-  BannerError(this.message);
-  final String message;
+  BannerState copyWith({
+    BannerStatus? status,
+    List<BannerData>? banners,
+    String? errorMessage,
+  }) => BannerState(
+    status: status ?? this.status,
+    banners: banners ?? this.banners,
+    errorMessage: errorMessage ?? this.errorMessage,
+  );
+
+  @override
+  List<Object?> get props => [status, banners, errorMessage];
 }

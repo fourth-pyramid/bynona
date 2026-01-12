@@ -1,8 +1,9 @@
+import 'package:equatable/equatable.dart';
 import '../../model/product_details_response.dart';
 
 enum ProductStatus { initial, loading, success, failure }
 
-class ProductState {
+class ProductState extends Equatable {
   const ProductState({
     this.status = ProductStatus.initial,
     this.product,
@@ -22,4 +23,7 @@ class ProductState {
     product: product ?? this.product,
     errorMessage: errorMessage ?? this.errorMessage,
   );
+
+  @override
+  List<Object?> get props => [status, product, errorMessage];
 }

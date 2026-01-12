@@ -317,6 +317,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get privacy_text => 'Privacy';
 
   @override
+  String get privacy_policy_text => 'Privacy Policy';
+
+  @override
   String get logout_text => 'Logout';
 
   @override
@@ -752,4 +755,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get piece_price_text => 'Piece Price';
+
+  @override
+  String get no_orders_text => 'No orders yet';
+
+  @override
+  String get orders_empty_desc_text => 'Your order history will appear here once you make a purchase';
 }

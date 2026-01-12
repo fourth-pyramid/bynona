@@ -21,7 +21,7 @@ class NotificationList extends StatelessWidget {
       List<NotificationModel>
     >(
       selector: (state) {
-        if (state is NotificationSuccess) {
+        if (state.status == NotificationStatus.success) {
           return state.filteredNotifications;
         }
         return [];

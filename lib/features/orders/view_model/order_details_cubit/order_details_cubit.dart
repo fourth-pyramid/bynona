@@ -3,17 +3,27 @@ import '../../repos/orders_repo.dart';
 import 'order_details_state.dart';
 
 class OrderDetailsCubit extends Cubit<OrderDetailsState> {
-  OrderDetailsCubit(this._ordersRepo) : super(OrderDetailsInitial());
+  OrderDetailsCubit(this._ordersRepo) : super(const OrderDetailsState());
 
   final OrdersRepo _ordersRepo;
 
   Future<void> getOrderDetails(int orderId) async {
-    emit(OrderDetailsLoading());
+    emit(state.copyWith(status: OrderDetailsStatus.loading));
     try {
       final orderDetails = await _ordersRepo.getOrderDetails(orderId);
-      emit(OrderDetailsSuccess(orderDetails));
+      emit(
+        state.copyWith(
+          status: OrderDetailsStatus.success,
+          orderDetails: orderDetails,
+        ),
+      );
     } catch (e) {
-      emit(OrderDetailsError(e.toString()));
+      emit(
+        state.copyWith(
+          status: OrderDetailsStatus.failure,
+          errorMessage: e.toString(),
+        ),
+      );
     }
   }
 }

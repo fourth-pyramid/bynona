@@ -707,6 +707,12 @@ abstract class AppLocalizations {
   /// **'Privacy'**
   String get privacy_text;
 
+  /// Full Privacy Policy text
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get privacy_policy_text;
+
   /// Logout button text
   ///
   /// In en, this message translates to:
@@ -1576,6 +1582,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Piece Price'**
   String get piece_price_text;
+
+  /// Empty orders title
+  ///
+  /// In en, this message translates to:
+  /// **'No orders yet'**
+  String get no_orders_text;
+
+  /// Empty orders description
+  ///
+  /// In en, this message translates to:
+  /// **'Your order history will appear here once you make a purchase'**
+  String get orders_empty_desc_text;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

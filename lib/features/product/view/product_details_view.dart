@@ -204,11 +204,11 @@ class _AddReviewWrapper extends StatelessWidget {
     final localizations = AppLocalizations.of(context)!;
     return BlocListener<ReviewCubit, ReviewState>(
       listener: (context, state) {
-        if (state is ReviewSuccess) {
+        if (state.status == ReviewStatus.success) {
           CustomSnackBar.show(context, localizations.add_your_review_text);
           // Auto update reviews after successful submission
           context.read<ProductCubit>().refreshData(showLoading: false);
-        } else if (state is ReviewFailure) {
+        } else if (state.status == ReviewStatus.failure) {
           CustomSnackBar.show(context, localizations.error_occurred_text);
         }
       },
@@ -319,51 +319,56 @@ class _ProductAttributesSection extends StatelessWidget {
         listenable: controller,
         builder: (context, _) => Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: product.properties!.values.entries.map((entry) {
-            final attributeKey = entry.key;
-            final values = entry.value;
+          children: () {
+            final entries = product.properties!.values.entries.toList()
+              // Sort entries to bring 'Color' or 'اللون' to the front
+              ..sort((a, b) {
+                final aKey = a.key.trim().toLowerCase();
+                final bKey = b.key.trim().toLowerCase();
+                final isAColor = aKey == 'color' || aKey == 'اللون';
+                final isBColor = bKey == 'color' || bKey == 'اللون';
 
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Padding(
-                  padding: EdgeInsets.only(bottom: 6.toH),
-                  child: Text(
-                    _getAttributeTitle(attributeKey, localizations),
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
+                if (isAColor && !isBColor) return -1;
+                if (!isAColor && isBColor) return 1;
+                return 0;
+              });
+
+            return entries.map((entry) {
+              final attributeKey = entry.key;
+              final values = entry.value;
+
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: EdgeInsets.only(bottom: 6.toH),
+                    child: Text(
+                      _getAttributeTitle(attributeKey, localizations),
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
-                ),
-                ProductAttributeSection(
-                  values: values,
-                  availableValues: controller.getAvailableValues(attributeKey),
-                  selectedValue: controller.selectedAttributes[attributeKey],
-                  onValueSelected: (value) =>
-                      controller.updateAttribute(attributeKey, value),
-                ),
-                SizedBox(height: 8.toH),
-              ],
-            );
-          }).toList(),
+                  ProductAttributeSection(
+                    values: values,
+                    availableValues: controller.getAvailableValues(
+                      attributeKey,
+                    ),
+                    selectedValue: controller.selectedAttributes[attributeKey],
+                    onValueSelected: (value) =>
+                        controller.updateAttribute(attributeKey, value),
+                  ),
+                  SizedBox(height: 8.toH),
+                ],
+              );
+            }).toList();
+          }(),
         ),
       ),
     );
   }
 
-  String _getAttributeTitle(String key, AppLocalizations localizations) {
-    final k = key.toLowerCase().trim();
-    switch (k) {
-      case 'color':
-        return localizations.product_colors_text;
-      case 'storage':
-        return localizations.localeName == 'ar' ? 'المساحة' : 'Storage';
-      case 'size':
-        return localizations.localeName == 'ar' ? 'المقاس' : 'Size';
-      default:
-        return key;
-    }
-  }
+  String _getAttributeTitle(String key, AppLocalizations localizations) => key;
 }
 
 class _ErrorPlaceholder extends StatelessWidget {

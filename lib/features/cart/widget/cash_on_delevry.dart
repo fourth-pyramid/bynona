@@ -196,11 +196,10 @@ class _CashOnDelevryState extends State<CashOnDelevry> {
 
                           return ValueListenableBuilder<bool>(
                             valueListenable: _isTemporaryAddressNotifier,
-                            builder: (context, isTemporaryAddress, _) {
-                              return ValueListenableBuilder<Address?>(
-                                valueListenable: _selectedAddressNotifier,
-                                builder: (context, selectedAddress, _) {
-                                  return Column(
+                            builder: (context, isTemporaryAddress, _) =>
+                                ValueListenableBuilder<Address?>(
+                                  valueListenable: _selectedAddressNotifier,
+                                  builder: (context, selectedAddress, _) => Column(
                                     children: [
                                       RadioGroup<Address>(
                                         groupValue: isTemporaryAddress
@@ -304,111 +303,104 @@ class _CashOnDelevryState extends State<CashOnDelevry> {
                                           child: ValueListenableBuilder<String?>(
                                             valueListenable:
                                                 _selectedGovernorateNotifier,
-                                            builder: (context, selectedGovernorate, _) {
-                                              return Column(
-                                                children: [
-                                                  DropdownButtonFormField<
-                                                    String
-                                                  >(
-                                                    value: selectedGovernorate,
-                                                    hint: const Text(
-                                                      'اختر المحافظة',
-                                                    ),
-                                                    decoration: InputDecoration(
-                                                      contentPadding:
-                                                          EdgeInsets.symmetric(
-                                                            horizontal: 16.toW,
-                                                            vertical: 12.toH,
+                                            builder: (context, selectedGovernorate, _) => Column(
+                                              children: [
+                                                DropdownButtonFormField<String>(
+                                                  initialValue:
+                                                      selectedGovernorate,
+                                                  hint: const Text(
+                                                    'اختر المحافظة',
+                                                  ),
+                                                  decoration: InputDecoration(
+                                                    contentPadding:
+                                                        EdgeInsets.symmetric(
+                                                          horizontal: 16.toW,
+                                                          vertical: 12.toH,
+                                                        ),
+                                                    border: OutlineInputBorder(
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                            8.0,
                                                           ),
-                                                      border: OutlineInputBorder(
-                                                        borderRadius:
-                                                            BorderRadius.circular(
-                                                              8.0,
+                                                    ),
+                                                  ),
+                                                  items: egyptGovernorates
+                                                      .map(
+                                                        (String value) =>
+                                                            DropdownMenuItem<
+                                                              String
+                                                            >(
+                                                              value: value,
+                                                              child: Text(
+                                                                value,
+                                                              ),
                                                             ),
+                                                      )
+                                                      .toList(),
+                                                  onChanged: (val) {
+                                                    _selectedGovernorateNotifier
+                                                            .value =
+                                                        val;
+                                                    if (val != null) {
+                                                      final govId =
+                                                          getGovernorateIdByName(
+                                                            val,
+                                                          );
+                                                      context
+                                                          .read<CheckoutCubit>()
+                                                          .getShippingFee(
+                                                            governorateId:
+                                                                govId,
+                                                          );
+                                                    }
+                                                  },
+                                                  validator: (value) =>
+                                                      isTemporaryAddress &&
+                                                          (value == null ||
+                                                              value.isEmpty)
+                                                      ? localizations
+                                                            .required_text
+                                                      : null,
+                                                ),
+                                                SizedBox(height: 12.toH),
+                                                Row(
+                                                  children: [
+                                                    Expanded(
+                                                      child: CustomFormField(
+                                                        controller:
+                                                            _tempCityController,
+                                                        hint: 'المدينه',
+                                                        theme: theme,
+                                                        inputFormatters: [
+                                                          AddressFormatter(),
+                                                        ],
+                                                        validator:
+                                                            validateAddress,
                                                       ),
                                                     ),
-                                                    items: egyptGovernorates
-                                                        .map(
-                                                          (String value) =>
-                                                              DropdownMenuItem<
-                                                                String
-                                                              >(
-                                                                value: value,
-                                                                child: Text(
-                                                                  value,
-                                                                ),
-                                                              ),
-                                                        )
-                                                        .toList(),
-                                                    onChanged: (val) {
-                                                      _selectedGovernorateNotifier
-                                                              .value =
-                                                          val;
-                                                      if (val != null) {
-                                                        final govId =
-                                                            getGovernorateIdByName(
-                                                              val,
-                                                            );
-                                                        context
-                                                            .read<
-                                                              CheckoutCubit
-                                                            >()
-                                                            .getShippingFee(
-                                                              governorateId:
-                                                                  govId,
-                                                            );
-                                                      }
-                                                    },
-                                                    validator: (value) =>
-                                                        isTemporaryAddress &&
-                                                            (value == null ||
-                                                                value.isEmpty)
-                                                        ? localizations
-                                                              .required_text
-                                                        : null,
-                                                  ),
-                                                  SizedBox(height: 12.toH),
-                                                  Row(
-                                                    children: [
-                                                      Expanded(
-                                                        child: CustomFormField(
-                                                          controller:
-                                                              _tempCityController,
-                                                          hint: 'المدينه',
-                                                          theme: theme,
-                                                          inputFormatters: [
-                                                            AddressFormatter(),
-                                                          ],
-                                                          validator:
-                                                              validateAddress,
-                                                        ),
+                                                    SizedBox(width: 6.toW),
+                                                    Expanded(
+                                                      child: CustomFormField(
+                                                        controller:
+                                                            _tempStreetController,
+                                                        hint: 'الشارع',
+                                                        theme: theme,
+                                                        inputFormatters: [
+                                                          AddressFormatter(),
+                                                        ],
+                                                        validator:
+                                                            validateAddress,
                                                       ),
-                                                      SizedBox(width: 6.toW),
-                                                      Expanded(
-                                                        child: CustomFormField(
-                                                          controller:
-                                                              _tempStreetController,
-                                                          hint: 'الشارع',
-                                                          theme: theme,
-                                                          inputFormatters: [
-                                                            AddressFormatter(),
-                                                          ],
-                                                          validator:
-                                                              validateAddress,
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ],
-                                              );
-                                            },
+                                                    ),
+                                                  ],
+                                                ),
+                                              ],
+                                            ),
                                           ),
                                         ),
                                     ],
-                                  );
-                                },
-                              );
-                            },
+                                  ),
+                                ),
                           );
                         },
                       ),
@@ -484,11 +476,10 @@ class _CashOnDelevryState extends State<CashOnDelevry> {
                             _isLoadingShippingNotifier.value = false;
                           }
                         },
-                        builder: (context, state) {
-                          return ValueListenableBuilder<bool>(
-                            valueListenable: _isLoadingShippingNotifier,
-                            builder: (context, isLoadingShipping, _) {
-                              return ValueListenableBuilder<String>(
+                        builder: (context, state) => ValueListenableBuilder<bool>(
+                          valueListenable: _isLoadingShippingNotifier,
+                          builder: (context, isLoadingShipping, _) =>
+                              ValueListenableBuilder<String>(
                                 valueListenable: _shippingFeeNotifier,
                                 builder: (context, shippingFee, _) {
                                   final double subtotal =
@@ -542,10 +533,8 @@ class _CashOnDelevryState extends State<CashOnDelevry> {
                                     ],
                                   );
                                 },
-                              );
-                            },
-                          );
-                        },
+                              ),
+                        ),
                       ),
                     ],
                   ),
@@ -560,10 +549,7 @@ class _CashOnDelevryState extends State<CashOnDelevry> {
           listener: (context, state) {
             if (state is CheckoutSuccess) {
               getIt<CartCubit>().getCart();
-              CustomSnackBar.show(
-                context,
-                localizations.order_confirmed_successfully_text,
-              );
+              CustomSnackBar.show(context, state.message);
               Navigator.pop(context);
             } else if (state is CheckoutError) {
               CustomSnackBar.show(context, state.message);

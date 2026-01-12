@@ -1,3 +1,4 @@
+import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../repo/checkout_repo.dart';
 
@@ -16,15 +17,15 @@ class CheckoutCubit extends Cubit<CheckoutState> {
   }) async {
     emit(CheckoutLoading());
     try {
-      await checkoutRepo.checkout(
+      final message = await checkoutRepo.checkout(
         userAddress: userAddress,
         userName: userName,
         userPhone: userPhone,
         governorateId: governorateId,
       );
-      emit(CheckoutSuccess());
+      emit(CheckoutSuccess(message: message));
     } catch (e) {
-      emit(CheckoutError(e.toString()));
+      emit(CheckoutError(e.toString().replaceAll('Exception: ', '')));
     }
   }
 

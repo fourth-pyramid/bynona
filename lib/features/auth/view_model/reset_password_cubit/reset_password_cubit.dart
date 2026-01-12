@@ -4,7 +4,7 @@ import 'reset_password_state.dart';
 
 class ResetPasswordCubit extends Cubit<ResetPasswordState> {
   ResetPasswordCubit({required this.resetPasswordRepo})
-    : super(ResetPasswordState());
+    : super(const ResetPasswordState());
   final ResetPasswordRepo resetPasswordRepo;
 
   Future<void> resetPassword({

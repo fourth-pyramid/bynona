@@ -1,9 +1,11 @@
+import 'package:equatable/equatable.dart';
+
 enum OtpStatus { idle, loading, success, error }
 
 enum OtpFlowType { signup, forgotPassword }
 
-class OtpState {
-  OtpState({
+class OtpState extends Equatable {
+  const OtpState({
     this.status = OtpStatus.idle,
     this.message = '',
     this.remainingSeconds = 0,
@@ -33,4 +35,14 @@ class OtpState {
     flowType: flowType ?? this.flowType,
     resetToken: resetToken ?? this.resetToken,
   );
+
+  @override
+  List<Object?> get props => [
+    status,
+    message,
+    remainingSeconds,
+    otpCode,
+    flowType,
+    resetToken,
+  ];
 }

@@ -4,7 +4,7 @@ import '../../repo/signup_repo.dart';
 import 'signup_state.dart';
 
 class SignupCubit extends Cubit<SignupState> {
-  SignupCubit({required this.repository}) : super(SignupState());
+  SignupCubit({required this.repository}) : super(const SignupState());
   final SignupRepo repository;
 
   Future<void> signup({

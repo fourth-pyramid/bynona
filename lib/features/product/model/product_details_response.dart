@@ -53,7 +53,8 @@ class ProductDetail {
       final attributeValues = <String, Set<String>>{};
       for (final variant in productVariants) {
         variant.attributes?.forEach((key, value) {
-          attributeValues.putIfAbsent(key, () => {}).add(value);
+          final normalizedKey = _normalizeKey(key);
+          attributeValues.putIfAbsent(normalizedKey, () => {}).add(value);
         });
       }
 
@@ -150,6 +151,13 @@ class ProductDetail {
     'variants': variants?.map((e) => e.toJson()).toList(),
     'reviews': reviews?.map((e) => e.toJson()).toList(),
   };
+
+  static String _normalizeKey(String key) {
+    if (key.isEmpty) return key;
+    final trimmed = key.trim();
+    if (trimmed.isEmpty) return trimmed;
+    return trimmed[0].toUpperCase() + trimmed.substring(1).toLowerCase();
+  }
 }
 
 class ProductAttributes {
@@ -158,8 +166,9 @@ class ProductAttributes {
   factory ProductAttributes.fromJson(Map<String, dynamic> json) {
     final values = <String, List<String>>{};
     json.forEach((key, value) {
+      final normalizedKey = ProductDetail._normalizeKey(key);
       if (value is List) {
-        values[key] = List<String>.from(value);
+        values[normalizedKey] = List<String>.from(value);
       }
     });
     return ProductAttributes(values: values);
@@ -338,6 +347,7 @@ class ProductVariant {
   ProductVariant({
     required this.id,
     required this.price,
+    required this.minQuantity,
     required this.stock,
     required this.imagePath,
     required this.imagesPath,
@@ -348,12 +358,16 @@ class ProductVariant {
   factory ProductVariant.fromJson(Map<String, dynamic> json) => ProductVariant(
     id: json['id'] is int ? json['id'] as int : 0,
     price: json['price']?.toString() ?? '0',
+    minQuantity: json['min_quantity'] is int ? json['min_quantity'] as int : 1,
     stock: json['stock'] is int ? json['stock'] as int : 0,
     imagePath: json['image_path'] as String? ?? '',
     imagesPath: List<String>.from((json['images_path'] ?? const []) as List),
     attributes: json['attributes'] is Map<String, dynamic>
         ? (json['attributes'] as Map<String, dynamic>).map(
-            (k, v) => MapEntry(k.toString(), v.toString()),
+            (k, v) => MapEntry(
+              ProductDetail._normalizeKey(k.toString()),
+              v.toString(),
+            ),
           )
         : null,
     offers: (json['offers'] as List<dynamic>? ?? [])
@@ -363,6 +377,7 @@ class ProductVariant {
 
   final int id;
   final String price;
+  final int minQuantity;
   final int stock;
   final String imagePath;
   final List<String> imagesPath;
@@ -372,6 +387,7 @@ class ProductVariant {
   Map<String, dynamic> toJson() => {
     'id': id,
     'price': price,
+    'min_quantity': minQuantity,
     'stock': stock,
     'image_path': imagePath,
     'images_path': imagesPath,

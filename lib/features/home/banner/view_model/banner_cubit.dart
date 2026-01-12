@@ -3,17 +3,22 @@ import '../repo/banner_repo.dart';
 import 'banner_state.dart';
 
 class BannerCubit extends Cubit<BannerState> {
-  BannerCubit(this.repo) : super(BannerInitial());
+  BannerCubit(this.repo) : super(const BannerState());
 
   final BannerRepo repo;
 
   Future<void> fetchBanners() async {
-    emit(BannerLoading());
+    emit(state.copyWith(status: BannerStatus.loading));
     try {
       final banners = await repo.getBanners();
-      emit(BannerLoaded(banners));
+      emit(state.copyWith(status: BannerStatus.success, banners: banners));
     } catch (e) {
-      emit(BannerError(e.toString()));
+      emit(
+        state.copyWith(
+          status: BannerStatus.failure,
+          errorMessage: e.toString(),
+        ),
+      );
     }
   }
 }

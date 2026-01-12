@@ -47,16 +47,21 @@ class _ProductBottomActionBarState extends State<ProductBottomActionBar>
     final theme = Theme.of(context);
     final localizations = AppLocalizations.of(context)!;
 
-    final int minQty = widget.product.minQuantity;
+    final int minQty =
+        widget.selectedVariant?.minQuantity ?? widget.product.minQuantity;
     final int maxQty =
         widget.selectedVariant?.stock ?? widget.product.displayStock;
-    final int effectiveQuantity = widget.selectedQuantity < minQty
-        ? minQty
-        : widget.selectedQuantity;
+
+    // Use selectedQuantity directly since the controller handles capping correctly
+    final int effectiveQuantity = widget.selectedQuantity;
 
     return SafeArea(
       child: Padding(
-        padding: EdgeInsets.only(left: 16.toW, right: 16.toW, bottom: 10.toH),
+        padding: EdgeInsetsDirectional.only(
+          start: 16.toW,
+          end: 16.toW,
+          bottom: 10.toH,
+        ),
         child: ValueListenableBuilder<bool>(
           valueListenable: _showQuantitySelectorNotifier,
           builder: (context, showQuantitySelector, _) => Column(

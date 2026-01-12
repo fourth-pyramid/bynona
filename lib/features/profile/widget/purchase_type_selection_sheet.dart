@@ -13,40 +13,36 @@ class PurchaseTypeSelectionSheet extends StatelessWidget {
     final theme = Theme.of(context);
 
     return BlocBuilder<PriceModeCubit, PriceModeState>(
-      builder: (context, state) => Container(
-        padding: EdgeInsets.all(20.toH),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              localizations.choose_your_type_of_shopping,
-              style: theme.textTheme.titleLarge,
+      builder: (context, state) => Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            localizations.choose_your_type_of_shopping,
+            style: theme.textTheme.titleLarge,
+          ),
+          SizedBox(height: 10.toH),
+          RadioGroup<PriceMode>(
+            groupValue: state.mode,
+            onChanged: (value) {},
+            child: Column(
+              children: [
+                _buildOption(
+                  context,
+                  title: localizations.wholesale_text,
+                  mode: PriceMode.wholesale,
+                  currentMode: state.mode,
+                ),
+                SizedBox(height: 10.toH),
+                _buildOption(
+                  context,
+                  title: localizations.retail_text,
+                  mode: PriceMode.retail,
+                  currentMode: state.mode,
+                ),
+              ],
             ),
-            SizedBox(height: 20.toH),
-            RadioGroup<PriceMode>(
-              groupValue: state.mode,
-              onChanged: (value) {}, // Managed by individual options
-              child: Column(
-                children: [
-                  _buildOption(
-                    context,
-                    title: localizations.wholesale_text,
-                    mode: PriceMode.wholesale,
-                    currentMode: state.mode,
-                  ),
-                  SizedBox(height: 10.toH),
-                  _buildOption(
-                    context,
-                    title: localizations.retail_text,
-                    mode: PriceMode.retail,
-                    currentMode: state.mode,
-                  ),
-                ],
-              ),
-            ),
-            SizedBox(height: 20.toH),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

@@ -411,6 +411,10 @@
   "@privacy_text": {
     "description": "Privacy policy menu text"
   },
+  "privacy_policy_text": "Privacy Policy",
+  "@privacy_policy_text": {
+    "description": "Full Privacy Policy text"
+  },
   "logout_text": "Logout",
   "@logout_text": {
     "description": "Logout button text"
@@ -993,5 +997,13 @@
   "piece_price_text": "Piece Price",
   "@piece_price_text": {
     "description": "Label for price per piece in cart"
+  },
+  "no_orders_text": "No orders yet",
+  "@no_orders_text": {
+    "description": "Empty orders title"
+  },
+  "orders_empty_desc_text": "Your order history will appear here once you make a purchase",
+  "@orders_empty_desc_text": {
+    "description": "Empty orders description"
   }
 }

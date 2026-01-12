@@ -79,26 +79,24 @@ class _ChangePasswordSettingState extends State<ChangePasswordSetting> {
                       /// Old Password
                       ValueListenableBuilder<bool>(
                         valueListenable: _obscureOldNotifier,
-                        builder: (context, obscureOld, _) {
-                          return CustomFormField(
-                            controller: _oldPasswordController,
-                            hint: localizations.password_old_text,
-                            theme: theme,
-                            suffixIcon: IconButton(
-                              icon: Icon(
-                                obscureOld
-                                    ? Icons.visibility_off
-                                    : Icons.visibility,
-                                color: Colors.grey.shade400,
-                              ),
-                              onPressed: () {
-                                _obscureOldNotifier.value =
-                                    !_obscureOldNotifier.value;
-                              },
+                        builder: (context, obscureOld, _) => CustomFormField(
+                          controller: _oldPasswordController,
+                          hint: localizations.password_old_text,
+                          theme: theme,
+                          suffixIcon: IconButton(
+                            icon: Icon(
+                              obscureOld
+                                  ? Icons.visibility_off
+                                  : Icons.visibility,
+                              color: Colors.grey.shade400,
                             ),
-                            obscureText: obscureOld,
-                          );
-                        },
+                            onPressed: () {
+                              _obscureOldNotifier.value =
+                                  !_obscureOldNotifier.value;
+                            },
+                          ),
+                          obscureText: obscureOld,
+                        ),
                       ),
 
                       SizedBox(height: 16.toH),
@@ -106,35 +104,33 @@ class _ChangePasswordSettingState extends State<ChangePasswordSetting> {
                       /// New Password
                       ValueListenableBuilder<bool>(
                         valueListenable: _obscureNewNotifier,
-                        builder: (context, obscureNew, _) {
-                          return CustomFormField(
-                            controller: _newPasswordController,
-                            hint: localizations.password_new_text,
-                            theme: theme,
-                            suffixIcon: IconButton(
-                              icon: Icon(
-                                obscureNew
-                                    ? Icons.visibility_off
-                                    : Icons.visibility,
-                                color: Colors.grey.shade400,
-                              ),
-                              onPressed: () {
-                                _obscureNewNotifier.value =
-                                    !_obscureNewNotifier.value;
-                              },
+                        builder: (context, obscureNew, _) => CustomFormField(
+                          controller: _newPasswordController,
+                          hint: localizations.password_new_text,
+                          theme: theme,
+                          suffixIcon: IconButton(
+                            icon: Icon(
+                              obscureNew
+                                  ? Icons.visibility_off
+                                  : Icons.visibility,
+                              color: Colors.grey.shade400,
                             ),
-                            obscureText: obscureNew,
-                            validator: (value) {
-                              if (value == null || value.isEmpty) {
-                                return localizations.password_new_text;
-                              }
-                              if (value.length < 8) {
-                                return localizations.password_min_8_chars_text;
-                              }
-                              return null;
+                            onPressed: () {
+                              _obscureNewNotifier.value =
+                                  !_obscureNewNotifier.value;
                             },
-                          );
-                        },
+                          ),
+                          obscureText: obscureNew,
+                          validator: (value) {
+                            if (value == null || value.isEmpty) {
+                              return localizations.password_new_text;
+                            }
+                            if (value.length < 8) {
+                              return localizations.password_min_8_chars_text;
+                            }
+                            return null;
+                          },
+                        ),
                       ),
 
                       SizedBox(height: 16.toH),
@@ -142,33 +138,32 @@ class _ChangePasswordSettingState extends State<ChangePasswordSetting> {
                       /// Confirm Password
                       ValueListenableBuilder<bool>(
                         valueListenable: _obscureConfirmNotifier,
-                        builder: (context, obscureConfirm, _) {
-                          return CustomFormField(
-                            controller: _confirmPasswordController,
-                            hint: localizations.password_confirm_text,
-                            theme: theme,
-                            suffixIcon: IconButton(
-                              icon: Icon(
-                                obscureConfirm
-                                    ? Icons.visibility_off
-                                    : Icons.visibility,
-                                color: Colors.grey.shade400,
+                        builder: (context, obscureConfirm, _) =>
+                            CustomFormField(
+                              controller: _confirmPasswordController,
+                              hint: localizations.password_confirm_text,
+                              theme: theme,
+                              suffixIcon: IconButton(
+                                icon: Icon(
+                                  obscureConfirm
+                                      ? Icons.visibility_off
+                                      : Icons.visibility,
+                                  color: Colors.grey.shade400,
+                                ),
+                                onPressed: () {
+                                  _obscureConfirmNotifier.value =
+                                      !_obscureConfirmNotifier.value;
+                                },
                               ),
-                              onPressed: () {
-                                _obscureConfirmNotifier.value =
-                                    !_obscureConfirmNotifier.value;
+                              obscureText: obscureConfirm,
+                              validator: (value) {
+                                if (value != _newPasswordController.text) {
+                                  return localizations
+                                      .passwords_do_not_match_text;
+                                }
+                                return null;
                               },
                             ),
-                            obscureText: obscureConfirm,
-                            validator: (value) {
-                              if (value != _newPasswordController.text) {
-                                return localizations
-                                    .passwords_do_not_match_text;
-                              }
-                              return null;
-                            },
-                          );
-                        },
                       ),
                     ],
                   ),

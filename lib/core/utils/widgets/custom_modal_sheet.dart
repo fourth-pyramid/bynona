@@ -16,24 +16,27 @@ Future<T?> showCustomModalBottomSheet<T>({
       borderRadius: const BorderRadius.vertical(top: Radius.circular(25)),
       child: SingleChildScrollView(
         physics: const ClampingScrollPhysics(),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (showDragHandle)
-              Padding(
-                padding: EdgeInsets.symmetric(vertical: 10.toH),
-                child: Container(
-                  width: 40.toW,
-                  height: 4.toH,
-                  decoration: BoxDecoration(
-                    color: Colors.grey.shade400,
-                    borderRadius: BorderRadius.circular(2.toR),
+        child: Padding(
+          padding: const EdgeInsets.only(bottom: 32.0),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (showDragHandle)
+                Padding(
+                  padding: EdgeInsets.symmetric(vertical: 10.toH),
+                  child: Container(
+                    width: 40.toW,
+                    height: 4.toH,
+                    decoration: BoxDecoration(
+                      color: Colors.grey.shade400,
+                      borderRadius: BorderRadius.circular(2.toR),
+                    ),
                   ),
                 ),
-              ),
 
-            builder(context),
-          ],
+              builder(context),
+            ],
+          ),
         ),
       ),
     ),

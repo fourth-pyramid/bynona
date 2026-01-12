@@ -1,8 +1,9 @@
+import 'package:equatable/equatable.dart';
 import '../../../product/model/product.dart';
 
 enum OfferItemsStatus { initial, loading, success, failure }
 
-class OfferItemsState {
+class OfferItemsState extends Equatable {
   const OfferItemsState({
     this.status = OfferItemsStatus.initial,
     this.products = const [],
@@ -37,4 +38,15 @@ class OfferItemsState {
     hasReachedMax: hasReachedMax ?? this.hasReachedMax,
     isLoadingMore: isLoadingMore ?? this.isLoadingMore,
   );
+
+  @override
+  List<Object?> get props => [
+    status,
+    products,
+    errorMessage,
+    currentPage,
+    lastPage,
+    hasReachedMax,
+    isLoadingMore,
+  ];
 }

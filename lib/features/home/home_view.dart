@@ -34,6 +34,7 @@ class HomeView extends StatefulWidget {
 
 class _HomeViewState extends State<HomeView> {
   final ScrollController _scrollController = ScrollController();
+  bool _showBackToTopButton = false;
 
   @override
   void dispose() {
@@ -52,6 +53,15 @@ class _HomeViewState extends State<HomeView> {
   }
 
   void _onScroll() {
+    if (_scrollController.offset > 500 && !_showBackToTopButton) {
+      setState(() {
+        _showBackToTopButton = true;
+      });
+    } else if (_scrollController.offset <= 500 && _showBackToTopButton) {
+      setState(() {
+        _showBackToTopButton = false;
+      });
+    }
     if (_isBottom) {
       context.read<AllProductsCubit>().loadMoreProducts();
     }
@@ -107,6 +117,23 @@ class _HomeViewState extends State<HomeView> {
           ),
         ),
       ),
+      floatingActionButton: _showBackToTopButton
+          ? FloatingActionButton(
+              mini: true,
+              backgroundColor: theme.primaryColor.withAlpha(
+                (0.5 * 255).toInt(),
+              ),
+              onPressed: () {
+                _scrollController.animateTo(
+                  0,
+                  duration: const Duration(milliseconds: 500),
+                  curve: Curves.easeInOut,
+                );
+              },
+              child: const Icon(Icons.arrow_upward, color: Colors.white),
+            )
+          : null,
+      floatingActionButtonLocation: FloatingActionButtonLocation.miniEndFloat,
     );
   }
 
@@ -207,10 +234,12 @@ class _HomeViewState extends State<HomeView> {
             ),
             if (state.status == AllProductsStatus.success &&
                 !state.hasReachedMax)
-              Padding(
-                padding: EdgeInsetsDirectional.symmetric(vertical: 18.toH),
-                child: CustomLoadingIndicator(
-                  color: Theme.of(context).primaryColor,
+              Center(
+                child: Padding(
+                  padding: EdgeInsetsDirectional.symmetric(vertical: 18.toH),
+                  child: CustomLoadingIndicator(
+                    color: Theme.of(context).primaryColor,
+                  ),
                 ),
               ),
           ],

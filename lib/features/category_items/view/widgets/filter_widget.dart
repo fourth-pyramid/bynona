@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:cached_network_image/cached_network_image.dart';
+import '../../model/attribute_model.dart';
+import '../../model/category_items_response/brand.dart';
 import '../../model/product_models.dart';
 import '../../view_model/category_items_cubit.dart';
 import '../../view_model/category_items_state.dart';
@@ -7,6 +10,126 @@ import '../../../../core/utils/responsive_helper.dart';
 import '../../../../core/utils/widgets/custom_button.dart';
 import '../../../../core/utils/widgets/custom_modal_sheet.dart';
 import '../../../../l10n/app_localizations.dart';
+
+class _AttributeSection extends StatelessWidget {
+  const _AttributeSection({
+    required this.title,
+    required this.values,
+    required this.selectedIds,
+    required this.onChanged,
+  });
+
+  final String title;
+  final List<AttributeValue> values;
+  final Set<int> selectedIds;
+  final ValueChanged<Set<int>> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: EdgeInsetsDirectional.symmetric(
+            horizontal: 12.toW,
+            vertical: 12.toH,
+          ),
+          child: Row(
+            children: [
+              Text(title, style: theme.textTheme.titleLarge),
+              if (selectedIds.isNotEmpty) ...[
+                SizedBox(width: 8.toW),
+                Container(
+                  padding: EdgeInsetsDirectional.symmetric(
+                    horizontal: 8.toW,
+                    vertical: 4.toH,
+                  ),
+                  decoration: BoxDecoration(
+                    color: theme.primaryColor,
+                    borderRadius: BorderRadius.circular(12.toR),
+                  ),
+                  child: Text(
+                    '${selectedIds.length}',
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+        Padding(
+          padding: EdgeInsetsDirectional.symmetric(horizontal: 12.toW),
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: values
+                  .map(
+                    (attrValue) => Padding(
+                      padding: EdgeInsetsDirectional.only(end: 8.toW),
+                      child: _buildChip(context, attrValue),
+                    ),
+                  )
+                  .toList(),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildChip(BuildContext context, AttributeValue attrValue) {
+    final theme = Theme.of(context);
+    final isSelected = selectedIds.contains(attrValue.id);
+
+    return GestureDetector(
+      onTap: () {
+        final newSelection = Set<int>.from(selectedIds);
+        if (isSelected) {
+          newSelection.remove(attrValue.id);
+        } else {
+          newSelection.add(attrValue.id);
+        }
+        onChanged(newSelection);
+      },
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        padding: EdgeInsetsDirectional.symmetric(
+          horizontal: 16.toW,
+          vertical: 8.toH,
+        ),
+        decoration: BoxDecoration(
+          color: isSelected ? theme.primaryColor : Colors.transparent,
+          borderRadius: BorderRadius.circular(8.toR),
+          border: Border.all(
+            color: isSelected ? theme.primaryColor : Colors.grey.shade300,
+            width: isSelected ? 2 : 1,
+          ),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (isSelected) ...[
+              Icon(Icons.check, size: 16.toR, color: Colors.white),
+              SizedBox(width: 4.toW),
+            ],
+            Text(
+              attrValue.value,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: isSelected ? Colors.white : null,
+                fontWeight: isSelected ? FontWeight.bold : null,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
 
 class FilterWidget extends StatelessWidget {
   const FilterWidget({super.key});
@@ -34,335 +157,280 @@ class FilterWidget extends StatelessWidget {
                     builder: (context) {
                       final currentFilter = cubit.state.activeFilter;
 
-                      final List<String> availableBrands =
-                          cubit.state.availableBrands;
-                      final Map<String, List<String>> availableAttributes =
-                          cubit.state.availableAttributes;
+                      final List<Brand> availableBrands =
+                          cubit.state.globalBrands;
+                      final List<AttributeData> availableAttributes =
+                          cubit.state.globalAttributes;
 
                       final minPossible = cubit.state.minPrice;
                       final maxPossible = cubit.state.maxPrice;
 
-                      final ValueNotifier<String?> selectedBrandNotifier =
-                          ValueNotifier<String?>(currentFilter?.brandName);
+                      final ValueNotifier<Brand?> selectedBrandNotifier =
+                          ValueNotifier<Brand?>(
+                            availableBrands.any(
+                                  (b) => b.id == currentFilter?.brandId,
+                                )
+                                ? availableBrands.firstWhere(
+                                    (b) => b.id == currentFilter?.brandId,
+                                  )
+                                : null,
+                          );
                       final ValueNotifier<RangeValues> priceRangeNotifier =
                           ValueNotifier<RangeValues>(
                             currentFilter?.priceRange ??
                                 RangeValues(minPossible, maxPossible),
                           );
-                      final ValueNotifier<Map<String, String>>
+
+                      // Map of attribute key to selected IDs
+                      final Map<String, Set<int>> initialSelections = {};
+                      if (currentFilter?.attributeIds != null) {
+                        // Rebuild the selections map from the flat list of IDs
+                        for (final attr in availableAttributes) {
+                          final matchingIds = attr.values
+                              .where(
+                                (v) =>
+                                    currentFilter!.attributeIds!.contains(v.id),
+                              )
+                              .map((v) => v.id)
+                              .toSet();
+                          if (matchingIds.isNotEmpty) {
+                            initialSelections[attr.key] = matchingIds;
+                          }
+                        }
+                      }
+
+                      final ValueNotifier<Map<String, Set<int>>>
                       selectedAttributesNotifier =
-                          ValueNotifier<Map<String, String>>(
-                            Map<String, String>.from(
-                              currentFilter?.selectedAttributes ?? {},
-                            ),
+                          ValueNotifier<Map<String, Set<int>>>(
+                            initialSelections,
                           );
 
-                      return ValueListenableBuilder<String?>(
+                      return ValueListenableBuilder<Brand?>(
                         valueListenable: selectedBrandNotifier,
                         builder: (context, selectedBrand, _) => ValueListenableBuilder<RangeValues>(
                           valueListenable: priceRangeNotifier,
-                          builder: (context, priceRange, _) => ValueListenableBuilder<Map<String, String>>(
+                          builder: (context, priceRange, _) => ValueListenableBuilder<Map<String, Set<int>>>(
                             valueListenable: selectedAttributesNotifier,
-                            builder: (context, selectedAttributes, _) => SingleChildScrollView(
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  /// Brands
-                                  Padding(
-                                    padding: EdgeInsetsDirectional.symmetric(
-                                      horizontal: 12.toW,
-                                    ),
-                                    child: Text(
-                                      localizations.brand_text,
-                                      style: theme.textTheme.titleLarge,
-                                    ),
+                            builder: (context, selectedAttributes, _) => Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                // Header with close button
+                                Padding(
+                                  padding: EdgeInsetsDirectional.symmetric(
+                                    horizontal: 16.toW,
+                                    vertical: 12.toH,
                                   ),
-                                  RadioGroup<String?>(
-                                    groupValue: selectedBrand,
-                                    onChanged: (value) =>
-                                        selectedBrandNotifier.value = value,
-                                    child: Column(
-                                      children: List.generate(
-                                        availableBrands.length,
-                                        (index) => RadioListTile<String?>(
-                                          value: availableBrands[index],
-                                          title: Text(availableBrands[index]),
-                                        ),
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(
+                                        localizations.filter_text,
+                                        style: theme.textTheme.titleLarge
+                                            ?.copyWith(
+                                              fontWeight: FontWeight.bold,
+                                            ),
                                       ),
-                                    ),
+                                      IconButton(
+                                        onPressed: () => Navigator.pop(context),
+                                        icon: Icon(Icons.close, size: 24.toR),
+                                        padding: EdgeInsets.zero,
+                                        constraints: const BoxConstraints(),
+                                      ),
+                                    ],
                                   ),
+                                ),
+                                Divider(height: 1.toH),
 
-                                  /// Price
-                                  Padding(
-                                    padding: EdgeInsetsDirectional.symmetric(
-                                      horizontal: 12.toW,
-                                      vertical: 8.toH,
-                                    ),
-                                    child: Text(
-                                      localizations.prices_text,
-                                      style: theme.textTheme.titleLarge,
-                                    ),
-                                  ),
-                                  RangeSlider(
-                                    values: priceRange,
-                                    min: minPossible,
-                                    max: maxPossible,
-                                    divisions: (maxPossible - minPossible) > 0
-                                        ? 20
-                                        : null,
-                                    labels: RangeLabels(
-                                      priceRange.start.toInt().toString(),
-                                      priceRange.end.toInt().toString(),
-                                    ),
-                                    onChanged: (values) =>
-                                        priceRangeNotifier.value = values,
-                                  ),
-
-                                  /// Dynamic Attributes
-                                  ...availableAttributes.entries.map((entry) {
-                                    final String key = entry.key;
-                                    final List<String> values = entry.value;
-
-                                    // Special case for Color
-                                    if (key.toLowerCase() == 'color') {
-                                      return Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
+                                // Scrollable content
+                                Flexible(
+                                  child: SingleChildScrollView(
+                                    child: Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        /// Brands
+                                        if (availableBrands.isNotEmpty) ...[
                                           Padding(
                                             padding:
                                                 EdgeInsetsDirectional.symmetric(
                                                   horizontal: 12.toW,
                                                   vertical: 8.toH,
                                                 ),
+                                            child: Text(
+                                              localizations.brand_text,
+                                              style: theme.textTheme.titleLarge,
+                                            ),
+                                          ),
+                                          RadioGroup<Brand?>(
+                                            groupValue: selectedBrand,
+                                            onChanged: (value) =>
+                                                selectedBrandNotifier.value =
+                                                    value,
                                             child: Column(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
                                               children: [
-                                                Text(
-                                                  localizations
-                                                      .product_properties_text,
-                                                  style: theme
-                                                      .textTheme
-                                                      .titleLarge,
+                                                // Add "All Brands" option
+                                                const RadioListTile<Brand?>(
+                                                  value: null,
+                                                  title: Text('All Brands'),
                                                 ),
-                                                Text(
-                                                  localizations
-                                                      .product_colors_text,
+                                                ...List.generate(
+                                                  availableBrands.length,
+                                                  (
+                                                    index,
+                                                  ) => RadioListTile<Brand?>(
+                                                    value:
+                                                        availableBrands[index],
+                                                    secondary:
+                                                        availableBrands[index]
+                                                                .imagePath !=
+                                                            null
+                                                        ? CachedNetworkImage(
+                                                            imageUrl:
+                                                                availableBrands[index]
+                                                                    .imagePath!,
+                                                            width: 24.toW,
+                                                            height: 24.toH,
+                                                            fit: BoxFit.cover,
+                                                            errorWidget:
+                                                                (
+                                                                  context,
+                                                                  url,
+                                                                  error,
+                                                                ) =>
+                                                                    const SizedBox(),
+                                                          )
+                                                        : null,
+                                                    title: Text(
+                                                      availableBrands[index]
+                                                              .name ??
+                                                          '',
+                                                    ),
+                                                  ),
                                                 ),
                                               ],
                                             ),
                                           ),
-                                          SingleChildScrollView(
-                                            scrollDirection: Axis.horizontal,
-                                            padding:
-                                                EdgeInsetsDirectional.symmetric(
-                                                  horizontal: 12.toW,
-                                                ),
-                                            child: Row(
-                                              children: List.generate(values.length, (
-                                                index,
-                                              ) {
-                                                final colorName = values[index];
-                                                final Color color =
-                                                    _getColorFromName(
-                                                      colorName,
-                                                    );
-                                                final isSelected =
-                                                    selectedAttributes[key] ==
-                                                    colorName;
-
-                                                return GestureDetector(
-                                                  onTap: () {
-                                                    final newAttributes =
-                                                        Map<
-                                                          String,
-                                                          String
-                                                        >.from(
-                                                          selectedAttributes,
-                                                        );
-                                                    if (isSelected) {
-                                                      newAttributes.remove(key);
-                                                    } else {
-                                                      newAttributes[key] =
-                                                          colorName;
-                                                    }
-                                                    selectedAttributesNotifier
-                                                            .value =
-                                                        newAttributes;
-                                                  },
-                                                  child: Container(
-                                                    margin:
-                                                        const EdgeInsetsDirectional.only(
-                                                          end: 12,
-                                                        ),
-                                                    width: 36.toW,
-                                                    height: 36.toW,
-                                                    decoration: BoxDecoration(
-                                                      color: color,
-                                                      shape: BoxShape.circle,
-                                                      border: Border.all(
-                                                        color: isSelected
-                                                            ? theme.primaryColor
-                                                            : Colors
-                                                                  .grey
-                                                                  .shade300,
-                                                        width: isSelected
-                                                            ? 3
-                                                            : 1,
-                                                      ),
-                                                      boxShadow: [
-                                                        if (isSelected)
-                                                          BoxShadow(
-                                                            color: theme
-                                                                .primaryColor
-                                                                .withOpacity(
-                                                                  0.3,
-                                                                ),
-                                                            blurRadius: 8,
-                                                            spreadRadius: 2,
-                                                          ),
-                                                      ],
-                                                    ),
-                                                    child: isSelected
-                                                        ? Icon(
-                                                            Icons.check,
-                                                            size: 20.toR,
-                                                            color:
-                                                                color.computeLuminance() >
-                                                                    0.5
-                                                                ? Colors.black
-                                                                : Colors.white,
-                                                          )
-                                                        : null,
-                                                  ),
-                                                );
-                                              }),
-                                            ),
-                                          ),
                                         ],
-                                      );
-                                    }
 
-                                    // Generic Case (Horizontal Wrap)
-                                    return Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
+                                        /// Price
                                         Padding(
                                           padding:
                                               EdgeInsetsDirectional.symmetric(
                                                 horizontal: 12.toW,
-                                                vertical: 12.toH,
+                                                vertical: 8.toH,
                                               ),
                                           child: Text(
-                                            key[0].toUpperCase() +
-                                                key.substring(1),
+                                            localizations.prices_text,
                                             style: theme.textTheme.titleLarge,
                                           ),
                                         ),
                                         Padding(
                                           padding:
                                               EdgeInsetsDirectional.symmetric(
-                                                horizontal: 12.toW,
+                                                horizontal: 16.toW,
+                                                vertical: 8.toH,
                                               ),
-                                          child: Wrap(
-                                            spacing: 8.toW,
-                                            runSpacing: 8.toH,
-                                            children: values.map((value) {
-                                              final isSelected =
-                                                  selectedAttributes[key] ==
-                                                  value;
+                                          child: Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              _buildPriceLabel(
+                                                priceRange.start,
+                                                theme,
+                                              ),
+                                              _buildPriceLabel(
+                                                priceRange.end,
+                                                theme,
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                        RangeSlider(
+                                          values: priceRange,
+                                          min: minPossible,
+                                          max: maxPossible,
+                                          activeColor: theme.primaryColor,
+                                          inactiveColor: theme.primaryColor
+                                              .withAlpha((0.2 * 255).toInt()),
+                                          divisions:
+                                              (maxPossible - minPossible) > 0
+                                              ? (maxPossible - minPossible)
+                                                    .toInt()
+                                                    .clamp(1, 100)
+                                              : null,
+                                          onChanged: (values) =>
+                                              priceRangeNotifier.value = values,
+                                        ),
 
-                                              return GestureDetector(
-                                                onTap: () {
-                                                  final newAttributes =
-                                                      Map<String, String>.from(
-                                                        selectedAttributes,
-                                                      );
-                                                  if (isSelected) {
-                                                    newAttributes.remove(key);
-                                                  } else {
-                                                    newAttributes[key] = value;
-                                                  }
-                                                  selectedAttributesNotifier
-                                                          .value =
-                                                      newAttributes;
-                                                },
-                                                child: AnimatedContainer(
-                                                  duration: const Duration(
-                                                    milliseconds: 200,
-                                                  ),
-                                                  padding:
-                                                      EdgeInsetsDirectional.symmetric(
-                                                        horizontal: 16.toW,
-                                                        vertical: 8.toH,
-                                                      ),
-                                                  decoration: BoxDecoration(
-                                                    color: isSelected
-                                                        ? theme.primaryColor
-                                                        : Colors.transparent,
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                          8.toR,
-                                                        ),
-                                                    border: Border.all(
-                                                      color: isSelected
-                                                          ? theme.primaryColor
-                                                          : Colors
-                                                                .grey
-                                                                .shade300,
-                                                    ),
-                                                  ),
-                                                  child: Text(
-                                                    value,
-                                                    style: theme
-                                                        .textTheme
-                                                        .bodyMedium
-                                                        ?.copyWith(
-                                                          color: isSelected
-                                                              ? Colors.white
-                                                              : null,
-                                                          fontWeight: isSelected
-                                                              ? FontWeight.bold
-                                                              : null,
-                                                        ),
-                                                  ),
+                                        /// Dynamic Attributes
+                                        ...availableAttributes.map((attr) {
+                                          final selectedIds =
+                                              selectedAttributes[attr.key] ??
+                                              {};
+
+                                          return _AttributeSection(
+                                            title: attr.key,
+                                            values: attr.values,
+                                            selectedIds: selectedIds,
+                                            onChanged: (newIds) {
+                                              final newMap =
+                                                  Map<String, Set<int>>.from(
+                                                    selectedAttributes,
+                                                  );
+                                              if (newIds.isEmpty) {
+                                                newMap.remove(attr.key);
+                                              } else {
+                                                newMap[attr.key] = newIds;
+                                              }
+                                              selectedAttributesNotifier.value =
+                                                  newMap;
+                                            },
+                                          );
+                                        }),
+
+                                        /// Apply Button
+                                        Padding(
+                                          padding:
+                                              EdgeInsetsDirectional.symmetric(
+                                                horizontal: 16.toW,
+                                                vertical: 16.toH,
+                                              ),
+                                          child: CustomButton(
+                                            text: Text(
+                                              localizations.apply_text,
+                                            ),
+                                            onPressed: () {
+                                              // Flatten all selected attribute IDs into a single list
+                                              final List<int> flatAttributeIds =
+                                                  [];
+                                              for (var ids
+                                                  in selectedAttributes
+                                                      .values) {
+                                                flatAttributeIds.addAll(ids);
+                                              }
+
+                                              cubit.applyFilter(
+                                                ProductFilter(
+                                                  brandId: selectedBrand?.id,
+                                                  priceRange: priceRange,
+                                                  attributeIds:
+                                                      flatAttributeIds
+                                                          .isNotEmpty
+                                                      ? flatAttributeIds
+                                                      : null,
                                                 ),
                                               );
-                                            }).toList(),
+                                              Navigator.pop(context);
+                                            },
                                           ),
                                         ),
                                       ],
-                                    );
-                                  }),
-
-                                  /// Apply Button
-                                  Padding(
-                                    padding: EdgeInsetsDirectional.symmetric(
-                                      horizontal: 16.toW,
-                                      vertical: 16.toH,
-                                    ),
-                                    child: CustomButton(
-                                      text: Text(localizations.apply_text),
-                                      onPressed: () {
-                                        cubit.applyFilter(
-                                          ProductFilter(
-                                            brandName: selectedBrand,
-                                            priceRange: priceRange,
-                                            selectedAttributes:
-                                                selectedAttributes.isNotEmpty
-                                                ? selectedAttributes
-                                                : null,
-                                          ),
-                                        );
-                                        Navigator.pop(context);
-                                      },
                                     ),
                                   ),
-                                ],
-                              ),
+                                ),
+                              ],
                             ),
                           ),
                         ),
@@ -409,87 +477,24 @@ class FilterWidget extends StatelessWidget {
     );
   }
 
-  Color _getColorFromName(String name) {
-    switch (name.toLowerCase().trim()) {
-      case 'red':
-      case 'أحمر':
-      case 'احمر':
-        return Colors.red;
-      case 'blue':
-      case 'أزرق':
-      case 'ازرق':
-        return Colors.blue;
-      case 'green':
-      case 'أخضر':
-      case 'اخضر':
-        return Colors.green;
-      case 'yellow':
-      case 'أصفر':
-      case 'اصفر':
-        return Colors.yellow;
-      case 'black':
-      case 'balck':
-      case 'أسود':
-      case 'اسود':
-        return Colors.black;
-      case 'white':
-      case 'أبيض':
-      case 'ابيض':
-        return Colors.white;
-      case 'grey':
-      case 'gray':
-      case 'رصاصي':
-      case 'رصاصى':
-      case 'رمادي':
-      case 'رمادى':
-        return Colors.grey;
-      case 'orange':
-      case 'برتقالي':
-      case 'برتقالى':
-        return Colors.orange;
-      case 'purple':
-      case 'بنفسجي':
-      case 'بنفسجى':
-      case 'أرجواني':
-      case 'ارجواني':
-        return Colors.purple;
-      case 'brown':
-      case 'بني':
-      case 'بنى':
-        return Colors.brown;
-      case 'pink':
-      case 'وردي':
-      case 'وردى':
-      case 'زهري':
-      case 'زهرى':
-        return Colors.pink;
-      case 'gold':
-      case 'ذهبي':
-      case 'ذهبى':
-        return const Color(0xFFFFD700);
-      case 'silver':
-      case 'فضي':
-      case 'فضى':
-        return const Color(0xFFC0C0C0);
-      case 'beige':
-      case 'بيج':
-        return const Color(0xFFF5F5DC);
-      case 'navy':
-      case 'كحلي':
-      case 'كحلى':
-        return const Color(0xFF000080);
-      case 'cyan':
-      case 'teal':
-      case 'تركواز':
-      case 'لبني':
-      case 'لبنى':
-        return Colors.cyan;
-      case 'maroon':
-      case 'نبيتي':
-      case 'نبيتى':
-        return const Color(0xFF800000);
-      default:
-        return Colors.grey;
-    }
-  }
+  Widget _buildPriceLabel(double value, ThemeData theme) => Container(
+    padding: EdgeInsetsDirectional.symmetric(
+      horizontal: 12.toW,
+      vertical: 6.toH,
+    ),
+    decoration: BoxDecoration(
+      color: theme.primaryColor.withAlpha((0.1 * 255).toInt()),
+      borderRadius: BorderRadius.circular(8.toR),
+      border: Border.all(
+        color: theme.primaryColor.withAlpha((0.3 * 255).toInt()),
+      ),
+    ),
+    child: Text(
+      '${value.toInt()} EGP',
+      style: theme.textTheme.bodyMedium?.copyWith(
+        color: theme.primaryColor,
+        fontWeight: FontWeight.bold,
+      ),
+    ),
+  );
 }

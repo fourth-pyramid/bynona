@@ -21,6 +21,8 @@ import 'widget/theme_selection_sheet.dart';
 import 'widget/purchase_type_selection_sheet.dart';
 import '../wholesale_or_retail/view_model/price_mode_cubit.dart';
 import 'widget/profile_app_bar.dart';
+import 'privacy_policy_view.dart';
+import 'contact_us_view.dart';
 
 class ProfileView extends StatelessWidget {
   const ProfileView({super.key, this.goToFavourte});
@@ -148,7 +150,7 @@ class ProfileView extends StatelessWidget {
                               'title':
                                   localizations.choose_your_type_of_shopping,
                               'subtitle': purchaseTypeText,
-                              'image': 'assets/icons/personal.png',
+                              'icon': Icons.storefront_outlined,
                               'onTap': () => showCustomModalBottomSheet(
                                 context: context,
                                 builder: (context) =>
@@ -164,8 +166,31 @@ class ProfileView extends StatelessWidget {
                           'title': localizations.privacy_text,
                           'items': [
                             {
+                              'title': localizations.contact_us_text,
+                              'icon': Icons.headset_mic_outlined,
+                              'onTap': () {
+                                navigateWithTransition(
+                                  context,
+                                  const ContactUsView(),
+                                  type: TransitionType.fade,
+                                );
+                              },
+                            },
+                            {
+                              'title': localizations.privacy_policy_text,
+                              'icon': Icons.privacy_tip_outlined,
+                              'onTap': () {
+                                navigateWithTransition(
+                                  context,
+                                  const PrivacyPolicyView(),
+                                  type: TransitionType.fade,
+                                );
+                              },
+                            },
+                            {
                               'title': localizations.logout_text,
                               'image': 'assets/icons/logout.png',
+                              'color': Colors.red,
                               'onTap': () => _showLogoutDialog(
                                 context,
                                 authService,
@@ -219,16 +244,21 @@ class ProfileView extends StatelessWidget {
                                           child: item['icon'] != null
                                               ? Icon(
                                                   item['icon'],
-                                                  color: theme.iconTheme.color,
+                                                  color:
+                                                      item['color'] as Color? ??
+                                                      theme.iconTheme.color,
                                                 )
                                               : (item['image'] != null
                                                     ? Image.asset(
                                                         item['image'],
                                                         width: 18.toW,
                                                         height: 18.toH,
-                                                        color: theme
-                                                            .iconTheme
-                                                            .color,
+                                                        color:
+                                                            item['color']
+                                                                as Color? ??
+                                                            theme
+                                                                .iconTheme
+                                                                .color,
                                                         fit: BoxFit.cover,
                                                       )
                                                     : null),
@@ -245,6 +275,9 @@ class ProfileView extends StatelessWidget {
                                                     ?.copyWith(
                                                       fontWeight:
                                                           FontWeight.bold,
+                                                      color:
+                                                          item['color']
+                                                              as Color?,
                                                     ),
                                               ),
                                               if (item['subtitle'] != null)

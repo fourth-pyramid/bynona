@@ -411,6 +411,10 @@
   "@privacy_text": {
     "description": "Privacy policy menu text"
   },
+  "privacy_policy_text": "سياسة الخصوصية",
+  "@privacy_policy_text": {
+    "description": "Full Privacy Policy text"
+  },
   "logout_text": "تسجيل الخروج",
   "@logout_text": {
     "description": "Logout button text"
@@ -993,5 +997,13 @@
   "piece_price_text": "سعر القطعة",
   "@piece_price_text": {
     "description": "Label for price per piece in cart"
+  },
+  "no_orders_text": "لا توجد طلبات بعد",
+  "@no_orders_text": {
+    "description": "Empty orders title"
+  },
+  "orders_empty_desc_text": "سجل طلباتك سيظهر هنا بمجرد قيامك بعملية شراء",
+  "@orders_empty_desc_text": {
+    "description": "Empty orders description"
   }
 }

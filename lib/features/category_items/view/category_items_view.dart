@@ -2,9 +2,9 @@ import 'package:internet_state_manager/internet_state_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../../core/service/service_locator.dart';
-import '../../../../../core/utils/responsive_helper.dart';
-import '../../../../../core/utils/widgets/custom_loading_indicator.dart';
+import '../../../core/service/service_locator.dart';
+import '../../../core/utils/responsive_helper.dart';
+import '../../../core/utils/widgets/custom_loading_indicator.dart';
 import '../../../l10n/app_localizations.dart';
 import '../service/category_items_service.dart';
 
@@ -31,11 +31,32 @@ class CategoryItemsView extends StatefulWidget {
 
 class _CategoryItemsViewState extends State<CategoryItemsView> {
   final ScrollController _scrollController = ScrollController();
+  bool _showBackToTopButton = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _scrollController.addListener(_onScroll);
+  }
 
   @override
   void dispose() {
-    _scrollController.dispose();
+    _scrollController
+      ..removeListener(_onScroll)
+      ..dispose();
     super.dispose();
+  }
+
+  void _onScroll() {
+    if (_scrollController.offset > 500 && !_showBackToTopButton) {
+      setState(() {
+        _showBackToTopButton = true;
+      });
+    } else if (_scrollController.offset <= 500 && _showBackToTopButton) {
+      setState(() {
+        _showBackToTopButton = false;
+      });
+    }
   }
 
   @override
@@ -103,6 +124,23 @@ class _CategoryItemsViewState extends State<CategoryItemsView> {
             ),
           ),
         ),
+        floatingActionButton: _showBackToTopButton
+            ? FloatingActionButton(
+                mini: true,
+                backgroundColor: theme.primaryColor.withAlpha(
+                  (0.5 * 255).toInt(),
+                ),
+                onPressed: () {
+                  _scrollController.animateTo(
+                    0,
+                    duration: const Duration(milliseconds: 500),
+                    curve: Curves.easeInOut,
+                  );
+                },
+                child: const Icon(Icons.arrow_upward, color: Colors.white),
+              )
+            : null,
+        floatingActionButtonLocation: FloatingActionButtonLocation.miniEndFloat,
       ),
     );
   }

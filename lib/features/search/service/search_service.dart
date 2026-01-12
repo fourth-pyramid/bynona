@@ -3,11 +3,15 @@ import 'package:flutter/foundation.dart';
 import '../../../core/service/dio_helper.dart';
 
 class SearchService {
-  Future<Response> getSearchProducts({required String searchText}) async {
+  Future<Response> getSearchProducts({
+    required String searchText,
+    int page = 1,
+    int perPage = 10,
+  }) async {
     try {
       final response = await DioHelper.getData(
         url: 'search',
-        query: {'search': searchText},
+        query: {'search': searchText, 'page': page, 'per_page': perPage},
       );
 
       return response;

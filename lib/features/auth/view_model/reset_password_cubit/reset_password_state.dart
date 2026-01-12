@@ -1,7 +1,9 @@
+import 'package:equatable/equatable.dart';
+
 enum ResetPasswordStatus { idle, loading, success, failure }
 
-class ResetPasswordState {
-  ResetPasswordState({
+class ResetPasswordState extends Equatable {
+  const ResetPasswordState({
     this.status = ResetPasswordStatus.idle,
     this.message = '',
   });
@@ -13,4 +15,7 @@ class ResetPasswordState {
         status: status ?? this.status,
         message: message ?? this.message,
       );
+
+  @override
+  List<Object?> get props => [status, message];
 }
