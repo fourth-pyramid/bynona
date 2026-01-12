@@ -1,6 +1,8 @@
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
+import '../../features/profile/cubit/contact_cubit.dart';
+import '../../features/profile/repo/contact_repo.dart';
 
 import '../../features/category_items/repo/category_items_repo.dart';
 import '../../features/category_items/service/category_items_service.dart';
@@ -170,5 +172,8 @@ Future<void> setupServiceLocator({
     ..registerFactory<CheckoutCubit>(() => CheckoutCubit(getIt()))
     ..registerFactory<OrdersCubit>(() => OrdersCubit(getIt()))
     ..registerFactory<OrderDetailsCubit>(() => OrderDetailsCubit(getIt()))
-    ..registerFactory<NotificationCubit>(() => NotificationCubit(getIt()));
+    ..registerFactory<NotificationCubit>(() => NotificationCubit(getIt()))
+    // Contact Us
+    ..registerLazySingleton<ContactRepo>(() => ContactRepo())
+    ..registerFactory<ContactCubit>(() => ContactCubit(getIt()));
 }

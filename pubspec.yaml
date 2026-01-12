@@ -40,6 +40,8 @@ dependencies:
   equatable: ^2.0.8
   share_plus: ^12.0.1
   app_links: ^6.3.4
+  url_launcher: ^6.3.2
+  dartz: ^0.10.1
 
 dev_dependencies:
   flutter_test:
