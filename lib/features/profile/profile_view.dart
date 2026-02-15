@@ -3,14 +3,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../core/service/auth_service.dart';
-import '../../core/service/di.dart';
+import '../../core/di/locator.dart';
 import '../../core/utils/navigation_helper.dart';
 import '../../core/utils/responsive_helper.dart';
 import '../../core/widgets/custom_modal_sheet.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_view.dart';
 
-import '../favorites/cubit/favorite_cubit.dart';
+import '../favorites/viewmodels/favorite_cubit.dart';
 import '../notification/notification_view.dart';
 import '../orders/view/order_view.dart';
 import '../setting_profile/setting_profile_view.dart';

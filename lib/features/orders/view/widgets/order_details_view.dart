@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:internet_state_manager/internet_state_manager.dart';
 import 'package:intl/intl.dart';
 
-import '../../../../core/service/di.dart';
+import '../../../../core/di/locator.dart';
 import '../../../../core/utils/responsive_helper.dart';
 import '../../../../core/widgets/divider.dart';
 import '../../../../l10n/app_localizations.dart';

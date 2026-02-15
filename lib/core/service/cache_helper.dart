@@ -1,10 +1,11 @@
 // ignore_for_file: avoid_classes_with_only_static_members
 
 import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
 import '../../features/auth/model/user.dart';
-import 'dio_helper.dart';
 
 class CacheHelper {
   static SharedPreferences? _prefs;
@@ -118,36 +119,36 @@ class CacheHelper {
   }
 }
 
-Future<bool> refreshAccessToken() async {
-  final refreshToken = CacheHelper.getRefreshToken();
-  if (refreshToken == null) {
-    debugPrint('Refresh token expired or missing. User must login again.');
-    return false;
-  }
+// Future<bool> refreshAccessToken() async {
+//   final refreshToken = CacheHelper.getRefreshToken();
+//   if (refreshToken == null) {
+//     debugPrint('Refresh token expired or missing. User must login again.');
+//     return false;
+//   }
 
-  try {
-    final response = await DioHelper.postData(
-      url: 'refresh',
-      data: {'refresh_token': refreshToken},
-    );
+//   try {
+//     final response = await DioHelper.postData(
+//       url: 'refresh',
+//       data: {'refresh_token': refreshToken},
+//     );
 
-    final data = response.data as Map<String, dynamic>? ?? {};
+//     final data = response.data as Map<String, dynamic>? ?? {};
 
-    if (data['status']?.toString().toLowerCase() == 'success') {
-      final newAccessToken = data['token']?.toString();
-      final newRefreshToken = data['refresh_token']?.toString();
+//     if (data['status']?.toString().toLowerCase() == 'success') {
+//       final newAccessToken = data['token']?.toString();
+//       final newRefreshToken = data['refresh_token']?.toString();
 
-      if (newAccessToken != null && newRefreshToken != null) {
-        DioHelper.setToken(newAccessToken);
-        await CacheHelper.saveToken(newAccessToken);
-        await CacheHelper.saveRefreshToken(newRefreshToken);
-        return true;
-      }
-    }
+//       if (newAccessToken != null && newRefreshToken != null) {
+//         DioHelper.setToken(newAccessToken);
+//         await CacheHelper.saveToken(newAccessToken);
+//         await CacheHelper.saveRefreshToken(newRefreshToken);
+//         return true;
+//       }
+//     }
 
-    return false;
-  } catch (e) {
-    debugPrint('Error refreshing token: $e');
-    return false;
-  }
-}
+//     return false;
+//   } catch (e) {
+//     debugPrint('Error refreshing token: $e');
+//     return false;
+//   }
+// }

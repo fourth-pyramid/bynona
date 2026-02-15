@@ -1,9 +1,13 @@
+import 'package:equatable/equatable.dart';
+import 'package:flutter/foundation.dart' hide Category;
+
 import '../../../core/models/brand.dart';
 import '../../../core/models/category.dart';
 import '../../../core/models/offer.dart';
 
-class Product {
-  Product({
+@immutable
+class Product extends Equatable {
+  const Product({
     required this.id,
     required this.name,
     required this.desc,
@@ -21,7 +25,7 @@ class Product {
     this.properties,
     this.variants,
   });
-
+  // ... (keep factory same but ensure types are correct)
   factory Product.fromJson(Map<String, dynamic> json) => Product(
     id: json['id'] is int
         ? json['id'] as int
@@ -43,7 +47,7 @@ class Product {
         (json['images_path'] as List<dynamic>?)
             ?.map((e) => e.toString())
             .toList() ??
-        [],
+        const [],
     brand: json['brand'] is Map<String, dynamic>
         ? Brand.fromJson(json['brand'] as Map<String, dynamic>)
         : null,
@@ -106,10 +110,31 @@ class Product {
     'properties': properties?.toJson(),
     'variants': variants?.map((e) => e.toJson()).toList(),
   };
+
+  @override
+  List<Object?> get props => [
+    id,
+    minQuantity,
+    stock,
+    createdAt,
+    updatedAt,
+    brandId,
+    name,
+    desc,
+    price,
+    imagePath,
+    imagesPath,
+    brand,
+    categories,
+    offers,
+    properties,
+    variants,
+  ];
 }
 
-class Variant {
-  Variant({
+@immutable
+class Variant extends Equatable {
+  const Variant({
     required this.id,
     required this.price,
     required this.stock,
@@ -128,7 +153,7 @@ class Variant {
         (json['images_path'] as List<dynamic>?)
             ?.map((e) => e.toString())
             .toList() ??
-        [],
+        const [],
     attributes: json['attributes'] is Map<String, dynamic>
         ? (json['attributes'] as Map<String, dynamic>).map(
             (k, v) => MapEntry(k.toString(), v.toString()),
@@ -156,17 +181,32 @@ class Variant {
     'attributes': attributes,
     'offers': offers?.map((e) => e.toJson()).toList(),
   };
+
+  @override
+  List<Object?> get props => [
+    id,
+    price,
+    stock,
+    imagePath,
+    imagesPath,
+    attributes,
+    offers,
+  ];
 }
 
-class Properties {
-  Properties({required this.color});
+@immutable
+class Properties extends Equatable {
+  const Properties({required this.color});
 
   factory Properties.fromJson(Map<String, dynamic> json) => Properties(
     color:
         (json['color'] as List<dynamic>?)?.map((e) => e.toString()).toList() ??
-        [],
+        const [],
   );
   final List<String> color;
 
   Map<String, dynamic> toJson() => {'color': color};
+
+  @override
+  List<Object?> get props => [color];
 }

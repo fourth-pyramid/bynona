@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../cart/model/cart_response.dart';
+import '../../../../core/di/locator.dart';
+import '../../../../core/enums/request_status.dart';
 import '../../../../core/service/auth_service.dart';
-import '../../../../core/service/di.dart';
 import '../../../../core/utils/responsive_helper.dart';
 import '../../../../core/utils/show_login_dialog.dart';
 import '../../../../core/widgets/custom_button.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../cart/cubit/cart_cubit.dart';
+import '../../../cart/models/cart_response.dart';
+import '../../../cart/viewmodels/cart_cubit.dart';
 import '../../model/product_details_response.dart';
 import 'quantity_selector.dart';
 
@@ -184,14 +185,8 @@ class _AddToCartButton extends StatelessWidget {
   Widget build(BuildContext context) => BlocBuilder<CartCubit, CartState>(
     bloc: getIt<CartCubit>(),
     builder: (context, cartState) {
-      final bool isLoading = cartState is CartLoading;
-      Cart? cart;
-
-      if (cartState is CartLoaded) {
-        cart = cartState.cart;
-      } else if (cartState is CartSuccess) {
-        cart = cartState.cart;
-      }
+      final bool isLoading = cartState.actionStatus == RequestStatus.loading;
+      final Cart? cart = cartState.cart;
 
       final int targetPropertyId = selectedVariant?.id ?? product.id;
       final bool isInCart =

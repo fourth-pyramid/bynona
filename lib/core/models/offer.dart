@@ -1,5 +1,9 @@
-class Offer {
-  Offer({
+import 'package:equatable/equatable.dart';
+import 'package:flutter/foundation.dart';
+
+@immutable
+class Offer extends Equatable {
+  const Offer({
     required this.id,
     required this.start,
     required this.end,
@@ -44,4 +48,15 @@ class Offer {
     // 'desc': desc,
     'disscount_price': discountPrice,
   };
+
+  @override
+  List<Object?> get props => [
+    id,
+    start,
+    end,
+    productId,
+    createdAt,
+    updatedAt,
+    discountPrice,
+  ];
 }

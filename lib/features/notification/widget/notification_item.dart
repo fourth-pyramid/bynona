@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
-import '../../../core/service/di.dart';
+import '../../../core/di/locator.dart';
 import '../../../../core/utils/responsive_helper.dart';
 import '../../../../core/utils/custom_snack_bar.dart';
-import '../../cart/model/cart_response.dart';
-import '../../cart/repo/cart_repo.dart';
-import '../../favorites/repo/favorite_repo.dart';
+import '../../cart/models/cart_response.dart';
+import '../../cart/repositories/cart_repo.dart';
+import '../../favorites/repositories/favorite_repo.dart';
 import '../../orders/view/widgets/order_details_view.dart';
 import '../../product/view/product_details_view.dart';
 import '../model/notification_model.dart';

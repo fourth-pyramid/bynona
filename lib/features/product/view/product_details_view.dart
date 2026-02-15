@@ -1,26 +1,27 @@
-import 'package:internet_state_manager/internet_state_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:internet_state_manager/internet_state_manager.dart';
 
-import '../../../core/service/di.dart';
-import '../../../core/utils/responsive_helper.dart';
+import '../../../core/di/locator.dart';
+import '../../../core/enums/request_status.dart';
 import '../../../core/utils/custom_snack_bar.dart';
+import '../../../core/utils/responsive_helper.dart';
 import '../../../core/widgets/custom_loading_indicator.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../cart/viewmodels/cart_cubit.dart';
 import '../../search/view/widgets/search_text_field.dart';
-import '../../cart/cubit/cart_cubit.dart';
 import '../model/product_details_response.dart';
 import '../view_model/product_cubit/product_cubit.dart';
 import '../view_model/product_cubit/product_state.dart';
 import '../view_model/product_details_controller.dart';
 import '../view_model/reviews_cubit/review_cubit.dart';
 import '../view_model/reviews_cubit/review_state.dart';
+import 'widgets/add_review_section.dart';
 import 'widgets/product_attribute_section.dart';
-import 'widgets/product_expand.dart';
 import 'widgets/product_bottom_action_bar.dart';
+import 'widgets/product_expand.dart';
 import 'widgets/product_info_section.dart';
 import 'widgets/product_reviews_section.dart';
-import 'widgets/add_review_section.dart';
 
 class ProductDetailsView extends StatelessWidget {
   const ProductDetailsView({required this.productId, super.key});
@@ -248,19 +249,26 @@ class _ProductBottomActionWrapper extends StatelessWidget {
 
   void _handleCartState(BuildContext context, CartState cartState) {
     final localizations = AppLocalizations.of(context)!;
-    if (cartState is CartSuccess) {
+    if (cartState.actionStatus == RequestStatus.success) {
       String message = '';
-      switch (cartState.type) {
+      switch (cartState.successType) {
         case CartSuccessType.added:
           message = localizations.product_added_to_cart_text;
         case CartSuccessType.removed:
           message = localizations.product_removed_from_cart_text;
         case CartSuccessType.updated:
           message = localizations.product_added_to_cart_text;
+        case null:
+          message = '';
       }
-      CustomSnackBar.show(context, message);
-    } else if (cartState is CartError) {
-      CustomSnackBar.show(context, cartState.message);
+      if (message.isNotEmpty) {
+        CustomSnackBar.show(context, message);
+      }
+    } else if (cartState.actionStatus == RequestStatus.failure) {
+      CustomSnackBar.show(
+        context,
+        cartState.errorMessage ?? localizations.error_occurred_text,
+      );
     }
   }
 }

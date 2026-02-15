@@ -1,9 +1,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../core/service/cache_helper.dart';
 import '../../../core/service/dio_helper.dart';
-import '../../../core/service/di.dart';
-import '../../favorites/cubit/favorite_cubit.dart';
-import '../../cart/cubit/cart_cubit.dart';
+import '../../../core/di/locator.dart';
+import '../../favorites/viewmodels/favorite_cubit.dart';
+import '../../cart/viewmodels/cart_cubit.dart';
 
 enum PriceMode { wholesale, retail }
 

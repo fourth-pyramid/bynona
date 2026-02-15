@@ -7,8 +7,8 @@ import '../../core/utils/navigation_helper.dart';
 import '../../core/widgets/logo.dart';
 import '../../l10n/app_localizations.dart';
 import '../layout/layout_view.dart';
-import '../../core/service/di.dart';
-import '../favorites/cubit/favorite_cubit.dart';
+import '../../core/di/locator.dart';
+import '../favorites/viewmodels/favorite_cubit.dart';
 
 class PurchaseTypeView extends StatefulWidget {
   const PurchaseTypeView({super.key});

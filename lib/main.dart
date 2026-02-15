@@ -7,7 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'core/main/app_content.dart';
 import 'core/main/app_initializer.dart';
 import 'core/service/deep_link_service.dart';
-import 'core/service/di.dart';
+import 'core/di/locator.dart';
 
 import 'features/setting_profile/view_model/language_cubit/language_cubit.dart';
 import 'features/setting_profile/view_model/theme_cubit/theme_cubit.dart';

@@ -4,9 +4,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../core/service/dio_helper.dart';
 
-import '../../../../core/service/di.dart';
-import '../../../favorites/cubit/favorite_cubit.dart';
-import '../../../cart/cubit/cart_cubit.dart';
+import '../../../../core/di/locator.dart';
+import '../../../favorites/viewmodels/favorite_cubit.dart';
+import '../../../cart/viewmodels/cart_cubit.dart';
 
 class LanguageState {
   const LanguageState(this.locale);

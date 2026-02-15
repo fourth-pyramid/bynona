@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../core/service/di.dart';
+import '../../../../core/di/locator.dart';
 import '../../../../core/utils/responsive_helper.dart';
 import '../../../../core/utils/custom_snack_bar.dart';
 import '../../../../core/widgets/custom_button.dart';

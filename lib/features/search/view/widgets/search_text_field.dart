@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../view_model/search_cubit.dart';
 import '../search_view.dart';
-import '../../../../core/service/di.dart';
+import '../../../../core/di/locator.dart';
 import '../../../../core/utils/navigation_helper.dart';
 import '../../../../core/utils/responsive_helper.dart';
 

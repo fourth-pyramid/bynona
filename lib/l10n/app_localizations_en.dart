@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -12,19 +13,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboarding_title_1 => 'Everything about your phone in one place';
 
   @override
-  String get onboarding_desc_1 => 'From phones to accessories, all the products you need are available easily and with the best quality.';
+  String get onboarding_desc_1 =>
+      'From phones to accessories, all the products you need are available easily and with the best quality.';
 
   @override
-  String get onboarding_title_2 => 'Lots of choices from all your favorite brands';
+  String get onboarding_title_2 =>
+      'Lots of choices from all your favorite brands';
 
   @override
-  String get onboarding_desc_2 => 'Discover the latest models and offers from the most famous global and local brands.';
+  String get onboarding_desc_2 =>
+      'Discover the latest models and offers from the most famous global and local brands.';
 
   @override
   String get onboarding_title_3 => 'Welcome';
 
   @override
-  String get onboarding_desc_3 => 'Log in or create a new account to start shopping easily.';
+  String get onboarding_desc_3 =>
+      'Log in or create a new account to start shopping easily.';
 
   @override
   String get next_button => 'Next';
@@ -87,7 +92,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get email_validation_error => 'Please enter a valid email.';
 
   @override
-  String get password_validation_error => 'Password must be at least 8 characters.';
+  String get password_validation_error =>
+      'Password must be at least 8 characters.';
 
   @override
   String get confirm_password_validation_error => 'Passwords do not match.';
@@ -99,7 +105,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get last_name_validation_error => 'Please enter your last name.';
 
   @override
-  String get phone_number_validation_error => 'Please enter a valid phone number.';
+  String get phone_number_validation_error =>
+      'Please enter a valid phone number.';
 
   @override
   String get select_country_text => 'Select Country';
@@ -243,13 +250,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get choose_your_type_of_shopping => 'Choose your type of shopping';
 
   @override
-  String get do_you_want_to_buy_wholesale_or_retail => 'Do you want to buy wholesale or retail?';
+  String get do_you_want_to_buy_wholesale_or_retail =>
+      'Do you want to buy wholesale or retail?';
 
   @override
   String get change_purchase_type_confirmation_title => 'Change Purchase Type';
 
   @override
-  String get change_purchase_type_confirmation_message => 'Are you sure you want to change the shopping type? This will refresh all data.';
+  String get change_purchase_type_confirmation_message =>
+      'Are you sure you want to change the shopping type? This will refresh all data.';
 
   @override
   String get wholesale_text => 'Wholesale';
@@ -338,7 +347,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get currency_text => 'EGP';
 
   @override
-  String get delivery_charges_notice_text => 'Delivery charges will be calculated at checkout';
+  String get delivery_charges_notice_text =>
+      'Delivery charges will be calculated at checkout';
 
   @override
   String get continue_shopping_text => 'Continue Shopping';
@@ -356,7 +366,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pay_text => 'Pay';
 
   @override
-  String get choose_payment_method_first_text => 'Choose a payment method first';
+  String get choose_payment_method_first_text =>
+      'Choose a payment method first';
 
   @override
   String get delivery_information_text => 'Delivery information';
@@ -395,7 +406,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get confirm_order_title_text => 'Confirm order';
 
   @override
-  String get confirm_order_message_text => 'Are you sure you want to confirm the order?';
+  String get confirm_order_message_text =>
+      'Are you sure you want to confirm the order?';
 
   @override
   String get cancel_text => 'Cancel';
@@ -422,7 +434,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logout_confirmation_text => 'Logout confirmation';
 
   @override
-  String get logout_confirmation_message_shure_text => 'Are you sure you want to logout?';
+  String get logout_confirmation_message_shure_text =>
+      'Are you sure you want to logout?';
 
   @override
   String get offers_discount_text => 'Discounts & Offers';
@@ -449,10 +462,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get required_field_text => 'This field is required';
 
   @override
-  String get no_products_in_section_text => 'There are no products in this section at the moment';
+  String get no_products_in_section_text =>
+      'There are no products in this section at the moment';
 
   @override
-  String get browse_other_sections_text => 'Browse other sections to find what you need';
+  String get browse_other_sections_text =>
+      'Browse other sections to find what you need';
 
   @override
   String get empty_cart_text => 'Your shopping cart is empty';
@@ -467,7 +482,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get no_favorite_products_text => 'No products in favorites';
 
   @override
-  String get products_favorites_empty_text => 'The products you add to your favorites will appear here';
+  String get products_favorites_empty_text =>
+      'The products you add to your favorites will appear here';
 
   @override
   String get error_occurred_text => 'An error occurred';
@@ -506,7 +522,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get login_alert_message => 'Please log in first to continue';
 
   @override
-  String get product_removed_from_favorites_text => 'Product removed from favorites';
+  String get product_removed_from_favorites_text =>
+      'Product removed from favorites';
 
   @override
   String get product_added_to_favorites_text => 'Product added to favorites';
@@ -527,7 +544,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get from_cart_text => 'from cart';
 
   @override
-  String get delete_confirmation_message_text => 'Are you sure you want to delete?';
+  String get delete_confirmation_message_text =>
+      'Are you sure you want to delete?';
 
   @override
   String get removed_text => 'Removed';
@@ -542,7 +560,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get selected_text => 'Selected:';
 
   @override
-  String get phone_number_changed_success_text => 'Phone number changed successfully';
+  String get phone_number_changed_success_text =>
+      'Phone number changed successfully';
 
   @override
   String get password_changed_success_text => 'Password changed successfully';
@@ -551,7 +570,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get current_password_incorrect_text => 'Current password is incorrect';
 
   @override
-  String get password_min_8_chars_text => 'Password must be at least 8 characters';
+  String get password_min_8_chars_text =>
+      'Password must be at least 8 characters';
 
   @override
   String get passwords_do_not_match_text => 'Passwords do not match';
@@ -695,7 +715,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get no_internet_title => 'No Internet Connection';
 
   @override
-  String get no_internet_description => 'Please check your internet connection and try again.';
+  String get no_internet_description =>
+      'Please check your internet connection and try again.';
 
   @override
   String get try_again_text => 'Try Again';
@@ -704,7 +725,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get language_restart_title => 'Restart Required';
 
   @override
-  String get language_restart_message => 'The app will restart to apply the language change.';
+  String get language_restart_message =>
+      'The app will restart to apply the language change.';
 
   @override
   String get add_new_address_text => 'Add New Address';
@@ -751,7 +773,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get select_or_enter_address_text => 'Please select or enter address';
 
   @override
-  String get order_confirmed_successfully_text => 'Order confirmed successfully';
+  String get order_confirmed_successfully_text =>
+      'Order confirmed successfully';
 
   @override
   String get piece_price_text => 'Piece Price';
@@ -760,5 +783,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get no_orders_text => 'No orders yet';
 
   @override
-  String get orders_empty_desc_text => 'Your order history will appear here once you make a purchase';
+  String get orders_empty_desc_text =>
+      'Your order history will appear here once you make a purchase';
 }

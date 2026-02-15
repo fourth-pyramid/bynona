@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -12,19 +13,22 @@ class AppLocalizationsAr extends AppLocalizations {
   String get onboarding_title_1 => 'كل اللي يخص موبايلك في مكان واحد';
 
   @override
-  String get onboarding_desc_1 => 'من الموبايلات للإكسسوارات، كل المنتجات اللي محتاجاها متوفرة بسهولة وبأفضل جودة.';
+  String get onboarding_desc_1 =>
+      'من الموبايلات للإكسسوارات، كل المنتجات اللي محتاجاها متوفرة بسهولة وبأفضل جودة.';
 
   @override
   String get onboarding_title_2 => 'اختيارات كتير من كل الماركات المفضّلة ليك';
 
   @override
-  String get onboarding_desc_2 => 'اكتشف أحدث الموديلات والعروض من أشهر الماركات العالمية والمحلية';
+  String get onboarding_desc_2 =>
+      'اكتشف أحدث الموديلات والعروض من أشهر الماركات العالمية والمحلية';
 
   @override
   String get onboarding_title_3 => 'مرحبًا بك';
 
   @override
-  String get onboarding_desc_3 => 'سجّل دخولك أو أنشئ حسابًا جديدًا لتبدأ التسوّق بسهولة.';
+  String get onboarding_desc_3 =>
+      'سجّل دخولك أو أنشئ حسابًا جديدًا لتبدأ التسوّق بسهولة.';
 
   @override
   String get next_button => 'التالي';
@@ -87,7 +91,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get email_validation_error => 'يرجى إدخال بريد إلكتروني صالح.';
 
   @override
-  String get password_validation_error => 'يجب أن تكون كلمة المرور 8 أحرف على الأقل';
+  String get password_validation_error =>
+      'يجب أن تكون كلمة المرور 8 أحرف على الأقل';
 
   @override
   String get confirm_password_validation_error => 'كلمتا المرور غير متطابقتين';
@@ -243,13 +248,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get choose_your_type_of_shopping => 'اختار نوع التسوق الخاص بك';
 
   @override
-  String get do_you_want_to_buy_wholesale_or_retail => 'هل ترغب بالشراء بالجملة أم بالتجزئة؟  ';
+  String get do_you_want_to_buy_wholesale_or_retail =>
+      'هل ترغب بالشراء بالجملة أم بالتجزئة؟  ';
 
   @override
   String get change_purchase_type_confirmation_title => 'تغيير نوع التسوق';
 
   @override
-  String get change_purchase_type_confirmation_message => 'هل أنت متأكد من تغيير نوع التسوق؟ سيؤدي ذلك إلى تحديث جميع البيانات.';
+  String get change_purchase_type_confirmation_message =>
+      'هل أنت متأكد من تغيير نوع التسوق؟ سيؤدي ذلك إلى تحديث جميع البيانات.';
 
   @override
   String get wholesale_text => 'جملة';
@@ -338,7 +345,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get currency_text => 'ج.م';
 
   @override
-  String get delivery_charges_notice_text => 'مصاريف التوصيل سيتم حسابها عند صفحة الدفع';
+  String get delivery_charges_notice_text =>
+      'مصاريف التوصيل سيتم حسابها عند صفحة الدفع';
 
   @override
   String get continue_shopping_text => 'متابعة التسوق';
@@ -422,7 +430,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get logout_confirmation_text => 'تأكيد تسجيل الخروج';
 
   @override
-  String get logout_confirmation_message_shure_text => 'هل أنت متأكد من تسجيل الخروج؟';
+  String get logout_confirmation_message_shure_text =>
+      'هل أنت متأكد من تسجيل الخروج؟';
 
   @override
   String get offers_discount_text => 'الخصومات و العروض';
@@ -449,10 +458,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get required_field_text => 'هذا الحقل مطلوب';
 
   @override
-  String get no_products_in_section_text => 'لا يوجد منتجات في هذا القسم حالياً';
+  String get no_products_in_section_text =>
+      'لا يوجد منتجات في هذا القسم حالياً';
 
   @override
-  String get browse_other_sections_text => 'تصفّح الأقسام الأخرى للعثور على ما تحتاجه';
+  String get browse_other_sections_text =>
+      'تصفّح الأقسام الأخرى للعثور على ما تحتاجه';
 
   @override
   String get empty_cart_text => 'سلة التسوق فارغة';
@@ -467,7 +478,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get no_favorite_products_text => 'لا يوجد منتجات في المفضلة';
 
   @override
-  String get products_favorites_empty_text => 'المنتجات التي تضيفها إلى مفضلتك ستظهر هنا';
+  String get products_favorites_empty_text =>
+      'المنتجات التي تضيفها إلى مفضلتك ستظهر هنا';
 
   @override
   String get error_occurred_text => 'حدث خطأ';
@@ -506,7 +518,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get login_alert_message => 'يرجى تسجيل الدخول اولاً للمتابعة';
 
   @override
-  String get product_removed_from_favorites_text => 'تم إزالة المنتج من المفضلة';
+  String get product_removed_from_favorites_text =>
+      'تم إزالة المنتج من المفضلة';
 
   @override
   String get product_added_to_favorites_text => 'تم إضافة المنتج إلى المفضلة';
@@ -551,7 +564,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get current_password_incorrect_text => 'كلمة المرور الحالية غير صحيحة';
 
   @override
-  String get password_min_8_chars_text => 'كلمة المرور يجب أن تكون على الأقل 8 حروف';
+  String get password_min_8_chars_text =>
+      'كلمة المرور يجب أن تكون على الأقل 8 حروف';
 
   @override
   String get passwords_do_not_match_text => 'كلمتا المرور غير متطابقتين';
@@ -695,7 +709,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get no_internet_title => 'لا يوجد اتصال بالإنترنت';
 
   @override
-  String get no_internet_description => 'يرجى التحقق من اتصالك بالإنترنت والمحاولة مرة أخرى.';
+  String get no_internet_description =>
+      'يرجى التحقق من اتصالك بالإنترنت والمحاولة مرة أخرى.';
 
   @override
   String get try_again_text => 'إعادة المحاولة';
@@ -704,7 +719,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get language_restart_title => 'إعادة تشغيل ضرورية';
 
   @override
-  String get language_restart_message => 'سيتم إعادة تشغيل التطبيق لتطبيق تغيير اللغة.';
+  String get language_restart_message =>
+      'سيتم إعادة تشغيل التطبيق لتطبيق تغيير اللغة.';
 
   @override
   String get add_new_address_text => 'إضافة عنوان جديد';
@@ -760,5 +776,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get no_orders_text => 'لا توجد طلبات بعد';
 
   @override
-  String get orders_empty_desc_text => 'سجل طلباتك سيظهر هنا بمجرد قيامك بعملية شراء';
+  String get orders_empty_desc_text =>
+      'سجل طلباتك سيظهر هنا بمجرد قيامك بعملية شراء';
 }

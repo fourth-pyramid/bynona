@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/service/auth_service.dart';
-import '../../../../core/service/di.dart';
+import '../../../../core/di/locator.dart';
 import '../../../auth/model/user.dart';
 import '../../service/profile_service.dart';
 
