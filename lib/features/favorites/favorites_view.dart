@@ -1,16 +1,14 @@
-import 'package:internet_state_manager/internet_state_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:internet_state_manager/internet_state_manager.dart';
 
-import 'cubit/favorite_cubit.dart';
-import '../product/model/product.dart';
-import '../../core/service/service_locator.dart';
-import '../../core/utils/navigation_helper.dart';
+import '../../core/service/di.dart';
 import '../../core/utils/responsive_helper.dart';
-import '../product/model/product_summary.dart';
-import '../../core/utils/widgets/vertical_products_grid.dart';
-import '../product/view/product_details_view.dart';
+import '../../core/widgets/app_sliver_grid.dart';
+import '../../core/widgets/product_grid_card.dart';
 import '../../l10n/app_localizations.dart';
+import '../product/model/product.dart';
+import 'cubit/favorite_cubit.dart';
 
 class FavoritesView extends StatelessWidget {
   const FavoritesView({super.key});
@@ -67,21 +65,22 @@ class FavoritesView extends StatelessWidget {
                   );
                 }
 
-                return Padding(
-                  padding: const EdgeInsets.fromLTRB(4.0, 8.0, 4.0, 12),
-
-                  child: VerticalProductsGrid<Product>(
-                    theme: theme,
-                    products: products,
-                    isLoading: isLoading,
-                    isError: isError,
-                    errorMessage: state is FavoriteError ? state.message : null,
-                    extractProductSummary: _extractProductSummary,
-                    onProductTap: (product) => navigateWithTransition(
-                      context,
-                      ProductDetailsView(productId: product.id),
+                return CustomScrollView(
+                  slivers: [
+                    SliverPadding(
+                      padding: EdgeInsets.symmetric(horizontal: 6.0.toH),
+                      sliver: AppSliverGrid<Product>(
+                        items: products,
+                        isLoading: isLoading,
+                        isError: isError,
+                        errorMessage: state is FavoriteError
+                            ? state.message
+                            : null,
+                        itemBuilder: (context, product, index) =>
+                            ProductGridCard(product: product),
+                      ),
                     ),
-                  ),
+                  ],
                 );
               },
             ),
@@ -90,17 +89,4 @@ class FavoritesView extends StatelessWidget {
       ),
     );
   }
-
-  ProductSummary _extractProductSummary(Product product) => ProductSummary(
-    id: product.id,
-    name: product.name,
-    price: product.displayPrice,
-    description: product.desc,
-    imagePath: product.displayImage,
-    offers:
-        product.offers
-            ?.map((o) => BaseOffer(discountPrice: o.discountPrice.toInt()))
-            .toList() ??
-        [],
-  );
 }

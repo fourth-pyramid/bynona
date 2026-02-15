@@ -5,7 +5,7 @@ import '../../../core/utils/custom_snack_bar.dart';
 
 import '../../../core/service/cache_helper.dart';
 import '../../../core/utils/responsive_helper.dart';
-import '../../../core/utils/widgets/custom_button.dart';
+import '../../../core/widgets/custom_button.dart';
 import '../service/profile_service.dart';
 import '../view_model/profile_cubit/profile_cubit.dart';
 import '../../../l10n/app_localizations.dart';

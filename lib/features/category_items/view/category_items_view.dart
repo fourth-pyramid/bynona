@@ -1,13 +1,12 @@
-import 'package:internet_state_manager/internet_state_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:internet_state_manager/internet_state_manager.dart';
 
-import '../../../core/service/service_locator.dart';
+import '../../../core/service/di.dart';
 import '../../../core/utils/responsive_helper.dart';
-import '../../../core/utils/widgets/custom_loading_indicator.dart';
+import '../../../core/widgets/custom_loading_indicator.dart';
 import '../../../l10n/app_localizations.dart';
 import '../service/category_items_service.dart';
-
 import '../view_model/category_items_cubit.dart';
 import '../view_model/category_items_state.dart';
 import 'widgets/category_items_grid.dart';
@@ -95,31 +94,33 @@ class _CategoryItemsViewState extends State<CategoryItemsView> {
               onRefresh: () async {
                 await context.read<CategoryItemsCubit>().fetchItems();
               },
-              child: SingleChildScrollView(
+              child: CustomScrollView(
                 controller: _scrollController,
-                child: Column(
-                  children: [
-                    // ==================== Search Field & Filters ====================
-                    const SearchAndFilters(),
+                slivers: [
+                  // ==================== Search Field & Filters ====================
+                  const SliverToBoxAdapter(child: SearchAndFilters()),
 
-                    // ==================== Products Grid ====================
-                    CategoryItemsGrid(
-                      state: state,
-                      theme: theme,
-                      scrollController: _scrollController,
-                    ),
-                    if (state.status == CategoryItemsStatus.success &&
-                        !state.hasReachedMax)
-                      Padding(
-                        padding: EdgeInsetsDirectional.symmetric(
-                          vertical: 18.toH,
-                        ),
-                        child: CustomLoadingIndicator(
-                          color: theme.primaryColor,
+                  // ==================== Products Grid ====================
+                  CategoryItemsGrid(
+                    state: state,
+                    theme: theme,
+                    scrollController: _scrollController,
+                  ),
+                  if (state.status == CategoryItemsStatus.success &&
+                      !state.hasReachedMax)
+                    SliverToBoxAdapter(
+                      child: Center(
+                        child: Padding(
+                          padding: EdgeInsetsDirectional.symmetric(
+                            vertical: 10.toH,
+                          ),
+                          child: CustomLoadingIndicator(
+                            color: theme.primaryColor,
+                          ),
                         ),
                       ),
-                  ],
-                ),
+                    ),
+                ],
               ),
             ),
           ),

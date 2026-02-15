@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/responsive_helper.dart';
-import '../../../core/utils/widgets/logo.dart';
+import '../../../core/widgets/logo.dart';
 import '../../../l10n/app_localizations.dart';
 import 'triangel_printer.dart';
 

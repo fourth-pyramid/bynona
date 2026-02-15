@@ -4,11 +4,11 @@ import 'package:otp_text_field/otp_field.dart';
 import 'package:otp_text_field/otp_field_style.dart';
 import 'package:otp_text_field/style.dart';
 
-import '../../../../core/service/service_locator.dart';
+import '../../../../core/service/di.dart';
 import '../../../../core/utils/navigation_helper.dart';
 import '../../../../core/utils/responsive_helper.dart';
 import '../../../../core/utils/custom_snack_bar.dart';
-import '../../../../core/utils/widgets/custom_button.dart';
+import '../../../../core/widgets/custom_button.dart';
 import '../../../../l10n/app_localizations.dart';
 
 import '../../auth_view.dart';

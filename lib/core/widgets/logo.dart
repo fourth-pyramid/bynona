@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../responsive_helper.dart';
+import '../utils/responsive_helper.dart';
 
 class Logo extends StatelessWidget {
   const Logo({this.height, this.width, super.key});

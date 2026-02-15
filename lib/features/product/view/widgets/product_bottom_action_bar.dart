@@ -3,10 +3,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../cart/model/cart_response.dart';
 import '../../../../core/service/auth_service.dart';
-import '../../../../core/service/service_locator.dart';
+import '../../../../core/service/di.dart';
 import '../../../../core/utils/responsive_helper.dart';
 import '../../../../core/utils/show_login_dialog.dart';
-import '../../../../core/utils/widgets/custom_button.dart';
+import '../../../../core/widgets/custom_button.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../cart/cubit/cart_cubit.dart';
 import '../../model/product_details_response.dart';

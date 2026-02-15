@@ -3,7 +3,7 @@ import 'product_share_helper.dart';
 
 import '../../../../core/models/offer.dart' as core_offer;
 import '../../../../core/utils/responsive_helper.dart';
-import '../../../../core/utils/widgets/favorite_button.dart';
+import '../../../../core/widgets/favorite_button.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../model/product.dart' as core_product;
 import '../../model/product_details_response.dart';

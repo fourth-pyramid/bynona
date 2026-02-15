@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/utils/responsive_helper.dart';
-import '../../../core/utils/widgets/custom_loading_indicator.dart';
+import '../../../core/widgets/custom_loading_indicator.dart';
 import '../banner/view_model/banner_cubit.dart';
 import '../banner/view_model/banner_state.dart';
 

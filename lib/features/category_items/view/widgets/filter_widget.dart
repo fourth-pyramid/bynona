@@ -7,8 +7,8 @@ import '../../model/product_models.dart';
 import '../../view_model/category_items_cubit.dart';
 import '../../view_model/category_items_state.dart';
 import '../../../../core/utils/responsive_helper.dart';
-import '../../../../core/utils/widgets/custom_button.dart';
-import '../../../../core/utils/widgets/custom_modal_sheet.dart';
+import '../../../../core/widgets/custom_button.dart';
+import '../../../../core/widgets/custom_modal_sheet.dart';
 import '../../../../l10n/app_localizations.dart';
 
 class _AttributeSection extends StatelessWidget {

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../core/service/service_locator.dart';
+import '../../../../core/service/di.dart';
 import '../../../../core/utils/responsive_helper.dart';
 import '../../../../core/utils/custom_snack_bar.dart';
-import '../../../../core/utils/widgets/custom_button.dart';
-import '../../../../core/utils/widgets/custom_form_field.dart';
+import '../../../../core/widgets/custom_button.dart';
+import '../../../../core/widgets/custom_form_field.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../view_model/reset_password_cubit/reset_password_cubit.dart';
 import '../../view_model/reset_password_cubit/reset_password_state.dart';

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../../../core/utils/responsive_helper.dart';
 import '../../../search/view/widgets/search_text_field.dart';
 import 'filter_widget.dart';

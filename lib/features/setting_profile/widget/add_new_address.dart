@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import '../../../core/utils/responsive_helper.dart';
-import '../../../core/utils/widgets/custom_button.dart';
+import '../../../core/widgets/custom_button.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../core/utils/governorates_data.dart';
 import '../../../core/utils/address_formatter.dart';
-import '../../../core/utils/widgets/custom_form_field.dart';
+import '../../../core/widgets/custom_form_field.dart';
 import '../../../core/service/dio_helper.dart';
 import '../model/address_model.dart';
 

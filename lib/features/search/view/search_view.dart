@@ -1,16 +1,15 @@
-import 'package:internet_state_manager/internet_state_manager.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'dart:async';
 
-import '../../product/model/product.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:internet_state_manager/internet_state_manager.dart';
+
 import '../../../core/utils/responsive_helper.dart';
-import '../../../core/utils/widgets/custom_loading_indicator.dart';
-import '../../../core/utils/widgets/vertical_products_grid.dart';
-import '../../../core/utils/navigation_helper.dart';
-import '../../product/model/product_summary.dart';
+import '../../../core/widgets/app_sliver_grid.dart';
+import '../../../core/widgets/custom_loading_indicator.dart';
+import '../../../core/widgets/product_grid_card.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../product/view/product_details_view.dart';
+import '../../product/model/product.dart';
 import '../view_model/search_cubit.dart';
 import '../view_model/search_state.dart';
 
@@ -67,17 +66,6 @@ class _SearchViewState extends State<SearchView> {
     });
   }
 
-  ProductSummary _extractProductSummary(Product product) => ProductSummary(
-    id: product.id,
-    name: product.name,
-    price: product.displayPrice,
-    description: product.desc,
-    imagePath: product.displayImage,
-    offers: (product.offers ?? [])
-        .map((offer) => BaseOffer(discountPrice: offer.discountPrice.toInt()))
-        .toList(),
-  );
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -127,32 +115,21 @@ class _SearchViewState extends State<SearchView> {
               }
 
               if (searchState.status == SearchStatus.success) {
-                return SingleChildScrollView(
+                return CustomScrollView(
                   controller: _scrollController,
-                  child: Column(
-                    children: [
-                      Padding(
-                        padding: EdgeInsetsDirectional.symmetric(
-                          horizontal: 4.0.toW,
-                          vertical: 8.0.toH,
-                        ),
-                        child: VerticalProductsGrid<Product>(
-                          theme: theme,
-                          products: searchState.products,
-                          isLoading: false,
-                          isError: false,
-                          physics: const NeverScrollableScrollPhysics(),
-                          extractProductSummary: _extractProductSummary,
-                          onProductTap: (product) {
-                            navigateWithTransition(
-                              context,
-                              ProductDetailsView(productId: product.id),
-                            );
-                          },
-                        ),
+                  slivers: [
+                    SliverPadding(
+                      padding: EdgeInsets.symmetric(horizontal: 6.0.toH),
+                      sliver: AppSliverGrid<Product>(
+                        items: searchState.products,
+                        isLoading: false,
+                        itemBuilder: (context, product, index) =>
+                            ProductGridCard(product: product),
                       ),
-                      if (searchState.isLoadingMore)
-                        Padding(
+                    ),
+                    if (searchState.isLoadingMore)
+                      SliverToBoxAdapter(
+                        child: Padding(
                           padding: EdgeInsetsDirectional.symmetric(
                             vertical: 18.toH,
                           ),
@@ -160,8 +137,8 @@ class _SearchViewState extends State<SearchView> {
                             color: theme.primaryColor,
                           ),
                         ),
-                    ],
-                  ),
+                      ),
+                  ],
                 );
               }
 

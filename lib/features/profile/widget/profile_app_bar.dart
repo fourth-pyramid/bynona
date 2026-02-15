@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/service/auth_service.dart';
-import '../../../core/service/service_locator.dart';
+import '../../../core/service/di.dart';
 import '../../../core/utils/navigation_helper.dart';
-import '../../../core/utils/widgets/logo.dart';
+import '../../../core/widgets/logo.dart';
 import '../../auth/auth_view.dart';
 import '../../../l10n/app_localizations.dart';
 

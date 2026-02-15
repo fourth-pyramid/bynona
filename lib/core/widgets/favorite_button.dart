@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../features/product/model/product.dart';
-import '../responsive_helper.dart';
-import '../custom_snack_bar.dart';
-import '../../../features/favorites/cubit/favorite_cubit.dart';
-import '../../service/service_locator.dart';
-import '../../service/auth_service.dart';
-import '../show_login_dialog.dart';
-import '../../../l10n/app_localizations.dart';
+import '../../features/product/model/product.dart';
+import '../utils/responsive_helper.dart';
+import '../utils/custom_snack_bar.dart';
+import '../../features/favorites/cubit/favorite_cubit.dart';
+import '../service/di.dart';
+import '../service/auth_service.dart';
+import '../utils/show_login_dialog.dart';
+import '../../l10n/app_localizations.dart';
 
 class FavoriteButton extends StatefulWidget {
   const FavoriteButton({

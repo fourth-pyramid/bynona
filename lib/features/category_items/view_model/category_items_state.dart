@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
+
 import '../model/attribute_model.dart';
 import '../model/category_items_response/brand.dart';
 import '../model/category_items_response/category_product.dart';

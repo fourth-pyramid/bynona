@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:internet_state_manager/internet_state_manager.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import 'package:url_launcher/url_launcher.dart';
-import '../../core/service/service_locator.dart';
+import '../../core/service/di.dart';
 import '../../l10n/app_localizations.dart';
 import '../../core/utils/responsive_helper.dart';
 import 'cubit/contact_cubit.dart';

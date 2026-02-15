@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'view_model/price_mode_cubit.dart';
 import '../../core/utils/responsive_helper.dart';
-import '../../core/utils/widgets/custom_button.dart';
+import '../../core/widgets/custom_button.dart';
 import '../../core/utils/navigation_helper.dart';
-import '../../core/utils/widgets/logo.dart';
+import '../../core/widgets/logo.dart';
 import '../../l10n/app_localizations.dart';
 import '../layout/layout_view.dart';
-import '../../core/service/service_locator.dart';
+import '../../core/service/di.dart';
 import '../favorites/cubit/favorite_cubit.dart';
 
 class PurchaseTypeView extends StatefulWidget {

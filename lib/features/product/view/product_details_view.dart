@@ -2,10 +2,10 @@ import 'package:internet_state_manager/internet_state_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../core/service/service_locator.dart';
+import '../../../core/service/di.dart';
 import '../../../core/utils/responsive_helper.dart';
 import '../../../core/utils/custom_snack_bar.dart';
-import '../../../core/utils/widgets/custom_loading_indicator.dart';
+import '../../../core/widgets/custom_loading_indicator.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../search/view/widgets/search_text_field.dart';
 import '../../cart/cubit/cart_cubit.dart';

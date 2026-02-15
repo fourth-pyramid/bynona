@@ -1,6 +1,6 @@
 import '../../../core/service/auth_service.dart';
 import '../../../core/service/cache_helper.dart';
-import '../../../core/service/service_locator.dart';
+import '../../../core/service/di.dart';
 import '../model/login_response.dart';
 import '../service/login_service.dart';
 import '../../notification/service/push_notification_service.dart';

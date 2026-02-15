@@ -4,7 +4,7 @@ import 'package:internet_state_manager/internet_state_manager.dart';
 import '../../../core/service/dio_helper.dart';
 import '../../../core/utils/navigation_helper.dart';
 import '../../../core/utils/responsive_helper.dart';
-import '../../../core/utils/widgets/custom_loading_indicator.dart';
+import '../../../core/widgets/custom_loading_indicator.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../../../core/utils/governorates_data.dart';

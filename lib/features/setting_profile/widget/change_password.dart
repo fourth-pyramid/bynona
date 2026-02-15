@@ -6,8 +6,8 @@ import '../../../core/utils/custom_snack_bar.dart';
 import '../service/profile_service.dart';
 import '../view_model/profile_cubit/profile_cubit.dart';
 
-import '../../../core/utils/widgets/custom_button.dart';
-import '../../../core/utils/widgets/custom_form_field.dart';
+import '../../../core/widgets/custom_button.dart';
+import '../../../core/widgets/custom_form_field.dart';
 import '../../../l10n/app_localizations.dart';
 
 class ChangePasswordSetting extends StatefulWidget {

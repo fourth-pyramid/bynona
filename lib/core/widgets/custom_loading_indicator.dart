@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../responsive_helper.dart';
+import '../utils/responsive_helper.dart';
 
 class CustomLoadingIndicator extends StatelessWidget {
   const CustomLoadingIndicator({super.key, this.color = Colors.white});

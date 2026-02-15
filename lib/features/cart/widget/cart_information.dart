@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import '../model/cart_response.dart';
 import '../../../core/utils/navigation_helper.dart';
 import '../../../core/utils/responsive_helper.dart';
-import '../../../core/utils/widgets/custom_button.dart';
-import '../../../core/utils/widgets/custom_faded_button.dart';
+import '../../../core/widgets/custom_button.dart';
+import '../../../core/widgets/custom_faded_button.dart';
 import 'cash_on_delevry.dart';
 import '../../../l10n/app_localizations.dart';
 

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../responsive_helper.dart';
+import '../utils/responsive_helper.dart';
 
 class CustomDivier extends StatelessWidget {
   const CustomDivier({super.key});

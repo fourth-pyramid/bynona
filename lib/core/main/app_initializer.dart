@@ -3,8 +3,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../service/auth_service.dart';
 import '../service/cache_helper.dart';
+import '../service/di.dart';
 import '../service/dio_helper.dart';
-import '../service/service_locator.dart';
 
 class InitializationResult {
   InitializationResult({
@@ -28,7 +28,7 @@ class AppInitializer {
     DioHelper.init();
     final themeMode = getInitialThemeMode();
     final locale = getInitialLanguage();
-    await setupServiceLocator(initialThemeMode: themeMode);
+    await setupDi(initialThemeMode: themeMode);
 
     final authService = getIt<AuthService>();
 

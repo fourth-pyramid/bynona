@@ -2,7 +2,7 @@ import 'package:internet_state_manager/internet_state_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../core/service/service_locator.dart';
+import '../../core/service/di.dart';
 import '../notification/service/push_notification_service.dart';
 import '../../l10n/app_localizations.dart';
 import 'view_model/login_cubit/login_cubit.dart';

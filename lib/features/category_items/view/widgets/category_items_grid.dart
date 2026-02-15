@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
-import '../../../../../../core/utils/navigation_helper.dart';
-import '../../../../../../core/utils/widgets/vertical_products_grid.dart';
-
-import '../../../product/model/product_summary.dart';
-import '../../../product/view/product_details_view.dart';
+import '../../../../../../core/utils/responsive_helper.dart';
+import '../../../../../../core/widgets/app_grid_card.dart';
+import '../../../../../../l10n/app_localizations.dart';
+import '../../../../core/models/brand.dart' as core_brand;
+import '../../../../core/widgets/app_sliver_grid.dart';
+import '../../../../core/widgets/product_grid_card.dart';
+import '../../../product/model/product.dart';
 import '../../model/category_items_response/category_product.dart';
 import '../../view_model/category_items_cubit.dart';
 import '../../view_model/category_items_state.dart';
@@ -58,30 +61,54 @@ class _CategoryItemsGridState extends State<CategoryItemsGrid> {
   }
 
   @override
-  Widget build(BuildContext context) => VerticalProductsGrid<CategoryProduct>(
-    theme: widget.theme,
-    products: widget.state.filteredProducts,
-    isLoading: widget.state.status == CategoryItemsStatus.loading,
-    isError: widget.state.status == CategoryItemsStatus.failure,
-    errorMessage: widget.state.errorMessage,
-    physics: const NeverScrollableScrollPhysics(),
-    extractProductSummary: (product) => ProductSummary(
-      id: product.id ?? 0,
-      name: product.name ?? '',
-      price: product.displayPrice,
-      description: product.desc ?? '',
-      imagePath: product.displayImage,
-      offers:
-          product.offers
-              ?.map((o) => BaseOffer(discountPrice: o.discountPrice.toInt()))
-              .toList() ??
-          [],
-    ),
-    onProductTap: (product) {
-      navigateWithTransition(
-        context,
-        ProductDetailsView(productId: product.id ?? 0),
-      );
-    },
-  );
+  Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
+    return SliverPadding(
+      padding: EdgeInsets.symmetric(horizontal: 6.0.toH),
+      sliver: AppSliverGrid<CategoryProduct>(
+        items: widget.state.filteredProducts,
+        isLoading: widget.state.status == CategoryItemsStatus.loading,
+        isError: widget.state.status == CategoryItemsStatus.failure,
+        errorMessage: widget.state.errorMessage,
+        itemBuilder: (context, product, index) => ProductGridCard(
+          product: Product(
+            id: product.id ?? 0,
+            name: product.name ?? '',
+            desc: product.desc ?? '',
+            price: product.price ?? '0',
+            imagePath: product.imagePath ?? '',
+            imagesPath: product.imagesPath ?? [],
+            brand: product.brand != null
+                ? core_brand.Brand(
+                    id: product.brand!.id ?? 0,
+                    name: product.brand!.name ?? '',
+                    imagePath: product.brand!.imagePath ?? '',
+                  )
+                : null,
+            offers: product.offers,
+            variants: product.variants
+                ?.map(
+                  (v) => Variant(
+                    id: v.id,
+                    price: v.price,
+                    stock: v.stock,
+                    imagePath: v.imagePath,
+                    imagesPath: v.imagesPath,
+                  ),
+                )
+                .toList(),
+          ),
+        ),
+        loadingBuilder: (context, index) => Skeletonizer(
+          child: AppGridCard(
+            title: 'Loading Product Name...',
+            image: '',
+            price: '000',
+            priceLabel: localizations.egp_text,
+            onTap: () {},
+          ),
+        ),
+      ),
+    );
+  }
 }

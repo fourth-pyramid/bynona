@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../wholesale_or_retail/view_model/price_mode_cubit.dart';
 
-import '../../core/service/service_locator.dart';
+import '../../core/service/di.dart';
 
 import '../setting_profile/view_model/language_cubit/language_cubit.dart';
 import '../../core/utils/responsive_helper.dart';
