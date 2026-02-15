@@ -1,8 +1,11 @@
 import 'package:equatable/equatable.dart';
+import 'package:meta/meta.dart';
+
 import '../model/notification_model.dart';
 
 enum NotificationStatus { initial, loading, success, failure }
 
+@immutable
 class NotificationState extends Equatable {
   const NotificationState({
     this.status = NotificationStatus.initial,
@@ -14,6 +17,10 @@ class NotificationState extends Equatable {
     this.offersCount = 0,
     this.alertsCount = 0,
     this.errorMessage,
+    this.currentPage = 1,
+    this.lastPage = 1,
+    this.total = 0,
+    this.isFetchingMore = false,
   });
 
   final NotificationStatus status;
@@ -25,6 +32,10 @@ class NotificationState extends Equatable {
   final int offersCount;
   final int alertsCount;
   final String? errorMessage;
+  final int currentPage;
+  final int lastPage;
+  final int total;
+  final bool isFetchingMore;
 
   NotificationState copyWith({
     NotificationStatus? status,
@@ -36,7 +47,12 @@ class NotificationState extends Equatable {
     int? offersCount,
     int? alertsCount,
     String? errorMessage,
+    int? currentPage,
+    int? lastPage,
+    int? total,
+    bool? isFetchingMore,
   }) => NotificationState(
+    status: status ?? this.status,
     notifications: notifications ?? this.notifications,
     filteredNotifications: filteredNotifications ?? this.filteredNotifications,
     selectedIndex: selectedIndex ?? this.selectedIndex,
@@ -44,8 +60,11 @@ class NotificationState extends Equatable {
     ordersCount: ordersCount ?? this.ordersCount,
     offersCount: offersCount ?? this.offersCount,
     alertsCount: alertsCount ?? this.alertsCount,
-    status: status ?? this.status,
     errorMessage: errorMessage ?? this.errorMessage,
+    currentPage: currentPage ?? this.currentPage,
+    lastPage: lastPage ?? this.lastPage,
+    total: total ?? this.total,
+    isFetchingMore: isFetchingMore ?? this.isFetchingMore,
   );
 
   @override
@@ -59,5 +78,9 @@ class NotificationState extends Equatable {
     offersCount,
     alertsCount,
     errorMessage,
+    currentPage,
+    lastPage,
+    total,
+    isFetchingMore,
   ];
 }

@@ -1,33 +1,61 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../../../../core/utils/responsive_helper.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../model/notification_model.dart';
 import '../view_model/notification_cubit.dart';
 import '../view_model/notification_state.dart';
 import 'notification_item.dart';
 
-class NotificationList extends StatelessWidget {
+class NotificationList extends StatefulWidget {
   const NotificationList({super.key});
+
+  @override
+  State<NotificationList> createState() => _NotificationListState();
+}
+
+class _NotificationListState extends State<NotificationList> {
+  late final ScrollController _scrollController;
+
+  @override
+  void initState() {
+    super.initState();
+    _scrollController = ScrollController();
+    _scrollController.addListener(_onScroll);
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  void _onScroll() {
+    if (_isBottom) {
+      context.read<NotificationCubit>().loadMoreNotifications();
+    }
+  }
+
+  bool get _isBottom {
+    if (!_scrollController.hasClients) return false;
+    final maxScroll = _scrollController.position.maxScrollExtent;
+    final currentScroll = _scrollController.offset;
+    return currentScroll >= (maxScroll * 0.9);
+  }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final localizations = AppLocalizations.of(context)!;
 
-    return BlocSelector<
-      NotificationCubit,
-      NotificationState,
-      List<NotificationModel>
-    >(
-      selector: (state) {
-        if (state.status == NotificationStatus.success) {
-          return state.filteredNotifications;
-        }
-        return [];
-      },
-      builder: (context, filtered) {
-        if (filtered.isEmpty) {
+    return BlocBuilder<NotificationCubit, NotificationState>(
+      buildWhen: (previous, current) =>
+          previous.filteredNotifications != current.filteredNotifications ||
+          previous.status != current.status ||
+          previous.isFetchingMore != current.isFetchingMore,
+      builder: (context, state) {
+        final filtered = state.filteredNotifications;
+        if (filtered.isEmpty && state.status == NotificationStatus.success) {
           return Center(
             child: Padding(
               padding: EdgeInsets.all(32.toW),
@@ -40,17 +68,27 @@ class NotificationList extends StatelessWidget {
         }
 
         return ListView.builder(
+          controller: _scrollController,
           padding: EdgeInsets.zero,
           itemCount: filtered.length + 1,
           itemBuilder: (context, index) {
             if (index == filtered.length) {
-              return Column(
-                children: [
-                  SizedBox(height: 16.toH),
-                  _buildMarkAllReadButton(context),
-                  SizedBox(height: 24.toH),
-                ],
-              );
+              if (state.isFetchingMore) {
+                return Padding(
+                  padding: EdgeInsets.symmetric(vertical: 16.toH),
+                  child: const Center(child: CircularProgressIndicator()),
+                );
+              }
+              if (state.currentPage >= state.lastPage && filtered.isNotEmpty) {
+                return Column(
+                  children: [
+                    SizedBox(height: 16.toH),
+                    _buildMarkAllReadButton(context),
+                    SizedBox(height: 24.toH),
+                  ],
+                );
+              }
+              return const SizedBox.shrink();
             }
             final n = filtered[index];
             return NotificationItem(key: ValueKey(n.id), notification: n);
@@ -74,7 +112,12 @@ class NotificationList extends StatelessWidget {
             decoration: BoxDecoration(
               color: isDark ? theme.cardColor : Colors.white,
               shape: BoxShape.circle,
-              boxShadow: [BoxShadow(color: theme.primaryColor, blurRadius: 15)],
+              boxShadow: [
+                BoxShadow(
+                  color: theme.primaryColor.withOpacity(0.3),
+                  blurRadius: 15,
+                ),
+              ],
             ),
             child: Icon(
               Icons.check,

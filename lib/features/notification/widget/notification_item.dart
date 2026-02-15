@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
-import '../../../core/di/locator.dart';
-import '../../../../core/utils/responsive_helper.dart';
+
 import '../../../../core/utils/custom_snack_bar.dart';
+import '../../../../core/utils/responsive_helper.dart';
+import '../../../core/di/locator.dart';
 import '../../cart/models/cart_response.dart';
 import '../../cart/repositories/cart_repo.dart';
 import '../../favorites/repositories/favorite_repo.dart';
@@ -31,7 +32,7 @@ class NotificationItem extends StatelessWidget {
 
     // Navigate based on notification type and data
     if (notification.data != null) {
-      // Handle both String and int types from API
+      // Data is already a Map<String, dynamic> from the model
       final productIdRaw = notification.data!['product_id'];
       final orderIdRaw = notification.data!['order_id'];
 
@@ -179,7 +180,8 @@ class NotificationItem extends StatelessWidget {
       type == NotificationType.cartOffer ||
       type == NotificationType.lowStock ||
       type == NotificationType.lowStockFavorite ||
-      type == NotificationType.limitedStock;
+      type == NotificationType.limitedStock ||
+      type == NotificationType.specialOffer;
 
   @override
   Widget build(BuildContext context) {
@@ -250,7 +252,9 @@ class NotificationItem extends StatelessWidget {
       case NotificationType.orderStatus:
         final bool isCancelled =
             notification.subtitle.contains('إلغاء') ||
-            notification.title.contains('إلغاء');
+            notification.title.contains('إلغاء') ||
+            (notification.data != null &&
+                notification.data!['status'] == 'cancelled');
         if (isCancelled) {
           return _iconContainer(
             icon: Icons.cancel_outlined,
