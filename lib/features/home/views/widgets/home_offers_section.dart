@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/utils/navigation_helper.dart';
+import '../../../../core/utils/responsive_helper.dart';
 import '../../../../core/widgets/app_sliver_list.dart';
 import '../../../../core/widgets/favorite_button.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -28,23 +29,20 @@ class HomeOffersSection extends StatelessWidget {
           return const SizedBox.shrink();
         }
 
-        return Padding(
-          padding: EdgeInsetsDirectional.symmetric(
-            vertical: 5.0.h,
-            horizontal: 6.0.h,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _buildSectionHeader(
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _buildSectionHeader(
+              context,
+              title: localizations.offers_discount_text,
+              onTap: () => navigateWithTransition(
                 context,
-                title: localizations.offers_discount_text,
-                onTap: () => navigateWithTransition(
-                  context,
-                  const CategoryItemsView(fetchType: ItemFetchType.offers),
-                ),
+                const CategoryItemsView(fetchType: ItemFetchType.offers),
               ),
-              AppSliverList<Product>(
+            ),
+            Padding(
+              padding: EdgeInsetsDirectional.symmetric(horizontal: 6.toW),
+              child: AppSliverList<Product>(
                 theme: Theme.of(context),
                 products: state.offerProducts,
                 isLoading: state.offersStatus == RequestStatus.loading,
@@ -54,8 +52,8 @@ class HomeOffersSection extends StatelessWidget {
                 favoriteButtonBuilder: (product) =>
                     FavoriteButton(productId: product.id, product: product),
               ),
-            ],
-          ),
+            ),
+          ],
         );
       },
     );
@@ -66,7 +64,7 @@ class HomeOffersSection extends StatelessWidget {
     required String title,
     required VoidCallback onTap,
   }) => Padding(
-    padding: EdgeInsetsDirectional.only(start: 16.0.w, end: 10.0.w),
+    padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
     child: Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -76,10 +74,7 @@ class HomeOffersSection extends StatelessWidget {
             context,
           ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w900),
         ),
-        TextButton(
-          onPressed: onTap,
-          child: const Text('عرض المزيد'), // Should use localization
-        ),
+        TextButton(onPressed: onTap, child: const Text('عرض المزيد')),
       ],
     ),
   );

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:internet_state_manager/internet_state_manager.dart';
 
-import '../../../core/utils/responsive_helper.dart';
 import '../../search/view/widgets/search_text_field.dart';
 import '../viewmodels/home_cubit.dart';
 import 'widgets/home_all_products_section.dart';
@@ -88,7 +88,7 @@ class _HomeViewState extends State<HomeView> {
                   ),
                 ),
                 SliverPadding(
-                  padding: EdgeInsets.symmetric(horizontal: 6.0.toH),
+                  padding: EdgeInsets.symmetric(horizontal: 16.0.w),
                   sliver: const HomeAllProductsSection(),
                 ),
               ],

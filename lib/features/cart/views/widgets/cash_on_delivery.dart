@@ -366,36 +366,48 @@ class _CashOnDeliveryContentState extends State<_CashOnDeliveryContent> {
 
           return ValueListenableBuilder<_CheckoutFormState>(
             valueListenable: _formStateNotifier,
-            builder: (context, formState, _) => Column(
-              children: [
-                // Saved addresses
-                ...addresses.map(
-                  (address) => _AddressRadioTile(
-                    address: address,
-                    isSelected:
-                        !formState.isTemporaryAddress &&
-                        formState.selectedAddress == address,
-                    onTap: () => _selectAddress(address),
+            builder: (context, formState, _) => RadioGroup<Object?>(
+              groupValue: formState.isTemporaryAddress
+                  ? true
+                  : formState.selectedAddress,
+              onChanged: (value) {
+                if (value is Address) {
+                  _selectAddress(value);
+                } else if (value == true) {
+                  _selectTemporaryAddress(true);
+                }
+              },
+              child: Column(
+                children: [
+                  // Saved addresses
+                  ...addresses.map(
+                    (address) => _AddressRadioTile(
+                      address: address,
+                      isSelected:
+                          !formState.isTemporaryAddress &&
+                          formState.selectedAddress == address,
+                      onTap: () => _selectAddress(address),
+                    ),
                   ),
-                ),
 
-                // Temporary address option
-                _TemporaryAddressRadioTile(
-                  isSelected: formState.isTemporaryAddress,
-                  onTap: () => _selectTemporaryAddress(true),
-                ),
-
-                // Temporary address form
-                if (formState.isTemporaryAddress)
-                  _TemporaryAddressForm(
-                    selectedGovernorate: formState.selectedGovernorate,
-                    onGovernorateChanged: _onGovernorateChanged,
-                    cityController: _tempCityController,
-                    streetController: _tempStreetController,
-                    validator: _validateAddress,
-                    theme: theme,
+                  // Temporary address option
+                  _TemporaryAddressRadioTile(
+                    isSelected: formState.isTemporaryAddress,
+                    onTap: () => _selectTemporaryAddress(true),
                   ),
-              ],
+
+                  // Temporary address form
+                  if (formState.isTemporaryAddress)
+                    _TemporaryAddressForm(
+                      selectedGovernorate: formState.selectedGovernorate,
+                      onGovernorateChanged: _onGovernorateChanged,
+                      cityController: _tempCityController,
+                      streetController: _tempStreetController,
+                      validator: _validateAddress,
+                      theme: theme,
+                    ),
+                ],
+              ),
             ),
           );
         },
@@ -568,11 +580,7 @@ class _AddressRadioTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ListTile(
     contentPadding: EdgeInsets.zero,
-    leading: Radio<Address>(
-      value: address,
-      groupValue: isSelected ? address : null,
-      onChanged: (_) => onTap(),
-    ),
+    leading: Radio<Address>(value: address),
     title: Text(address.nameAddress),
     subtitle: Text(address.address),
     onTap: onTap,
@@ -593,11 +601,7 @@ class _TemporaryAddressRadioTile extends StatelessWidget {
 
     return ListTile(
       contentPadding: EdgeInsets.zero,
-      leading: Radio<bool>(
-        value: true,
-        groupValue: isSelected ? true : null,
-        onChanged: (_) => onTap(),
-      ),
+      leading: const Radio<bool>(value: true),
       title: Text(localizations.temporary_address_text),
       onTap: onTap,
     );

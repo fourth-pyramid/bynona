@@ -16,11 +16,13 @@ class NotificationRepo {
   getNotifications({int page = 1}) async {
     try {
       final response = await _service.getNotifications(page: page);
-      final rawData = response['data'];
-      final List<dynamic> data = rawData['data'];
+      final rawData = response['data'] as Map<String, dynamic>;
+      final List<dynamic> data = rawData['data'] as List<dynamic>;
 
       final notifications = data
-          .map((json) => NotificationModel.fromJson(json))
+          .map(
+            (json) => NotificationModel.fromJson(json as Map<String, dynamic>),
+          )
           .toList();
 
       return (

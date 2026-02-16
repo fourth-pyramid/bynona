@@ -2,12 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../core/utils/navigation_helper.dart'; // Add missing import
 import '../../../../core/widgets/app_sliver_list.dart';
 import '../../../../core/widgets/favorite_button.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../category_items/services/category_items_service.dart'; // Check import
-import '../../../category_items/views/category_items_view.dart';
 import '../../../product/model/product.dart';
 import '../../../product/model/product_summary.dart';
 import '../../viewmodels/home_cubit.dart';
@@ -28,43 +25,21 @@ class HomeRecentlyAddedSection extends StatelessWidget {
           return const SizedBox.shrink();
         }
 
-        return Padding(
-          padding: EdgeInsetsDirectional.symmetric(
-            vertical: 5.0.h,
-            horizontal: 6.0.h,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(
-                padding: EdgeInsetsDirectional.only(
-                  start: 16.0.w,
-                  end: 10.0.w,
-                  bottom: 7.h,
-                  top: 7.h,
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      localizations.recently_arrived_text,
-                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                        fontWeight: FontWeight.w900,
-                      ),
-                    ),
-                    TextButton(
-                      onPressed: () => navigateWithTransition(
-                        context,
-                        const CategoryItemsView(
-                          fetchType: ItemFetchType.recently,
-                        ),
-                      ),
-                      child: const Text('عرض المزيد'),
-                    ),
-                  ],
-                ),
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+              child: Text(
+                localizations.recently_arrived_text,
+                style: Theme.of(
+                  context,
+                ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w900),
               ),
-              AppSliverList<Product>(
+            ),
+            Padding(
+              padding: EdgeInsetsDirectional.symmetric(horizontal: 16.w),
+              child: AppSliverList<Product>(
                 theme: Theme.of(context),
                 products: state.recentlyProducts,
                 isLoading: state.recentlyStatus == RequestStatus.loading,
@@ -74,8 +49,8 @@ class HomeRecentlyAddedSection extends StatelessWidget {
                 favoriteButtonBuilder: (product) =>
                     FavoriteButton(productId: product.id, product: product),
               ),
-            ],
-          ),
+            ),
+          ],
         );
       },
     );

@@ -27,12 +27,7 @@ class HomeAllProductsSection extends StatelessWidget {
         slivers: [
           SliverToBoxAdapter(
             child: Padding(
-              padding: EdgeInsetsDirectional.only(
-                start: 16.0.w,
-                end: 10.0.w,
-                bottom: 7.h,
-                top: 7.h,
-              ),
+              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
               child: Text(
                 localizations.all_products_text,
                 style: Theme.of(

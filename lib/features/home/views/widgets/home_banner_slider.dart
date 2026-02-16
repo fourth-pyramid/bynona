@@ -42,83 +42,80 @@ class HomeBannerSlider extends StatelessWidget {
 
       if (state.bannerStatus == RequestStatus.success &&
           state.banners.isNotEmpty) {
-        return Padding(
-          padding: EdgeInsetsDirectional.only(top: 10.0.h),
-          child: CarouselSlider(
-            options: CarouselOptions(
-              height: 150.h,
-              autoPlay: true,
-              enlargeCenterPage: true,
-              autoPlayInterval: const Duration(seconds: 3),
-              viewportFraction: 0.82,
-            ),
-            items: state.banners
-                .map(
-                  (banner) => Container(
-                    margin: EdgeInsetsDirectional.symmetric(horizontal: 5.w),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(12.r),
-                      child: Stack(
-                        fit: StackFit.expand,
-                        children: [
-                          CachedNetworkImage(
-                            memCacheHeight: 250,
-                            imageUrl: banner.imagePath,
-                            fit: BoxFit.cover,
-                            placeholder: (context, url) => Center(
-                              child: CustomLoadingIndicator(
-                                color: Theme.of(context).primaryColor,
-                              ),
-                            ),
-                            errorWidget: (context, url, error) =>
-                                const Icon(Icons.error),
-                          ),
-                          Container(
-                            decoration: BoxDecoration(
-                              gradient: LinearGradient(
-                                begin: Alignment.topCenter,
-                                end: Alignment.bottomCenter,
-                                colors: [
-                                  Colors.transparent,
-                                  Colors.black.withValues(alpha: 0.8),
-                                ],
-                              ),
+        return CarouselSlider(
+          options: CarouselOptions(
+            height: 150.h,
+            autoPlay: true,
+            enlargeCenterPage: true,
+            autoPlayInterval: const Duration(seconds: 3),
+            viewportFraction: 0.82,
+          ),
+          items: state.banners
+              .map(
+                (banner) => Container(
+                  margin: EdgeInsetsDirectional.symmetric(horizontal: 5.w),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(12.r),
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        CachedNetworkImage(
+                          memCacheHeight: 250,
+                          imageUrl: banner.imagePath,
+                          fit: BoxFit.cover,
+                          placeholder: (context, url) => Center(
+                            child: CustomLoadingIndicator(
+                              color: Theme.of(context).primaryColor,
                             ),
                           ),
-                          Padding(
-                            padding: EdgeInsets.all(12.w),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.end,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  banner.title,
-                                  style: Theme.of(context).textTheme.bodyMedium
-                                      ?.copyWith(
-                                        color: Colors.white,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                                SizedBox(height: 4.h),
-                                Text(
-                                  banner.desc,
-                                  style: Theme.of(context).textTheme.bodySmall
-                                      ?.copyWith(color: Colors.white),
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
+                          errorWidget: (context, url, error) =>
+                              const Icon(Icons.error),
+                        ),
+                        Container(
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              colors: [
+                                Colors.transparent,
+                                Colors.black.withValues(alpha: 0.8),
                               ],
                             ),
                           ),
-                        ],
-                      ),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.all(12.w),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                banner.title,
+                                style: Theme.of(context).textTheme.bodyMedium
+                                    ?.copyWith(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              SizedBox(height: 4.h),
+                              Text(
+                                banner.desc,
+                                style: Theme.of(context).textTheme.bodySmall
+                                    ?.copyWith(color: Colors.white),
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                )
-                .toList(),
-          ),
+                ),
+              )
+              .toList(),
         );
       }
 
