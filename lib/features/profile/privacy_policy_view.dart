@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import '../../l10n/app_localizations.dart';
+
 import '../../core/utils/responsive_helper.dart';
+import '../../l10n/app_localizations.dart';
 
 class PrivacyPolicyView extends StatelessWidget {
   const PrivacyPolicyView({super.key});
@@ -60,7 +61,7 @@ class PrivacyPolicyView extends StatelessWidget {
             SizedBox(height: 20.toH),
             Center(
               child: Text(
-                '© 2026 بينونة (Baynona)',
+                '© 2026 Bynona',
                 style: theme.textTheme.bodySmall?.copyWith(color: Colors.grey),
               ),
             ),
