@@ -21,7 +21,8 @@ class HomeRecentlyAddedSection extends StatelessWidget {
           previous.recentlyStatus != current.recentlyStatus ||
           previous.recentlyProducts != current.recentlyProducts,
       builder: (context, state) {
-        if (state.recentlyProducts.isEmpty) {
+        if (state.recentlyProducts.isEmpty &&
+            state.recentlyStatus != RequestStatus.loading) {
           return const SizedBox.shrink();
         }
 

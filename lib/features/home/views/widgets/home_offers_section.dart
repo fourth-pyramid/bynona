@@ -25,7 +25,8 @@ class HomeOffersSection extends StatelessWidget {
           previous.offersStatus != current.offersStatus ||
           previous.offerProducts != current.offerProducts,
       builder: (context, state) {
-        if (state.offerProducts.isEmpty) {
+        if (state.offerProducts.isEmpty &&
+            state.offersStatus != RequestStatus.loading) {
           return const SizedBox.shrink();
         }
 
@@ -39,6 +40,7 @@ class HomeOffersSection extends StatelessWidget {
                 context,
                 const CategoryItemsView(fetchType: ItemFetchType.offers),
               ),
+              localizations: localizations,
             ),
             Padding(
               padding: EdgeInsetsDirectional.symmetric(horizontal: 6.toW),
@@ -63,6 +65,7 @@ class HomeOffersSection extends StatelessWidget {
     BuildContext context, {
     required String title,
     required VoidCallback onTap,
+    required AppLocalizations localizations,
   }) => Padding(
     padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
     child: Row(
@@ -74,7 +77,7 @@ class HomeOffersSection extends StatelessWidget {
             context,
           ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w900),
         ),
-        TextButton(onPressed: onTap, child: const Text('عرض المزيد')),
+        TextButton(onPressed: onTap, child: Text(localizations.view_all_text)),
       ],
     ),
   );
