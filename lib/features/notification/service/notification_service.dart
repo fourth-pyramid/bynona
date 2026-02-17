@@ -1,9 +1,12 @@
 import '../../../../core/service/dio_helper.dart';
 
 class NotificationService {
-  Future<Map<String, dynamic>> getNotifications() async {
+  Future<Map<String, dynamic>> getNotifications({int page = 1}) async {
     try {
-      final response = await DioHelper.getData(url: 'notifications');
+      final response = await DioHelper.getData(
+        url: 'notifications',
+        query: {'page': page},
+      );
       return response.data;
     } catch (e) {
       rethrow;

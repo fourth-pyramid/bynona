@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/utils/context_extensions.dart';
 import '../../../core/utils/responsive_helper.dart';
 
 class SettingItem extends StatelessWidget {
@@ -20,7 +21,7 @@ class SettingItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = context.theme;
     return ListTile(
       contentPadding: EdgeInsets.symmetric(horizontal: 12.toW, vertical: 4.toH),
       leading: icon != null ? Icon(icon, color: Colors.grey.shade500) : image,

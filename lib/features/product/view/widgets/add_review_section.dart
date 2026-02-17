@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/di/locator.dart';
 import '../../../../core/service/auth_service.dart';
-import '../../../../core/service/service_locator.dart';
-import '../../../../core/utils/responsive_helper.dart';
+import '../../../../core/utils/context_extensions.dart';
 import '../../../../core/utils/custom_snack_bar.dart';
+import '../../../../core/utils/responsive_helper.dart';
 import '../../../../core/utils/show_login_dialog.dart';
-import '../../../../core/utils/widgets/custom_button.dart';
-import '../../../../core/utils/widgets/custom_form_field.dart';
-import '../../../../l10n/app_localizations.dart';
+import '../../../../core/widgets/custom_button.dart';
+import '../../../../core/widgets/custom_form_field.dart';
 import '../../view_model/reviews_cubit/review_cubit.dart';
 import '../../view_model/reviews_cubit/review_state.dart';
 
@@ -35,98 +35,92 @@ class _AddReviewSectionState extends State<AddReviewSection> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final localizations = AppLocalizations.of(context)!;
-
-    return Padding(
-      padding: EdgeInsets.all(16.toW),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            localizations.add_your_review_text,
-            style: theme.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.bold,
-            ),
+  Widget build(BuildContext context) => Padding(
+    padding: EdgeInsets.all(16.toW),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          context.l10n.add_your_review_text,
+          style: context.textTheme.titleMedium?.copyWith(
+            fontWeight: FontWeight.bold,
           ),
-          SizedBox(height: 8.toH),
+        ),
+        SizedBox(height: 8.toH),
 
-          /// stars input
-          ValueListenableBuilder<double>(
-            valueListenable: _rateNotifier,
-            builder: (context, rate, _) => _StarsInput(
-              initialRate: rate,
-              onRateChanged: (newRate) {
-                _rateNotifier.value = newRate;
+        /// stars input
+        ValueListenableBuilder<double>(
+          valueListenable: _rateNotifier,
+          builder: (context, rate, _) => _StarsInput(
+            initialRate: rate,
+            onRateChanged: (newRate) {
+              _rateNotifier.value = newRate;
+            },
+          ),
+        ),
+        SizedBox(height: 8.toH),
+
+        /// comment field and submit button
+        Row(
+          children: [
+            Expanded(
+              child: CustomFormField(
+                controller: _commentController,
+                focusNode: _commentFocusNode,
+                hint: context.l10n.write_comment_hint_text,
+              ),
+            ),
+            SizedBox(width: 8.toW),
+
+            /// submit button
+            BlocBuilder<ReviewCubit, ReviewState>(
+              builder: (context, state) {
+                final bool isLoading = state.status == ReviewStatus.loading;
+                return CustomButton(
+                  width: 60, // Set a smaller width for the icon/text button
+                  onPressed: isLoading
+                      ? null
+                      : () {
+                          if (getIt<AuthService>().isLoggedIn) {
+                            if (_rateNotifier.value == 0) {
+                              CustomSnackBar.show(
+                                context,
+                                context.l10n.please_select_rating_text,
+                              );
+                              return;
+                            }
+                            context.read<ReviewCubit>().addReview(
+                              productId: widget.productId,
+                              rate: _rateNotifier.value,
+                              comment: _commentController.text.trim(),
+                            );
+                            _commentController.clear();
+                            _commentFocusNode.unfocus();
+                            _rateNotifier.value = 0;
+                          } else {
+                            showLoginDialog(context);
+                          }
+                        },
+                  text: isLoading
+                      ? const Center(
+                          child: SizedBox(
+                            width: 20,
+                            height: 20,
+                            child: CircularProgressIndicator(
+                              color: Colors.white,
+                              strokeWidth: 2,
+                            ),
+                          ),
+                        )
+                      : const Icon(Icons.send, color: Colors.white),
+                );
               },
             ),
-          ),
-          SizedBox(height: 8.toH),
-
-          /// comment field and submit button
-          Row(
-            children: [
-              Expanded(
-                child: CustomFormField(
-                  controller: _commentController,
-                  focusNode: _commentFocusNode,
-                  theme: theme,
-                  hint: localizations.write_comment_hint_text,
-                ),
-              ),
-              SizedBox(width: 8.toW),
-
-              /// submit button
-              BlocBuilder<ReviewCubit, ReviewState>(
-                builder: (context, state) {
-                  final bool isLoading = state.status == ReviewStatus.loading;
-                  return CustomButton(
-                    width: 60, // Set a smaller width for the icon/text button
-                    onPressed: isLoading
-                        ? null
-                        : () {
-                            if (getIt<AuthService>().isLoggedIn) {
-                              if (_rateNotifier.value == 0) {
-                                CustomSnackBar.show(
-                                  context,
-                                  localizations.please_select_rating_text,
-                                );
-                                return;
-                              }
-                              context.read<ReviewCubit>().addReview(
-                                productId: widget.productId,
-                                rate: _rateNotifier.value,
-                                comment: _commentController.text.trim(),
-                              );
-                              _commentController.clear();
-                              _commentFocusNode.unfocus();
-                              _rateNotifier.value = 0;
-                            } else {
-                              showLoginDialog(context);
-                            }
-                          },
-                    text: isLoading
-                        ? const Center(
-                            child: SizedBox(
-                              width: 20,
-                              height: 20,
-                              child: CircularProgressIndicator(
-                                color: Colors.white,
-                                strokeWidth: 2,
-                              ),
-                            ),
-                          )
-                        : const Icon(Icons.send, color: Colors.white),
-                  );
-                },
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
+          ],
+        ),
+      ],
+    ),
+  );
 }
 
 /// Stars input widget

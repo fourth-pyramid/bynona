@@ -3,10 +3,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:internet_state_manager/internet_state_manager.dart';
 import 'package:intl/intl.dart';
 
-import '../../../core/service/service_locator.dart';
+import '../../../core/di/locator.dart';
+import '../../../core/utils/context_extensions.dart';
 import '../../../core/utils/navigation_helper.dart';
 import '../../../core/utils/responsive_helper.dart';
-import '../../../core/utils/widgets/custom_form_field.dart';
+import '../../../core/widgets/custom_form_field.dart';
 import '../../../l10n/app_localizations.dart';
 import '../view_model/orders_cubit/orders_cubit.dart';
 import '../view_model/orders_cubit/orders_state.dart';
@@ -17,97 +18,90 @@ class OrderView extends StatelessWidget {
   const OrderView({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final localizations = AppLocalizations.of(context)!;
-    return BlocProvider(
-      create: (context) => getIt<OrdersCubit>()..getOrders(),
-      child: Builder(
-        builder: (context) => Scaffold(
-          appBar: AppBar(title: Text(localizations.orders_text)),
-          body: InternetStateManager(
-            onRestoreInternetConnection: () =>
-                context.read<OrdersCubit>().getOrders(),
-            child: RefreshIndicator(
-              onRefresh: () => context.read<OrdersCubit>().getOrders(),
-              child: CustomScrollView(
-                physics: const AlwaysScrollableScrollPhysics(),
-                slivers: [
-                  SliverToBoxAdapter(
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 15.toW,
-                        vertical: 10.toH,
-                      ),
-                      child: CustomFormField(
-                        theme: theme,
-                        prefixIcon: const Icon(Icons.search),
-                        onChanged: (value) {
-                          context.read<OrdersCubit>().updateSearchQuery(value);
-                        },
-                        hint: localizations.search_text('Orders'),
-                      ),
+  Widget build(BuildContext context) => BlocProvider(
+    create: (context) => getIt<OrdersCubit>()..getOrders(),
+    child: Builder(
+      builder: (context) => Scaffold(
+        appBar: AppBar(title: Text(context.l10n.orders_text)),
+        body: InternetStateManager(
+          onRestoreInternetConnection: () =>
+              context.read<OrdersCubit>().getOrders(),
+          child: RefreshIndicator(
+            onRefresh: () => context.read<OrdersCubit>().getOrders(),
+            child: CustomScrollView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              slivers: [
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 15.toW,
+                      vertical: 10.toH,
                     ),
-                  ),
-                  SliverToBoxAdapter(
-                    child: BlocBuilder<OrdersCubit, OrdersState>(
-                      builder: (context, state) {
-                        if (state.status == OrdersStatus.loading) {
-                          return const Center(
-                            child: CircularProgressIndicator(),
-                          );
-                        } else if (state.status == OrdersStatus.success) {
-                          if (state.orders.isEmpty) {
-                            return Center(
-                              child: Text(localizations.no_orders_found_text),
-                            );
-                          }
-                          return ListView.builder(
-                            reverse: true,
-                            shrinkWrap: true,
-                            padding: EdgeInsets.zero,
-                            physics: const NeverScrollableScrollPhysics(),
-                            itemCount: state.orders.length,
-                            itemBuilder: (context, index) {
-                              final order = state.orders[index];
-                              return OrderCard(
-                                orderNumber:
-                                    '${localizations.order_number_text} : ${order.orderNumber}',
-                                orderDate:
-                                    '${localizations.order_date_text} : ${DateFormat('yyyy-MM-dd HH:mm').format(order.createdAt)}',
-                                deliveredText: _getStatusText(
-                                  order.status,
-                                  localizations,
-                                ),
-                                deliveredColor: _getStatusColor(order.status),
-                                onTap: () {
-                                  navigateWithTransition(
-                                    type: TransitionType.fade,
-                                    context,
-                                    OrderDetailsView(orderId: order.id),
-                                  );
-                                },
-                                type:
-                                    '${localizations.order_type_label_text} : ${_getOrderTypeText(order.type, localizations)}',
-                              );
-                            },
-                          );
-                        } else if (state.status == OrdersStatus.failure) {
-                          return Center(child: Text(state.errorMessage ?? ''));
-                        }
-                        return const SizedBox.shrink();
+                    child: CustomFormField(
+                      prefixIcon: const Icon(Icons.search),
+                      onChanged: (value) {
+                        context.read<OrdersCubit>().updateSearchQuery(value);
                       },
+                      hint: context.l10n.search_text('Orders'),
                     ),
                   ),
-                  SliverPadding(padding: EdgeInsets.only(bottom: 20.toH)),
-                ],
-              ),
+                ),
+                SliverToBoxAdapter(
+                  child: BlocBuilder<OrdersCubit, OrdersState>(
+                    builder: (context, state) {
+                      if (state.status == OrdersStatus.loading) {
+                        return const Center(child: CircularProgressIndicator());
+                      } else if (state.status == OrdersStatus.success) {
+                        if (state.orders.isEmpty) {
+                          return Center(
+                            child: Text(context.l10n.no_orders_found_text),
+                          );
+                        }
+                        return ListView.builder(
+                          reverse: true,
+                          shrinkWrap: true,
+                          padding: EdgeInsets.zero,
+                          physics: const NeverScrollableScrollPhysics(),
+                          itemCount: state.orders.length,
+                          itemBuilder: (context, index) {
+                            final order = state.orders[index];
+                            return OrderCard(
+                              orderNumber:
+                                  '${context.l10n.order_number_text} : ${order.orderNumber}',
+                              orderDate:
+                                  '${context.l10n.order_date_text} : ${DateFormat('yyyy-MM-dd HH:mm').format(order.createdAt)}',
+                              deliveredText: _getStatusText(
+                                order.status,
+                                context.l10n,
+                              ),
+                              deliveredColor: _getStatusColor(order.status),
+                              onTap: () {
+                                navigateWithTransition(
+                                  type: TransitionType.fade,
+                                  context,
+                                  OrderDetailsView(orderId: order.id),
+                                );
+                              },
+                              type:
+                                  '${context.l10n.order_type_label_text} : ${_getOrderTypeText(order.type, context.l10n)}',
+                            );
+                          },
+                        );
+                      } else if (state.status == OrdersStatus.failure) {
+                        return Center(child: Text(state.errorMessage ?? ''));
+                      }
+                      return const SizedBox.shrink();
+                    },
+                  ),
+                ),
+                SliverPadding(padding: EdgeInsets.only(bottom: 20.toH)),
+              ],
             ),
           ),
         ),
       ),
-    );
-  }
+    ),
+  );
 
   String _getStatusText(String status, AppLocalizations localizations) {
     switch (status.toLowerCase()) {

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+
+import '../../../../core/utils/context_extensions.dart';
 import '../../../../core/utils/responsive_helper.dart';
-import '../../../../l10n/app_localizations.dart';
 
 class QuantitySelector extends StatelessWidget {
   const QuantitySelector({
@@ -18,8 +19,6 @@ class QuantitySelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
     final int limit = maxQuantity ?? (minQuantity + 10);
     final int effectiveLimit = limit < minQuantity ? minQuantity : limit;
 
@@ -38,8 +37,8 @@ class QuantitySelector extends StatelessWidget {
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 4.toW),
           child: Text(
-            localizations.quantity_text,
-            style: theme.textTheme.titleSmall?.copyWith(
+            context.l10n.quantity_text,
+            style: context.theme.textTheme.titleSmall?.copyWith(
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -60,11 +59,13 @@ class QuantitySelector extends StatelessWidget {
                 child: Container(
                   width: 44.toW,
                   decoration: BoxDecoration(
-                    color: isSelected ? theme.primaryColor : theme.cardColor,
+                    color: isSelected
+                        ? context.theme.primaryColor
+                        : context.theme.cardColor,
                     borderRadius: BorderRadius.circular(10.toR),
                     border: Border.all(
                       color: isSelected
-                          ? theme.primaryColor
+                          ? context.theme.primaryColor
                           : Colors.grey.shade400,
                       width: 0.5.toW,
                     ),
@@ -72,7 +73,7 @@ class QuantitySelector extends StatelessWidget {
                   child: Center(
                     child: Text(
                       '$quantity',
-                      style: theme.textTheme.bodyMedium?.copyWith(
+                      style: context.theme.textTheme.bodyMedium?.copyWith(
                         fontWeight: isSelected
                             ? FontWeight.bold
                             : FontWeight.normal,

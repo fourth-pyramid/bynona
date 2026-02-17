@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../l10n/app_localizations.dart';
+import '../../../../core/utils/context_extensions.dart';
 import '../../setting_profile/view_model/theme_cubit/theme_cubit.dart';
 
 class ThemeSelectionSheet extends StatelessWidget {
@@ -15,21 +15,21 @@ class ThemeSelectionSheet extends StatelessWidget {
         children: [
           _buildThemeOption(
             context,
-            title: AppLocalizations.of(context)!.light_mode_text,
+            title: context.l10n.light_mode_text,
             value: ThemeMode.light,
             groupValue: currentTheme,
             icon: Icons.light_mode_outlined,
           ),
           _buildThemeOption(
             context,
-            title: AppLocalizations.of(context)!.dark_mode_text,
+            title: context.l10n.dark_mode_text,
             value: ThemeMode.dark,
             groupValue: currentTheme,
             icon: Icons.dark_mode_outlined,
           ),
           _buildThemeOption(
             context,
-            title: AppLocalizations.of(context)!.system_mode_text,
+            title: context.l10n.system_mode_text,
             value: ThemeMode.system,
             groupValue: currentTheme,
             icon: Icons.phone_android_outlined,
@@ -54,17 +54,17 @@ class ThemeSelectionSheet extends StatelessWidget {
       },
       leading: Icon(
         icon,
-        color: isSelected ? Theme.of(context).primaryColor : Colors.grey,
+        color: isSelected ? context.theme.primaryColor : Colors.grey,
       ),
       title: Text(
         title,
-        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-          color: isSelected ? Theme.of(context).primaryColor : null,
+        style: context.theme.textTheme.bodyLarge?.copyWith(
+          color: isSelected ? context.theme.primaryColor : null,
           fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
         ),
       ),
       trailing: isSelected
-          ? Icon(Icons.check_circle, color: Theme.of(context).primaryColor)
+          ? Icon(Icons.check_circle, color: context.theme.primaryColor)
           : null,
     );
   }

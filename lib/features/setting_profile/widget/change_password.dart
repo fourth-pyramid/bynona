@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../core/utils/responsive_helper.dart';
+import '../../../core/utils/context_extensions.dart';
 import '../../../core/utils/custom_snack_bar.dart';
+import '../../../core/utils/responsive_helper.dart';
+import '../../../core/widgets/custom_button.dart';
+import '../../../core/widgets/custom_form_field.dart';
 import '../service/profile_service.dart';
 import '../view_model/profile_cubit/profile_cubit.dart';
-
-import '../../../core/utils/widgets/custom_button.dart';
-import '../../../core/utils/widgets/custom_form_field.dart';
-import '../../../l10n/app_localizations.dart';
 
 class ChangePasswordSetting extends StatefulWidget {
   const ChangePasswordSetting({super.key});
@@ -44,27 +43,24 @@ class _ChangePasswordSettingState extends State<ChangePasswordSetting> {
     create: (context) => ProfileCubit(ProfileService()),
     child: BlocConsumer<ProfileCubit, ProfileState>(
       listener: (context, state) {
-        final localizations = AppLocalizations.of(context)!;
         if (state is ProfileUpdated) {
           CustomSnackBar.show(
             context,
-            localizations.password_changed_success_text,
+            context.l10n.password_changed_success_text,
           );
           Navigator.pop(context);
         } else if (state is ProfileError) {
           CustomSnackBar.show(
             context,
-            localizations.current_password_incorrect_text,
+            context.l10n.current_password_incorrect_text,
           );
         }
       },
       builder: (context, state) {
-        final localizations = AppLocalizations.of(context)!;
-        final theme = Theme.of(context);
         final isLoading = state is ProfileUpdating;
 
         return Scaffold(
-          appBar: AppBar(title: Text(localizations.edit_password_text)),
+          appBar: AppBar(title: Text(context.l10n.edit_password_text)),
           body: Form(
             key: _formKey,
             child: SingleChildScrollView(
@@ -81,8 +77,7 @@ class _ChangePasswordSettingState extends State<ChangePasswordSetting> {
                         valueListenable: _obscureOldNotifier,
                         builder: (context, obscureOld, _) => CustomFormField(
                           controller: _oldPasswordController,
-                          hint: localizations.password_old_text,
-                          theme: theme,
+                          hint: context.l10n.password_old_text,
                           suffixIcon: IconButton(
                             icon: Icon(
                               obscureOld
@@ -106,8 +101,7 @@ class _ChangePasswordSettingState extends State<ChangePasswordSetting> {
                         valueListenable: _obscureNewNotifier,
                         builder: (context, obscureNew, _) => CustomFormField(
                           controller: _newPasswordController,
-                          hint: localizations.password_new_text,
-                          theme: theme,
+                          hint: context.l10n.password_new_text,
                           suffixIcon: IconButton(
                             icon: Icon(
                               obscureNew
@@ -123,10 +117,10 @@ class _ChangePasswordSettingState extends State<ChangePasswordSetting> {
                           obscureText: obscureNew,
                           validator: (value) {
                             if (value == null || value.isEmpty) {
-                              return localizations.password_new_text;
+                              return context.l10n.password_new_text;
                             }
                             if (value.length < 8) {
-                              return localizations.password_min_8_chars_text;
+                              return context.l10n.password_min_8_chars_text;
                             }
                             return null;
                           },
@@ -141,8 +135,7 @@ class _ChangePasswordSettingState extends State<ChangePasswordSetting> {
                         builder: (context, obscureConfirm, _) =>
                             CustomFormField(
                               controller: _confirmPasswordController,
-                              hint: localizations.password_confirm_text,
-                              theme: theme,
+                              hint: context.l10n.password_confirm_text,
                               suffixIcon: IconButton(
                                 icon: Icon(
                                   obscureConfirm
@@ -158,7 +151,8 @@ class _ChangePasswordSettingState extends State<ChangePasswordSetting> {
                               obscureText: obscureConfirm,
                               validator: (value) {
                                 if (value != _newPasswordController.text) {
-                                  return localizations
+                                  return context
+                                      .l10n
                                       .passwords_do_not_match_text;
                                 }
                                 return null;
@@ -180,7 +174,7 @@ class _ChangePasswordSettingState extends State<ChangePasswordSetting> {
               ),
               child: CustomButton(
                 isLoading: isLoading,
-                text: Text(localizations.save_text),
+                text: Text(context.l10n.save_text),
                 onPressed: () {
                   if (_formKey.currentState!.validate()) {
                     context.read<ProfileCubit>().changePassword(

@@ -1,5 +1,9 @@
-class Brand {
-  Brand({
+import 'package:equatable/equatable.dart';
+import 'package:flutter/foundation.dart';
+
+@immutable
+class Brand extends Equatable {
+  const Brand({
     required this.id,
     required this.name,
     required this.imagePath,
@@ -28,4 +32,7 @@ class Brand {
     'name': name,
     'image_path': imagePath,
   };
+
+  @override
+  List<Object?> get props => [id, createdAt, updatedAt, name, imagePath];
 }

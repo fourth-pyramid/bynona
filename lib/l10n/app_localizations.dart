@@ -1289,6 +1289,12 @@ abstract class AppLocalizations {
   /// **'Close'**
   String get close_text;
 
+  /// Product reviews section title
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews'**
+  String get product_reviews_text;
+
   /// Tab label for 'All'
   ///
   /// In en, this message translates to:
@@ -1594,6 +1600,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your order history will appear here once you make a purchase'**
   String get orders_empty_desc_text;
+
+  /// Title for empty category items state
+  ///
+  /// In en, this message translates to:
+  /// **'No Items Found'**
+  String get empty_category_items_title;
+
+  /// Message for empty category items state
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t find any items in this category.'**
+  String get empty_category_items_message;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

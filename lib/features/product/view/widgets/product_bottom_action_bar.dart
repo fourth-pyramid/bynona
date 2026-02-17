@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../cart/model/cart_response.dart';
+import '../../../../core/di/locator.dart';
+import '../../../../core/enums/request_status.dart';
 import '../../../../core/service/auth_service.dart';
-import '../../../../core/service/service_locator.dart';
+import '../../../../core/utils/context_extensions.dart';
 import '../../../../core/utils/responsive_helper.dart';
 import '../../../../core/utils/show_login_dialog.dart';
-import '../../../../core/utils/widgets/custom_button.dart';
-import '../../../../l10n/app_localizations.dart';
-import '../../../cart/cubit/cart_cubit.dart';
+import '../../../../core/widgets/custom_button.dart';
+import '../../../cart/models/cart_response.dart';
+import '../../../cart/viewmodels/cart_cubit.dart';
 import '../../model/product_details_response.dart';
 import 'quantity_selector.dart';
 
@@ -44,9 +45,6 @@ class _ProductBottomActionBarState extends State<ProductBottomActionBar>
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final localizations = AppLocalizations.of(context)!;
-
     final int minQty =
         widget.selectedVariant?.minQuantity ?? widget.product.minQuantity;
     final int maxQty =
@@ -86,8 +84,6 @@ class _ProductBottomActionBarState extends State<ProductBottomActionBar>
                       product: widget.product,
                       selectedVariant: widget.selectedVariant,
                       effectiveQuantity: effectiveQuantity,
-                      localizations: localizations,
-                      theme: theme,
                     ),
                   ),
 
@@ -97,8 +93,6 @@ class _ProductBottomActionBarState extends State<ProductBottomActionBar>
                   _QuantityToggleButton(
                     showQuantitySelector: showQuantitySelector,
                     effectiveQuantity: effectiveQuantity,
-                    localizations: localizations,
-                    theme: theme,
                     onTap: () {
                       _showQuantitySelectorNotifier.value =
                           !_showQuantitySelectorNotifier.value;
@@ -170,28 +164,18 @@ class _AddToCartButton extends StatelessWidget {
     required this.product,
     required this.selectedVariant,
     required this.effectiveQuantity,
-    required this.localizations,
-    required this.theme,
   });
 
   final ProductDetail product;
   final ProductVariant? selectedVariant;
   final int effectiveQuantity;
-  final AppLocalizations localizations;
-  final ThemeData theme;
 
   @override
   Widget build(BuildContext context) => BlocBuilder<CartCubit, CartState>(
     bloc: getIt<CartCubit>(),
     builder: (context, cartState) {
-      final bool isLoading = cartState is CartLoading;
-      Cart? cart;
-
-      if (cartState is CartLoaded) {
-        cart = cartState.cart;
-      } else if (cartState is CartSuccess) {
-        cart = cartState.cart;
-      }
+      final bool isLoading = cartState.actionStatus == RequestStatus.loading;
+      final Cart? cart = cartState.cart;
 
       final int targetPropertyId = selectedVariant?.id ?? product.id;
       final bool isInCart =
@@ -201,10 +185,10 @@ class _AddToCartButton extends StatelessWidget {
         isLoading: isLoading,
         text: Text(
           isInCart
-              ? localizations.product_added_text
-              : localizations.add_to_cart_text,
+              ? context.l10n.product_added_text
+              : context.l10n.add_to_cart_text,
         ),
-        backgroundColor: isInCart ? Colors.grey : theme.primaryColor,
+        backgroundColor: isInCart ? Colors.grey : context.theme.primaryColor,
         onPressed: isInCart
             ? null
             : () {
@@ -226,15 +210,11 @@ class _QuantityToggleButton extends StatelessWidget {
   const _QuantityToggleButton({
     required this.showQuantitySelector,
     required this.effectiveQuantity,
-    required this.localizations,
-    required this.theme,
     required this.onTap,
   });
 
   final bool showQuantitySelector;
   final int effectiveQuantity;
-  final AppLocalizations localizations;
-  final ThemeData theme;
   final VoidCallback onTap;
 
   @override
@@ -245,16 +225,16 @@ class _QuantityToggleButton extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 12.toW),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10.toR),
-        border: Border.all(color: theme.primaryColor),
+        border: Border.all(color: context.theme.primaryColor),
       ),
       child: Center(
         child: AnimatedSwitcher(
           duration: const Duration(milliseconds: 200),
           child: Text(
-            '${localizations.quantity_text}: $effectiveQuantity',
+            '${context.l10n.quantity_text}: $effectiveQuantity',
             key: ValueKey(showQuantitySelector),
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: theme.primaryColor,
+            style: context.textTheme.bodyMedium?.copyWith(
+              color: context.theme.primaryColor,
               fontWeight: FontWeight.bold,
             ),
           ),

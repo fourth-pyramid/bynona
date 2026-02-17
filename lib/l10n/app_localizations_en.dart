@@ -608,6 +608,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get close_text => 'Close';
 
   @override
+  String get product_reviews_text => 'Reviews';
+
+  @override
   String get all_tab_text => 'All';
 
   @override
@@ -761,4 +764,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get orders_empty_desc_text => 'Your order history will appear here once you make a purchase';
+
+  @override
+  String get empty_category_items_title => 'No Items Found';
+
+  @override
+  String get empty_category_items_message => 'We couldn\'t find any items in this category.';
 }

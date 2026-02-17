@@ -1,4 +1,4 @@
-# Baynona - E-Commerce Mobile Application
+# Bynona - E-Commerce Mobile Application
 
 A modern Flutter-based e-commerce mobile application that supports both wholesale and retail purchasing modes with bilingual support (English & Arabic).
 
@@ -84,7 +84,7 @@ Before running this project, ensure you have the following installed:
 
 ```bash
 git clone <repository-url>
-cd baynona
+cd bynona
 ```
 
 ### 2. Install Dependencies

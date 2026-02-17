@@ -6,7 +6,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../../core/service/deep_link_service.dart';
-import '../../../../l10n/app_localizations.dart';
+import '../../../../core/utils/context_extensions.dart';
 import '../../model/product_details_response.dart';
 
 class ProductShareHelper {
@@ -18,7 +18,6 @@ class ProductShareHelper {
     String? displayPrice,
     int? discountPercentage,
   }) async {
-    final localizations = AppLocalizations.of(context)!;
     final String imagePath = selectedVariant?.imagePath ?? product.displayImage;
 
     // 1. Generate Deep Link
@@ -41,12 +40,12 @@ class ProductShareHelper {
 
     // Add Price
     final priceText = discountedPrice != null
-        ? '${discountedPrice.toStringAsFixed(0)} ${localizations.egp_text}'
-        : '$displayPrice ${localizations.egp_text}';
+        ? '${discountedPrice.toStringAsFixed(0)} ${context.l10n.egp_text}'
+        : '$displayPrice ${context.l10n.egp_text}';
 
     if (discountedPrice != null && discountPercentage != null) {
       shareMessage.writeln(
-        '🔥 $discountPercentage% ${localizations.discount_text}! (${localizations.egp_text} $priceText) 🔥',
+        '🔥 $discountPercentage% ${context.l10n.discount_text}! (${context.l10n.egp_text} $priceText) 🔥',
       );
     } else {
       shareMessage.writeln('💰 $priceText');

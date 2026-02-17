@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
 import '../model/notification_model.dart';
 import '../repo/notification_repo.dart';
 import 'notification_state.dart';
@@ -37,44 +38,91 @@ class NotificationCubit extends Cubit<NotificationState> {
     if (_isFetching) return;
     _isFetching = true;
 
-    final currentIndex = state.selectedIndex;
-
-    if (state.status != NotificationStatus.success) {
-      emit(state.copyWith(status: NotificationStatus.loading));
-    }
+    emit(state.copyWith(status: NotificationStatus.loading, currentPage: 1));
 
     try {
-      final notifications = await _repo.getNotifications();
-      emit(_createSuccessState(notifications, currentIndex));
+      final result = await _repo.getNotifications();
+      emit(
+        _createSuccessState(
+          notifications: result.notifications,
+          index: state.selectedIndex,
+          currentPage: result.currentPage,
+          lastPage: result.lastPage,
+          total: result.total,
+        ),
+      );
     } catch (e) {
-      if (state.status != NotificationStatus.success) {
-        emit(
-          state.copyWith(
-            status: NotificationStatus.failure,
-            errorMessage: e.toString(),
-          ),
-        );
-      }
+      emit(
+        state.copyWith(
+          status: NotificationStatus.failure,
+          errorMessage: e.toString(),
+        ),
+      );
+    } finally {
+      _isFetching = false;
+    }
+  }
+
+  Future<void> loadMoreNotifications() async {
+    if (_isFetching || state.currentPage >= state.lastPage) return;
+    _isFetching = true;
+
+    emit(state.copyWith(isFetchingMore: true));
+
+    try {
+      final nextPage = state.currentPage + 1;
+      final result = await _repo.getNotifications(page: nextPage);
+
+      final updatedNotifications = List<NotificationModel>.from(
+        state.notifications,
+      )..addAll(result.notifications);
+
+      emit(
+        _createSuccessState(
+          notifications: updatedNotifications,
+          index: state.selectedIndex,
+          currentPage: result.currentPage,
+          lastPage: result.lastPage,
+          total: result.total,
+        ),
+      );
+    } catch (e) {
+      // Don't change main status to failure if load more fails
+      emit(state.copyWith(isFetchingMore: false));
     } finally {
       _isFetching = false;
     }
   }
 
   void setSelectedIndex(int index) {
-    emit(_createSuccessState(state.notifications, index));
+    emit(
+      _createSuccessState(
+        notifications: state.notifications,
+        index: index,
+        currentPage: state.currentPage,
+        lastPage: state.lastPage,
+        total: state.total,
+      ),
+    );
   }
 
-  NotificationState _createSuccessState(
-    List<NotificationModel> notifications,
-    int index,
-  ) {
+  NotificationState _createSuccessState({
+    required List<NotificationModel> notifications,
+    required int index,
+    required int currentPage,
+    required int lastPage,
+    required int total,
+  }) {
     final filtered = _filterNotifications(notifications, index);
-    return NotificationState(
+    return state.copyWith(
       status: NotificationStatus.success,
       notifications: notifications,
       filteredNotifications: filtered,
       selectedIndex: index,
-      allCount: notifications.length,
+      allCount: total,
+      // Note: These counts are currently only for the loaded notifications.
+      // If the API provided filtered counts, we would use them here.
+      // Otherwise, total is used for 'All' and we use local counting for others.
       ordersCount: notifications
           .where((n) => n.type == NotificationType.orderStatus)
           .length,
@@ -94,6 +142,10 @@ class NotificationCubit extends Cubit<NotificationState> {
                 n.type == NotificationType.limitedStock,
           )
           .length,
+      currentPage: currentPage,
+      lastPage: lastPage,
+      total: total,
+      isFetchingMore: false,
     );
   }
 

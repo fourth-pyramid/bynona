@@ -1,16 +1,15 @@
-import 'package:internet_state_manager/internet_state_manager.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'dart:async';
 
-import '../../product/model/product.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:internet_state_manager/internet_state_manager.dart';
+
+import '../../../core/utils/context_extensions.dart';
 import '../../../core/utils/responsive_helper.dart';
-import '../../../core/utils/widgets/custom_loading_indicator.dart';
-import '../../../core/utils/widgets/vertical_products_grid.dart';
-import '../../../core/utils/navigation_helper.dart';
-import '../../product/model/product_summary.dart';
-import '../../../l10n/app_localizations.dart';
-import '../../product/view/product_details_view.dart';
+import '../../../core/widgets/app_sliver_grid.dart';
+import '../../../core/widgets/custom_loading_indicator.dart';
+import '../../../core/widgets/product_grid_card.dart';
+import '../../product/model/product.dart';
 import '../view_model/search_cubit.dart';
 import '../view_model/search_state.dart';
 
@@ -67,148 +66,125 @@ class _SearchViewState extends State<SearchView> {
     });
   }
 
-  ProductSummary _extractProductSummary(Product product) => ProductSummary(
-    id: product.id,
-    name: product.name,
-    price: product.displayPrice,
-    description: product.desc,
-    imagePath: product.displayImage,
-    offers: (product.offers ?? [])
-        .map((offer) => BaseOffer(discountPrice: offer.discountPrice.toInt()))
-        .toList(),
-  );
-
   @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final localizations = AppLocalizations.of(context)!;
-
-    return Scaffold(
-      appBar: AppBar(
-        title: TextField(
-          controller: _searchController,
-          focusNode: _focusNode,
-          onChanged: _onSearchChanged,
-          decoration: InputDecoration(
-            hintText: localizations.search_text('Bynona'),
-            hintStyle: theme.textTheme.bodyLarge,
-            prefixIcon: Icon(Icons.search, size: 25.toW),
-            suffixIcon: _searchController.text.isNotEmpty
-                ? IconButton(
-                    icon: const Icon(Icons.clear),
-                    onPressed: () {
-                      _searchController.clear();
-                      context.read<SearchCubit>().clearSearch();
-                    },
-                  )
-                : null,
-            filled: true,
-            contentPadding: EdgeInsetsDirectional.symmetric(horizontal: 25.toW),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12.toR),
-              borderSide: BorderSide.none,
-            ),
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(
+      title: TextField(
+        controller: _searchController,
+        focusNode: _focusNode,
+        onChanged: _onSearchChanged,
+        decoration: InputDecoration(
+          hintText: context.l10n.search_text('Bynona'),
+          hintStyle: context.theme.textTheme.bodyLarge,
+          prefixIcon: Icon(Icons.search, size: 25.toW),
+          suffixIcon: _searchController.text.isNotEmpty
+              ? IconButton(
+                  icon: const Icon(Icons.clear),
+                  onPressed: () {
+                    _searchController.clear();
+                    context.read<SearchCubit>().clearSearch();
+                  },
+                )
+              : null,
+          filled: true,
+          contentPadding: EdgeInsetsDirectional.symmetric(horizontal: 25.toW),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12.toR),
+            borderSide: BorderSide.none,
           ),
         ),
       ),
-      body: SafeArea(
-        child: InternetStateManager(
-          onRestoreInternetConnection: () {
-            if (_searchController.text.isNotEmpty) {
-              context.read<SearchCubit>().search(_searchController.text);
-            }
-          },
-          child: BlocBuilder<SearchCubit, SearchState>(
-            builder: (context, searchState) {
-              if (searchState.status == SearchStatus.loading) {
-                return Center(
-                  child: CustomLoadingIndicator(color: theme.primaryColor),
-                );
-              }
-
-              if (searchState.status == SearchStatus.success) {
-                return SingleChildScrollView(
-                  controller: _scrollController,
-                  child: Column(
-                    children: [
-                      Padding(
-                        padding: EdgeInsetsDirectional.symmetric(
-                          horizontal: 4.0.toW,
-                          vertical: 8.0.toH,
-                        ),
-                        child: VerticalProductsGrid<Product>(
-                          theme: theme,
-                          products: searchState.products,
-                          isLoading: false,
-                          isError: false,
-                          physics: const NeverScrollableScrollPhysics(),
-                          extractProductSummary: _extractProductSummary,
-                          onProductTap: (product) {
-                            navigateWithTransition(
-                              context,
-                              ProductDetailsView(productId: product.id),
-                            );
-                          },
-                        ),
-                      ),
-                      if (searchState.isLoadingMore)
-                        Padding(
-                          padding: EdgeInsetsDirectional.symmetric(
-                            vertical: 18.toH,
-                          ),
-                          child: CustomLoadingIndicator(
-                            color: theme.primaryColor,
-                          ),
-                        ),
-                    ],
-                  ),
-                );
-              }
-
-              if (searchState.status == SearchStatus.empty) {
-                return Center(
-                  child: Text(
-                    'لا توجد نتائج',
-                    style: theme.textTheme.titleMedium,
-                  ),
-                );
-              }
-
-              if (searchState.status == SearchStatus.failure) {
-                return Center(
-                  child: Text(
-                    searchState.errorMessage ?? 'فشل البحث',
-                    style: theme.textTheme.titleMedium,
-                  ),
-                );
-              }
-
-              // SearchStatus.initial - show search suggestions or empty state
+    ),
+    body: SafeArea(
+      child: InternetStateManager(
+        onRestoreInternetConnection: () {
+          if (_searchController.text.isNotEmpty) {
+            context.read<SearchCubit>().search(_searchController.text);
+          }
+        },
+        child: BlocBuilder<SearchCubit, SearchState>(
+          builder: (context, searchState) {
+            if (searchState.status == SearchStatus.loading) {
               return Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(
-                      Icons.search,
-                      size: 80.toW,
-                      color: theme.iconTheme.color?.withValues(alpha: 0.3),
-                    ),
-                    SizedBox(height: 16.toH),
-                    Text(
-                      'ابحث عن المنتجات',
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        color: theme.textTheme.bodyMedium?.color?.withValues(
-                          alpha: 0.6,
-                        ),
-                      ),
-                    ),
-                  ],
+                child: CustomLoadingIndicator(
+                  color: context.theme.primaryColor,
                 ),
               );
-            },
-          ),
+            }
+
+            if (searchState.status == SearchStatus.success) {
+              return CustomScrollView(
+                controller: _scrollController,
+                slivers: [
+                  SliverPadding(
+                    padding: EdgeInsets.symmetric(horizontal: 6.0.toH),
+                    sliver: AppSliverGrid<Product>(
+                      items: searchState.products,
+                      isLoading: false,
+                      itemBuilder: (context, product, index) =>
+                          ProductGridCard(product: product),
+                    ),
+                  ),
+                  if (searchState.isLoadingMore)
+                    SliverToBoxAdapter(
+                      child: Padding(
+                        padding: EdgeInsetsDirectional.symmetric(
+                          vertical: 18.toH,
+                        ),
+                        child: CustomLoadingIndicator(
+                          color: context.theme.primaryColor,
+                        ),
+                      ),
+                    ),
+                ],
+              );
+            }
+
+            if (searchState.status == SearchStatus.empty) {
+              return Center(
+                child: Text(
+                  'لا توجد نتائج', // You might want to localize this too if available in l10n
+                  style: context.theme.textTheme.titleMedium,
+                ),
+              );
+            }
+
+            if (searchState.status == SearchStatus.failure) {
+              return Center(
+                child: Text(
+                  searchState.errorMessage ??
+                      'فشل البحث', // You might want to localize this too
+                  style: context.theme.textTheme.titleMedium,
+                ),
+              );
+            }
+
+            // SearchStatus.initial - show search suggestions or empty state
+            return Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    Icons.search,
+                    size: 80.toW,
+                    color: context.theme.iconTheme.color?.withValues(
+                      alpha: 0.3,
+                    ),
+                  ),
+                  SizedBox(height: 16.toH),
+                  Text(
+                    'ابحث عن المنتجات', // You might want to localize this too
+                    style: context.theme.textTheme.titleMedium?.copyWith(
+                      color: context.theme.textTheme.bodyMedium?.color
+                          ?.withValues(alpha: 0.6),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
         ),
       ),
-    );
-  }
+    ),
+  );
 }

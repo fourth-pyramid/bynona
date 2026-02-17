@@ -3,8 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:internet_state_manager/internet_state_manager.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import 'package:url_launcher/url_launcher.dart';
-import '../../core/service/service_locator.dart';
-import '../../l10n/app_localizations.dart';
+
+import '../../core/di/locator.dart';
+import '../../core/utils/context_extensions.dart';
 import '../../core/utils/responsive_helper.dart';
 import 'cubit/contact_cubit.dart';
 
@@ -34,125 +35,118 @@ class _ContactUsContent extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(
+      title: Text(context.l10n.contact_us_text),
+      centerTitle: true,
+    ),
+    body: InternetStateManager(
+      onRestoreInternetConnection: () =>
+          context.read<ContactCubit>().getContactInfo(),
+      noInternetScreen: const NoInternetScreen(),
+      child: BlocBuilder<ContactCubit, ContactState>(
+        builder: (context, state) {
+          if (state is ContactError) {
+            return Center(child: Text(state.message));
+          }
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(localizations.contact_us_text),
-        centerTitle: true,
-      ),
-      body: InternetStateManager(
-        onRestoreInternetConnection: () =>
-            context.read<ContactCubit>().getContactInfo(),
-        noInternetScreen: const NoInternetScreen(),
-        child: BlocBuilder<ContactCubit, ContactState>(
-          builder: (context, state) {
-            if (state is ContactError) {
-              return Center(child: Text(state.message));
-            }
+          final contact = state is ContactLoaded ? state.contact : null;
+          final isLoading = state is ContactLoading || state is ContactInitial;
 
-            final contact = state is ContactLoaded ? state.contact : null;
-            final isLoading =
-                state is ContactLoading || state is ContactInitial;
-
-            return Skeletonizer(
-              enabled: isLoading,
-              child: SingleChildScrollView(
-                padding: EdgeInsets.all(16.toW),
-                child: Column(
-                  children: [
-                    SizedBox(height: 20.toH),
-                    CircleAvatar(
-                      radius: 50.toR,
-                      backgroundColor: theme.primaryColor.withAlpha(
-                        (0.1 * 255).toInt(),
-                      ),
-                      child: Icon(
-                        Icons.support_agent_rounded,
-                        size: 60.toR,
-                        color: theme.primaryColor,
-                      ),
+          return Skeletonizer(
+            enabled: isLoading,
+            child: SingleChildScrollView(
+              padding: EdgeInsets.all(16.toW),
+              child: Column(
+                children: [
+                  SizedBox(height: 20.toH),
+                  CircleAvatar(
+                    radius: 50.toR,
+                    backgroundColor: context.theme.primaryColor.withAlpha(
+                      (0.1 * 255).toInt(),
                     ),
-                    SizedBox(height: 24.toH),
-                    Text(
-                      localizations.contact_us_text,
-                      style: theme.textTheme.headlineSmall?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                    child: Icon(
+                      Icons.support_agent_rounded,
+                      size: 60.toR,
+                      color: context.theme.primaryColor,
                     ),
-                    SizedBox(height: 8.toH),
-                    Text(
-                      'نحن هنا لمساعدتكم دائماً',
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: Colors.grey,
-                      ),
+                  ),
+                  SizedBox(height: 24.toH),
+                  Text(
+                    context.l10n.contact_us_text,
+                    style: context.theme.textTheme.headlineSmall?.copyWith(
+                      fontWeight: FontWeight.bold,
                     ),
-                    SizedBox(height: 40.toH),
-                    if (contact?.phone != null || isLoading)
-                      _buildContactCard(
-                        theme,
-                        icon: Icons.phone_android_rounded,
-                        title: localizations.phone_text,
-                        subtitle: contact?.phone ?? 'Loading...',
-                        onTap: () =>
-                            _launchUrl('+20${contact?.phone}', scheme: 'tel'),
-                      ),
-                    SizedBox(height: 16.toH),
-                    if (contact?.email != null || isLoading)
-                      _buildContactCard(
-                        theme,
-                        icon: Icons.email_rounded,
-                        title: localizations.email_text,
-                        subtitle: contact?.email ?? 'Loading...',
-                        onTap: () =>
-                            _launchUrl(contact?.email, scheme: 'mailto'),
-                      ),
-                    SizedBox(height: 16.toH),
-                    if (contact?.address != null || isLoading)
-                      _buildContactCard(
-                        theme,
-                        icon: Icons.location_on_rounded,
-                        title: localizations.address_text,
-                        subtitle: contact?.address ?? 'Loading...',
-                        onTap:
-                            () {}, // Address usually doesn't need action or map
-                      ),
-                    SizedBox(height: 40.toH),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        if (contact?.facebook != null || isLoading)
-                          _buildSocialIcon(
-                            theme: theme,
-                            icon: Icons.facebook,
-                            color: Colors.blue[800]!,
-                            onTap: () => _launchUrl(contact?.facebook),
+                  ),
+                  SizedBox(height: 8.toH),
+                  Text(
+                    'نحن هنا لمساعدتكم دائماً',
+                    style: context.theme.textTheme.bodyMedium?.copyWith(
+                      color: Colors.grey,
+                    ),
+                  ),
+                  SizedBox(height: 40.toH),
+                  if (contact?.phone != null || isLoading)
+                    _buildContactCard(
+                      context.theme,
+                      icon: Icons.phone_android_rounded,
+                      title: context.l10n.phone_text,
+                      subtitle: contact?.phone ?? 'Loading...',
+                      onTap: () =>
+                          _launchUrl('+20${contact?.phone}', scheme: 'tel'),
+                    ),
+                  SizedBox(height: 16.toH),
+                  if (contact?.email != null || isLoading)
+                    _buildContactCard(
+                      context.theme,
+                      icon: Icons.email_rounded,
+                      title: context.l10n.email_text,
+                      subtitle: contact?.email ?? 'Loading...',
+                      onTap: () => _launchUrl(contact?.email, scheme: 'mailto'),
+                    ),
+                  SizedBox(height: 16.toH),
+                  if (contact?.address != null || isLoading)
+                    _buildContactCard(
+                      context.theme,
+                      icon: Icons.location_on_rounded,
+                      title: context.l10n.address_text,
+                      subtitle: contact?.address ?? 'Loading...',
+                      onTap:
+                          () {}, // Address usually doesn't need action or map
+                    ),
+                  SizedBox(height: 40.toH),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      if (contact?.facebook != null || isLoading)
+                        _buildSocialIcon(
+                          theme: context.theme,
+                          icon: Icons.facebook,
+                          color: Colors.blue[800]!,
+                          onTap: () => _launchUrl(contact?.facebook),
+                        ),
+                      if (contact?.whatsapp != null || isLoading) ...[
+                        SizedBox(width: 30.toW),
+                        _buildSocialIcon(
+                          theme: context.theme,
+                          imagePath: 'assets/icons/whatsapp_icon.png',
+                          color: Colors.green,
+                          onTap: () => _launchUrl(
+                            'https://wa.me/+20${contact?.whatsapp}',
                           ),
-                        if (contact?.whatsapp != null || isLoading) ...[
-                          SizedBox(width: 30.toW),
-                          _buildSocialIcon(
-                            theme: theme,
-                            imagePath: 'assets/icons/whatsapp_icon.png',
-                            color: Colors.green,
-                            onTap: () => _launchUrl(
-                              'https://wa.me/+20${contact?.whatsapp}',
-                            ),
-                          ),
-                        ],
+                        ),
                       ],
-                    ),
-                    SizedBox(height: 40.toH),
-                  ],
-                ),
+                    ],
+                  ),
+                  SizedBox(height: 40.toH),
+                ],
               ),
-            );
-          },
-        ),
+            ),
+          );
+        },
       ),
-    );
-  }
+    ),
+  );
 
   Widget _buildContactCard(
     ThemeData theme, {

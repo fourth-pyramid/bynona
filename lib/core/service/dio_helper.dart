@@ -2,7 +2,9 @@
 
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
+
 import 'cache_helper.dart';
+import 'pretty_dio_logger.dart';
 
 class DioHelper {
   static late Dio dio;
@@ -16,6 +18,7 @@ class DioHelper {
       ),
     );
 
+    dio.interceptors.add(PrettyDioLogger());
     dio.interceptors.add(
       InterceptorsWrapper(
         onRequest: (options, handler) {
@@ -54,6 +57,42 @@ class DioHelper {
         },
       ),
     );
+  }
+
+  static Future<bool> refreshAccessToken() async {
+    final refreshToken = CacheHelper.getRefreshToken();
+    if (refreshToken == null) {
+      debugPrint('Refresh token expired or missing. User must login again.');
+      return false;
+    }
+
+    try {
+      final response = await dio.post(
+        'refresh',
+        data: {'refresh_token': refreshToken},
+      );
+
+      final data = response.data as Map<String, dynamic>? ?? {};
+
+      if (data['status']?.toString().toLowerCase() == 'success') {
+        final newAccessToken = data['token']?.toString();
+        final newRefreshToken = data['refresh_token']?.toString();
+
+        if (newAccessToken != null && newRefreshToken != null) {
+          setToken(newAccessToken);
+          await CacheHelper.saveToken(newAccessToken);
+          await CacheHelper.saveRefreshToken(newRefreshToken);
+          debugPrint('✅ Token refreshed and saved successfully');
+          return true;
+        }
+      }
+
+      debugPrint('❌ Refresh token response invalid');
+      return false;
+    } catch (e) {
+      debugPrint('❌ Error refreshing token: $e');
+      return false;
+    }
   }
 
   static void setToken(String token) {

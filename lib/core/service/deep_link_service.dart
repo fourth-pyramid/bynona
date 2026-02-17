@@ -4,7 +4,7 @@ import 'package:app_links/app_links.dart';
 
 import '../../features/wholesale_or_retail/view_model/price_mode_cubit.dart';
 import 'cache_helper.dart';
-import 'service_locator.dart';
+import '../di/locator.dart';
 
 class DeepLinkService {
   DeepLinkService._();

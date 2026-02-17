@@ -2,24 +2,20 @@ import 'package:circle_nav_bar/circle_nav_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../wholesale_or_retail/view_model/price_mode_cubit.dart';
 
-import '../../core/service/service_locator.dart';
-
-import '../setting_profile/view_model/language_cubit/language_cubit.dart';
+import '../../core/di/locator.dart';
+import '../../core/utils/context_extensions.dart';
 import '../../core/utils/responsive_helper.dart';
-import '../../l10n/app_localizations.dart';
-import '../cart/cubit/cart_cubit.dart';
-import '../categories/view/categories_view.dart';
-import '../categories/view_model/category_cubit.dart';
-import '../home/all_products/view_model/all_products_cubit.dart';
-import '../home/banner/view_model/banner_cubit.dart';
-import '../home/home_view.dart';
-import '../home/offer_products/view_model/offer_items_cubit.dart';
-import '../home/recently_products/view_model/recently_items_cubit.dart';
+import '../cart/viewmodels/cart_cubit.dart';
+import '../cart/views/cart_view.dart';
+import '../categories/viewmodels/category_cubit.dart';
+import '../categories/views/categories_view.dart';
+import '../favorites/views/favorites_view.dart';
+import '../home/viewmodels/home_cubit.dart';
+import '../home/views/home_view.dart';
 import '../profile/profile_view.dart';
-import '../favorites/favorites_view.dart';
-import '../cart/cart_view.dart';
+import '../setting_profile/view_model/language_cubit/language_cubit.dart';
+import '../wholesale_or_retail/view_model/price_mode_cubit.dart';
 
 enum LayoutTab {
   profile,
@@ -105,13 +101,8 @@ class _LayoutViewState extends State<LayoutView> {
           child: const CategoriesView(key: PageStorageKey('categories')),
         );
       case LayoutTab.home:
-        _screens[index] = MultiBlocProvider(
-          providers: [
-            BlocProvider(create: (context) => getIt<AllProductsCubit>()),
-            BlocProvider(create: (context) => getIt<RecentlyItemsCubit>()),
-            BlocProvider(create: (context) => getIt<OfferItemsCubit>()),
-            BlocProvider(create: (context) => getIt<BannerCubit>()),
-          ],
+        _screens[index] = BlocProvider(
+          create: (context) => getIt<HomeCubit>(),
           child: HomeView(
             key: const PageStorageKey('home'),
             onShowAllSections: () =>
@@ -124,7 +115,6 @@ class _LayoutViewState extends State<LayoutView> {
 
   void showToast(String message) {
     final overlay = Overlay.of(context);
-    final theme = Theme.of(context);
     final overlayEntry = OverlayEntry(
       builder: (context) => Center(
         child: Material(
@@ -137,7 +127,9 @@ class _LayoutViewState extends State<LayoutView> {
             ),
             child: Text(
               message,
-              style: theme.textTheme.bodyLarge?.copyWith(color: Colors.white),
+              style: context.theme.textTheme.bodyLarge?.copyWith(
+                color: Colors.white,
+              ),
             ),
           ),
         ),
@@ -160,8 +152,7 @@ class _LayoutViewState extends State<LayoutView> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final isDark = context.theme.brightness == Brightness.dark;
 
     return MultiBlocListener(
       listeners: [
@@ -195,8 +186,8 @@ class _LayoutViewState extends State<LayoutView> {
                   now.difference(_lastBackPressTime!) >
                       const Duration(seconds: 2)) {
                 _lastBackPressTime = now;
-                final localizations = AppLocalizations.of(context)!;
-                showToast(localizations.press_again_to_exit_text);
+                _lastBackPressTime = now;
+                showToast(context.l10n.press_again_to_exit_text);
                 return;
               }
               SystemNavigator.pop();
@@ -230,7 +221,7 @@ class _LayoutViewState extends State<LayoutView> {
                         .map(
                           (tab) => Icon(
                             tab.icon,
-                            color: theme.colorScheme.onPrimary,
+                            color: context.theme.colorScheme.onPrimary,
                           ),
                         )
                         .toList(),
@@ -238,12 +229,14 @@ class _LayoutViewState extends State<LayoutView> {
                         .map(
                           (tab) => Icon(
                             tab.icon,
-                            color: theme.iconTheme.color?.withAlpha(150),
+                            color: context.theme.iconTheme.color?.withValues(
+                              alpha: 0.5,
+                            ),
                           ),
                         )
                         .toList(),
                     color: isDark ? const Color(0xff1E1E1E) : Colors.white,
-                    circleColor: theme.primaryColor,
+                    circleColor: context.theme.primaryColor,
                     height: 70.toH,
                     activeIndex: currentTab.index,
                     onTap: (index) =>

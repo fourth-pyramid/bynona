@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
-import 'product_share_helper.dart';
 
 import '../../../../core/models/offer.dart' as core_offer;
+import '../../../../core/utils/context_extensions.dart';
 import '../../../../core/utils/responsive_helper.dart';
-import '../../../../core/utils/widgets/favorite_button.dart';
-import '../../../../l10n/app_localizations.dart';
+import '../../../../core/widgets/favorite_button.dart';
 import '../../model/product.dart' as core_product;
 import '../../model/product_details_response.dart';
 import 'product_image_carousel.dart';
+import 'product_share_helper.dart';
 
 class ProductInfoSection extends StatelessWidget {
   const ProductInfoSection({
@@ -21,9 +21,6 @@ class ProductInfoSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final localizations = AppLocalizations.of(context)!;
-
     /// 1. Construction of image list
     final List<String> images = _getImages();
 
@@ -48,27 +45,19 @@ class ProductInfoSection extends StatelessWidget {
           displayPrice: displayPrice,
           discountedPrice: discountedPrice,
           activeOffer: activeOffer,
-          localizations: localizations,
-          theme: theme,
         ),
 
         /// 2. images
         ProductImageCarousel(images: images),
 
         /// 3. Brand and rating
-        _BrandAndRatingRow(
-          product: product,
-          localizations: localizations,
-          theme: theme,
-        ),
+        _BrandAndRatingRow(product: product),
 
         /// 4. name and price side by side
         _NameAndPriceRow(
           product: product,
           price: price,
           discountedPrice: discountedPrice,
-          localizations: localizations,
-          theme: theme,
         ),
       ],
     );
@@ -84,15 +73,9 @@ class ProductInfoSection extends StatelessWidget {
 }
 
 class _BrandAndRatingRow extends StatelessWidget {
-  const _BrandAndRatingRow({
-    required this.product,
-    required this.localizations,
-    required this.theme,
-  });
+  const _BrandAndRatingRow({required this.product});
 
   final ProductDetail product;
-  final AppLocalizations localizations;
-  final ThemeData theme;
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -103,18 +86,18 @@ class _BrandAndRatingRow extends StatelessWidget {
         Row(
           children: [
             Text(
-              '${localizations.brand_text} :',
-              style: theme.textTheme.titleMedium?.copyWith(
+              '${context.l10n.brand_text} :',
+              style: context.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.bold,
-                color: theme.primaryColor,
+                color: context.theme.primaryColor,
               ),
             ),
             const SizedBox(width: 6),
             Text(
               product.brand?.name ?? '',
-              style: theme.textTheme.titleMedium?.copyWith(
+              style: context.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.bold,
-                color: theme.primaryColor,
+                color: context.theme.primaryColor,
               ),
             ),
           ],
@@ -131,8 +114,6 @@ class _ActionsRow extends StatelessWidget {
     required this.displayPrice,
     required this.discountedPrice,
     required this.activeOffer,
-    required this.localizations,
-    required this.theme,
   });
 
   final ProductDetail product;
@@ -140,8 +121,6 @@ class _ActionsRow extends StatelessWidget {
   final String displayPrice;
   final double? discountedPrice;
   final ProductOffer? activeOffer;
-  final AppLocalizations localizations;
-  final ThemeData theme;
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -152,21 +131,21 @@ class _ActionsRow extends StatelessWidget {
           Container(
             padding: EdgeInsets.symmetric(horizontal: 16.toW, vertical: 4.toH),
             decoration: BoxDecoration(
-              color: theme.primaryColor,
+              color: context.theme.primaryColor,
               borderRadius: BorderRadius.circular(4.toR),
             ),
             child: Text(
-              '${activeOffer!.disscountPrice.toInt()}% ${localizations.discount_text}',
-              style: theme.textTheme.titleSmall?.copyWith(
+              '${activeOffer!.disscountPrice.toInt()}% ${context.l10n.discount_text}',
+              style: context.textTheme.titleSmall?.copyWith(
                 fontWeight: FontWeight.bold,
               ),
             ),
           ),
         const Spacer(),
         CircleAvatar(
-          backgroundColor: theme.cardColor,
+          backgroundColor: context.theme.cardColor,
           child: IconButton(
-            icon: Icon(Icons.share, color: theme.primaryColor),
+            icon: Icon(Icons.share, color: context.theme.primaryColor),
             onPressed: () {
               ProductShareHelper.shareProduct(
                 context,
@@ -215,15 +194,11 @@ class _NameAndPriceRow extends StatelessWidget {
     required this.product,
     required this.price,
     required this.discountedPrice,
-    required this.localizations,
-    required this.theme,
   });
 
   final ProductDetail product;
   final double price;
   final double? discountedPrice;
-  final AppLocalizations localizations;
-  final ThemeData theme;
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -234,7 +209,7 @@ class _NameAndPriceRow extends StatelessWidget {
         Expanded(
           child: Text(
             product.name,
-            style: theme.textTheme.titleMedium?.copyWith(
+            style: context.textTheme.titleMedium?.copyWith(
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -245,25 +220,25 @@ class _NameAndPriceRow extends StatelessWidget {
           children: [
             if (discountedPrice != null) ...[
               Text(
-                '${discountedPrice!.toStringAsFixed(0)} ${localizations.egp_text}',
-                style: theme.textTheme.titleLarge?.copyWith(
+                '${discountedPrice!.toStringAsFixed(0)} ${context.l10n.egp_text}',
+                style: context.textTheme.titleLarge?.copyWith(
                   fontWeight: FontWeight.bold,
-                  color: theme.primaryColor,
+                  color: context.theme.primaryColor,
                 ),
               ),
               Text(
-                '${price.toStringAsFixed(0)} ${localizations.egp_text}',
-                style: theme.textTheme.bodySmall?.copyWith(
+                '${price.toStringAsFixed(0)} ${context.l10n.egp_text}',
+                style: context.textTheme.bodySmall?.copyWith(
                   decoration: TextDecoration.lineThrough,
                   color: Colors.grey,
                 ),
               ),
             ] else ...[
               Text(
-                '${price.toStringAsFixed(0)} ${localizations.egp_text}',
-                style: theme.textTheme.titleLarge?.copyWith(
+                '${price.toStringAsFixed(0)} ${context.l10n.egp_text}',
+                style: context.textTheme.titleLarge?.copyWith(
                   fontWeight: FontWeight.bold,
-                  color: theme.primaryColor,
+                  color: context.theme.primaryColor,
                 ),
               ),
             ],

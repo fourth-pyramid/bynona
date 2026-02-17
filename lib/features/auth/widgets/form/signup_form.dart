@@ -2,20 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:phone_text_field/phone_text_field.dart';
 
+import '../../../../core/utils/context_extensions.dart';
+import '../../../../core/utils/custom_snack_bar.dart';
 import '../../../../core/utils/navigation_helper.dart';
 import '../../../../core/utils/responsive_helper.dart';
-import '../../../../core/utils/custom_snack_bar.dart';
-import '../../../../core/utils/widgets/custom_form_field.dart';
-import '../../../../core/utils/widgets/custom_button.dart';
-import '../../../../l10n/app_localizations.dart';
+import '../../../../core/widgets/custom_button.dart';
+import '../../../../core/widgets/custom_form_field.dart';
 import '../../view_model/signup_cubit/signup_cubit.dart';
 import '../../view_model/signup_cubit/signup_state.dart';
 import '../forget_password/otp_view.dart';
 import '../sign_with_google.dart';
 
 class SignupForm extends StatefulWidget {
-  const SignupForm({required this.localizations, super.key});
-  final AppLocalizations localizations;
+  const SignupForm({super.key});
 
   @override
   State<SignupForm> createState() => _SignupFormState();
@@ -51,16 +50,14 @@ class _SignupFormState extends State<SignupForm> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final locale = Localizations.localeOf(context);
-    final localizations = widget.localizations;
 
     return BlocConsumer<SignupCubit, SignupState>(
       listener: (context, state) {
         if (state.status == SignupStatus.success) {
           CustomSnackBar.show(
             context,
-            state.response?.message ?? localizations.success_text,
+            state.response?.message ?? context.l10n.success_text,
           );
           navigateWithTransition(
             type: TransitionType.fade,
@@ -70,7 +67,7 @@ class _SignupFormState extends State<SignupForm> {
         } else if (state.status == SignupStatus.failure) {
           CustomSnackBar.show(
             context,
-            state.errorMessage ?? localizations.error_text,
+            state.errorMessage ?? context.l10n.error_text,
           );
         }
       },
@@ -87,17 +84,16 @@ class _SignupFormState extends State<SignupForm> {
             child: Column(
               children: [
                 Text(
-                  localizations.welcome_start_text,
-                  style: theme.textTheme.titleLarge,
+                  context.l10n.welcome_start_text,
+                  style: context.textTheme.titleLarge,
                 ),
                 SizedBox(height: 15.toH),
                 CustomFormField(
                   controller: _firstNameController,
-                  hint: localizations.first_name_text,
-                  theme: theme,
+                  hint: context.l10n.first_name_text,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return localizations.first_name_validation_error;
+                      return context.l10n.first_name_validation_error;
                     }
                     return null;
                   },
@@ -105,11 +101,10 @@ class _SignupFormState extends State<SignupForm> {
                 SizedBox(height: 16.toH),
                 CustomFormField(
                   controller: _lastNameController,
-                  hint: localizations.last_name_text,
-                  theme: theme,
+                  hint: context.l10n.last_name_text,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return localizations.last_name_validation_error;
+                      return context.l10n.last_name_validation_error;
                     }
                     return null;
                   },
@@ -117,17 +112,16 @@ class _SignupFormState extends State<SignupForm> {
                 SizedBox(height: 16.toH),
                 CustomFormField(
                   controller: _emailController,
-                  hint: localizations.email_text,
+                  hint: context.l10n.email_text,
                   keyboardType: TextInputType.emailAddress,
-                  theme: theme,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return localizations.email_validation_error;
+                      return context.l10n.email_validation_error;
                     }
                     if (!RegExp(
                       r'^[a-zA-Z0-9._%+-]+@gmail\.com$',
                     ).hasMatch(value)) {
-                      return localizations.email_validation_error;
+                      return context.l10n.email_validation_error;
                     }
                     return null;
                   },
@@ -135,15 +129,15 @@ class _SignupFormState extends State<SignupForm> {
                 SizedBox(height: 16.toH),
                 PhoneTextField(
                   invalidNumberMessage:
-                      localizations.phone_number_validation_error,
+                      context.l10n.phone_number_validation_error,
                   controller: _phoneController,
                   locale: locale,
                   dialogTitle: '',
                   initialCountryCode: 'EG',
                   decoration: InputDecoration(
-                    labelText: localizations.phone_number_text,
-                    labelStyle: theme.textTheme.titleMedium,
-                    border: theme.inputDecorationTheme.border,
+                    labelText: context.l10n.phone_number_text,
+                    labelStyle: context.textTheme.titleMedium,
+                    border: context.theme.inputDecorationTheme.border,
                   ),
                 ),
                 SizedBox(height: 16.toH),
@@ -151,7 +145,7 @@ class _SignupFormState extends State<SignupForm> {
                   valueListenable: _obscurePasswordNotifier,
                   builder: (context, obscurePassword, _) => CustomFormField(
                     controller: _passwordController,
-                    hint: localizations.password_text,
+                    hint: context.l10n.password_text,
                     obscureText: obscurePassword,
                     suffixIcon: IconButton(
                       icon: Icon(
@@ -165,13 +159,12 @@ class _SignupFormState extends State<SignupForm> {
                             !_obscurePasswordNotifier.value;
                       },
                     ),
-                    theme: theme,
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return localizations.password_validation_error;
+                        return context.l10n.password_validation_error;
                       }
                       if (value.length < 8) {
-                        return localizations.password_validation_error;
+                        return context.l10n.password_validation_error;
                       }
                       return null;
                     },
@@ -183,7 +176,7 @@ class _SignupFormState extends State<SignupForm> {
                   builder: (context, obscureConfirmPassword, _) =>
                       CustomFormField(
                         controller: _confirmPasswordController,
-                        hint: localizations.confirm_password_text,
+                        hint: context.l10n.confirm_password_text,
                         obscureText: obscureConfirmPassword,
                         suffixIcon: IconButton(
                           icon: Icon(
@@ -197,14 +190,15 @@ class _SignupFormState extends State<SignupForm> {
                                 !_obscureConfirmPasswordNotifier.value;
                           },
                         ),
-                        theme: theme,
                         validator: (value) {
                           if (value == null || value.isEmpty) {
-                            return localizations
+                            return context
+                                .l10n
                                 .confirm_password_validation_error;
                           }
                           if (value != _passwordController.text) {
-                            return localizations
+                            return context
+                                .l10n
                                 .confirm_password_validation_error;
                           }
                           return null;
@@ -215,7 +209,7 @@ class _SignupFormState extends State<SignupForm> {
 
                 CustomButton(
                   isLoading: isLoading,
-                  text: Text(localizations.auth_register),
+                  text: Text(context.l10n.auth_register),
                   onPressed: () {
                     if (_formKey.currentState!.validate()) {
                       context.read<SignupCubit>().signup(
@@ -230,7 +224,7 @@ class _SignupFormState extends State<SignupForm> {
                   },
                 ),
                 SizedBox(height: 22.toH),
-                SignWithGoogle(theme: theme, localizations: localizations),
+                const SignWithGoogle(),
               ],
             ),
           ),

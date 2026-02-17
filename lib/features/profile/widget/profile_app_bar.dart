@@ -1,19 +1,17 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/di/locator.dart';
 import '../../../core/service/auth_service.dart';
-import '../../../core/service/service_locator.dart';
+import '../../../core/utils/context_extensions.dart';
 import '../../../core/utils/navigation_helper.dart';
-import '../../../core/utils/widgets/logo.dart';
+import '../../../core/widgets/logo.dart';
 import '../../auth/auth_view.dart';
-import '../../../l10n/app_localizations.dart';
 
 class ProfileAppbar extends StatelessWidget {
   const ProfileAppbar({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final localizations = AppLocalizations.of(context)!;
     // Get AuthService from service locator
     final authService = getIt<AuthService>();
 
@@ -35,15 +33,15 @@ class ProfileAppbar extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    localizations.welcome_text,
-                    style: theme.textTheme.bodyMedium?.copyWith(
+                    context.l10n.welcome_text,
+                    style: context.theme.textTheme.bodyMedium?.copyWith(
                       color: Colors.white,
                     ),
                   ),
                   if (user != null)
                     Text(
                       userName,
-                      style: theme.textTheme.bodySmall?.copyWith(
+                      style: context.theme.textTheme.bodySmall?.copyWith(
                         color: Colors.white,
                       ),
                     ),
@@ -63,14 +61,14 @@ class ProfileAppbar extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      localizations.auth_login,
-                      style: theme.textTheme.bodyMedium?.copyWith(
+                      context.l10n.auth_login,
+                      style: context.theme.textTheme.bodyMedium?.copyWith(
                         color: Colors.white,
                       ),
                     ),
                     Text(
-                      localizations.login_your_account,
-                      style: theme.textTheme.bodySmall?.copyWith(
+                      context.l10n.login_your_account,
+                      style: context.theme.textTheme.bodySmall?.copyWith(
                         color: Colors.white,
                         decoration: TextDecoration.underline,
                         decorationColor: Colors.white,

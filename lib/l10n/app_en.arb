@@ -799,6 +799,10 @@
   "@close_text": {
     "description": "Close button text"
   },
+  "product_reviews_text": "Reviews",
+  "@product_reviews_text": {
+    "description": "Product reviews section title"
+  },
   "all_tab_text": "All",
   "@all_tab_text": {
     "description": "Tab label for 'All'"
@@ -1005,5 +1009,13 @@
   "orders_empty_desc_text": "Your order history will appear here once you make a purchase",
   "@orders_empty_desc_text": {
     "description": "Empty orders description"
+  },
+  "empty_category_items_title": "No Items Found",
+  "@empty_category_items_title": {
+    "description": "Title for empty category items state"
+  },
+  "empty_category_items_message": "We couldn't find any items in this category.",
+  "@empty_category_items_message": {
+    "description": "Message for empty category items state"
   }
 }

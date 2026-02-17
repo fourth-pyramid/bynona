@@ -608,6 +608,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get close_text => 'إغلاق';
 
   @override
+  String get product_reviews_text => 'المراجعات';
+
+  @override
   String get all_tab_text => 'الكل';
 
   @override
@@ -761,4 +764,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get orders_empty_desc_text => 'سجل طلباتك سيظهر هنا بمجرد قيامك بعملية شراء';
+
+  @override
+  String get empty_category_items_title => 'لا يوجد عناصر';
+
+  @override
+  String get empty_category_items_message => 'لا يوجد عناصر في هذا القسم حاليا';
 }

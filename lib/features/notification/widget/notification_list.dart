@@ -1,69 +1,104 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../../core/utils/context_extensions.dart';
 import '../../../../core/utils/responsive_helper.dart';
-import '../../../../l10n/app_localizations.dart';
-import '../model/notification_model.dart';
 import '../view_model/notification_cubit.dart';
 import '../view_model/notification_state.dart';
 import 'notification_item.dart';
 
-class NotificationList extends StatelessWidget {
+class NotificationList extends StatefulWidget {
   const NotificationList({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final localizations = AppLocalizations.of(context)!;
+  State<NotificationList> createState() => _NotificationListState();
+}
 
-    return BlocSelector<
-      NotificationCubit,
-      NotificationState,
-      List<NotificationModel>
-    >(
-      selector: (state) {
-        if (state.status == NotificationStatus.success) {
-          return state.filteredNotifications;
-        }
-        return [];
-      },
-      builder: (context, filtered) {
-        if (filtered.isEmpty) {
-          return Center(
-            child: Padding(
-              padding: EdgeInsets.all(32.toW),
-              child: Text(
-                localizations.no_notifications_message_text,
-                style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey),
-              ),
-            ),
-          );
-        }
+class _NotificationListState extends State<NotificationList> {
+  late final ScrollController _scrollController;
 
-        return ListView.builder(
-          padding: EdgeInsets.zero,
-          itemCount: filtered.length + 1,
-          itemBuilder: (context, index) {
-            if (index == filtered.length) {
-              return Column(
-                children: [
-                  SizedBox(height: 16.toH),
-                  _buildMarkAllReadButton(context),
-                  SizedBox(height: 24.toH),
-                ],
-              );
-            }
-            final n = filtered[index];
-            return NotificationItem(key: ValueKey(n.id), notification: n);
-          },
-        );
-      },
-    );
+  @override
+  void initState() {
+    super.initState();
+    _scrollController = ScrollController();
+    _scrollController.addListener(_onScroll);
   }
 
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  void _onScroll() {
+    if (_isBottom) {
+      context.read<NotificationCubit>().loadMoreNotifications();
+    }
+  }
+
+  bool get _isBottom {
+    if (!_scrollController.hasClients) return false;
+    final maxScroll = _scrollController.position.maxScrollExtent;
+    final currentScroll = _scrollController.offset;
+    return currentScroll >= (maxScroll * 0.9);
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      BlocBuilder<NotificationCubit, NotificationState>(
+        buildWhen: (previous, current) =>
+            previous.filteredNotifications != current.filteredNotifications ||
+            previous.status != current.status ||
+            previous.isFetchingMore != current.isFetchingMore,
+        builder: (context, state) {
+          final filtered = state.filteredNotifications;
+          if (filtered.isEmpty && state.status == NotificationStatus.success) {
+            return Center(
+              child: Padding(
+                padding: EdgeInsets.all(32.toW),
+                child: Text(
+                  context.l10n.no_notifications_message_text,
+                  style: context.theme.textTheme.bodyMedium?.copyWith(
+                    color: Colors.grey,
+                  ),
+                ),
+              ),
+            );
+          }
+
+          return ListView.builder(
+            controller: _scrollController,
+            padding: EdgeInsets.zero,
+            itemCount: filtered.length + 1,
+            itemBuilder: (context, index) {
+              if (index == filtered.length) {
+                if (state.isFetchingMore) {
+                  return Padding(
+                    padding: EdgeInsets.symmetric(vertical: 16.toH),
+                    child: const Center(child: CircularProgressIndicator()),
+                  );
+                }
+                if (state.currentPage >= state.lastPage &&
+                    filtered.isNotEmpty) {
+                  return Column(
+                    children: [
+                      SizedBox(height: 16.toH),
+                      _buildMarkAllReadButton(context),
+                      SizedBox(height: 24.toH),
+                    ],
+                  );
+                }
+                return const SizedBox.shrink();
+              }
+              final n = filtered[index];
+              return NotificationItem(key: ValueKey(n.id), notification: n);
+            },
+          );
+        },
+      );
+
   Widget _buildMarkAllReadButton(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-    final localizations = AppLocalizations.of(context)!;
+    final isDark = context.theme.brightness == Brightness.dark;
 
     return Center(
       child: Column(
@@ -72,9 +107,14 @@ class NotificationList extends StatelessWidget {
             width: 56.toW,
             height: 56.toW,
             decoration: BoxDecoration(
-              color: isDark ? theme.cardColor : Colors.white,
+              color: isDark ? context.theme.cardColor : Colors.white,
               shape: BoxShape.circle,
-              boxShadow: [BoxShadow(color: theme.primaryColor, blurRadius: 15)],
+              boxShadow: [
+                BoxShadow(
+                  color: context.theme.primaryColor.withValues(alpha: 0.3),
+                  blurRadius: 15,
+                ),
+              ],
             ),
             child: Icon(
               Icons.check,
@@ -84,9 +124,9 @@ class NotificationList extends StatelessWidget {
           ),
           SizedBox(height: 12.toH),
           Text(
-            localizations.all_caught_up_message_text,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: theme.textTheme.bodyMedium?.color?.withAlpha(150),
+            context.l10n.all_caught_up_message_text,
+            style: context.theme.textTheme.bodyMedium?.copyWith(
+              color: context.theme.textTheme.bodyMedium?.color?.withAlpha(150),
             ),
           ),
         ],

@@ -1,107 +1,101 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/theme/app_colors.dart';
+import '../../../core/utils/context_extensions.dart';
 import '../../../core/utils/responsive_helper.dart';
-import '../../../core/utils/widgets/logo.dart';
-import '../../../l10n/app_localizations.dart';
+import '../../../core/widgets/logo.dart';
 import 'triangel_printer.dart';
 
 class AuthHeader extends StatelessWidget {
   const AuthHeader({
-    required this.localizations,
     required this.isLogin,
     required this.onTabChanged,
     super.key,
   });
   final bool isLogin;
   final Function(bool) onTabChanged;
-  final AppLocalizations localizations;
 
   @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Stack(
-      children: [
-        Container(
-          width: double.infinity,
-          decoration: const BoxDecoration(color: AppColors.primary),
-          child: SafeArea(
-            bottom: false,
-            child: Padding(
-              padding: EdgeInsetsDirectional.only(top: 70.toH, bottom: 25.toH),
-              child: Column(
-                children: [
-                  const Logo(height: 60),
-                  SizedBox(height: 60.toH),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: InkWell(
-                          onTap: () => onTabChanged(false),
-                          child: Text(
-                            localizations.auth_register,
-                            textAlign: TextAlign.center,
-                            style: theme.textTheme.titleSmall?.copyWith(
-                              fontWeight: FontWeight.w600,
-                              color: !isLogin ? Colors.black : Colors.white,
-                            ),
+  Widget build(BuildContext context) => Stack(
+    children: [
+      Container(
+        width: double.infinity,
+        decoration: BoxDecoration(color: context.colorScheme.primary),
+        child: SafeArea(
+          bottom: false,
+          child: Padding(
+            padding: EdgeInsetsDirectional.only(top: 70.toH, bottom: 25.toH),
+            child: Column(
+              children: [
+                const Logo(height: 60),
+                SizedBox(height: 60.toH),
+                Row(
+                  children: [
+                    Expanded(
+                      child: InkWell(
+                        onTap: () => onTabChanged(false),
+                        child: Text(
+                          context.l10n.auth_register,
+                          textAlign: TextAlign.center,
+                          style: context.textTheme.titleSmall?.copyWith(
+                            fontWeight: FontWeight.w600,
+                            color: !isLogin ? Colors.black : Colors.white,
                           ),
                         ),
                       ),
-                      Expanded(
-                        child: InkWell(
-                          onTap: () => onTabChanged(true),
-                          child: Text(
-                            localizations.auth_login,
-                            textAlign: TextAlign.center,
-                            style: theme.textTheme.titleSmall?.copyWith(
-                              fontWeight: FontWeight.w600,
-                              color: !isLogin ? Colors.white : Colors.black,
-                            ),
+                    ),
+                    Expanded(
+                      child: InkWell(
+                        onTap: () => onTabChanged(true),
+                        child: Text(
+                          context.l10n.auth_login,
+                          textAlign: TextAlign.center,
+                          style: context.textTheme.titleSmall?.copyWith(
+                            fontWeight: FontWeight.w600,
+                            color: !isLogin ? Colors.white : Colors.black,
                           ),
                         ),
                       ),
-                    ],
-                  ),
-                ],
-              ),
+                    ),
+                  ],
+                ),
+              ],
             ),
           ),
         ),
-        Positioned(
-          bottom: 0,
-          left: 0,
-          right: 0,
-          child: Row(
-            children: [
-              Expanded(
-                child: Center(
-                  child: AnimatedOpacity(
-                    opacity: !isLogin ? 1.0 : 0.0,
-                    duration: const Duration(milliseconds: 200),
-                    child: CustomPaint(
-                      size: Size(24.toW, 14.toH),
-                      painter: TrianglePainter(color: theme.cardColor),
-                    ),
+      ),
+      Positioned(
+        bottom: 0,
+        left: 0,
+        right: 0,
+        child: Row(
+          children: [
+            Expanded(
+              child: Center(
+                child: AnimatedOpacity(
+                  opacity: !isLogin ? 1.0 : 0.0,
+                  duration: const Duration(milliseconds: 200),
+                  child: CustomPaint(
+                    size: Size(24.toW, 14.toH),
+                    painter: TrianglePainter(color: context.theme.cardColor),
                   ),
                 ),
               ),
-              Expanded(
-                child: Center(
-                  child: AnimatedOpacity(
-                    opacity: isLogin ? 1.0 : 0.0,
-                    duration: const Duration(milliseconds: 200),
-                    child: CustomPaint(
-                      size: Size(24.toW, 14.toH),
-                      painter: TrianglePainter(color: theme.cardColor),
-                    ),
+            ),
+            Expanded(
+              child: Center(
+                child: AnimatedOpacity(
+                  opacity: isLogin ? 1.0 : 0.0,
+                  duration: const Duration(milliseconds: 200),
+                  child: CustomPaint(
+                    size: Size(24.toW, 14.toH),
+                    painter: TrianglePainter(color: context.theme.cardColor),
                   ),
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
-      ],
-    );
-  }
+      ),
+    ],
+  );
 }

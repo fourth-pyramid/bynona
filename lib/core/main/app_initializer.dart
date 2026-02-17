@@ -3,8 +3,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../service/auth_service.dart';
 import '../service/cache_helper.dart';
+import '../di/locator.dart';
 import '../service/dio_helper.dart';
-import '../service/service_locator.dart';
 
 class InitializationResult {
   InitializationResult({
@@ -28,28 +28,23 @@ class AppInitializer {
     DioHelper.init();
     final themeMode = getInitialThemeMode();
     final locale = getInitialLanguage();
-    await setupServiceLocator(initialThemeMode: themeMode);
+    await setupDi(initialThemeMode: themeMode);
 
     final authService = getIt<AuthService>();
 
     final accessToken = CacheHelper.getToken();
-    final refreshToken = CacheHelper.getRefreshToken();
+
     bool tokenValid = false;
 
     if (accessToken != null) {
       DioHelper.setToken(accessToken);
       tokenValid = true;
-    } else if (refreshToken != null) {
-      tokenValid = await refreshAccessToken();
-      if (tokenValid) {
-        final newToken = CacheHelper.getToken();
-        if (newToken != null) {
-          authService.updateToken(newToken);
-        }
-      }
     }
 
-    authService.refresh();
+    // شغل الـ authService عشان يجيب الـ user data لو الـ token valid
+    if (tokenValid) {
+      authService.refresh();
+    }
 
     return InitializationResult(
       tokenValid: tokenValid,

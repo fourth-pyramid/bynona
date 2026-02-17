@@ -39,10 +39,20 @@ class NotificationModel {
           return NotificationType.cartOffer;
         case 'favorite_offer':
           return NotificationType.favoriteOffer;
+        case 'offer':
+          return NotificationType.specialOffer;
         case 'order_status':
           return NotificationType.orderStatus;
         default:
           return NotificationType.broadcast;
+      }
+    }
+
+    // Handle nested 'data' field which might come as a JSON string or Map
+    Map<String, dynamic>? extraData;
+    if (json['data'] != null) {
+      if (json['data'] is Map) {
+        extraData = Map<String, dynamic>.from(json['data'] as Map);
       }
     }
 
@@ -52,7 +62,7 @@ class NotificationModel {
       subtitle: json['body'] as String,
       time: DateTime.parse(json['created_at'] as String),
       type: getNotificationType(json['type'] as String?),
-      data: json['data'] as Map<String, dynamic>?,
+      data: extraData,
       readAt: json['read_at'] != null
           ? DateTime.parse(json['read_at'] as String)
           : null,
