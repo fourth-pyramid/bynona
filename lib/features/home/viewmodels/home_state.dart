@@ -16,6 +16,7 @@ class HomeState extends Equatable {
     this.recentlyStatus = RequestStatus.initial,
     this.recentlyProducts = const [],
     this.allProductsStatus = RequestStatus.initial,
+    this.allProductsPaginationStatus = RequestStatus.initial,
     this.allProducts = const [],
     this.currentPage = 1,
     this.lastPage = 1,
@@ -33,6 +34,7 @@ class HomeState extends Equatable {
   final List<Product> recentlyProducts;
 
   final RequestStatus allProductsStatus;
+  final RequestStatus allProductsPaginationStatus;
   final List<Product> allProducts;
   final int currentPage;
   final int lastPage;
@@ -48,6 +50,7 @@ class HomeState extends Equatable {
     RequestStatus? recentlyStatus,
     List<Product>? recentlyProducts,
     RequestStatus? allProductsStatus,
+    RequestStatus? allProductsPaginationStatus,
     List<Product>? allProducts,
     int? currentPage,
     int? lastPage,
@@ -61,6 +64,8 @@ class HomeState extends Equatable {
     recentlyStatus: recentlyStatus ?? this.recentlyStatus,
     recentlyProducts: recentlyProducts ?? this.recentlyProducts,
     allProductsStatus: allProductsStatus ?? this.allProductsStatus,
+    allProductsPaginationStatus:
+        allProductsPaginationStatus ?? this.allProductsPaginationStatus,
     allProducts: allProducts ?? this.allProducts,
     currentPage: currentPage ?? this.currentPage,
     lastPage: lastPage ?? this.lastPage,
@@ -77,6 +82,7 @@ class HomeState extends Equatable {
     recentlyStatus,
     recentlyProducts,
     allProductsStatus,
+    allProductsPaginationStatus,
     allProducts,
     currentPage,
     lastPage,

@@ -14,11 +14,8 @@ class HomeRepository {
         .toList();
   }
 
-  Future<ProductListResponse> getProducts({
-    int page = 1,
-    int perPage = 10,
-  }) async {
-    final data = await _homeService.getProducts(page: page, perPage: perPage);
+  Future<ProductListResponse> getProducts({int page = 1}) async {
+    final data = await _homeService.getProducts(page: page);
     return ProductListResponse.fromJson(data);
   }
 

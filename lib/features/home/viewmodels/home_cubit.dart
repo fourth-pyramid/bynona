@@ -77,6 +77,8 @@ class HomeCubit extends Cubit<HomeState> {
   Future<void> fetchProducts({int page = 1}) async {
     if (page == 1) {
       emit(state.copyWith(allProductsStatus: RequestStatus.loading));
+    } else {
+      emit(state.copyWith(allProductsPaginationStatus: RequestStatus.loading));
     }
 
     try {
@@ -92,6 +94,7 @@ class HomeCubit extends Cubit<HomeState> {
       emit(
         state.copyWith(
           allProductsStatus: RequestStatus.success,
+          allProductsPaginationStatus: RequestStatus.success,
           allProducts: updatedProducts,
           currentPage: currentPage,
           lastPage: lastPage,
@@ -102,6 +105,7 @@ class HomeCubit extends Cubit<HomeState> {
       emit(
         state.copyWith(
           allProductsStatus: RequestStatus.failure,
+          allProductsPaginationStatus: RequestStatus.failure,
           errorMessage: e.toString(),
         ),
       );
@@ -110,7 +114,8 @@ class HomeCubit extends Cubit<HomeState> {
 
   Future<void> loadMoreProducts() async {
     if (state.hasReachedMax ||
-        state.allProductsStatus == RequestStatus.loading) {
+        state.allProductsStatus == RequestStatus.loading ||
+        state.allProductsPaginationStatus == RequestStatus.loading) {
       return;
     }
     await fetchProducts(page: state.currentPage + 1);

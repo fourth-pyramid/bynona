@@ -21,6 +21,8 @@ class HomeAllProductsSection extends StatelessWidget {
     return BlocBuilder<HomeCubit, HomeState>(
       buildWhen: (previous, current) =>
           previous.allProductsStatus != current.allProductsStatus ||
+          previous.allProductsPaginationStatus !=
+              current.allProductsPaginationStatus ||
           previous.allProducts != current.allProducts ||
           previous.hasReachedMax != current.hasReachedMax,
       builder: (context, state) => SliverMainAxisGroup(
@@ -53,7 +55,7 @@ class HomeAllProductsSection extends StatelessWidget {
               ),
             ),
           ),
-          if (state.allProductsStatus == RequestStatus.success &&
+          if (state.allProductsPaginationStatus == RequestStatus.loading &&
               !state.hasReachedMax)
             SliverToBoxAdapter(
               child: Center(

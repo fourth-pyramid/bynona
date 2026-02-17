@@ -20,14 +20,9 @@ class HomeService {
     }
   }
 
-  Future<Map<String, dynamic>> getProducts({
-    int page = 1,
-    int perPage = 10,
-  }) async {
+  Future<Map<String, dynamic>> getProducts({int page = 1}) async {
     try {
-      final response = await DioHelper.getData(
-        url: "products?page=$page&per_page=$perPage",
-      );
+      final response = await DioHelper.getData(url: "products?page=$page");
       return response.data;
     } catch (e) {
       rethrow;
