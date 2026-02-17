@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../l10n/app_localizations.dart';
+import '../../../../core/utils/context_extensions.dart';
 
 class NotificationTabs extends StatelessWidget {
   const NotificationTabs({
@@ -21,43 +21,40 @@ class NotificationTabs extends StatelessWidget {
   final int alertsCount;
 
   @override
-  Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context)!;
-    return Padding(
-      padding: const EdgeInsets.all(16),
-      child: Row(
-        children: [
-          _buildTab(
-            context: context,
-            title: localizations.all_tab_text,
-            count: allCount,
-            index: 0,
-          ),
-          const SizedBox(width: 8),
-          _buildTab(
-            context: context,
-            title: localizations.orders_text,
-            count: ordersCount,
-            index: 1,
-          ),
-          const SizedBox(width: 8),
-          _buildTab(
-            context: context,
-            title: localizations.offers_tab_text,
-            count: offersCount,
-            index: 2,
-          ),
-          const SizedBox(width: 8),
-          _buildTab(
-            context: context,
-            title: localizations.alerts_tab_text,
-            count: alertsCount,
-            index: 3,
-          ),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.all(16),
+    child: Row(
+      children: [
+        _buildTab(
+          context: context,
+          title: context.l10n.all_tab_text,
+          count: allCount,
+          index: 0,
+        ),
+        const SizedBox(width: 8),
+        _buildTab(
+          context: context,
+          title: context.l10n.orders_text,
+          count: ordersCount,
+          index: 1,
+        ),
+        const SizedBox(width: 8),
+        _buildTab(
+          context: context,
+          title: context.l10n.offers_tab_text,
+          count: offersCount,
+          index: 2,
+        ),
+        const SizedBox(width: 8),
+        _buildTab(
+          context: context,
+          title: context.l10n.alerts_tab_text,
+          count: alertsCount,
+          index: 3,
+        ),
+      ],
+    ),
+  );
 
   Widget _buildTab({
     required String title,

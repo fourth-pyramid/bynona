@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:internet_state_manager/internet_state_manager.dart';
@@ -7,6 +9,7 @@ import '../../../../core/enums/request_status.dart';
 import '../../../../core/service/auth_service.dart';
 import '../../../../core/service/dio_helper.dart';
 import '../../../../core/utils/address_formatter.dart';
+import '../../../../core/utils/context_extensions.dart';
 import '../../../../core/utils/custom_snack_bar.dart';
 import '../../../../core/utils/governorates_data.dart';
 import '../../../../core/utils/responsive_helper.dart';
@@ -14,7 +17,6 @@ import '../../../../core/widgets/custom_button.dart';
 import '../../../../core/widgets/custom_form_field.dart';
 import '../../../../core/widgets/custom_loading_indicator.dart';
 import '../../../../core/widgets/divider.dart';
-import '../../../../l10n/app_localizations.dart';
 import '../../../setting_profile/model/address_model.dart';
 import '../../../setting_profile/widget/change_adress.dart';
 import '../../viewmodels/cart_cubit.dart';
@@ -195,33 +197,29 @@ class _CashOnDeliveryContentState extends State<_CashOnDeliveryContent> {
 
   /// ===================== Validators =====================
   String? _validateName(String? value) {
-    final localizations = AppLocalizations.of(context)!;
     final trimmed = value?.trim();
     if (trimmed == null || trimmed.isEmpty) {
-      return localizations.enter_full_name_validation_text;
+      return context.l10n.enter_full_name_validation_text;
     }
     if (trimmed.length < 3) {
-      return localizations.name_too_short_text;
+      return context.l10n.name_too_short_text;
     }
     return null;
   }
 
   String? _validatePhone(String? phone) {
     if (phone == null || phone.isEmpty) {
-      final localizations = AppLocalizations.of(context)!;
-      return localizations.enter_phone_validation_text;
+      return context.l10n.enter_phone_validation_text;
     }
     if (phone.length != 11 || !phone.startsWith('01')) {
-      final localizations = AppLocalizations.of(context)!;
-      return localizations.invalid_phone_text;
+      return context.l10n.invalid_phone_text;
     }
     return null;
   }
 
   String? _validateAddress(String? value) {
-    final localizations = AppLocalizations.of(context)!;
     if (value == null || value.trim().isEmpty) {
-      return localizations.select_or_enter_address_text;
+      return context.l10n.select_or_enter_address_text;
     }
     return null;
   }
@@ -230,7 +228,6 @@ class _CashOnDeliveryContentState extends State<_CashOnDeliveryContent> {
     if (!_formKey.currentState!.validate()) return;
 
     final formState = _formStateNotifier.value;
-    final localizations = AppLocalizations.of(context)!;
 
     // Validate phone
     final phoneError = _validatePhone(_phoneController.text);
@@ -269,7 +266,7 @@ class _CashOnDeliveryContentState extends State<_CashOnDeliveryContent> {
         govId = getGovernorateIdByName(govName);
       }
     } else {
-      CustomSnackBar.show(context, localizations.select_or_enter_address_text);
+      CustomSnackBar.show(context, context.l10n.select_or_enter_address_text);
       return;
     }
 
@@ -300,57 +297,48 @@ class _CashOnDeliveryContentState extends State<_CashOnDeliveryContent> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-
-    return Scaffold(
-      appBar: AppBar(title: Text(localizations.cash_on_delivery_text)),
-      body: InternetStateManager(
-        onRestoreInternetConnection: () {
-          setState(() {
-            _addressesFuture = _fetchAddresses();
-          });
-          _formStateNotifier.value = _formStateNotifier.value.copyWith(
-            isLoadingShipping: true,
-          );
-        },
-        child: SafeArea(
-          child: Form(
-            key: _formKey,
-            child: SingleChildScrollView(
-              padding: EdgeInsetsDirectional.symmetric(
-                horizontal: 10.toW,
-                vertical: 18.toH,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _buildAddressSection(context, localizations, theme),
-                  SizedBox(height: 12.toH),
-                  _buildNameField(localizations, theme),
-                  SizedBox(height: 12.toH),
-                  _buildPhoneField(localizations, theme),
-                  SizedBox(height: 16.toH),
-                  _buildPriceSection(context, localizations, theme),
-                ],
-              ),
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: Text(context.l10n.cash_on_delivery_text)),
+    body: InternetStateManager(
+      onRestoreInternetConnection: () {
+        setState(() {
+          _addressesFuture = _fetchAddresses();
+        });
+        _formStateNotifier.value = _formStateNotifier.value.copyWith(
+          isLoadingShipping: true,
+        );
+      },
+      child: SafeArea(
+        child: Form(
+          key: _formKey,
+          child: SingleChildScrollView(
+            padding: EdgeInsetsDirectional.symmetric(
+              horizontal: 10.toW,
+              vertical: 18.toH,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _buildAddressSection(context),
+                SizedBox(height: 12.toH),
+                _buildNameField(context),
+                SizedBox(height: 12.toH),
+                _buildPhoneField(context),
+                SizedBox(height: 16.toH),
+                _buildPriceSection(context),
+              ],
             ),
           ),
         ),
       ),
-      bottomNavigationBar: _buildSubmitButton(context, localizations),
-    );
-  }
+    ),
+    bottomNavigationBar: _buildSubmitButton(context),
+  );
 
-  Widget _buildAddressSection(
-    BuildContext context,
-    AppLocalizations localizations,
-    ThemeData theme,
-  ) => Column(
+  Widget _buildAddressSection(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      Text(localizations.address_text, style: theme.textTheme.titleMedium),
+      Text(context.l10n.address_text, style: context.textTheme.titleMedium),
       SizedBox(height: 8.toH),
 
       // FutureBuilder for initial load only
@@ -404,7 +392,6 @@ class _CashOnDeliveryContentState extends State<_CashOnDeliveryContent> {
                       cityController: _tempCityController,
                       streetController: _tempStreetController,
                       validator: _validateAddress,
-                      theme: theme,
                     ),
                 ],
               ),
@@ -415,31 +402,25 @@ class _CashOnDeliveryContentState extends State<_CashOnDeliveryContent> {
     ],
   );
 
-  Widget _buildNameField(AppLocalizations localizations, ThemeData theme) =>
-      CustomFormField(
-        controller: _fullNameController,
-        hint: localizations.enter_full_name_text,
-        theme: theme,
-        validator: _validateName,
-      );
+  Widget _buildNameField(BuildContext context) => CustomFormField(
+    controller: _fullNameController,
+    hint: context.l10n.enter_full_name_text,
 
-  Widget _buildPhoneField(AppLocalizations localizations, ThemeData theme) =>
-      CustomFormField(
-        controller: _phoneController,
-        hint: localizations.phone_number_text,
-        theme: theme,
-        validator: _validatePhone,
-        keyboardType: TextInputType.phone,
-      );
+    validator: _validateName,
+  );
 
-  Widget _buildPriceSection(
-    BuildContext context,
-    AppLocalizations localizations,
-    ThemeData theme,
-  ) => Column(
+  Widget _buildPhoneField(BuildContext context) => CustomFormField(
+    controller: _phoneController,
+    hint: context.l10n.phone_number_text,
+
+    validator: _validatePhone,
+    keyboardType: TextInputType.phone,
+  );
+
+  Widget _buildPriceSection(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      Text(localizations.prices_text, style: theme.textTheme.titleMedium),
+      Text(context.l10n.prices_text, style: context.textTheme.titleMedium),
       SizedBox(height: 12.toH),
 
       // Subtotal
@@ -447,12 +428,12 @@ class _CashOnDeliveryContentState extends State<_CashOnDeliveryContent> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(
-            localizations.price_before_shipping_text,
-            style: theme.textTheme.bodyMedium,
+            context.l10n.price_before_shipping_text,
+            style: context.textTheme.bodyMedium,
           ),
           Text(
-            '${widget.totalPrice} ${localizations.egp_text}',
-            style: theme.textTheme.bodyMedium,
+            '${widget.totalPrice} ${context.l10n.egp_text}',
+            style: context.textTheme.bodyMedium,
           ),
         ],
       ),
@@ -491,8 +472,8 @@ class _CashOnDeliveryContentState extends State<_CashOnDeliveryContent> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      localizations.shipping_fee_text,
-                      style: theme.textTheme.bodyMedium,
+                      context.l10n.shipping_fee_text,
+                      style: context.textTheme.bodyMedium,
                     ),
                     formState.isLoadingShipping
                         ? const SizedBox(
@@ -501,8 +482,8 @@ class _CashOnDeliveryContentState extends State<_CashOnDeliveryContent> {
                             child: CircularProgressIndicator(strokeWidth: 2),
                           )
                         : Text(
-                            '${formState.shippingFee} ${localizations.egp_text}',
-                            style: theme.textTheme.bodyMedium,
+                            '${formState.shippingFee} ${context.l10n.egp_text}',
+                            style: context.textTheme.bodyMedium,
                           ),
                   ],
                 ),
@@ -511,12 +492,12 @@ class _CashOnDeliveryContentState extends State<_CashOnDeliveryContent> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      localizations.total_price_text,
-                      style: theme.textTheme.titleMedium,
+                      context.l10n.total_price_text,
+                      style: context.textTheme.titleMedium,
                     ),
                     Text(
-                      '$total ${localizations.egp_text}',
-                      style: theme.textTheme.titleMedium,
+                      '$total ${context.l10n.egp_text}',
+                      style: context.textTheme.titleMedium,
                     ),
                   ],
                 ),
@@ -528,41 +509,39 @@ class _CashOnDeliveryContentState extends State<_CashOnDeliveryContent> {
     ],
   );
 
-  Widget _buildSubmitButton(
-    BuildContext context,
-    AppLocalizations localizations,
-  ) => BlocConsumer<CheckoutCubit, CheckoutState>(
-    listener: (context, state) {
-      if (state.checkoutStatus == RequestStatus.success) {
-        getIt<CartCubit>().getCart();
-        CustomSnackBar.show(context, state.message ?? '');
-        Navigator.pop(context);
-      } else if (state.checkoutStatus == RequestStatus.failure) {
-        CustomSnackBar.show(
-          context,
-          state.errorMessage ?? localizations.error_occurred_text,
-        );
-      }
-    },
-    builder: (context, state) {
-      final isLoading = state.checkoutStatus == RequestStatus.loading;
-      return SafeArea(
-        child: Padding(
-          padding: EdgeInsetsDirectional.only(
-            start: 16.toW,
-            end: 16.toW,
-            bottom: 6.toH,
-          ),
-          child: CustomButton(
-            text: isLoading
-                ? const CustomLoadingIndicator()
-                : Text(localizations.confirm_order_button_text),
-            onPressed: isLoading ? null : _submitOrder,
-          ),
-        ),
+  Widget _buildSubmitButton(BuildContext context) =>
+      BlocConsumer<CheckoutCubit, CheckoutState>(
+        listener: (context, state) {
+          if (state.checkoutStatus == RequestStatus.success) {
+            getIt<CartCubit>().getCart();
+            CustomSnackBar.show(context, state.message ?? '');
+            Navigator.pop(context);
+          } else if (state.checkoutStatus == RequestStatus.failure) {
+            CustomSnackBar.show(
+              context,
+              state.errorMessage ?? context.l10n.error_occurred_text,
+            );
+          }
+        },
+        builder: (context, state) {
+          final isLoading = state.checkoutStatus == RequestStatus.loading;
+          return SafeArea(
+            child: Padding(
+              padding: EdgeInsetsDirectional.only(
+                start: 16.toW,
+                end: 16.toW,
+                bottom: 6.toH,
+              ),
+              child: CustomButton(
+                text: isLoading
+                    ? const CustomLoadingIndicator()
+                    : Text(context.l10n.confirm_order_button_text),
+                onPressed: isLoading ? null : _submitOrder,
+              ),
+            ),
+          );
+        },
       );
-    },
-  );
 }
 
 // ==================== EXTRACTED WIDGETS ====================
@@ -580,7 +559,11 @@ class _AddressRadioTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ListTile(
     contentPadding: EdgeInsets.zero,
-    leading: Radio<Address>(value: address),
+    leading: Radio<Address>(
+      value: address,
+      groupValue: isSelected ? address : null,
+      onChanged: (_) => onTap(),
+    ),
     title: Text(address.nameAddress),
     subtitle: Text(address.address),
     onTap: onTap,
@@ -596,16 +579,16 @@ class _TemporaryAddressRadioTile extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context)!;
-
-    return ListTile(
-      contentPadding: EdgeInsets.zero,
-      leading: const Radio<bool>(value: true),
-      title: Text(localizations.temporary_address_text),
-      onTap: onTap,
-    );
-  }
+  Widget build(BuildContext context) => ListTile(
+    contentPadding: EdgeInsets.zero,
+    leading: Radio<bool>(
+      value: true,
+      groupValue: isSelected ? true : null,
+      onChanged: (_) => onTap(),
+    ),
+    title: Text(context.l10n.temporary_address_text),
+    onTap: onTap,
+  );
 }
 
 class _TemporaryAddressForm extends StatelessWidget {
@@ -615,74 +598,69 @@ class _TemporaryAddressForm extends StatelessWidget {
     required this.cityController,
     required this.streetController,
     required this.validator,
-    required this.theme,
   });
   final String? selectedGovernorate;
   final ValueChanged<String?> onGovernorateChanged;
   final TextEditingController cityController;
   final TextEditingController streetController;
   final String? Function(String?) validator;
-  final ThemeData theme;
 
   @override
-  Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context)!;
-
-    return Padding(
-      padding: EdgeInsets.only(top: 8.toH),
-      child: Column(
-        children: [
-          DropdownButtonFormField<String>(
-            initialValue: selectedGovernorate,
-            hint: const Text('Select Governorate'),
-            decoration: InputDecoration(
-              contentPadding: EdgeInsets.symmetric(
-                horizontal: 16.toW,
-                vertical: 12.toH,
-              ),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8.0),
+  Widget build(BuildContext context) => Padding(
+    padding: EdgeInsets.only(top: 8.toH),
+    child: Column(
+      children: [
+        DropdownButtonFormField<String>(
+          initialValue: selectedGovernorate,
+          hint: const Text('Select Governorate'),
+          decoration: InputDecoration(
+            contentPadding: EdgeInsets.symmetric(
+              horizontal: 16.toW,
+              vertical: 12.toH,
+            ),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8.0),
+            ),
+          ),
+          items: egyptGovernorates
+              .map(
+                (String value) =>
+                    DropdownMenuItem<String>(value: value, child: Text(value)),
+              )
+              .toList(),
+          onChanged: onGovernorateChanged,
+          validator: (value) => value == null || value.isEmpty
+              ? context.l10n.required_text
+              : null,
+        ),
+        SizedBox(height: 12.toH),
+        Row(
+          children: [
+            Expanded(
+              child: CustomFormField(
+                controller: cityController,
+                hint: 'city',
+                inputFormatters: [AddressFormatter()],
+                validator: validator,
               ),
             ),
-            items: egyptGovernorates
-                .map(
-                  (String value) => DropdownMenuItem<String>(
-                    value: value,
-                    child: Text(value),
-                  ),
-                )
-                .toList(),
-            onChanged: onGovernorateChanged,
-            validator: (value) => value == null || value.isEmpty
-                ? localizations.required_text
-                : null,
-          ),
-          SizedBox(height: 12.toH),
-          Row(
-            children: [
-              Expanded(
-                child: CustomFormField(
-                  controller: cityController,
-                  hint: 'city',
-                  theme: theme,
-                  inputFormatters: [AddressFormatter()],
-                  validator: validator,
-                ),
+            SizedBox(width: 6.toW),
+            Expanded(
+              child: CustomFormField(
+                controller: streetController,
+                hint: context.l10n.enter_address_text,
+                label: context.l10n.address_text,
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return context.l10n.required_field_text;
+                  }
+                  return null;
+                },
               ),
-              SizedBox(width: 6.toW),
-              Expanded(
-                child: CustomFormField(
-                  controller: streetController,
-                  hint: 'street',
-                  theme: theme,
-                  inputFormatters: [AddressFormatter()],
-                  validator: validator,
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
+            ),
+          ],
+        ),
+      ],
+    ),
+  );
 }

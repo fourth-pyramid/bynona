@@ -3,12 +3,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:internet_state_manager/internet_state_manager.dart';
 
 import '../../../core/di/locator.dart';
+import '../../../core/utils/context_extensions.dart';
 import '../../../core/utils/responsive_helper.dart';
 import '../../../core/widgets/custom_loading_indicator.dart';
-import '../../../l10n/app_localizations.dart';
 import '../services/category_items_service.dart';
 import '../viewmodels/category_items_cubit.dart';
 import '../viewmodels/category_items_state.dart';
+import 'widgets/category_items_empty_state.dart';
 import 'widgets/category_items_grid.dart';
 import 'widgets/search_and_filters.dart';
 
@@ -61,19 +62,18 @@ class _CategoryItemsViewState extends State<CategoryItemsView> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final localizations = AppLocalizations.of(context)!;
 
     // Determine the title based on fetch type
     String title;
     switch (widget.fetchType) {
       case ItemFetchType.category:
-        title = widget.categoryName ?? localizations.products_plural_text;
+        title = widget.categoryName ?? context.l10n.products_plural_text;
         break;
       case ItemFetchType.recently:
-        title = localizations.recently_arrived_text;
+        title = context.l10n.recently_arrived_text;
         break;
       case ItemFetchType.offers:
-        title = localizations.offers_discount_text;
+        title = context.l10n.offers_discount_text;
         break;
     }
 
@@ -105,6 +105,7 @@ class _CategoryItemsViewState extends State<CategoryItemsView> {
                     state: state,
                     theme: theme,
                     scrollController: _scrollController,
+                    emptyWidget: const CategoryItemsEmptyState(),
                   ),
                   if (state.status == CategoryItemsStatus.success &&
                       !state.hasReachedMax)

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/utils/context_extensions.dart';
 import '../../../../core/utils/navigation_helper.dart';
 import '../../../../core/utils/responsive_helper.dart';
 import '../../../../core/widgets/custom_button.dart';
 import '../../../../core/widgets/custom_faded_button.dart';
-import '../../../../l10n/app_localizations.dart';
 import '../../models/cart_response.dart';
 import 'cash_on_delivery.dart';
 
@@ -15,8 +15,6 @@ class CartInformation extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final localizations = AppLocalizations.of(context)!;
     final itemCount = cart.items.fold<int>(
       0,
       (sum, item) => sum + item.quantity,
@@ -39,26 +37,26 @@ class CartInformation extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                localizations.order_value_text,
-                style: theme.textTheme.titleMedium,
+                context.l10n.order_value_text,
+                style: context.theme.textTheme.titleMedium,
               ),
               const SizedBox(width: 6),
               Text(
-                '${totalPrice.toStringAsFixed(2)}${localizations.currency_text} ',
-                style: theme.textTheme.titleMedium,
+                '${totalPrice.toStringAsFixed(2)}${context.l10n.currency_text} ',
+                style: context.theme.textTheme.titleMedium,
               ),
               const Spacer(),
               Text(
-                '($itemCount ${localizations.products_plural_text})',
-                style: theme.textTheme.titleMedium,
+                '($itemCount ${context.l10n.products_plural_text})',
+                style: context.theme.textTheme.titleMedium,
               ),
             ],
           ),
           Padding(
             padding: EdgeInsetsDirectional.symmetric(vertical: 6.toH),
             child: Text(
-              localizations.delivery_charges_notice_text,
-              style: theme.textTheme.bodyMedium,
+              context.l10n.delivery_charges_notice_text,
+              style: context.theme.textTheme.bodyMedium,
             ),
           ),
 
@@ -69,7 +67,7 @@ class CartInformation extends StatelessWidget {
                 Flexible(
                   flex: 3,
                   child: CustomFadeButton(
-                    text: localizations.continue_shopping_text,
+                    text: context.l10n.continue_shopping_text,
                     onPressed: gnToHome ?? () {},
                   ),
                 ),
@@ -77,7 +75,7 @@ class CartInformation extends StatelessWidget {
                 Flexible(
                   flex: 2,
                   child: CustomButton(
-                    text: Text(localizations.checkout_text),
+                    text: Text(context.l10n.checkout_text),
                     onPressed: () {
                       navigateWithTransition(
                         context,

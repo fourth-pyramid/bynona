@@ -1,11 +1,9 @@
 import 'package:equatable/equatable.dart';
-import 'package:meta/meta.dart';
 
 import '../model/notification_model.dart';
 
 enum NotificationStatus { initial, loading, success, failure }
 
-@immutable
 class NotificationState extends Equatable {
   const NotificationState({
     this.status = NotificationStatus.initial,

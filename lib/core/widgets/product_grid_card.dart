@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../features/product/model/product.dart';
 import '../../features/product/view/product_details_view.dart';
-import '../../l10n/app_localizations.dart';
+import '../utils/context_extensions.dart';
 import '../utils/navigation_helper.dart';
 import 'app_grid_card.dart';
 import 'favorite_button.dart';
@@ -14,7 +14,6 @@ class ProductGridCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context)!;
     final activeOffer = product.offers?.firstOrNull;
     final price = double.tryParse(product.displayPrice) ?? 0;
     double? discountedPrice;
@@ -33,8 +32,8 @@ class ProductGridCard extends StatelessWidget {
           : product.displayPrice,
       oldPrice: discountedPrice != null ? product.displayPrice : null,
       discount: discountPercentage,
-      discountLabel: localizations.discount_text,
-      priceLabel: localizations.egp_text,
+      discountLabel: context.l10n.discount_text,
+      priceLabel: context.l10n.egp_text,
       favoriteButton: FavoriteButton(productId: product.id, product: product),
       onTap: () => navigateWithTransition(
         context,

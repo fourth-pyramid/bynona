@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../core/utils/context_extensions.dart';
 import '../../../../core/widgets/custom_loading_indicator.dart';
 import '../../viewmodels/home_cubit.dart';
 import '../../viewmodels/home_state.dart';
@@ -21,9 +22,7 @@ class HomeBannerSlider extends StatelessWidget {
         return SizedBox(
           height: 150.h,
           child: Center(
-            child: CustomLoadingIndicator(
-              color: Theme.of(context).primaryColor,
-            ),
+            child: CustomLoadingIndicator(color: context.theme.primaryColor),
           ),
         );
       }
@@ -34,7 +33,10 @@ class HomeBannerSlider extends StatelessWidget {
           child: Center(
             child: Text(
               state.errorMessage ?? 'Failed to load banners',
-              style: TextStyle(color: Colors.red, fontSize: 12.sp),
+              style: TextStyle(
+                color: context.colorScheme.error,
+                fontSize: 12.sp,
+              ),
             ),
           ),
         );
@@ -65,7 +67,7 @@ class HomeBannerSlider extends StatelessWidget {
                           fit: BoxFit.cover,
                           placeholder: (context, url) => Center(
                             child: CustomLoadingIndicator(
-                              color: Theme.of(context).primaryColor,
+                              color: context.theme.primaryColor,
                             ),
                           ),
                           errorWidget: (context, url, error) =>
@@ -91,19 +93,19 @@ class HomeBannerSlider extends StatelessWidget {
                             children: [
                               Text(
                                 banner.title,
-                                style: Theme.of(context).textTheme.bodyMedium
-                                    ?.copyWith(
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.bold,
-                                    ),
+                                style: context.textTheme.bodyMedium?.copyWith(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold,
+                                ),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                               ),
                               SizedBox(height: 4.h),
                               Text(
                                 banner.desc,
-                                style: Theme.of(context).textTheme.bodySmall
-                                    ?.copyWith(color: Colors.white),
+                                style: context.textTheme.bodySmall?.copyWith(
+                                  color: Colors.white,
+                                ),
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
                               ),

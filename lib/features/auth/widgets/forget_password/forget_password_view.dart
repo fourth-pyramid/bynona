@@ -2,20 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/di/locator.dart';
+import '../../../../core/utils/context_extensions.dart';
+import '../../../../core/utils/custom_snack_bar.dart';
 import '../../../../core/utils/navigation_helper.dart';
 import '../../../../core/utils/responsive_helper.dart';
-import '../../../../core/utils/custom_snack_bar.dart';
 import '../../../../core/widgets/custom_button.dart';
 import '../../../../core/widgets/custom_form_field.dart';
-import '../../../../l10n/app_localizations.dart';
 import '../../view_model/forgot_password_cubit/forgot_password_cubit.dart';
 import '../../view_model/forgot_password_cubit/forgot_password_state.dart';
 import '../../view_model/otp_cubit/otp_state.dart';
 import 'otp_view.dart';
 
 class ForgetPasswordView extends StatefulWidget {
-  const ForgetPasswordView({required this.localizations, super.key});
-  final AppLocalizations localizations;
+  const ForgetPasswordView({super.key});
 
   @override
   State<ForgetPasswordView> createState() => _ForgetPasswordViewState();
@@ -32,80 +31,74 @@ class _ForgetPasswordViewState extends State<ForgetPasswordView> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final localizations = widget.localizations;
-
-    return BlocProvider(
-      create: (_) => getIt<ForgotPasswordCubit>(),
-      child: Scaffold(
-        appBar: AppBar(title: Text(localizations.reset_password_text)),
-        body: SafeArea(
-          child: Padding(
-            padding: EdgeInsetsDirectional.symmetric(
-              horizontal: 25.toW,
-              vertical: 20.toH,
-            ),
-            child: BlocConsumer<ForgotPasswordCubit, ForgotPasswordState>(
-              listener: (context, state) {
-                if (state.status == ForgotPasswordStatus.success) {
-                  navigateWithTransition(
-                    type: TransitionType.fade,
-                    context,
-                    OtpView(
-                      email: _emailController.text,
-                      flowType: OtpFlowType.forgotPassword,
-                    ),
-                  );
-                } else if (state.status == ForgotPasswordStatus.failure) {
-                  CustomSnackBar.show(context, state.message);
-                }
-              },
-              builder: (context, state) {
-                final cubit = context.read<ForgotPasswordCubit>();
-
-                return Form(
-                  key: _formKey,
-                  child: Column(
-                    children: [
-                      CustomFormField(
-                        keyboardType: TextInputType.emailAddress,
-                        controller: _emailController,
-                        hint: localizations.email_text,
-                        theme: theme,
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return localizations.email_validation_error;
-                          }
-
-                          if (!RegExp(
-                            r'^[a-zA-Z0-9._%+-]+@gmail\.com$',
-                          ).hasMatch(value)) {
-                            return localizations.email_validation_error;
-                          }
-
-                          return null;
-                        },
-                      ),
-                      const Spacer(),
-
-                      CustomButton(
-                        isLoading: state.status == ForgotPasswordStatus.loading,
-                        text: Text(localizations.send_button),
-                        onPressed: () {
-                          if (_formKey.currentState!.validate()) {
-                            cubit.sendEmail(_emailController.text);
-                          }
-                        },
-                      ),
-                    ],
+  Widget build(BuildContext context) => BlocProvider(
+    create: (_) => getIt<ForgotPasswordCubit>(),
+    child: Scaffold(
+      appBar: AppBar(title: Text(context.l10n.reset_password_text)),
+      body: SafeArea(
+        child: Padding(
+          padding: EdgeInsetsDirectional.symmetric(
+            horizontal: 25.toW,
+            vertical: 20.toH,
+          ),
+          child: BlocConsumer<ForgotPasswordCubit, ForgotPasswordState>(
+            listener: (context, state) {
+              if (state.status == ForgotPasswordStatus.success) {
+                navigateWithTransition(
+                  type: TransitionType.fade,
+                  context,
+                  OtpView(
+                    email: _emailController.text,
+                    flowType: OtpFlowType.forgotPassword,
                   ),
                 );
-              },
-            ),
+              } else if (state.status == ForgotPasswordStatus.failure) {
+                CustomSnackBar.show(context, state.message);
+              }
+            },
+            builder: (context, state) {
+              final cubit = context.read<ForgotPasswordCubit>();
+
+              return Form(
+                key: _formKey,
+                child: Column(
+                  children: [
+                    CustomFormField(
+                      keyboardType: TextInputType.emailAddress,
+                      controller: _emailController,
+                      hint: context.l10n.email_text,
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return context.l10n.email_validation_error;
+                        }
+
+                        if (!RegExp(
+                          r'^[a-zA-Z0-9._%+-]+@gmail\.com$',
+                        ).hasMatch(value)) {
+                          return context.l10n.email_validation_error;
+                        }
+
+                        return null;
+                      },
+                    ),
+                    const Spacer(),
+
+                    CustomButton(
+                      isLoading: state.status == ForgotPasswordStatus.loading,
+                      text: Text(context.l10n.send_button),
+                      onPressed: () {
+                        if (_formKey.currentState!.validate()) {
+                          cubit.sendEmail(_emailController.text);
+                        }
+                      },
+                    ),
+                  ],
+                ),
+              );
+            },
           ),
         ),
       ),
-    );
-  }
+    ),
+  );
 }

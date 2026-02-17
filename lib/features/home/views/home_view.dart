@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:internet_state_manager/internet_state_manager.dart';
 
+import '../../../../core/utils/context_extensions.dart';
 import '../../search/view/widgets/search_text_field.dart';
 import '../viewmodels/home_cubit.dart';
 import 'widgets/home_all_products_section.dart';
@@ -65,52 +65,46 @@ class _HomeViewState extends State<HomeView> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Scaffold(
-      appBar: AppBar(title: SearchTextField(theme: theme)),
-      body: SafeArea(
-        child: InternetStateManager(
-          onRestoreInternetConnection: _initData,
-          child: RefreshIndicator(
-            onRefresh: () async => context.read<HomeCubit>().fetchAllData(),
-            child: CustomScrollView(
-              controller: _scrollController,
-              slivers: [
-                const SliverToBoxAdapter(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      HomeBannerSlider(),
-                      HomeOffersSection(),
-                      HomeRecentlyAddedSection(),
-                    ],
-                  ),
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const SearchTextField()),
+    body: SafeArea(
+      child: InternetStateManager(
+        onRestoreInternetConnection: _initData,
+        child: RefreshIndicator(
+          onRefresh: () async => context.read<HomeCubit>().fetchAllData(),
+          child: CustomScrollView(
+            controller: _scrollController,
+            slivers: const [
+              SliverToBoxAdapter(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    HomeBannerSlider(),
+                    HomeOffersSection(),
+                    HomeRecentlyAddedSection(),
+                  ],
                 ),
-                SliverPadding(
-                  padding: EdgeInsets.symmetric(horizontal: 16.0.w),
-                  sliver: const HomeAllProductsSection(),
-                ),
-              ],
-            ),
+              ),
+              HomeAllProductsSection(),
+            ],
           ),
         ),
       ),
-      floatingActionButton: _showBackToTopButton
-          ? FloatingActionButton(
-              mini: true,
-              backgroundColor: theme.primaryColor.withValues(alpha: 0.5),
-              onPressed: () {
-                _scrollController.animateTo(
-                  0,
-                  duration: const Duration(milliseconds: 500),
-                  curve: Curves.easeInOut,
-                );
-              },
-              child: const Icon(Icons.arrow_upward, color: Colors.white),
-            )
-          : null,
-      floatingActionButtonLocation: FloatingActionButtonLocation.miniEndFloat,
-    );
-  }
+    ),
+    floatingActionButton: _showBackToTopButton
+        ? FloatingActionButton(
+            mini: true,
+            backgroundColor: context.colorScheme.primary.withValues(alpha: 0.5),
+            onPressed: () {
+              _scrollController.animateTo(
+                0,
+                duration: const Duration(milliseconds: 500),
+                curve: Curves.easeInOut,
+              );
+            },
+            child: const Icon(Icons.arrow_upward, color: Colors.white),
+          )
+        : null,
+    floatingActionButtonLocation: FloatingActionButtonLocation.miniEndFloat,
+  );
 }

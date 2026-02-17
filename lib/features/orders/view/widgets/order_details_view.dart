@@ -5,6 +5,7 @@ import 'package:internet_state_manager/internet_state_manager.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/di/locator.dart';
+import '../../../../core/utils/context_extensions.dart';
 import '../../../../core/utils/responsive_helper.dart';
 import '../../../../core/widgets/divider.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -21,7 +22,7 @@ class OrderDetailsView extends StatelessWidget {
     create: (context) => getIt<OrderDetailsCubit>()..getOrderDetails(orderId),
     child: Scaffold(
       appBar: AppBar(
-        title: Text(AppLocalizations.of(context)!.order_details_text),
+        title: Text(context.l10n.order_details_text),
         centerTitle: true,
       ),
       body: BlocBuilder<OrderDetailsCubit, OrderDetailsState>(
@@ -37,8 +38,6 @@ class OrderDetailsView extends StatelessWidget {
               0.0,
               (sum, product) => sum + product.total,
             );
-            final theme = Theme.of(context);
-            final localizations = AppLocalizations.of(context)!;
 
             return InternetStateManager(
               onRestoreInternetConnection: () =>
@@ -89,7 +88,10 @@ class OrderDetailsView extends StatelessWidget {
                                       children: [
                                         Text(
                                           product.productName,
-                                          style: theme.textTheme.titleMedium
+                                          style: context
+                                              .theme
+                                              .textTheme
+                                              .titleMedium
                                               ?.copyWith(
                                                 fontWeight: FontWeight.bold,
                                               ),
@@ -98,13 +100,19 @@ class OrderDetailsView extends StatelessWidget {
                                         ),
                                         SizedBox(height: 4.toH),
                                         Text(
-                                          '${localizations.order_number_text}: ${order.orderNumber}',
-                                          style: theme.textTheme.bodySmall
+                                          '${context.l10n.order_number_text}: ${order.orderNumber}',
+                                          style: context
+                                              .theme
+                                              .textTheme
+                                              .bodySmall
                                               ?.copyWith(color: Colors.grey),
                                         ),
                                         Text(
-                                          '${localizations.order_date_text}: ${DateFormat('yyyy-MM-dd').format(order.createdAt)}',
-                                          style: theme.textTheme.bodySmall
+                                          '${context.l10n.order_date_text}: ${DateFormat('yyyy-MM-dd').format(order.createdAt)}',
+                                          style: context
+                                              .theme
+                                              .textTheme
+                                              .bodySmall
                                               ?.copyWith(color: Colors.grey),
                                         ),
                                         SizedBox(height: 8.toH),
@@ -124,7 +132,9 @@ class OrderDetailsView extends StatelessWidget {
                                                           vertical: 2.toH,
                                                         ),
                                                     decoration: BoxDecoration(
-                                                      color: theme.primaryColor
+                                                      color: context
+                                                          .theme
+                                                          .primaryColor
                                                           .withAlpha(
                                                             (0.1 * 255).toInt(),
                                                           ),
@@ -135,11 +145,13 @@ class OrderDetailsView extends StatelessWidget {
                                                     ),
                                                     child: Text(
                                                       '${entry.key}: ${entry.value ?? ""}',
-                                                      style: theme
+                                                      style: context
+                                                          .theme
                                                           .textTheme
                                                           .bodySmall
                                                           ?.copyWith(
-                                                            color: theme
+                                                            color: context
+                                                                .theme
                                                                 .primaryColor,
                                                             fontWeight:
                                                                 FontWeight.bold,
@@ -153,12 +165,14 @@ class OrderDetailsView extends StatelessWidget {
                                             product.attributes!.isNotEmpty)
                                           SizedBox(height: 8.toH),
                                         Text(
-                                          '${localizations.quantity_text}: ${product.quantity}',
-                                          style: theme.textTheme.bodySmall,
+                                          '${context.l10n.quantity_text}: ${product.quantity}',
+                                          style:
+                                              context.theme.textTheme.bodySmall,
                                         ),
                                         Text(
-                                          '${localizations.unit_price_text}: ${product.price} ${localizations.currency_text}',
-                                          style: theme.textTheme.bodySmall,
+                                          '${context.l10n.unit_price_text}: ${product.price} ${context.l10n.currency_text}',
+                                          style:
+                                              context.theme.textTheme.bodySmall,
                                         ),
                                       ],
                                     ),
@@ -178,28 +192,27 @@ class OrderDetailsView extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              localizations.shipping_address_text,
-                              style: theme.textTheme.titleMedium?.copyWith(
-                                fontWeight: FontWeight.bold,
-                              ),
+                              context.l10n.shipping_address_text,
+                              style: context.theme.textTheme.titleMedium
+                                  ?.copyWith(fontWeight: FontWeight.bold),
                             ),
                             SizedBox(height: 8.toH),
                             _buildInfoRow(
-                              localizations.recipient_name_text,
+                              context.l10n.recipient_name_text,
                               order.userName,
-                              theme,
+                              context.theme,
                             ),
                             _buildInfoRow(
-                              localizations.address_text,
+                              context.l10n.address_text,
                               order.userAddress,
-                              theme,
+                              context.theme,
                             ),
                             _buildInfoRow(
-                              localizations.phone_text,
+                              context.l10n.phone_text,
                               order.userPhone.startsWith('+20')
                                   ? order.userPhone.replaceFirst('+2', '')
                                   : order.userPhone,
-                              theme,
+                              context.theme,
                             ),
                             const CustomDivier(),
                           ],
@@ -211,17 +224,16 @@ class OrderDetailsView extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              localizations.price_summary_text,
-                              style: theme.textTheme.titleMedium?.copyWith(
-                                fontWeight: FontWeight.bold,
-                              ),
+                              context.l10n.price_summary_text,
+                              style: context.theme.textTheme.titleMedium
+                                  ?.copyWith(fontWeight: FontWeight.bold),
                             ),
                             SizedBox(height: 12.toH),
                             _buildPriceRow(
                               subtotal: computedSubtotal,
                               shipping: double.parse(order.shipping),
-                              theme: theme,
-                              localizations: localizations,
+                              theme: context.theme,
+                              localizations: context.l10n,
                             ),
                           ],
                         ),

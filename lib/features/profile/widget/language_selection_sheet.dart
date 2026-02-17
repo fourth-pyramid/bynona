@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../l10n/app_localizations.dart';
+import '../../../../core/utils/context_extensions.dart';
 import '../../setting_profile/view_model/language_cubit/language_cubit.dart';
 
 class LanguageSelectionSheet extends StatelessWidget {
@@ -16,14 +16,14 @@ class LanguageSelectionSheet extends StatelessWidget {
             children: [
               _buildLanguageOption(
                 context,
-                title: AppLocalizations.of(context)!.english_text,
+                title: context.l10n.english_text,
                 value: const Locale('en'),
                 groupValue: currentLocale,
                 flagText: '🇺🇸',
               ),
               _buildLanguageOption(
                 context,
-                title: AppLocalizations.of(context)!.arabic_text,
+                title: context.l10n.arabic_text,
                 value: const Locale('ar'),
                 groupValue: currentLocale,
                 flagText: '🇪🇬',
@@ -54,13 +54,13 @@ class LanguageSelectionSheet extends StatelessWidget {
       leading: Text(flagText, style: const TextStyle(fontSize: 24)),
       title: Text(
         title,
-        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-          color: isSelected ? Theme.of(context).primaryColor : null,
+        style: context.theme.textTheme.bodyLarge?.copyWith(
+          color: isSelected ? context.theme.primaryColor : null,
           fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
         ),
       ),
       trailing: isSelected
-          ? Icon(Icons.check_circle, color: Theme.of(context).primaryColor)
+          ? Icon(Icons.check_circle, color: context.theme.primaryColor)
           : null,
     );
   }

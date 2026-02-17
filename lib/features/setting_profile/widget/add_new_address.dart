@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
+
+import '../../../core/service/dio_helper.dart';
+import '../../../core/utils/address_formatter.dart';
+import '../../../core/utils/context_extensions.dart';
+import '../../../core/utils/governorates_data.dart';
 import '../../../core/utils/responsive_helper.dart';
 import '../../../core/widgets/custom_button.dart';
-import '../../../l10n/app_localizations.dart';
-import '../../../core/utils/governorates_data.dart';
-import '../../../core/utils/address_formatter.dart';
 import '../../../core/widgets/custom_form_field.dart';
-import '../../../core/service/dio_helper.dart';
 import '../model/address_model.dart';
 
 class AddNewAddress extends StatefulWidget {
@@ -114,133 +115,125 @@ class _AddNewAddressState extends State<AddNewAddress> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          widget.address == null
-              ? localizations.add_new_address_text
-              : localizations.edit_address_title_text,
-        ),
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(
+      title: Text(
+        widget.address == null
+            ? context.l10n.add_new_address_text
+            : context.l10n.edit_address_title_text,
       ),
-      body: SingleChildScrollView(
-        padding: EdgeInsets.all(16.toW),
-        child: Form(
-          key: _formKey,
-          child: Column(
-            children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: CustomFormField(
-                      theme: theme,
-                      controller: _nameController,
-                      focusNode: _nameFocus,
-                      hint: localizations.address_name_text,
-                      validator: (value) => value == null || value.isEmpty
-                          ? localizations.required_text
-                          : null,
-                    ),
+    ),
+    body: SingleChildScrollView(
+      padding: EdgeInsets.all(16.toW),
+      child: Form(
+        key: _formKey,
+        child: Column(
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: CustomFormField(
+                    controller: _nameController,
+                    focusNode: _nameFocus,
+                    hint: context.l10n.address_name_text,
+                    validator: (value) => value == null || value.isEmpty
+                        ? context.l10n.required_text
+                        : null,
                   ),
-                  SizedBox(width: 8.toW),
-                  Expanded(
-                    child: ValueListenableBuilder<String?>(
-                      valueListenable: _selectedGovernorateNotifier,
-                      builder: (context, selectedGovernorate, _) =>
-                          DropdownButtonFormField<String>(
-                            initialValue: selectedGovernorate,
-                            decoration: InputDecoration(
-                              labelText: 'المحافظة',
-                              contentPadding: EdgeInsets.symmetric(
-                                horizontal: 16.toW,
-                                vertical: 12.toH,
-                              ),
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(8.0),
-                              ),
+                ),
+                SizedBox(width: 8.toW),
+                Expanded(
+                  child: ValueListenableBuilder<String?>(
+                    valueListenable: _selectedGovernorateNotifier,
+                    builder: (context, selectedGovernorate, _) =>
+                        DropdownButtonFormField<String>(
+                          initialValue: selectedGovernorate,
+                          decoration: InputDecoration(
+                            labelText: 'المحافظة',
+                            contentPadding: EdgeInsets.symmetric(
+                              horizontal: 16.toW,
+                              vertical: 12.toH,
                             ),
-                            items: governorates
-                                .map(
-                                  (String value) => DropdownMenuItem<String>(
-                                    value: value,
-                                    child: Text(value),
-                                  ),
-                                )
-                                .toList(),
-                            onChanged: (val) {
-                              _selectedGovernorateNotifier.value = val;
-                            },
-                            validator: (value) => value == null || value.isEmpty
-                                ? localizations.required_text
-                                : null,
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(8.0),
+                            ),
                           ),
-                    ),
+                          items: governorates
+                              .map(
+                                (String value) => DropdownMenuItem<String>(
+                                  value: value,
+                                  child: Text(value),
+                                ),
+                              )
+                              .toList(),
+                          onChanged: (val) {
+                            _selectedGovernorateNotifier.value = val;
+                          },
+                          validator: (value) => value == null || value.isEmpty
+                              ? context.l10n.required_text
+                              : null,
+                        ),
                   ),
-                ],
-              ),
+                ),
+              ],
+            ),
 
-              SizedBox(height: 12.toH),
-              CustomFormField(
-                theme: theme,
-                controller: _cityController,
-                focusNode: _cityFocus,
-                hint: 'المدينه',
-                inputFormatters: [AddressFormatter()],
-                validator: (value) => value == null || value.isEmpty
-                    ? localizations.required_text
-                    : null,
-              ),
-              SizedBox(height: 12.toH),
-              CustomFormField(
-                theme: theme,
-                controller: _streetController,
-                focusNode: _streetFocus,
-                hint: 'الشارع',
-                inputFormatters: [AddressFormatter()],
-                validator: (value) => value == null || value.isEmpty
-                    ? localizations.required_text
-                    : null,
-              ),
-              SizedBox(height: 24.toH),
-            ],
-          ),
+            SizedBox(height: 12.toH),
+            CustomFormField(
+              controller: _cityController,
+              focusNode: _cityFocus,
+              hint: 'المدينه',
+              inputFormatters: [AddressFormatter()],
+              validator: (value) => value == null || value.isEmpty
+                  ? context.l10n.required_text
+                  : null,
+            ),
+            SizedBox(height: 12.toH),
+            CustomFormField(
+              controller: _streetController,
+              focusNode: _streetFocus,
+              hint: 'الشارع',
+              inputFormatters: [AddressFormatter()],
+              validator: (value) => value == null || value.isEmpty
+                  ? context.l10n.required_text
+                  : null,
+            ),
+            SizedBox(height: 24.toH),
+          ],
         ),
       ),
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: const EdgeInsetsDirectional.only(
-            start: 16.0,
-            end: 16.0,
-            bottom: 16.0,
-          ),
-          child: ValueListenableBuilder<bool>(
-            valueListenable: _isLoadingNotifier,
-            builder: (context, isLoading, _) => CustomButton(
-              isLoading: isLoading,
-              onPressed: () async {
-                _isLoadingNotifier.value = true;
+    ),
+    bottomNavigationBar: SafeArea(
+      child: Padding(
+        padding: const EdgeInsetsDirectional.only(
+          start: 16.0,
+          end: 16.0,
+          bottom: 16.0,
+        ),
+        child: ValueListenableBuilder<bool>(
+          valueListenable: _isLoadingNotifier,
+          builder: (context, isLoading, _) => CustomButton(
+            isLoading: isLoading,
+            onPressed: () async {
+              _isLoadingNotifier.value = true;
 
-                try {
-                  final success = await _submitForm();
-                  if (success && context.mounted) {
-                    Navigator.pop(context, true);
-                  }
-                } finally {
-                  _isLoadingNotifier.value = false;
+              try {
+                final success = await _submitForm();
+                if (success && context.mounted) {
+                  Navigator.pop(context, true);
                 }
-              },
-              text: Text(
-                widget.address == null
-                    ? localizations.add_text
-                    : localizations.edit_text,
-              ),
+              } finally {
+                _isLoadingNotifier.value = false;
+              }
+            },
+            text: Text(
+              widget.address == null
+                  ? context.l10n.add_text
+                  : context.l10n.edit_text,
             ),
           ),
         ),
       ),
-    );
-  }
+    ),
+  );
 }

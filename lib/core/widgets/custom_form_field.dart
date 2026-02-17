@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../../l10n/app_localizations.dart';
+import '../utils/context_extensions.dart';
 import '../utils/responsive_helper.dart';
 
 class CustomFormField extends StatelessWidget {
   const CustomFormField({
-    required this.theme,
     super.key,
     this.controller,
     this.focusNode,
@@ -21,6 +20,7 @@ class CustomFormField extends StatelessWidget {
     this.obscureText = false,
     this.readOnly = false,
     this.inputFormatters,
+    @Deprecated('Use context.theme instead') this.theme,
   });
 
   final TextEditingController? controller;
@@ -35,43 +35,39 @@ class CustomFormField extends StatelessWidget {
   final TextInputType keyboardType;
   final bool obscureText;
   final bool readOnly;
-  final ThemeData theme;
+  final ThemeData? theme; // Made optional to support migration
   final List<TextInputFormatter>? inputFormatters;
 
   @override
-  Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context)!;
+  Widget build(BuildContext context) => TextFormField(
+    focusNode: focusNode,
+    onTapOutside: (event) => FocusScope.of(context).unfocus(),
+    controller: controller,
+    keyboardType: keyboardType,
+    obscureText: obscureText,
+    readOnly: readOnly,
+    onTap: onTap,
+    onChanged: onChanged,
 
-    return TextFormField(
-      focusNode: focusNode,
-      onTapOutside: (event) => FocusScope.of(context).unfocus(),
-      controller: controller,
-      keyboardType: keyboardType,
-      obscureText: obscureText,
-      readOnly: readOnly,
-      onTap: onTap,
-      onChanged: onChanged,
+    validator:
+        validator ??
+        ((value) {
+          if (value == null || value.trim().isEmpty) {
+            return context.l10n.required_field_text;
+          }
+          return null;
+        }),
 
-      validator:
-          validator ??
-          ((value) {
-            if (value == null || value.trim().isEmpty) {
-              return localizations.required_field_text;
-            }
-            return null;
-          }),
-
-      style: theme.textTheme.titleMedium,
-      decoration: InputDecoration(
-        labelText: hint,
-        filled: true,
-        prefixIcon: prefixIcon,
-        suffixIcon: suffixIcon,
-        contentPadding: EdgeInsetsDirectional.symmetric(
-          horizontal: 16.toW,
-          vertical: 14.toH,
-        ),
+    style: context.textTheme.titleMedium,
+    decoration: InputDecoration(
+      labelText: hint,
+      filled: true,
+      prefixIcon: prefixIcon,
+      suffixIcon: suffixIcon,
+      contentPadding: EdgeInsetsDirectional.symmetric(
+        horizontal: 16.toW,
+        vertical: 14.toH,
       ),
-    );
-  }
+    ),
+  );
 }

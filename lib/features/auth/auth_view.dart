@@ -1,10 +1,9 @@
-import 'package:internet_state_manager/internet_state_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:internet_state_manager/internet_state_manager.dart';
 
 import '../../core/di/locator.dart';
 import '../notification/service/push_notification_service.dart';
-import '../../l10n/app_localizations.dart';
 import 'view_model/login_cubit/login_cubit.dart';
 import 'view_model/signup_cubit/signup_cubit.dart';
 import 'widgets/auth_header.dart';
@@ -38,37 +37,31 @@ class _AuthViewState extends State<AuthView> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context)!;
-    return Scaffold(
-      body: InternetStateManager(
-        onRestoreInternetConnection: () {},
-        child: ValueListenableBuilder<bool>(
-          valueListenable: _isLoginNotifier,
-          builder: (context, isLogin, _) => Column(
-            children: [
-              AuthHeader(
-                isLogin: isLogin,
-                onTabChanged: (value) {
-                  _isLoginNotifier.value = value;
-                },
-                localizations: localizations,
+  Widget build(BuildContext context) => Scaffold(
+    body: InternetStateManager(
+      onRestoreInternetConnection: () {},
+      child: ValueListenableBuilder<bool>(
+        valueListenable: _isLoginNotifier,
+        builder: (context, isLogin, _) => Column(
+          children: [
+            AuthHeader(
+              isLogin: isLogin,
+              onTabChanged: (value) {
+                _isLoginNotifier.value = value;
+              },
+            ),
+            MultiBlocProvider(
+              providers: [
+                BlocProvider(create: (context) => getIt<LoginCubit>()),
+                BlocProvider(create: (context) => getIt<SignupCubit>()),
+              ],
+              child: Expanded(
+                child: isLogin ? const LoginForm() : const SignupForm(),
               ),
-              MultiBlocProvider(
-                providers: [
-                  BlocProvider(create: (context) => getIt<LoginCubit>()),
-                  BlocProvider(create: (context) => getIt<SignupCubit>()),
-                ],
-                child: Expanded(
-                  child: isLogin
-                      ? LoginForm(localizations: localizations)
-                      : SignupForm(localizations: localizations),
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
-    );
-  }
+    ),
+  );
 }

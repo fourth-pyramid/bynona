@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+
+import '../../../../core/utils/context_extensions.dart';
 import '../../../../core/utils/responsive_helper.dart';
-import '../../../../l10n/app_localizations.dart';
 import '../../model/product_details_response.dart';
 import 'review_summary_card.dart';
 import 'stars_widget.dart';
@@ -12,8 +13,6 @@ class ProductReviewsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final localizations = AppLocalizations.of(context)!;
     final reviews = product.reviews ?? [];
 
     if (reviews.isEmpty) {
@@ -23,8 +22,8 @@ class ProductReviewsSection extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              localizations.no_reviews_yet_text,
-              style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey),
+              context.l10n.no_reviews_yet_text,
+              style: context.textTheme.bodyMedium?.copyWith(color: Colors.grey),
             ),
           ],
         ),
@@ -45,10 +44,9 @@ class ProductReviewsSection extends StatelessWidget {
 }
 
 class _ReviewItem extends StatelessWidget {
-  const _ReviewItem({required this.review, required this.theme});
+  const _ReviewItem({required this.review});
 
   final ProductReview review;
-  final ThemeData theme;
 
   String formatDate(String date) {
     final DateTime parsedDate = DateTime.parse(date);
@@ -62,7 +60,7 @@ class _ReviewItem extends StatelessWidget {
     margin: EdgeInsets.only(bottom: 12.toH),
     padding: EdgeInsets.all(12.toW),
     decoration: BoxDecoration(
-      color: theme.cardColor,
+      color: context.theme.cardColor,
       borderRadius: BorderRadius.circular(8.toR),
     ),
     child: Column(
@@ -75,7 +73,7 @@ class _ReviewItem extends StatelessWidget {
               Text(
                 '${review.user?.firstName ?? ''} ${review.user?.lastName ?? ''}'
                     .trim(),
-                style: theme.textTheme.titleSmall?.copyWith(
+                style: context.textTheme.titleSmall?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -85,11 +83,11 @@ class _ReviewItem extends StatelessWidget {
         ),
         SizedBox(height: 8.toH),
         if (review.comment.isNotEmpty)
-          Text(review.comment, style: theme.textTheme.bodyMedium),
+          Text(review.comment, style: context.textTheme.bodyMedium),
         if (review.createdAt != null)
           Text(
             formatDate(review.createdAt!),
-            style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey),
+            style: context.textTheme.bodyMedium?.copyWith(color: Colors.grey),
           ),
       ],
     ),
@@ -103,7 +101,6 @@ class AllReviewsSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final sortedReviews = List<ProductReview>.from(product.reviews ?? [])
       ..sort((a, b) {
         if (a.createdAt == null) return 1;
@@ -111,8 +108,7 @@ class AllReviewsSheet extends StatelessWidget {
         return b.createdAt!.compareTo(a.createdAt!);
       });
 
-    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
-    final reviewsTitle = isArabic ? 'المراجعات' : 'Reviews';
+    final reviewsTitle = context.l10n.product_reviews_text;
 
     return Container(
       padding: EdgeInsets.all(16.toW),
@@ -125,7 +121,7 @@ class AllReviewsSheet extends StatelessWidget {
             children: [
               Text(
                 '$reviewsTitle (${product.reviewsCount})',
-                style: theme.textTheme.titleLarge?.copyWith(
+                style: context.textTheme.titleLarge?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -140,7 +136,7 @@ class AllReviewsSheet extends StatelessWidget {
             child: ListView.builder(
               itemCount: sortedReviews.length,
               itemBuilder: (context, index) =>
-                  _ReviewItem(review: sortedReviews[index], theme: theme),
+                  _ReviewItem(review: sortedReviews[index]),
             ),
           ),
         ],

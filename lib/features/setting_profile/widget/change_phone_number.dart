@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:phone_text_field/phone_text_field.dart';
-import '../../../core/utils/custom_snack_bar.dart';
 
 import '../../../core/service/cache_helper.dart';
+import '../../../core/utils/context_extensions.dart';
+import '../../../core/utils/custom_snack_bar.dart';
 import '../../../core/utils/responsive_helper.dart';
 import '../../../core/widgets/custom_button.dart';
 import '../service/profile_service.dart';
 import '../view_model/profile_cubit/profile_cubit.dart';
-import '../../../l10n/app_localizations.dart';
 
 class ChangePhoneNumber extends StatelessWidget {
   const ChangePhoneNumber({super.key});
@@ -38,92 +38,88 @@ class _ChangePhoneNumberBodyState extends State<_ChangePhoneNumberBody> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-
-    return BlocConsumer<ProfileCubit, ProfileState>(
-      listener: (context, state) {
-        if (state is ProfileUpdated) {
-          CustomSnackBar.show(
-            context,
-            localizations.phone_number_changed_success_text,
-          );
-          Navigator.pop(context);
-        } else if (state is ProfileError) {
-          CustomSnackBar.show(context, state.message);
-        }
-      },
-      builder: (context, state) {
-        final isLoading = state is ProfileUpdating;
-        return Scaffold(
-          appBar: AppBar(title: Text(localizations.edit_phone_text)),
-          body: Form(
-            key: _formKey,
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      PhoneTextField(
-                        invalidNumberMessage:
-                            localizations.phone_number_validation_error,
-                        dialogTitle: '',
-                        initialCountryCode: 'EG',
-                        searchTextStyle: theme.textTheme.titleMedium,
-                        decoration: InputDecoration(
-                          labelText: localizations.phone_number_text,
-                          labelStyle: theme.textTheme.titleMedium,
-                          border: theme.inputDecorationTheme.border,
+  Widget build(BuildContext context) =>
+      BlocConsumer<ProfileCubit, ProfileState>(
+        listener: (context, state) {
+          if (state is ProfileUpdated) {
+            CustomSnackBar.show(
+              context,
+              context.l10n.phone_number_changed_success_text,
+            );
+            Navigator.pop(context);
+          } else if (state is ProfileError) {
+            CustomSnackBar.show(context, state.message);
+          }
+        },
+        builder: (context, state) {
+          final isLoading = state is ProfileUpdating;
+          return Scaffold(
+            appBar: AppBar(title: Text(context.l10n.edit_phone_text)),
+            body: Form(
+              key: _formKey,
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  children: [
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        PhoneTextField(
+                          invalidNumberMessage:
+                              context.l10n.phone_number_validation_error,
+                          dialogTitle: '',
+                          initialCountryCode: 'EG',
+                          searchTextStyle: context.theme.textTheme.titleMedium,
+                          decoration: InputDecoration(
+                            labelText: context.l10n.phone_number_text,
+                            labelStyle: context.theme.textTheme.titleMedium,
+                            border: context.theme.inputDecorationTheme.border,
+                          ),
+                          searchFieldInputDecoration: InputDecoration(
+                            hintText: context.l10n.search_country_text,
+                            border: context.theme.inputDecorationTheme.border,
+                            suffixIcon: const Icon(Icons.search),
+                          ),
+                          onChanged: (phoneNumber) {
+                            _phoneNumberNotifier.value =
+                                phoneNumber.completeNumber;
+                          },
                         ),
-                        searchFieldInputDecoration: InputDecoration(
-                          hintText: localizations.search_country_text,
-                          border: theme.inputDecorationTheme.border,
-                          suffixIcon: const Icon(Icons.search),
-                        ),
-                        onChanged: (phoneNumber) {
-                          _phoneNumberNotifier.value =
-                              phoneNumber.completeNumber;
-                        },
-                      ),
-                    ],
-                  ),
-                ],
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
-          bottomNavigationBar: SafeArea(
-            child: Padding(
-              padding: EdgeInsets.only(
-                left: 16.toW,
-                right: 16.toW,
-                bottom: 8.toH,
-              ),
-              child: CustomButton(
-                isLoading: isLoading,
-                text: Text(localizations.save_text),
-                onPressed: () {
-                  if (_formKey.currentState!.validate()) {
-                    final cubit = context.read<ProfileCubit>();
-                    final currentUser = CacheHelper.getUser();
+            bottomNavigationBar: SafeArea(
+              child: Padding(
+                padding: EdgeInsets.only(
+                  left: 16.toW,
+                  right: 16.toW,
+                  bottom: 8.toH,
+                ),
+                child: CustomButton(
+                  isLoading: isLoading,
+                  text: Text(context.l10n.save_text),
+                  onPressed: () {
+                    if (_formKey.currentState!.validate()) {
+                      final cubit = context.read<ProfileCubit>();
+                      final currentUser = CacheHelper.getUser();
 
-                    if (currentUser != null) {
-                      cubit.updatePhone(phone: _phoneNumberNotifier.value);
-                    } else {
-                      CustomSnackBar.show(
-                        context,
-                        localizations.error_occurred_text,
-                      );
+                      if (currentUser != null) {
+                        cubit.updatePhone(phone: _phoneNumberNotifier.value);
+                      } else {
+                        CustomSnackBar.show(
+                          context,
+                          context.l10n.error_occurred_text,
+                        );
+                      }
                     }
-                  }
-                },
+                  },
+                ),
               ),
             ),
-          ),
-        );
-      },
-    );
-  }
+          );
+        },
+      );
 }

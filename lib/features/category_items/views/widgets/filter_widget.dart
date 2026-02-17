@@ -2,10 +2,10 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/utils/context_extensions.dart';
 import '../../../../core/utils/responsive_helper.dart';
 import '../../../../core/widgets/custom_button.dart';
 import '../../../../core/widgets/custom_modal_sheet.dart';
-import '../../../../l10n/app_localizations.dart';
 import '../../models/attribute_model.dart';
 import '../../models/category_items_response/brand.dart';
 import '../../models/product_models.dart';
@@ -136,123 +136,190 @@ class FilterWidget extends StatelessWidget {
   const FilterWidget({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final localizations = AppLocalizations.of(context)!;
+  Widget build(
+    BuildContext context,
+  ) => BlocBuilder<CategoryItemsCubit, CategoryItemsState>(
+    builder: (context, state) {
+      final hasFilter =
+          state.activeFilter != null && !state.activeFilter!.isEmpty;
 
-    return BlocBuilder<CategoryItemsCubit, CategoryItemsState>(
-      builder: (context, state) {
-        final hasFilter =
-            state.activeFilter != null && !state.activeFilter!.isEmpty;
+      return Expanded(
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            InkWell(
+              borderRadius: BorderRadius.circular(12.toR),
+              onTap: () {
+                final cubit = context.read<CategoryItemsCubit>();
+                showCustomModalBottomSheet(
+                  context: context,
+                  builder: (context) {
+                    final currentFilter = cubit.state.activeFilter;
 
-        return Expanded(
-          child: Stack(
-            clipBehavior: Clip.none,
-            children: [
-              InkWell(
-                borderRadius: BorderRadius.circular(12.toR),
-                onTap: () {
-                  final cubit = context.read<CategoryItemsCubit>();
-                  showCustomModalBottomSheet(
-                    context: context,
-                    builder: (context) {
-                      final currentFilter = cubit.state.activeFilter;
+                    final List<Brand> availableBrands =
+                        cubit.state.globalBrands;
+                    final List<AttributeData> availableAttributes =
+                        cubit.state.globalAttributes;
 
-                      final List<Brand> availableBrands =
-                          cubit.state.globalBrands;
-                      final List<AttributeData> availableAttributes =
-                          cubit.state.globalAttributes;
+                    final minPossible = cubit.state.minPrice;
+                    final maxPossible = cubit.state.maxPrice;
 
-                      final minPossible = cubit.state.minPrice;
-                      final maxPossible = cubit.state.maxPrice;
-
-                      final ValueNotifier<Brand?> selectedBrandNotifier =
-                          ValueNotifier<Brand?>(
-                            availableBrands.any(
+                    final ValueNotifier<Brand?> selectedBrandNotifier =
+                        ValueNotifier<Brand?>(
+                          availableBrands.any(
+                                (b) => b.id == currentFilter?.brandId,
+                              )
+                              ? availableBrands.firstWhere(
                                   (b) => b.id == currentFilter?.brandId,
                                 )
-                                ? availableBrands.firstWhere(
-                                    (b) => b.id == currentFilter?.brandId,
-                                  )
-                                : null,
-                          );
-                      final ValueNotifier<RangeValues> priceRangeNotifier =
-                          ValueNotifier<RangeValues>(
-                            currentFilter?.priceRange ??
-                                RangeValues(minPossible, maxPossible),
-                          );
+                              : null,
+                        );
+                    final ValueNotifier<RangeValues> priceRangeNotifier =
+                        ValueNotifier<RangeValues>(
+                          currentFilter?.priceRange ??
+                              RangeValues(minPossible, maxPossible),
+                        );
 
-                      // Map of attribute key to selected IDs
-                      final Map<String, Set<int>> initialSelections = {};
-                      if (currentFilter?.attributeIds != null) {
-                        // Rebuild the selections map from the flat list of IDs
-                        for (final attr in availableAttributes) {
-                          final matchingIds = attr.values
-                              .where(
-                                (v) =>
-                                    currentFilter!.attributeIds!.contains(v.id),
-                              )
-                              .map((v) => v.id)
-                              .toSet();
-                          if (matchingIds.isNotEmpty) {
-                            initialSelections[attr.key] = matchingIds;
-                          }
+                    // Map of attribute key to selected IDs
+                    final Map<String, Set<int>> initialSelections = {};
+                    if (currentFilter?.attributeIds != null) {
+                      // Rebuild the selections map from the flat list of IDs
+                      for (final attr in availableAttributes) {
+                        final matchingIds = attr.values
+                            .where(
+                              (v) =>
+                                  currentFilter!.attributeIds!.contains(v.id),
+                            )
+                            .map((v) => v.id)
+                            .toSet();
+                        if (matchingIds.isNotEmpty) {
+                          initialSelections[attr.key] = matchingIds;
                         }
                       }
+                    }
 
-                      final ValueNotifier<Map<String, Set<int>>>
-                      selectedAttributesNotifier =
-                          ValueNotifier<Map<String, Set<int>>>(
-                            initialSelections,
-                          );
+                    final ValueNotifier<Map<String, Set<int>>>
+                    selectedAttributesNotifier =
+                        ValueNotifier<Map<String, Set<int>>>(initialSelections);
 
-                      return ValueListenableBuilder<Brand?>(
-                        valueListenable: selectedBrandNotifier,
-                        builder: (context, selectedBrand, _) => ValueListenableBuilder<RangeValues>(
-                          valueListenable: priceRangeNotifier,
-                          builder: (context, priceRange, _) => ValueListenableBuilder<Map<String, Set<int>>>(
-                            valueListenable: selectedAttributesNotifier,
-                            builder: (context, selectedAttributes, _) => Column(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                // Header with close button
-                                Padding(
-                                  padding: EdgeInsetsDirectional.symmetric(
-                                    horizontal: 16.toW,
-                                    vertical: 12.toH,
-                                  ),
-                                  child: Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Text(
-                                        localizations.filter_text,
-                                        style: theme.textTheme.titleLarge
-                                            ?.copyWith(
-                                              fontWeight: FontWeight.bold,
-                                            ),
-                                      ),
-                                      IconButton(
-                                        onPressed: () => Navigator.pop(context),
-                                        icon: Icon(Icons.close, size: 24.toR),
-                                        padding: EdgeInsets.zero,
-                                        constraints: const BoxConstraints(),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                Divider(height: 1.toH),
-
-                                // Scrollable content
-                                Flexible(
-                                  child: SingleChildScrollView(
-                                    child: Column(
-                                      mainAxisSize: MainAxisSize.min,
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
+                    return ValueListenableBuilder<Brand?>(
+                      valueListenable: selectedBrandNotifier,
+                      builder: (context, selectedBrand, _) => ValueListenableBuilder<RangeValues>(
+                        valueListenable: priceRangeNotifier,
+                        builder: (context, priceRange, _) =>
+                            ValueListenableBuilder<Map<String, Set<int>>>(
+                              valueListenable: selectedAttributesNotifier,
+                              builder: (context, selectedAttributes, _) => Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  // Header with close button
+                                  Padding(
+                                    padding: EdgeInsetsDirectional.symmetric(
+                                      horizontal: 16.toW,
+                                      vertical: 12.toH,
+                                    ),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
                                       children: [
-                                        /// Brands
-                                        if (availableBrands.isNotEmpty) ...[
+                                        Text(
+                                          context.l10n.filter_text,
+                                          style: context
+                                              .theme
+                                              .textTheme
+                                              .titleLarge
+                                              ?.copyWith(
+                                                fontWeight: FontWeight.bold,
+                                              ),
+                                        ),
+                                        IconButton(
+                                          onPressed: () =>
+                                              Navigator.pop(context),
+                                          icon: Icon(Icons.close, size: 24.toR),
+                                          padding: EdgeInsets.zero,
+                                          constraints: const BoxConstraints(),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  Divider(height: 1.toH),
+
+                                  // Scrollable content
+                                  Flexible(
+                                    child: SingleChildScrollView(
+                                      child: Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          /// Brands
+                                          if (availableBrands.isNotEmpty) ...[
+                                            Padding(
+                                              padding:
+                                                  EdgeInsetsDirectional.symmetric(
+                                                    horizontal: 12.toW,
+                                                    vertical: 8.toH,
+                                                  ),
+                                              child: Text(
+                                                context.l10n.brand_text,
+                                                style: context
+                                                    .theme
+                                                    .textTheme
+                                                    .titleLarge,
+                                              ),
+                                            ),
+                                            RadioGroup<Brand?>(
+                                              groupValue: selectedBrand,
+                                              onChanged: (value) =>
+                                                  selectedBrandNotifier.value =
+                                                      value,
+                                              child: Column(
+                                                children: [
+                                                  // Add "All Brands" option
+                                                  const RadioListTile<Brand?>(
+                                                    value: null,
+                                                    title: Text('All Brands'),
+                                                  ),
+                                                  ...List.generate(
+                                                    availableBrands.length,
+                                                    (index) {
+                                                      final brand =
+                                                          availableBrands[index];
+                                                      return RadioListTile<
+                                                        Brand?
+                                                      >(
+                                                        value: brand,
+                                                        secondary:
+                                                            brand.imagePath !=
+                                                                null
+                                                            ? CachedNetworkImage(
+                                                                imageUrl: brand
+                                                                    .imagePath!,
+                                                                width: 24.toW,
+                                                                height: 24.toH,
+                                                                fit: BoxFit
+                                                                    .cover,
+                                                                errorWidget:
+                                                                    (
+                                                                      context,
+                                                                      url,
+                                                                      error,
+                                                                    ) =>
+                                                                        const SizedBox(),
+                                                              )
+                                                            : null,
+                                                        title: Text(
+                                                          brand.name ?? '',
+                                                        ),
+                                                      );
+                                                    },
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                          ],
+
+                                          /// Price
                                           Padding(
                                             padding:
                                                 EdgeInsetsDirectional.symmetric(
@@ -260,222 +327,168 @@ class FilterWidget extends StatelessWidget {
                                                   vertical: 8.toH,
                                                 ),
                                             child: Text(
-                                              localizations.brand_text,
-                                              style: theme.textTheme.titleLarge,
+                                              context.l10n.prices_text,
+                                              style: context
+                                                  .theme
+                                                  .textTheme
+                                                  .titleLarge,
                                             ),
                                           ),
-                                          RadioGroup<Brand?>(
-                                            groupValue: selectedBrand,
-                                            onChanged: (value) =>
-                                                selectedBrandNotifier.value =
-                                                    value,
-                                            child: Column(
-                                              children: [
-                                                // Add "All Brands" option
-                                                const RadioListTile<Brand?>(
-                                                  value: null,
-                                                  title: Text('All Brands'),
+                                          Padding(
+                                            padding:
+                                                EdgeInsetsDirectional.symmetric(
+                                                  horizontal: 16.toW,
+                                                  vertical: 8.toH,
                                                 ),
-                                                ...List.generate(
-                                                  availableBrands.length,
-                                                  (index) {
-                                                    final brand =
-                                                        availableBrands[index];
-                                                    return RadioListTile<
-                                                      Brand?
-                                                    >(
-                                                      value: brand,
-                                                      secondary:
-                                                          brand.imagePath !=
-                                                              null
-                                                          ? CachedNetworkImage(
-                                                              imageUrl: brand
-                                                                  .imagePath!,
-                                                              width: 24.toW,
-                                                              height: 24.toH,
-                                                              fit: BoxFit.cover,
-                                                              errorWidget:
-                                                                  (
-                                                                    context,
-                                                                    url,
-                                                                    error,
-                                                                  ) =>
-                                                                      const SizedBox(),
-                                                            )
-                                                          : null,
-                                                      title: Text(
-                                                        brand.name ?? '',
-                                                      ),
-                                                    );
-                                                  },
+                                            child: Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
+                                              children: [
+                                                _buildPriceLabel(
+                                                  priceRange.start,
+                                                  context.theme,
+                                                ),
+                                                _buildPriceLabel(
+                                                  priceRange.end,
+                                                  context.theme,
                                                 ),
                                               ],
                                             ),
                                           ),
-                                        ],
-
-                                        /// Price
-                                        Padding(
-                                          padding:
-                                              EdgeInsetsDirectional.symmetric(
-                                                horizontal: 12.toW,
-                                                vertical: 8.toH,
-                                              ),
-                                          child: Text(
-                                            localizations.prices_text,
-                                            style: theme.textTheme.titleLarge,
+                                          RangeSlider(
+                                            values: priceRange,
+                                            min: minPossible,
+                                            max: maxPossible,
+                                            activeColor:
+                                                context.theme.primaryColor,
+                                            inactiveColor: context
+                                                .theme
+                                                .primaryColor
+                                                .withAlpha((0.2 * 255).toInt()),
+                                            divisions:
+                                                (maxPossible - minPossible) > 0
+                                                ? (maxPossible - minPossible)
+                                                      .toInt()
+                                                      .clamp(1, 100)
+                                                : null,
+                                            onChanged: (values) =>
+                                                priceRangeNotifier.value =
+                                                    values,
                                           ),
-                                        ),
-                                        Padding(
-                                          padding:
-                                              EdgeInsetsDirectional.symmetric(
-                                                horizontal: 16.toW,
-                                                vertical: 8.toH,
-                                              ),
-                                          child: Row(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.spaceBetween,
-                                            children: [
-                                              _buildPriceLabel(
-                                                priceRange.start,
-                                                theme,
-                                              ),
-                                              _buildPriceLabel(
-                                                priceRange.end,
-                                                theme,
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                        RangeSlider(
-                                          values: priceRange,
-                                          min: minPossible,
-                                          max: maxPossible,
-                                          activeColor: theme.primaryColor,
-                                          inactiveColor: theme.primaryColor
-                                              .withAlpha((0.2 * 255).toInt()),
-                                          divisions:
-                                              (maxPossible - minPossible) > 0
-                                              ? (maxPossible - minPossible)
-                                                    .toInt()
-                                                    .clamp(1, 100)
-                                              : null,
-                                          onChanged: (values) =>
-                                              priceRangeNotifier.value = values,
-                                        ),
 
-                                        /// Dynamic Attributes
-                                        ...availableAttributes.map((attr) {
-                                          final selectedIds =
-                                              selectedAttributes[attr.key] ??
-                                              {};
+                                          /// Dynamic Attributes
+                                          ...availableAttributes.map((attr) {
+                                            final selectedIds =
+                                                selectedAttributes[attr.key] ??
+                                                {};
 
-                                          return _AttributeSection(
-                                            title: attr.key,
-                                            values: attr.values,
-                                            selectedIds: selectedIds,
-                                            onChanged: (newIds) {
-                                              final newMap =
-                                                  Map<String, Set<int>>.from(
-                                                    selectedAttributes,
-                                                  );
-                                              if (newIds.isEmpty) {
-                                                newMap.remove(attr.key);
-                                              } else {
-                                                newMap[attr.key] = newIds;
-                                              }
-                                              selectedAttributesNotifier.value =
-                                                  newMap;
-                                            },
-                                          );
-                                        }),
+                                            return _AttributeSection(
+                                              title: attr.key,
+                                              values: attr.values,
+                                              selectedIds: selectedIds,
+                                              onChanged: (newIds) {
+                                                final newMap =
+                                                    Map<String, Set<int>>.from(
+                                                      selectedAttributes,
+                                                    );
+                                                if (newIds.isEmpty) {
+                                                  newMap.remove(attr.key);
+                                                } else {
+                                                  newMap[attr.key] = newIds;
+                                                }
+                                                selectedAttributesNotifier
+                                                        .value =
+                                                    newMap;
+                                              },
+                                            );
+                                          }),
 
-                                        /// Apply Button
-                                        Padding(
-                                          padding:
-                                              EdgeInsetsDirectional.symmetric(
-                                                horizontal: 16.toW,
-                                                vertical: 16.toH,
-                                              ),
-                                          child: CustomButton(
-                                            text: Text(
-                                              localizations.apply_text,
-                                            ),
-                                            onPressed: () {
-                                              // Flatten all selected attribute IDs into a single list
-                                              final List<int> flatAttributeIds =
-                                                  [];
-                                              for (var ids
-                                                  in selectedAttributes
-                                                      .values) {
-                                                flatAttributeIds.addAll(ids);
-                                              }
-
-                                              cubit.applyFilter(
-                                                ProductFilter(
-                                                  brandId: selectedBrand?.id,
-                                                  priceRange: priceRange,
-                                                  attributeIds:
-                                                      flatAttributeIds
-                                                          .isNotEmpty
-                                                      ? flatAttributeIds
-                                                      : null,
+                                          /// Apply Button
+                                          Padding(
+                                            padding:
+                                                EdgeInsetsDirectional.symmetric(
+                                                  horizontal: 16.toW,
+                                                  vertical: 16.toH,
                                                 ),
-                                              );
-                                              Navigator.pop(context);
-                                            },
+                                            child: CustomButton(
+                                              text: Text(
+                                                context.l10n.apply_text,
+                                              ),
+                                              onPressed: () {
+                                                // Flatten all selected attribute IDs into a single list
+                                                final List<int>
+                                                flatAttributeIds = [];
+                                                for (var ids
+                                                    in selectedAttributes
+                                                        .values) {
+                                                  flatAttributeIds.addAll(ids);
+                                                }
+
+                                                cubit.applyFilter(
+                                                  ProductFilter(
+                                                    brandId: selectedBrand?.id,
+                                                    priceRange: priceRange,
+                                                    attributeIds:
+                                                        flatAttributeIds
+                                                            .isNotEmpty
+                                                        ? flatAttributeIds
+                                                        : null,
+                                                  ),
+                                                );
+                                                Navigator.pop(context);
+                                              },
+                                            ),
                                           ),
-                                        ),
-                                      ],
+                                        ],
+                                      ),
                                     ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
-                          ),
-                        ),
-                      );
-                    },
-                  );
-                },
-                child: Padding(
-                  padding: EdgeInsetsDirectional.symmetric(vertical: 10.toH),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Image.asset(
-                        'assets/icons/filter.png',
-                        width: 20.toW,
-                        height: 20.toH,
-                        color: theme.textTheme.titleMedium?.color,
                       ),
-                      SizedBox(width: 6.toW),
-                      Text(
-                        localizations.filter_text,
-                        style: theme.textTheme.titleMedium,
-                      ),
-                    ],
-                  ),
+                    );
+                  },
+                );
+              },
+              child: Padding(
+                padding: EdgeInsetsDirectional.symmetric(vertical: 10.toH),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Image.asset(
+                      'assets/icons/filter.png',
+                      width: 20.toW,
+                      height: 20.toH,
+                      color: context.theme.textTheme.titleMedium?.color,
+                    ),
+                    SizedBox(width: 6.toW),
+                    Text(
+                      context.l10n.filter_text,
+                      style: context.theme.textTheme.titleMedium,
+                    ),
+                  ],
                 ),
               ),
-              if (hasFilter)
-                PositionedDirectional(
-                  top: -4.toH,
-                  end: 0,
-                  child: IconButton(
-                    onPressed: () =>
-                        context.read<CategoryItemsCubit>().resetFilter(),
-                    icon: Icon(Icons.close, color: Colors.red, size: 18.toR),
-                    padding: EdgeInsets.zero,
-                    constraints: const BoxConstraints(),
-                  ),
+            ),
+            if (hasFilter)
+              PositionedDirectional(
+                top: -4.toH,
+                end: 0,
+                child: IconButton(
+                  onPressed: () =>
+                      context.read<CategoryItemsCubit>().resetFilter(),
+                  icon: Icon(Icons.close, color: Colors.red, size: 18.toR),
+                  padding: EdgeInsets.zero,
+                  constraints: const BoxConstraints(),
                 ),
-            ],
-          ),
-        );
-      },
-    );
-  }
+              ),
+          ],
+        ),
+      );
+    },
+  );
 
   Widget _buildPriceLabel(double value, ThemeData theme) => Container(
     padding: EdgeInsetsDirectional.symmetric(

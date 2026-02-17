@@ -4,12 +4,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../core/di/locator.dart';
+import '../../core/utils/context_extensions.dart';
 import '../../core/utils/responsive_helper.dart';
-import '../../l10n/app_localizations.dart';
-import '../cart/views/cart_view.dart';
 import '../cart/viewmodels/cart_cubit.dart';
-import '../categories/views/categories_view.dart';
+import '../cart/views/cart_view.dart';
 import '../categories/viewmodels/category_cubit.dart';
+import '../categories/views/categories_view.dart';
 import '../favorites/views/favorites_view.dart';
 import '../home/viewmodels/home_cubit.dart';
 import '../home/views/home_view.dart';
@@ -115,7 +115,6 @@ class _LayoutViewState extends State<LayoutView> {
 
   void showToast(String message) {
     final overlay = Overlay.of(context);
-    final theme = Theme.of(context);
     final overlayEntry = OverlayEntry(
       builder: (context) => Center(
         child: Material(
@@ -128,7 +127,9 @@ class _LayoutViewState extends State<LayoutView> {
             ),
             child: Text(
               message,
-              style: theme.textTheme.bodyLarge?.copyWith(color: Colors.white),
+              style: context.theme.textTheme.bodyLarge?.copyWith(
+                color: Colors.white,
+              ),
             ),
           ),
         ),
@@ -151,8 +152,7 @@ class _LayoutViewState extends State<LayoutView> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final isDark = context.theme.brightness == Brightness.dark;
 
     return MultiBlocListener(
       listeners: [
@@ -186,8 +186,8 @@ class _LayoutViewState extends State<LayoutView> {
                   now.difference(_lastBackPressTime!) >
                       const Duration(seconds: 2)) {
                 _lastBackPressTime = now;
-                final localizations = AppLocalizations.of(context)!;
-                showToast(localizations.press_again_to_exit_text);
+                _lastBackPressTime = now;
+                showToast(context.l10n.press_again_to_exit_text);
                 return;
               }
               SystemNavigator.pop();
@@ -221,7 +221,7 @@ class _LayoutViewState extends State<LayoutView> {
                         .map(
                           (tab) => Icon(
                             tab.icon,
-                            color: theme.colorScheme.onPrimary,
+                            color: context.theme.colorScheme.onPrimary,
                           ),
                         )
                         .toList(),
@@ -229,14 +229,14 @@ class _LayoutViewState extends State<LayoutView> {
                         .map(
                           (tab) => Icon(
                             tab.icon,
-                            color: theme.iconTheme.color?.withValues(
+                            color: context.theme.iconTheme.color?.withValues(
                               alpha: 0.5,
                             ),
                           ),
                         )
                         .toList(),
                     color: isDark ? const Color(0xff1E1E1E) : Colors.white,
-                    circleColor: theme.primaryColor,
+                    circleColor: context.theme.primaryColor,
                     height: 70.toH,
                     activeIndex: currentTab.index,
                     onTap: (index) =>

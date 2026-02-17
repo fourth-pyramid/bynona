@@ -796,6 +796,10 @@
     "description": "Label for total"
   },
   "close_text": "إغلاق",
+  "product_reviews_text": "المراجعات",
+  "@product_reviews_text": {
+    "description": "Product reviews header"
+  },
   "@close_text": {
     "description": "Close button text"
   },
@@ -1005,5 +1009,13 @@
   "orders_empty_desc_text": "سجل طلباتك سيظهر هنا بمجرد قيامك بعملية شراء",
   "@orders_empty_desc_text": {
     "description": "Empty orders description"
+  },
+  "empty_category_items_title": "لا يوجد عناصر",
+  "@empty_category_items_title": {
+    "description": "Title for empty category items state"
+  },
+  "empty_category_items_message": "لا يوجد عناصر في هذا القسم حاليا",
+  "@empty_category_items_message": {
+    "description": "Message for empty category items state"
   }
 }

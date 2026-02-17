@@ -2,27 +2,28 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../core/service/auth_service.dart';
+
 import '../../core/di/locator.dart';
+import '../../core/service/auth_service.dart';
+import '../../core/utils/context_extensions.dart';
 import '../../core/utils/navigation_helper.dart';
 import '../../core/utils/responsive_helper.dart';
 import '../../core/widgets/custom_modal_sheet.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_view.dart';
-
 import '../favorites/viewmodels/favorite_cubit.dart';
 import '../notification/notification_view.dart';
 import '../orders/view/order_view.dart';
 import '../setting_profile/setting_profile_view.dart';
 import '../setting_profile/view_model/language_cubit/language_cubit.dart';
 import '../setting_profile/view_model/theme_cubit/theme_cubit.dart';
-import 'widget/language_selection_sheet.dart';
-import 'widget/theme_selection_sheet.dart';
-import 'widget/purchase_type_selection_sheet.dart';
 import '../wholesale_or_retail/view_model/price_mode_cubit.dart';
-import 'widget/profile_app_bar.dart';
-import 'privacy_policy_view.dart';
 import 'contact_us_view.dart';
+import 'privacy_policy_view.dart';
+import 'widget/language_selection_sheet.dart';
+import 'widget/profile_app_bar.dart';
+import 'widget/purchase_type_selection_sheet.dart';
+import 'widget/theme_selection_sheet.dart';
 
 class ProfileView extends StatelessWidget {
   const ProfileView({super.key, this.goToFavourte});
@@ -30,7 +31,7 @@ class ProfileView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = context.theme;
     final authService = getIt<AuthService>();
     final isLoggedIn = authService.isLoggedIn;
 
@@ -42,43 +43,41 @@ class ProfileView extends StatelessWidget {
               builder: (context, themeState) =>
                   BlocBuilder<LanguageCubit, LanguageState>(
                     builder: (context, languageState) {
-                      final localizations = AppLocalizations.of(context)!;
-
                       // Get current theme mode text
                       String themeText;
                       switch (themeState.themeMode) {
                         case ThemeMode.light:
-                          themeText = localizations.light_mode_text;
+                          themeText = context.l10n.light_mode_text;
                           break;
                         case ThemeMode.dark:
-                          themeText = localizations.dark_mode_text;
+                          themeText = context.l10n.dark_mode_text;
                           break;
                         case ThemeMode.system:
-                          themeText = localizations.system_mode_text;
+                          themeText = context.l10n.system_mode_text;
                           break;
                       }
 
                       // Get current language text
                       final languageText =
                           languageState.locale.languageCode == 'ar'
-                          ? localizations.arabic_text
-                          : localizations.english_text;
+                          ? context.l10n.arabic_text
+                          : context.l10n.english_text;
 
                       // Get current purchase type text
                       final purchaseTypeText =
                           priceModeState.mode == PriceMode.wholesale
-                          ? localizations.wholesale_text
-                          : localizations.retail_text;
+                          ? context.l10n.wholesale_text
+                          : context.l10n.retail_text;
 
                       final sections = [
                         {
-                          'title': localizations.account_text,
+                          'title': context.l10n.account_text,
                           'items': [
                             if (isLoggedIn)
                               {
-                                'title':
-                                    localizations.personal_information_text,
-                                'subtitle': localizations
+                                'title': context.l10n.personal_information_text,
+                                'subtitle': context
+                                    .l10n
                                     .change_personal_information_text,
                                 'image': 'assets/icons/personal.png',
                                 'onTap': () {
@@ -90,15 +89,15 @@ class ProfileView extends StatelessWidget {
                                 },
                               },
                             {
-                              'title': localizations.favorite_text,
-                              'subtitle': localizations.favorite_products_text,
+                              'title': context.l10n.favorite_text,
+                              'subtitle': context.l10n.favorite_products_text,
                               'image': 'assets/icons/favourite.png',
                               'onTap': goToFavourte,
                             },
                             if (isLoggedIn)
                               {
-                                'title': localizations.orders_text,
-                                'subtitle': localizations.orders_text,
+                                'title': context.l10n.orders_text,
+                                'subtitle': context.l10n.orders_text,
                                 'image': 'assets/icons/more.png',
                                 'onTap': () {
                                   navigateWithTransition(
@@ -111,12 +110,12 @@ class ProfileView extends StatelessWidget {
                           ],
                         },
                         {
-                          'title': localizations.settings_text,
+                          'title': context.l10n.settings_text,
                           'items': [
                             if (isLoggedIn)
                               {
-                                'title': localizations.notifications_text,
-                                'subtitle': localizations.notifications_text,
+                                'title': context.l10n.notifications_text,
+                                'subtitle': context.l10n.notifications_text,
                                 'image': 'assets/icons/notification.png',
                                 'onTap': () {
                                   navigateWithTransition(
@@ -127,7 +126,7 @@ class ProfileView extends StatelessWidget {
                                 },
                               },
                             {
-                              'title': localizations.change_language_text,
+                              'title': context.l10n.change_language_text,
                               'subtitle': languageText,
                               'image': 'assets/icons/tran.png',
                               'onTap': () => showCustomModalBottomSheet(
@@ -137,7 +136,7 @@ class ProfileView extends StatelessWidget {
                               ),
                             },
                             {
-                              'title': localizations.enable_dark_mode_text,
+                              'title': context.l10n.enable_dark_mode_text,
                               'subtitle': themeText,
                               'icon': Icons.brightness_6,
                               'onTap': () => showCustomModalBottomSheet(
@@ -148,7 +147,7 @@ class ProfileView extends StatelessWidget {
                             },
                             {
                               'title':
-                                  localizations.choose_your_type_of_shopping,
+                                  context.l10n.choose_your_type_of_shopping,
                               'subtitle': purchaseTypeText,
                               'icon': Icons.storefront_outlined,
                               'onTap': () => showCustomModalBottomSheet(
@@ -163,10 +162,10 @@ class ProfileView extends StatelessWidget {
 
                       if (isLoggedIn) {
                         sections.add({
-                          'title': localizations.privacy_text,
+                          'title': context.l10n.privacy_text,
                           'items': [
                             {
-                              'title': localizations.contact_us_text,
+                              'title': context.l10n.contact_us_text,
                               'icon': Icons.headset_mic_outlined,
                               'onTap': () {
                                 navigateWithTransition(
@@ -177,7 +176,7 @@ class ProfileView extends StatelessWidget {
                               },
                             },
                             {
-                              'title': localizations.privacy_policy_text,
+                              'title': context.l10n.privacy_policy_text,
                               'icon': Icons.privacy_tip_outlined,
                               'onTap': () {
                                 navigateWithTransition(
@@ -188,13 +187,13 @@ class ProfileView extends StatelessWidget {
                               },
                             },
                             {
-                              'title': localizations.logout_text,
+                              'title': context.l10n.logout_text,
                               'image': 'assets/icons/logout.png',
                               'color': Colors.red,
                               'onTap': () => _showLogoutDialog(
                                 context,
                                 authService,
-                                localizations,
+                                context.l10n,
                               ),
                             },
                           ],

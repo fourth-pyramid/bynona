@@ -3,10 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/models/offer.dart';
-import '../../viewmodels/cart_cubit.dart';
-
+import '../../../../core/utils/context_extensions.dart';
 import '../../../../core/utils/responsive_helper.dart';
-import '../../../../l10n/app_localizations.dart';
+import '../../viewmodels/cart_cubit.dart';
 
 class CartItemWidget extends StatefulWidget {
   const CartItemWidget({
@@ -76,9 +75,6 @@ class _CartItemWidgetState extends State<CartItemWidget> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final localizations = AppLocalizations.of(context)!;
-
     String? formattedAttributes;
     if (widget.attributes != null && widget.attributes!.isNotEmpty) {
       formattedAttributes = widget.attributes!.entries
@@ -117,7 +113,7 @@ class _CartItemWidgetState extends State<CartItemWidget> {
                       vertical: 4.toH,
                     ),
                     decoration: BoxDecoration(
-                      color: theme.primaryColor,
+                      color: context.theme.primaryColor,
                       borderRadius: const BorderRadiusDirectional.only(
                         topEnd: Radius.circular(18.0),
                         bottomStart: Radius.circular(12.0),
@@ -125,7 +121,7 @@ class _CartItemWidgetState extends State<CartItemWidget> {
                     ),
                     child: Text(
                       '${widget.offers!.first.discountPrice.toInt()}%-',
-                      style: theme.textTheme.labelSmall?.copyWith(
+                      style: context.theme.textTheme.labelSmall?.copyWith(
                         color: Colors.white,
                         fontWeight: FontWeight.bold,
                       ),
@@ -144,7 +140,7 @@ class _CartItemWidgetState extends State<CartItemWidget> {
                   widget.name,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.titleMedium,
+                  style: context.theme.textTheme.titleMedium,
                 ),
 
                 if (formattedAttributes != null)
@@ -152,8 +148,8 @@ class _CartItemWidgetState extends State<CartItemWidget> {
                     padding: EdgeInsetsDirectional.only(top: 4.0.toH),
                     child: Text(
                       formattedAttributes,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.primaryColor,
+                      style: context.theme.textTheme.bodySmall?.copyWith(
+                        color: context.theme.primaryColor,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -165,7 +161,7 @@ class _CartItemWidgetState extends State<CartItemWidget> {
                     widget.specs,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.bodySmall,
+                    style: context.theme.textTheme.bodySmall,
                   ),
                 ),
 
@@ -202,7 +198,7 @@ class _CartItemWidgetState extends State<CartItemWidget> {
                             valueListenable: _quantityNotifier,
                             builder: (context, q, _) => Text(
                               q.toString(),
-                              style: theme.textTheme.bodyMedium,
+                              style: context.theme.textTheme.bodyMedium,
                             ),
                           ),
                           ValueListenableBuilder<int>(
@@ -232,8 +228,8 @@ class _CartItemWidgetState extends State<CartItemWidget> {
                   child: Row(
                     children: [
                       Text(
-                        '${localizations.piece_price_text}: ${_unitPrice.toStringAsFixed(2)} ${localizations.egp_text}',
-                        style: theme.textTheme.bodySmall?.copyWith(
+                        '${context.l10n.piece_price_text}: ${_unitPrice.toStringAsFixed(2)} ${context.l10n.egp_text}',
+                        style: context.theme.textTheme.bodySmall?.copyWith(
                           color: Colors.grey,
                         ),
                       ),
@@ -241,8 +237,8 @@ class _CartItemWidgetState extends State<CartItemWidget> {
                           widget.offers!.isNotEmpty) ...[
                         SizedBox(width: 8.toW),
                         Text(
-                          '${widget.price.toStringAsFixed(2)} ${localizations.egp_text}',
-                          style: theme.textTheme.bodySmall?.copyWith(
+                          '${widget.price.toStringAsFixed(2)} ${context.l10n.egp_text}',
+                          style: context.theme.textTheme.bodySmall?.copyWith(
                             color: Colors.grey,
                             decoration: TextDecoration.lineThrough,
                           ),
@@ -255,9 +251,9 @@ class _CartItemWidgetState extends State<CartItemWidget> {
                 ValueListenableBuilder<int>(
                   valueListenable: _quantityNotifier,
                   builder: (context, q, _) => Text(
-                    '${localizations.total_text}: ${(_unitPrice * q).toStringAsFixed(2)} ${localizations.egp_text}',
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      color: theme.colorScheme.primary,
+                    '${context.l10n.total_text}: ${(_unitPrice * q).toStringAsFixed(2)} ${context.l10n.egp_text}',
+                    style: context.theme.textTheme.titleMedium?.copyWith(
+                      color: context.theme.colorScheme.primary,
                       fontWeight: FontWeight.bold,
                     ),
                   ),

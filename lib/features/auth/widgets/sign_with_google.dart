@@ -1,22 +1,16 @@
 import 'package:flutter/material.dart';
 
-import '../../../l10n/app_localizations.dart';
+import '../../../core/utils/context_extensions.dart';
 
 class SignWithGoogle extends StatelessWidget {
-  const SignWithGoogle({
-    required this.localizations,
-    required this.theme,
-    super.key,
-  });
-  final ThemeData theme;
-  final AppLocalizations localizations;
+  const SignWithGoogle({super.key});
 
   @override
   Widget build(BuildContext context) => Column(
     children: [
       Text(
-        localizations.or_sign_in_with_text,
-        style: theme.textTheme.titleSmall,
+        context.l10n.or_sign_in_with_text,
+        style: context.textTheme.titleSmall,
       ),
       const SizedBox(height: 16),
       SizedBox(
