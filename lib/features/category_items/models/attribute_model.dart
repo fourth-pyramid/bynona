@@ -1,6 +1,5 @@
+import 'package:bynona/features/category_items/models/category_items_response/brand.dart';
 import 'package:equatable/equatable.dart';
-
-import 'category_items_response/brand.dart';
 
 /// Represents a single attribute value with its ID and display value
 class AttributeValue extends Equatable {

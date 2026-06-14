@@ -1,13 +1,14 @@
+import 'dart:async';
+
+import 'package:bynona/features/notification/model/notification_model.dart';
+import 'package:bynona/features/notification/repo/notification_repo.dart';
+import 'package:bynona/features/notification/view_model/notification_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../model/notification_model.dart';
-import '../repo/notification_repo.dart';
-import 'notification_state.dart';
-
 class NotificationCubit extends Cubit<NotificationState> {
   NotificationCubit(this._repo) : super(const NotificationState()) {
-    _loadReadNotifications();
+    unawaited(_loadReadNotifications());
   }
   final NotificationRepo _repo;
   bool _isFetching = false;
@@ -18,8 +19,8 @@ class NotificationCubit extends Cubit<NotificationState> {
     try {
       final prefs = await SharedPreferences.getInstance();
       final readIds = prefs.getStringList(_readNotificationsKey) ?? [];
-      _readNotificationIds.addAll(readIds.map((id) => int.parse(id)));
-    } catch (e) {
+      _readNotificationIds.addAll(readIds.map(int.parse));
+    } on Object catch (_) {
       // Ignore errors loading preferences
     }
   }
@@ -29,7 +30,7 @@ class NotificationCubit extends Cubit<NotificationState> {
       final prefs = await SharedPreferences.getInstance();
       final readIds = _readNotificationIds.map((id) => id.toString()).toList();
       await prefs.setStringList(_readNotificationsKey, readIds);
-    } catch (e) {
+    } on Object catch (_) {
       // Ignore errors saving preferences
     }
   }
@@ -51,7 +52,7 @@ class NotificationCubit extends Cubit<NotificationState> {
           total: result.total,
         ),
       );
-    } catch (e) {
+    } on Object catch (e) {
       emit(
         state.copyWith(
           status: NotificationStatus.failure,
@@ -86,7 +87,7 @@ class NotificationCubit extends Cubit<NotificationState> {
           total: result.total,
         ),
       );
-    } catch (e) {
+    } on Object catch (_) {
       // Don't change main status to failure if load more fails
       emit(state.copyWith(isFetchingMore: false));
     } finally {
@@ -174,7 +175,7 @@ class NotificationCubit extends Cubit<NotificationState> {
 
   void markAsReadLocally(int notificationId) {
     _readNotificationIds.add(notificationId);
-    _saveReadNotifications();
+    unawaited(_saveReadNotifications());
 
     emit(
       state.copyWith(

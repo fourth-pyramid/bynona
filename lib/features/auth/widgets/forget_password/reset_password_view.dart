@@ -1,14 +1,16 @@
+import 'dart:async';
+
+import 'package:bynona/core/di/locator.dart';
+import 'package:bynona/core/utils/context_extensions.dart';
+import 'package:bynona/core/utils/custom_snack_bar.dart';
+import 'package:bynona/core/utils/responsive_helper.dart';
+import 'package:bynona/core/widgets/custom_button.dart';
+import 'package:bynona/core/widgets/custom_form_field.dart';
+import 'package:bynona/features/auth/view_model/reset_password_cubit/reset_password_cubit.dart';
+import 'package:bynona/features/auth/view_model/reset_password_cubit/reset_password_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../core/di/locator.dart';
-import '../../../../core/utils/context_extensions.dart';
-import '../../../../core/utils/custom_snack_bar.dart';
-import '../../../../core/utils/responsive_helper.dart';
-import '../../../../core/widgets/custom_button.dart';
-import '../../../../core/widgets/custom_form_field.dart';
-import '../../view_model/reset_password_cubit/reset_password_cubit.dart';
-import '../../view_model/reset_password_cubit/reset_password_state.dart';
 
 class ResetPasswordView extends StatefulWidget {
   const ResetPasswordView({
@@ -154,11 +156,13 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
               text: Text(context.l10n.save_text),
               onPressed: () {
                 if (_formKey.currentState!.validate()) {
-                  cubit.resetPassword(
-                    email: widget.email,
-                    newPassword: _newPasswordController.text,
-                    confirmPassword: _confirmPasswordController.text,
-                    resetToken: widget.resetToken,
+                  unawaited(
+                    cubit.resetPassword(
+                      email: widget.email,
+                      newPassword: _newPasswordController.text,
+                      confirmPassword: _confirmPasswordController.text,
+                      resetToken: widget.resetToken,
+                    ),
                   );
                 }
               },

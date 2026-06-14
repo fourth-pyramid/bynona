@@ -1,14 +1,15 @@
+import 'dart:async';
+
+import 'package:bynona/core/utils/context_extensions.dart';
+import 'package:bynona/features/home/viewmodels/home_cubit.dart';
+import 'package:bynona/features/home/views/widgets/home_all_products_section.dart';
+import 'package:bynona/features/home/views/widgets/home_banner_slider.dart';
+import 'package:bynona/features/home/views/widgets/home_offers_section.dart';
+import 'package:bynona/features/home/views/widgets/home_recently_added_section.dart';
+import 'package:bynona/features/search/view/widgets/search_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:internet_state_manager/internet_state_manager.dart';
-
-import '../../../../core/utils/context_extensions.dart';
-import '../../search/view/widgets/search_text_field.dart';
-import '../viewmodels/home_cubit.dart';
-import 'widgets/home_all_products_section.dart';
-import 'widgets/home_banner_slider.dart';
-import 'widgets/home_offers_section.dart';
-import 'widgets/home_recently_added_section.dart';
 
 class HomeView extends StatefulWidget {
   const HomeView({super.key, this.onShowAllSections});
@@ -39,7 +40,7 @@ class _HomeViewState extends State<HomeView> {
   }
 
   void _initData() {
-    context.read<HomeCubit>().fetchAllData();
+    unawaited(context.read<HomeCubit>().fetchAllData());
   }
 
   void _onScroll() {
@@ -53,7 +54,7 @@ class _HomeViewState extends State<HomeView> {
       });
     }
     if (_isBottom) {
-      context.read<HomeCubit>().loadMoreProducts();
+      unawaited(context.read<HomeCubit>().loadMoreProducts());
     }
   }
 
@@ -96,10 +97,12 @@ class _HomeViewState extends State<HomeView> {
             mini: true,
             backgroundColor: context.colorScheme.primary.withValues(alpha: 0.5),
             onPressed: () {
-              _scrollController.animateTo(
-                0,
-                duration: const Duration(milliseconds: 500),
-                curve: Curves.easeInOut,
+              unawaited(
+                _scrollController.animateTo(
+                  0,
+                  duration: const Duration(milliseconds: 500),
+                  curve: Curves.easeInOut,
+                ),
               );
             },
             child: const Icon(Icons.arrow_upward, color: Colors.white),

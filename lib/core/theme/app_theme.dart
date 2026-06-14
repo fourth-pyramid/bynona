@@ -1,9 +1,8 @@
+import 'package:bynona/core/theme/app_colors.dart' show AppColors;
+import 'package:bynona/core/theme/app_text_style.dart' show AppTextStyles;
+import 'package:bynona/core/utils/responsive_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart' show GoogleFonts;
-
-import '../utils/responsive_helper.dart';
-import 'app_colors.dart' show AppColors;
-import 'app_text_style.dart' show AppTextStyles;
 
 /// App theme configurations
 class AppThemeFactory {
@@ -239,12 +238,12 @@ class AppThemeFactory {
 
   static final SwitchThemeData _switchTheme = SwitchThemeData(
     thumbColor: WidgetStateProperty.resolveWith<Color>(
-      (Set<WidgetState> states) => states.contains(WidgetState.selected)
+      (states) => states.contains(WidgetState.selected)
           ? AppColors.primary
           : Colors.grey.shade300,
     ),
     trackColor: WidgetStateProperty.resolveWith<Color>(
-      (Set<WidgetState> states) => states.contains(WidgetState.selected)
+      (states) => states.contains(WidgetState.selected)
           ? AppColors.primary.withAlpha((0.3 * 255).toInt())
           : Colors.grey.shade600,
     ),

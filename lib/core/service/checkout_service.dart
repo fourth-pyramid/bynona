@@ -1,8 +1,8 @@
+import 'package:bynona/core/service/dio_helper.dart';
 import 'package:dio/dio.dart';
-import 'dio_helper.dart';
 
 class CheckoutService {
-  Future<Response> postCheckout({
+  Future<Response<dynamic>> postCheckout({
     required String userAddress,
     required String userName,
     required String userPhone,
@@ -23,7 +23,7 @@ class CheckoutService {
     }
   }
 
-  Future<Response> getShippingFee() async {
+  Future<Response<dynamic>> getShippingFee() async {
     try {
       return await DioHelper.getData(url: 'shippings');
     } catch (e) {

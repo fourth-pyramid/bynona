@@ -1,8 +1,7 @@
+import 'package:bynona/core/utils/context_extensions.dart';
+import 'package:bynona/core/utils/responsive_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-
-import '../utils/context_extensions.dart';
-import '../utils/responsive_helper.dart';
 
 class CustomFormField extends StatelessWidget {
   const CustomFormField({
@@ -30,7 +29,7 @@ class CustomFormField extends StatelessWidget {
   final Widget? prefixIcon;
   final Widget? suffixIcon;
   final String? Function(String?)? validator;
-  final Function(String)? onChanged;
+  final void Function(String)? onChanged;
   final VoidCallback? onTap;
   final TextInputType keyboardType;
   final bool obscureText;

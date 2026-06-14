@@ -1,17 +1,18 @@
+import 'dart:async';
+
+import 'package:bynona/core/models/brand.dart' as core_brand;
+import 'package:bynona/core/utils/context_extensions.dart';
+import 'package:bynona/core/utils/responsive_helper.dart';
+import 'package:bynona/core/widgets/app_grid_card.dart';
+import 'package:bynona/core/widgets/app_sliver_grid.dart';
+import 'package:bynona/core/widgets/product_grid_card.dart';
+import 'package:bynona/features/category_items/models/category_items_response/category_product.dart';
+import 'package:bynona/features/category_items/viewmodels/category_items_cubit.dart';
+import 'package:bynona/features/category_items/viewmodels/category_items_state.dart';
+import 'package:bynona/features/product/model/product.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:skeletonizer/skeletonizer.dart';
-
-import '../../../../../../core/utils/context_extensions.dart';
-import '../../../../../../core/utils/responsive_helper.dart';
-import '../../../../../../core/widgets/app_grid_card.dart';
-import '../../../../core/models/brand.dart' as core_brand;
-import '../../../../core/widgets/app_sliver_grid.dart';
-import '../../../../core/widgets/product_grid_card.dart';
-import '../../../product/model/product.dart';
-import '../../models/category_items_response/category_product.dart';
-import '../../viewmodels/category_items_cubit.dart';
-import '../../viewmodels/category_items_state.dart';
 
 class CategoryItemsGrid extends StatefulWidget {
   const CategoryItemsGrid({
@@ -51,7 +52,7 @@ class _CategoryItemsGridState extends State<CategoryItemsGrid> {
 
   void _onScroll() {
     if (_isBottom) {
-      context.read<CategoryItemsCubit>().loadMoreItems();
+      unawaited(context.read<CategoryItemsCubit>().loadMoreItems());
     }
   }
 

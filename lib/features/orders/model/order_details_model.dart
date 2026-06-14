@@ -3,8 +3,8 @@ class OrderDetailsResponse {
 
   factory OrderDetailsResponse.fromJson(Map<String, dynamic> json) =>
       OrderDetailsResponse(
-        success: json['success'],
-        data: OrderDetailsData.fromJson(json['data']),
+        success: (json['success'] as bool?) ?? false,
+        data: OrderDetailsData.fromJson(json['data'] as Map<String, dynamic>),
       );
   final bool success;
   final OrderDetailsData data;
@@ -15,9 +15,9 @@ class OrderDetailsData {
 
   factory OrderDetailsData.fromJson(Map<String, dynamic> json) =>
       OrderDetailsData(
-        order: OrderDetail.fromJson(json['order']),
-        product: (json['product'] as List)
-            .map((item) => OrderProduct.fromJson(item))
+        order: OrderDetail.fromJson(json['order'] as Map<String, dynamic>),
+        product: (json['product'] as List<dynamic>)
+            .map((item) => OrderProduct.fromJson(item as Map<String, dynamic>))
             .toList(),
       );
   final OrderDetail order;
@@ -37,14 +37,14 @@ class OrderDetail {
   });
 
   factory OrderDetail.fromJson(Map<String, dynamic> json) => OrderDetail(
-    orderNumber: json['order_number'],
-    userName: json['user_name'],
-    userPhone: json['user_phone'],
-    userAddress: json['user_address'],
-    status: json['status'],
-    totalPrice: json['total_price'],
-    createdAt: DateTime.parse(json['created_at']),
-    shipping: json['shipping'],
+    orderNumber: json['order_number']?.toString() ?? '',
+    userName: json['user_name']?.toString() ?? '',
+    userPhone: json['user_phone']?.toString() ?? '',
+    userAddress: json['user_address']?.toString() ?? '',
+    status: json['status']?.toString() ?? '',
+    totalPrice: json['total_price']?.toString() ?? '',
+    createdAt: DateTime.parse(json['created_at'] as String),
+    shipping: json['shipping']?.toString() ?? '',
   );
   final String orderNumber;
   final String userName;
@@ -79,12 +79,12 @@ class OrderProduct {
 
     Map<String, dynamic>? attributes;
     if (json['attributes'] is Map) {
-      final rawMap = Map<String, dynamic>.from(json['attributes']);
+      final rawMap = Map<dynamic, dynamic>.from(json['attributes'] as Map);
       attributes = Map<String, dynamic>.fromEntries(
         rawMap.entries.where(
           (entry) =>
               entry.key.toString().trim().isNotEmpty && entry.value != null,
-        ),
+        ).map((e) => MapEntry(e.key.toString(), e.value)),
       );
 
       if (attributes.isEmpty) {
@@ -96,11 +96,11 @@ class OrderProduct {
     print('attributes after filtering: $attributes');
 
     return OrderProduct(
-      productName: json['product_name'] ?? '',
-      quantity: json['quantity'] ?? 0,
-      price: json['price'] ?? '',
+      productName: json['product_name']?.toString() ?? '',
+      quantity: (json['quantity'] as num?)?.toInt() ?? 0,
+      price: json['price']?.toString() ?? '',
       total: (json['total'] as num?)?.toDouble() ?? 0.0,
-      image: json['image'] ?? '',
+      image: json['image']?.toString() ?? '',
       attributes: attributes,
     );
   }

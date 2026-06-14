@@ -1,10 +1,9 @@
+import 'package:bynona/features/category_items/models/attribute_model.dart';
+import 'package:bynona/features/category_items/models/category_items_response/brand.dart';
+import 'package:bynona/features/category_items/models/category_items_response/category_product.dart';
+import 'package:bynona/features/category_items/models/product_models.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
-
-import '../models/attribute_model.dart';
-import '../models/category_items_response/brand.dart';
-import '../models/category_items_response/category_product.dart';
-import '../models/product_models.dart';
 
 enum CategoryItemsStatus { initial, loading, success, failure }
 

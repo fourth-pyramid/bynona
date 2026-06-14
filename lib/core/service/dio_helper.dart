@@ -1,10 +1,9 @@
 // ignore_for_file: avoid_classes_with_only_static_members, avoid_dynamic_calls
 
+import 'package:bynona/core/service/cache_helper.dart';
+import 'package:bynona/core/service/pretty_dio_logger.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
-
-import 'cache_helper.dart';
-import 'pretty_dio_logger.dart';
 
 class DioHelper {
   static late Dio dio;
@@ -28,7 +27,7 @@ class DioHelper {
           }
           return handler.next(options);
         },
-        onError: (DioException e, handler) async {
+        onError: (e, handler) async {
           if (e.response?.statusCode == 401 &&
               !e.requestOptions.path.contains('refresh')) {
             debugPrint('🔄 401 Unauthorized: Attempting to refresh token...');
@@ -43,7 +42,7 @@ class DioHelper {
                 e.requestOptions.headers['Authorization'] = 'Bearer $newToken';
 
                 try {
-                  final response = await dio.fetch(e.requestOptions);
+                  final response = await dio.fetch<dynamic>(e.requestOptions);
                   return handler.resolve(response);
                 } on DioException catch (retryError) {
                   return handler.next(retryError);
@@ -67,7 +66,7 @@ class DioHelper {
     }
 
     try {
-      final response = await dio.post(
+      final response = await dio.post<dynamic>(
         'refresh',
         data: {'refresh_token': refreshToken},
       );
@@ -89,7 +88,7 @@ class DioHelper {
 
       debugPrint('❌ Refresh token response invalid');
       return false;
-    } catch (e) {
+    } on Object catch (e) {
       debugPrint('❌ Error refreshing token: $e');
       return false;
     }
@@ -107,7 +106,7 @@ class DioHelper {
     dio.options.headers['Price-Mode'] = priceMode;
   }
 
-  static Future<Response> getData({
+  static Future<Response<dynamic>> getData({
     required String url,
     Map<String, dynamic>? query,
     String? token,
@@ -121,8 +120,8 @@ class DioHelper {
         options: Options(
           headers: {
             if (token != null) 'Authorization': 'Bearer $token',
-            if (language != null) 'Accept-Language': language,
-            if (priceMode != null) 'Price-Mode': priceMode,
+            'Accept-Language': ?language,
+            'Price-Mode': ?priceMode,
           },
         ),
       );
@@ -131,7 +130,7 @@ class DioHelper {
     }
   }
 
-  static Future<Response> postData({
+  static Future<Response<dynamic>> postData({
     required String url,
     required Map<String, dynamic> data,
     Map<String, dynamic>? query,
@@ -147,8 +146,8 @@ class DioHelper {
         options: Options(
           headers: {
             if (token != null) 'Authorization': 'Bearer $token',
-            if (language != null) 'Accept-Language': language,
-            if (priceMode != null) 'Price-Mode': priceMode,
+            'Accept-Language': ?language,
+            'Price-Mode': ?priceMode,
           },
         ),
       );
@@ -157,7 +156,7 @@ class DioHelper {
     }
   }
 
-  static Future<Response> putData({
+  static Future<Response<dynamic>> putData({
     required String url,
     required Map<String, dynamic> data,
     Map<String, dynamic>? query,
@@ -173,8 +172,8 @@ class DioHelper {
         options: Options(
           headers: {
             if (token != null) 'Authorization': 'Bearer $token',
-            if (language != null) 'Accept-Language': language,
-            if (priceMode != null) 'Price-Mode': priceMode,
+            'Accept-Language': ?language,
+            'Price-Mode': ?priceMode,
           },
         ),
       );
@@ -183,7 +182,7 @@ class DioHelper {
     }
   }
 
-  static Future<Response> deleteData({
+  static Future<Response<dynamic>> deleteData({
     required String url,
     Map<String, dynamic>? data,
     Map<String, dynamic>? query,
@@ -199,8 +198,8 @@ class DioHelper {
         options: Options(
           headers: {
             if (token != null) 'Authorization': 'Bearer $token',
-            if (language != null) 'Accept-Language': language,
-            if (priceMode != null) 'Price-Mode': priceMode,
+            'Accept-Language': ?language,
+            'Price-Mode': ?priceMode,
           },
         ),
       );
@@ -210,7 +209,7 @@ class DioHelper {
   }
 
   static CustomDioError _handleError(DioException e) {
-    String errorMessage = 'حدث خطأ، حاول مرة أخرى';
+    var errorMessage = 'حدث خطأ، حاول مرة أخرى';
 
     // Handle connection errors
     if (e.type == DioExceptionType.connectionTimeout ||
@@ -228,13 +227,13 @@ class DioHelper {
       final data = e.response!.data;
 
       if (data['message'] != null) {
-        errorMessage = data['message'];
+        errorMessage = data['message'].toString();
       } else if (data['errors'] != null) {
         final errors = data['errors'] as Map;
         final firstKey = errors.keys.first;
         final firstErrorList = errors[firstKey] as List;
         if (firstErrorList.isNotEmpty) {
-          errorMessage = firstErrorList.first;
+          errorMessage = firstErrorList.first.toString();
         }
       }
     }

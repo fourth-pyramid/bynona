@@ -1,4 +1,4 @@
-import '../../../../core/service/dio_helper.dart';
+import 'package:bynona/core/service/dio_helper.dart';
 
 class NotificationService {
   Future<Map<String, dynamic>> getNotifications({int page = 1}) async {
@@ -7,7 +7,7 @@ class NotificationService {
         url: 'notifications',
         query: {'page': page},
       );
-      return response.data;
+      return response.data as Map<String, dynamic>;
     } catch (e) {
       rethrow;
     }

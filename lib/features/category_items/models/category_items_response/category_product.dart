@@ -1,9 +1,8 @@
+import 'package:bynona/core/models/offer.dart';
+import 'package:bynona/features/category_items/models/category_items_response/brand.dart';
+import 'package:bynona/features/category_items/models/category_items_response/item_category.dart';
+import 'package:bynona/features/product/model/product.dart';
 import 'package:equatable/equatable.dart';
-
-import '../../../../core/models/offer.dart';
-import '../../../product/model/product.dart';
-import 'brand.dart';
-import 'item_category.dart';
 
 class CategoryProduct extends Equatable {
   const CategoryProduct({
@@ -93,14 +92,14 @@ class CategoryProduct extends Equatable {
 
   String get displayPrice => price != null && price != '0'
       ? price!
-      : (variants?.isNotEmpty == true ? variants!.first.price : '0');
+      : (variants?.isNotEmpty ?? false ? variants!.first.price : '0');
 
   String get displayImage => imagePath != null && imagePath!.isNotEmpty
       ? imagePath!
-      : (variants?.isNotEmpty == true ? variants!.first.imagePath : '');
+      : (variants?.isNotEmpty ?? false ? variants!.first.imagePath : '');
 
   int get displayStock =>
-      (variants?.isNotEmpty == true) ? variants!.first.stock : (stock ?? 0);
+      (variants?.isNotEmpty ?? false) ? variants!.first.stock : (stock ?? 0);
 
   Map<String, dynamic> toJson() => {
     'id': id,

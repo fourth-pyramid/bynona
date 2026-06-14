@@ -1,6 +1,5 @@
+import 'package:bynona/features/product/view/widgets/attribute_picker.dart';
 import 'package:flutter/material.dart';
-
-import 'attribute_picker.dart';
 
 class ProductAttributeSection extends StatelessWidget {
   const ProductAttributeSection({

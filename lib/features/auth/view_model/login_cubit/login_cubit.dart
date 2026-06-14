@@ -1,7 +1,7 @@
+import 'package:bynona/features/auth/repo/login_repo.dart';
+import 'package:bynona/features/auth/service/login_service.dart';
+import 'package:bynona/features/auth/view_model/login_cubit/login_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../repo/login_repo.dart';
-import '../../service/login_service.dart';
-import 'login_state.dart';
 
 class LoginCubit extends Cubit<LoginState> {
   LoginCubit({required this.loginRepo}) : super(const LoginState());
@@ -18,7 +18,7 @@ class LoginCubit extends Cubit<LoginState> {
       emit(
         state.copyWith(status: LoginStatus.emailNotVerified, error: e.message),
       );
-    } catch (e) {
+    } on Object catch (e) {
       emit(state.copyWith(status: LoginStatus.failure, error: e.toString()));
     }
   }

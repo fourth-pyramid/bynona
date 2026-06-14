@@ -1,5 +1,5 @@
+import 'package:bynona/features/auth/model/signup_response.dart';
 import 'package:equatable/equatable.dart';
-import '../../model/signup_response.dart';
 
 enum SignupStatus { initial, loading, success, failure }
 

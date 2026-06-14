@@ -1,6 +1,6 @@
-import '../../product/model/product_list_response.dart';
-import '../models/banner_model.dart';
-import '../services/home_service.dart';
+import 'package:bynona/features/home/models/banner_model.dart';
+import 'package:bynona/features/home/services/home_service.dart';
+import 'package:bynona/features/product/model/product_list_response.dart';
 
 class HomeRepository {
   HomeRepository({required HomeService homeService})

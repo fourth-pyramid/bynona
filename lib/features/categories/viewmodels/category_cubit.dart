@@ -1,9 +1,8 @@
 import 'dart:async';
 
+import 'package:bynona/features/categories/repositories/category_repo.dart';
+import 'package:bynona/features/categories/viewmodels/category_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../repositories/category_repo.dart';
-import 'category_state.dart';
 
 class CategoryCubit extends Cubit<CategoryState> {
   CategoryCubit({required this.repository}) : super(const CategoryState());
@@ -21,7 +20,7 @@ class CategoryCubit extends Cubit<CategoryState> {
       emit(
         state.copyWith(status: RequestStatus.success, categories: categories),
       );
-    } catch (e) {
+    } on Object catch (e) {
       emit(
         state.copyWith(
           status: RequestStatus.failure,

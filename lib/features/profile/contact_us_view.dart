@@ -1,20 +1,25 @@
+import 'dart:async';
+
+import 'package:bynona/core/di/locator.dart';
+import 'package:bynona/core/utils/context_extensions.dart';
+import 'package:bynona/core/utils/responsive_helper.dart';
+import 'package:bynona/features/profile/cubit/contact_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:internet_state_manager/internet_state_manager.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../../core/di/locator.dart';
-import '../../core/utils/context_extensions.dart';
-import '../../core/utils/responsive_helper.dart';
-import 'cubit/contact_cubit.dart';
-
 class ContactUsView extends StatelessWidget {
   const ContactUsView({super.key});
 
   @override
   Widget build(BuildContext context) => BlocProvider(
-    create: (context) => getIt<ContactCubit>()..getContactInfo(),
+    create: (context) {
+      final cubit = getIt<ContactCubit>();
+      unawaited(cubit.getContactInfo());
+      return cubit;
+    },
     child: const _ContactUsContent(),
   );
 }
@@ -25,7 +30,7 @@ class _ContactUsContent extends StatelessWidget {
   Future<void> _launchUrl(String? urlString, {String scheme = ''}) async {
     if (urlString == null || urlString.isEmpty) return;
 
-    final Uri uri = scheme.isNotEmpty
+    final uri = scheme.isNotEmpty
         ? Uri(scheme: scheme, path: urlString)
         : Uri.parse(urlString);
 
@@ -154,7 +159,7 @@ class _ContactUsContent extends StatelessWidget {
     required String title,
     required String subtitle,
     required VoidCallback onTap,
-  }) => Container(
+  }) => DecoratedBox(
     decoration: BoxDecoration(
       color: theme.cardColor,
       borderRadius: BorderRadius.circular(16.toR),

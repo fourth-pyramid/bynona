@@ -1,20 +1,22 @@
 // ignore_for_file: avoid_dynamic_calls
 
+import 'dart:async';
+
+import 'package:bynona/features/favorites/repositories/favorite_repo.dart';
+import 'package:bynona/features/product/model/product.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../repositories/favorite_repo.dart';
-import '../../product/model/product.dart';
 
 part 'favorite_state.dart';
 
 class FavoriteCubit extends Cubit<FavoriteState> {
   FavoriteCubit(this.favoriteRepo) : super(FavoriteInitial()) {
-    getFavorites();
+    unawaited(getFavorites());
   }
   final FavoriteRepo favoriteRepo;
   Set<int> favoriteIds = {};
   List<Product> favoriteProducts = [];
-  String successMessage = "";
+  String successMessage = '';
 
   Future<void> getFavorites() async {
     try {
@@ -22,11 +24,11 @@ class FavoriteCubit extends Cubit<FavoriteState> {
       if (response != null &&
           response['data'] != null &&
           response['data']['data'] != null) {
-        final List data = response['data']['data'];
+        final data = response['data']['data'] as List<dynamic>;
         final newFavoriteIds = <int>{};
         final newFavoriteProducts = <Product>[];
 
-        for (var e in data) {
+        for (final e in data) {
           if (e['id'] != null) {
             newFavoriteIds.add(
               e['id'] is int
@@ -34,8 +36,8 @@ class FavoriteCubit extends Cubit<FavoriteState> {
                   : int.tryParse(e['id'].toString()) ?? 0,
             );
             try {
-              newFavoriteProducts.add(Product.fromJson(e));
-            } catch (err) {
+              newFavoriteProducts.add(Product.fromJson(e as Map<String, dynamic>));
+            } on Object {
               // Handle parsing error for individual item
             }
           }
@@ -44,7 +46,7 @@ class FavoriteCubit extends Cubit<FavoriteState> {
         favoriteProducts = newFavoriteProducts;
       }
       emit(FavoriteLoaded(favoriteIds, favoriteProducts: favoriteProducts));
-    } catch (e) {
+    } on Object {
       emit(FavoriteLoaded(favoriteIds, favoriteProducts: favoriteProducts));
     }
   }
@@ -86,7 +88,7 @@ class FavoriteCubit extends Cubit<FavoriteState> {
           favoriteProducts: favoriteProducts,
         ),
       );
-    } catch (e) {
+    } on Object catch (e) {
       // Revert changes on error
       final revertedIds = Set<int>.from(favoriteIds);
       final revertedProducts = List<Product>.from(favoriteProducts);

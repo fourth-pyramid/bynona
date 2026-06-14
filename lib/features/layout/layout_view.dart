@@ -1,21 +1,22 @@
+import 'dart:async';
+
+import 'package:bynona/core/di/locator.dart';
+import 'package:bynona/core/utils/context_extensions.dart';
+import 'package:bynona/core/utils/responsive_helper.dart';
+import 'package:bynona/features/cart/viewmodels/cart_cubit.dart';
+import 'package:bynona/features/cart/views/cart_view.dart';
+import 'package:bynona/features/categories/viewmodels/category_cubit.dart';
+import 'package:bynona/features/categories/views/categories_view.dart';
+import 'package:bynona/features/favorites/views/favorites_view.dart';
+import 'package:bynona/features/home/viewmodels/home_cubit.dart';
+import 'package:bynona/features/home/views/home_view.dart';
+import 'package:bynona/features/profile/profile_view.dart';
+import 'package:bynona/features/setting_profile/view_model/language_cubit/language_cubit.dart';
+import 'package:bynona/features/wholesale_or_retail/view_model/price_mode_cubit.dart';
 import 'package:circle_nav_bar/circle_nav_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../core/di/locator.dart';
-import '../../core/utils/context_extensions.dart';
-import '../../core/utils/responsive_helper.dart';
-import '../cart/viewmodels/cart_cubit.dart';
-import '../cart/views/cart_view.dart';
-import '../categories/viewmodels/category_cubit.dart';
-import '../categories/views/categories_view.dart';
-import '../favorites/views/favorites_view.dart';
-import '../home/viewmodels/home_cubit.dart';
-import '../home/views/home_view.dart';
-import '../profile/profile_view.dart';
-import '../setting_profile/view_model/language_cubit/language_cubit.dart';
-import '../wholesale_or_retail/view_model/price_mode_cubit.dart';
 
 enum LayoutTab {
   profile,
@@ -63,7 +64,7 @@ class _LayoutViewState extends State<LayoutView> {
     super.initState();
     _screens = List.filled(LayoutTab.values.length, null);
     // Pre-load all screens
-    for (var tab in LayoutTab.values) {
+    for (final tab in LayoutTab.values) {
       _getScreen(tab);
     }
   }
@@ -138,11 +139,13 @@ class _LayoutViewState extends State<LayoutView> {
 
     overlay.insert(overlayEntry);
 
-    Future.delayed(const Duration(seconds: 2), () {
-      if (overlayEntry.mounted) {
-        overlayEntry.remove();
-      }
-    });
+    unawaited(
+      Future.delayed(const Duration(seconds: 2), () {
+        if (overlayEntry.mounted) {
+          overlayEntry.remove();
+        }
+      }),
+    );
   }
 
   void _clearCache() {
@@ -190,12 +193,12 @@ class _LayoutViewState extends State<LayoutView> {
                 showToast(context.l10n.press_again_to_exit_text);
                 return;
               }
-              SystemNavigator.pop();
+              unawaited(SystemNavigator.pop());
             },
             child: Scaffold(
               body: Stack(
                 children: LayoutTab.values.map((tab) {
-                  final bool isCurrent = currentTab == tab;
+                  final isCurrent = currentTab == tab;
                   final index = tab.index;
                   if (!isCurrent && _screens[index] == null) {
                     return const SizedBox.shrink();

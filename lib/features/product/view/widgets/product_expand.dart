@@ -1,6 +1,5 @@
+import 'package:bynona/core/utils/responsive_helper.dart';
 import 'package:flutter/material.dart';
-
-import '../../../../core/utils/responsive_helper.dart';
 
 class ProductAccordion extends StatefulWidget {
   const ProductAccordion({
@@ -40,7 +39,7 @@ class _ProductAccordionState extends State<ProductAccordion>
 
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 8.toW, vertical: 6.toH),
-      child: Container(
+      child: DecoratedBox(
         decoration: BoxDecoration(borderRadius: BorderRadius.circular(10.toR)),
         child: ValueListenableBuilder<bool>(
           valueListenable: _isExpandedNotifier,

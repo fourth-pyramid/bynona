@@ -1,8 +1,9 @@
+import 'dart:async';
+
+import 'package:bynona/core/utils/context_extensions.dart';
+import 'package:bynona/features/setting_profile/view_model/theme_cubit/theme_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../core/utils/context_extensions.dart';
-import '../../setting_profile/view_model/theme_cubit/theme_cubit.dart';
 
 class ThemeSelectionSheet extends StatelessWidget {
   const ThemeSelectionSheet({super.key});
@@ -49,7 +50,7 @@ class ThemeSelectionSheet extends StatelessWidget {
     final isSelected = value == groupValue;
     return ListTile(
       onTap: () {
-        context.read<ThemeCubit>().setThemeMode(value);
+        unawaited(context.read<ThemeCubit>().setThemeMode(value));
         Navigator.pop(context);
       },
       leading: Icon(

@@ -1,12 +1,12 @@
-import 'package:flutter_bloc/flutter_bloc.dart';
+import 'dart:async';
+
+import 'package:bynona/core/di/locator.dart';
+import 'package:bynona/core/service/dio_helper.dart';
+import 'package:bynona/features/cart/viewmodels/cart_cubit.dart';
+import 'package:bynona/features/favorites/viewmodels/favorite_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
-import '../../../../core/service/dio_helper.dart';
-
-import '../../../../core/di/locator.dart';
-import '../../../favorites/viewmodels/favorite_cubit.dart';
-import '../../../cart/viewmodels/cart_cubit.dart';
 
 class LanguageState {
   const LanguageState(this.locale);
@@ -15,7 +15,7 @@ class LanguageState {
 
 class LanguageCubit extends Cubit<LanguageState> {
   LanguageCubit() : super(const LanguageState(Locale('ar'))) {
-    _loadLocale();
+    unawaited(_loadLocale());
   }
 
   static const _key = 'appLanguage';
@@ -42,8 +42,8 @@ class LanguageCubit extends Cubit<LanguageState> {
     DioHelper.setLanguage(newLocale.languageCode);
 
     // Refresh Favorites and Cart data to reflect new language translations
-    getIt<FavoriteCubit>().getFavorites();
-    getIt<CartCubit>().getCart();
+    unawaited(getIt<FavoriteCubit>().getFavorites());
+    unawaited(getIt<CartCubit>().getCart());
 
     emit(LanguageState(newLocale));
   }

@@ -1,17 +1,16 @@
 import 'dart:async';
 
+import 'package:bynona/core/utils/context_extensions.dart';
+import 'package:bynona/core/utils/responsive_helper.dart';
+import 'package:bynona/core/widgets/app_sliver_grid.dart';
+import 'package:bynona/core/widgets/custom_loading_indicator.dart';
+import 'package:bynona/core/widgets/product_grid_card.dart';
+import 'package:bynona/features/product/model/product.dart';
+import 'package:bynona/features/search/view_model/search_cubit.dart';
+import 'package:bynona/features/search/view_model/search_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:internet_state_manager/internet_state_manager.dart';
-
-import '../../../core/utils/context_extensions.dart';
-import '../../../core/utils/responsive_helper.dart';
-import '../../../core/widgets/app_sliver_grid.dart';
-import '../../../core/widgets/custom_loading_indicator.dart';
-import '../../../core/widgets/product_grid_card.dart';
-import '../../product/model/product.dart';
-import '../view_model/search_cubit.dart';
-import '../view_model/search_state.dart';
 
 class SearchView extends StatefulWidget {
   const SearchView({super.key});
@@ -31,9 +30,7 @@ class _SearchViewState extends State<SearchView> {
     super.initState();
     _scrollController.addListener(_onScroll);
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      Future.delayed(const Duration(milliseconds: 250), () {
-        _focusNode.requestFocus();
-      });
+      Future.delayed(const Duration(milliseconds: 250), _focusNode.requestFocus);
     });
   }
 
@@ -48,7 +45,7 @@ class _SearchViewState extends State<SearchView> {
 
   void _onScroll() {
     if (_isBottom) {
-      context.read<SearchCubit>().loadMoreProducts();
+      unawaited(context.read<SearchCubit>().loadMoreProducts());
     }
   }
 
@@ -62,7 +59,7 @@ class _SearchViewState extends State<SearchView> {
   void _onSearchChanged(String query) {
     _debounceTimer?.cancel();
     _debounceTimer = Timer(const Duration(milliseconds: 500), () {
-      context.read<SearchCubit>().search(query);
+      unawaited(context.read<SearchCubit>().search(query));
     });
   }
 
@@ -99,7 +96,7 @@ class _SearchViewState extends State<SearchView> {
       child: InternetStateManager(
         onRestoreInternetConnection: () {
           if (_searchController.text.isNotEmpty) {
-            context.read<SearchCubit>().search(_searchController.text);
+            unawaited(context.read<SearchCubit>().search(_searchController.text));
           }
         },
         child: BlocBuilder<SearchCubit, SearchState>(

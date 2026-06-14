@@ -1,7 +1,6 @@
+import 'package:bynona/core/utils/context_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
-import '../../../../core/utils/context_extensions.dart';
 
 class CategoryItemsEmptyState extends StatelessWidget {
   const CategoryItemsEmptyState({super.key});

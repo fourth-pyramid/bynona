@@ -1,27 +1,28 @@
+import 'dart:async';
+
+import 'package:bynona/core/di/locator.dart';
+import 'package:bynona/core/enums/request_status.dart';
+import 'package:bynona/core/utils/context_extensions.dart';
+import 'package:bynona/core/utils/custom_snack_bar.dart';
+import 'package:bynona/core/utils/responsive_helper.dart';
+import 'package:bynona/core/widgets/custom_loading_indicator.dart';
+import 'package:bynona/features/cart/viewmodels/cart_cubit.dart';
+import 'package:bynona/features/product/model/product_details_response.dart';
+import 'package:bynona/features/product/view/widgets/add_review_section.dart';
+import 'package:bynona/features/product/view/widgets/product_attribute_section.dart';
+import 'package:bynona/features/product/view/widgets/product_bottom_action_bar.dart';
+import 'package:bynona/features/product/view/widgets/product_expand.dart';
+import 'package:bynona/features/product/view/widgets/product_info_section.dart';
+import 'package:bynona/features/product/view/widgets/product_reviews_section.dart';
+import 'package:bynona/features/product/view_model/product_cubit/product_cubit.dart';
+import 'package:bynona/features/product/view_model/product_cubit/product_state.dart';
+import 'package:bynona/features/product/view_model/product_details_controller.dart';
+import 'package:bynona/features/product/view_model/reviews_cubit/review_cubit.dart';
+import 'package:bynona/features/product/view_model/reviews_cubit/review_state.dart';
+import 'package:bynona/features/search/view/widgets/search_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:internet_state_manager/internet_state_manager.dart';
-
-import '../../../core/di/locator.dart';
-import '../../../core/enums/request_status.dart';
-import '../../../core/utils/context_extensions.dart';
-import '../../../core/utils/custom_snack_bar.dart';
-import '../../../core/utils/responsive_helper.dart';
-import '../../../core/widgets/custom_loading_indicator.dart';
-import '../../cart/viewmodels/cart_cubit.dart';
-import '../../search/view/widgets/search_text_field.dart';
-import '../model/product_details_response.dart';
-import '../view_model/product_cubit/product_cubit.dart';
-import '../view_model/product_cubit/product_state.dart';
-import '../view_model/product_details_controller.dart';
-import '../view_model/reviews_cubit/review_cubit.dart';
-import '../view_model/reviews_cubit/review_state.dart';
-import 'widgets/add_review_section.dart';
-import 'widgets/product_attribute_section.dart';
-import 'widgets/product_bottom_action_bar.dart';
-import 'widgets/product_expand.dart';
-import 'widgets/product_info_section.dart';
-import 'widgets/product_reviews_section.dart';
 
 class ProductDetailsView extends StatelessWidget {
   const ProductDetailsView({required this.productId, super.key});
@@ -32,8 +33,11 @@ class ProductDetailsView extends StatelessWidget {
   Widget build(BuildContext context) => MultiBlocProvider(
     providers: [
       BlocProvider(
-        create: (context) =>
-            getIt<ProductCubit>()..fetchProduct(productId: productId),
+        create: (context) {
+          final cubit = getIt<ProductCubit>();
+          unawaited(cubit.fetchProduct(productId: productId));
+          return cubit;
+        },
       ),
       BlocProvider(create: (context) => getIt<ReviewCubit>()),
     ],
@@ -216,7 +220,7 @@ class _ProductBottomActionWrapper extends StatelessWidget {
 
   void _handleCartState(BuildContext context, CartState cartState) {
     if (cartState.actionStatus == RequestStatus.success) {
-      String message = '';
+      var message = '';
       switch (cartState.successType) {
         case CartSuccessType.added:
           message = context.l10n.product_added_to_cart_text;
@@ -396,16 +400,18 @@ class _ProductReviewsHeader extends StatelessWidget {
           ),
           InkWell(
             onTap: () {
-              showModalBottomSheet(
-                context: context,
-                isScrollControlled: true,
-                backgroundColor: context.theme.scaffoldBackgroundColor,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.vertical(
-                    top: Radius.circular(20.toR),
+              unawaited(
+                showModalBottomSheet<void>(
+                  context: context,
+                  isScrollControlled: true,
+                  backgroundColor: context.theme.scaffoldBackgroundColor,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.vertical(
+                      top: Radius.circular(20.toR),
+                    ),
                   ),
+                  builder: (context) => AllReviewsSheet(product: product),
                 ),
-                builder: (context) => AllReviewsSheet(product: product),
               );
             },
             child: Text(

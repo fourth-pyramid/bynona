@@ -1,25 +1,30 @@
+import 'dart:async';
+
+import 'package:bynona/core/di/locator.dart';
+import 'package:bynona/core/utils/context_extensions.dart';
+import 'package:bynona/core/utils/navigation_helper.dart';
+import 'package:bynona/core/utils/responsive_helper.dart';
+import 'package:bynona/core/widgets/custom_form_field.dart';
+import 'package:bynona/features/orders/view/widgets/order_card.dart';
+import 'package:bynona/features/orders/view/widgets/order_details_view.dart';
+import 'package:bynona/features/orders/view_model/orders_cubit/orders_cubit.dart';
+import 'package:bynona/features/orders/view_model/orders_cubit/orders_state.dart';
+import 'package:bynona/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:internet_state_manager/internet_state_manager.dart';
 import 'package:intl/intl.dart';
-
-import '../../../core/di/locator.dart';
-import '../../../core/utils/context_extensions.dart';
-import '../../../core/utils/navigation_helper.dart';
-import '../../../core/utils/responsive_helper.dart';
-import '../../../core/widgets/custom_form_field.dart';
-import '../../../l10n/app_localizations.dart';
-import '../view_model/orders_cubit/orders_cubit.dart';
-import '../view_model/orders_cubit/orders_state.dart';
-import 'widgets/order_card.dart';
-import 'widgets/order_details_view.dart';
 
 class OrderView extends StatelessWidget {
   const OrderView({super.key});
 
   @override
   Widget build(BuildContext context) => BlocProvider(
-    create: (context) => getIt<OrdersCubit>()..getOrders(),
+    create: (context) {
+      final cubit = getIt<OrdersCubit>();
+      unawaited(cubit.getOrders());
+      return cubit;
+    },
     child: Builder(
       builder: (context) => Scaffold(
         appBar: AppBar(title: Text(context.l10n.orders_text)),
@@ -76,10 +81,12 @@ class OrderView extends StatelessWidget {
                               ),
                               deliveredColor: _getStatusColor(order.status),
                               onTap: () {
-                                navigateWithTransition(
-                                  type: TransitionType.fade,
-                                  context,
-                                  OrderDetailsView(orderId: order.id),
+                                unawaited(
+                                  navigateWithTransition<void>(
+                                    type: TransitionType.fade,
+                                    context,
+                                    OrderDetailsView(orderId: order.id),
+                                  ),
                                 );
                               },
                               type:

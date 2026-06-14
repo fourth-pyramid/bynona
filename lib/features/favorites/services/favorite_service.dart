@@ -1,6 +1,5 @@
+import 'package:bynona/core/service/dio_helper.dart';
 import 'package:dio/dio.dart';
-
-import '../../../core/service/dio_helper.dart';
 
 class FavoriteService {
   Future<void> addFavorite({required int productId}) async {
@@ -14,7 +13,7 @@ class FavoriteService {
     }
   }
 
-  Future<Response> getFavorites() async {
+  Future<Response<dynamic>> getFavorites() async {
     try {
       return await DioHelper.getData(url: 'favorites');
     } catch (e) {

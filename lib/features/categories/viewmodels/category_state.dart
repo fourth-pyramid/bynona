@@ -1,7 +1,6 @@
+import 'package:bynona/features/categories/models/category.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart' hide Category;
-
-import '../models/category.dart';
 
 enum RequestStatus { initial, loading, success, failure }
 

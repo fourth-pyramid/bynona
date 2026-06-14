@@ -1,8 +1,8 @@
 // ignore_for_file: avoid_dynamic_calls
 
+import 'package:bynona/core/service/dio_helper.dart';
+import 'package:bynona/features/profile/model/contact_model.dart';
 import 'package:dartz/dartz.dart';
-import '../../../core/service/dio_helper.dart';
-import '../model/contact_model.dart';
 
 class ContactRepo {
   Future<Either<String, ContactModel>> getContactInfo() async {
@@ -10,16 +10,16 @@ class ContactRepo {
       final response = await DioHelper.getData(url: 'contacts');
 
       if (response.data['success'] == true) {
-        final List data = response.data['data'];
+        final data = response.data['data'] as List<dynamic>;
         if (data.isNotEmpty) {
-          return Right(ContactModel.fromJson(data.first));
+          return Right(ContactModel.fromJson(data.first as Map<String, dynamic>));
         } else {
           return const Left('No contact information found');
         }
       } else {
-        return Left(response.data['message'] ?? 'Unknown error');
+        return Left((response.data['message'] ?? 'Unknown error').toString());
       }
-    } catch (e) {
+    } on Exception catch (e) {
       if (e is CustomDioError) {
         return Left(e.message);
       }

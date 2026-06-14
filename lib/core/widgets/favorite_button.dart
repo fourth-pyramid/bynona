@@ -1,14 +1,16 @@
+import 'dart:async';
+
+import 'package:bynona/core/di/locator.dart';
+import 'package:bynona/core/service/auth_service.dart';
+import 'package:bynona/core/utils/context_extensions.dart';
+import 'package:bynona/core/utils/custom_snack_bar.dart';
+import 'package:bynona/core/utils/responsive_helper.dart';
+import 'package:bynona/core/utils/show_login_dialog.dart';
+import 'package:bynona/features/favorites/viewmodels/favorite_cubit.dart';
+import 'package:bynona/features/product/model/product.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../features/favorites/viewmodels/favorite_cubit.dart';
-import '../../features/product/model/product.dart';
-import '../di/locator.dart';
-import '../service/auth_service.dart';
-import '../utils/context_extensions.dart';
-import '../utils/custom_snack_bar.dart';
-import '../utils/responsive_helper.dart';
-import '../utils/show_login_dialog.dart';
 
 class FavoriteButton extends StatefulWidget {
   const FavoriteButton({
@@ -67,9 +69,11 @@ class _FavoriteButtonState extends State<FavoriteButton> {
               onTap: () {
                 if (getIt<AuthService>().isLoggedIn) {
                   _isFavoriteNotifier.value = !isFavorite;
-                  getIt<FavoriteCubit>().addFavorite(
-                    productId: widget.productId,
-                    product: widget.product,
+                  unawaited(
+                    getIt<FavoriteCubit>().addFavorite(
+                      productId: widget.productId,
+                      product: widget.product,
+                    ),
                   );
 
                   CustomSnackBar.show(

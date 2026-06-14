@@ -1,10 +1,9 @@
+import 'package:bynona/core/models/brand.dart';
+import 'package:bynona/core/models/category.dart';
+import 'package:bynona/core/models/offer.dart';
+import 'package:bynona/features/product/model/product.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart' hide Category;
-
-import '../../../core/models/brand.dart';
-import '../../../core/models/category.dart';
-import '../../../core/models/offer.dart';
-import '../../product/model/product.dart';
 
 @immutable
 class CartResponse extends Equatable {

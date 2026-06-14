@@ -1,6 +1,5 @@
+import 'package:bynona/core/utils/responsive_helper.dart';
 import 'package:flutter/widgets.dart';
-
-import 'responsive_helper.dart';
 
 double aspectRatioCalculator(
   BoxConstraints constraints, {

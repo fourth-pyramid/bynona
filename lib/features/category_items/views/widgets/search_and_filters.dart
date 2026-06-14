@@ -1,9 +1,8 @@
+import 'package:bynona/core/utils/responsive_helper.dart';
+import 'package:bynona/features/category_items/views/widgets/filter_widget.dart';
+import 'package:bynona/features/category_items/views/widgets/sort_by_widget.dart';
+import 'package:bynona/features/search/view/widgets/search_text_field.dart';
 import 'package:flutter/material.dart';
-
-import '../../../../core/utils/responsive_helper.dart';
-import '../../../search/view/widgets/search_text_field.dart';
-import 'filter_widget.dart';
-import 'sort_by_widget.dart';
 
 class SearchAndFilters extends StatelessWidget {
   const SearchAndFilters({super.key});

@@ -1,5 +1,5 @@
-import '../../../core/service/dio_helper.dart';
-import '../model/otp_response.dart';
+import 'package:bynona/core/service/dio_helper.dart';
+import 'package:bynona/features/auth/model/otp_response.dart';
 
 class ResetPasswordService {
   static Future<OtpResponse> resetPassword({
@@ -20,10 +20,10 @@ class ResetPasswordService {
       );
 
       return OtpResponse.fromJson(response.data as Map<String, dynamic>);
-    } catch (e) {
+    } on Object catch (e) {
       return OtpResponse(
         success: false,
-        message: 'Failed to reset password: ${e.toString()}',
+        message: 'Failed to reset password: $e',
       );
     }
   }

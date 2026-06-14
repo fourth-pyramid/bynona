@@ -1,9 +1,8 @@
+import 'package:bynona/core/service/dio_helper.dart';
 import 'package:dio/dio.dart';
 
-import '../../../core/service/dio_helper.dart';
-
 class CartService {
-  Future<Response> getCart() async {
+  Future<Response<dynamic>> getCart() async {
     try {
       return await DioHelper.getData(url: 'carts');
     } catch (e) {
@@ -11,7 +10,7 @@ class CartService {
     }
   }
 
-  Future<Response> addToCart({
+  Future<Response<dynamic>> addToCart({
     required int propertyId,
     required int quantity,
   }) async {
@@ -25,7 +24,7 @@ class CartService {
     }
   }
 
-  Future<Response> updateCartItem({
+  Future<Response<dynamic>> updateCartItem({
     required int cartItemId,
     required int quantity,
   }) async {

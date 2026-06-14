@@ -1,15 +1,16 @@
+import 'dart:async';
+
+import 'package:bynona/core/di/locator.dart';
+import 'package:bynona/core/utils/context_extensions.dart';
+import 'package:bynona/core/utils/navigation_helper.dart';
+import 'package:bynona/core/utils/responsive_helper.dart';
+import 'package:bynona/core/widgets/custom_button.dart';
+import 'package:bynona/core/widgets/logo.dart';
+import 'package:bynona/features/favorites/viewmodels/favorite_cubit.dart';
+import 'package:bynona/features/layout/layout_view.dart';
+import 'package:bynona/features/wholesale_or_retail/view_model/price_mode_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../core/di/locator.dart';
-import '../../core/utils/context_extensions.dart';
-import '../../core/utils/navigation_helper.dart';
-import '../../core/utils/responsive_helper.dart';
-import '../../core/widgets/custom_button.dart';
-import '../../core/widgets/logo.dart';
-import '../favorites/viewmodels/favorite_cubit.dart';
-import '../layout/layout_view.dart';
-import 'view_model/price_mode_cubit.dart';
 
 class PurchaseTypeView extends StatefulWidget {
   const PurchaseTypeView({super.key});
@@ -123,12 +124,12 @@ class _PurchaseTypeViewState extends State<PurchaseTypeView> {
                               : PriceMode.retail;
                           context.read<PriceModeCubit>().setPriceMode(mode);
 
-                          getIt<FavoriteCubit>().getFavorites();
-                          navigateWithTransition(
+                          unawaited(getIt<FavoriteCubit>().getFavorites());
+                          unawaited(navigateWithTransition<void>(
                             context,
                             const LayoutView(),
                             replace: true,
-                          );
+                          ));
                         }
                       : null,
                   text: Text(context.l10n.continue_text),

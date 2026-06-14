@@ -1,10 +1,11 @@
+import 'dart:async';
+
+import 'package:bynona/core/di/locator.dart';
+import 'package:bynona/core/service/auth_service.dart';
+import 'package:bynona/core/service/cache_helper.dart';
+import 'package:bynona/core/service/dio_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
-import '../service/auth_service.dart';
-import '../service/cache_helper.dart';
-import '../di/locator.dart';
-import '../service/dio_helper.dart';
 
 class InitializationResult {
   InitializationResult({
@@ -24,7 +25,7 @@ class AppInitializer {
 
   Future<InitializationResult> initialize() async {
     await CacheHelper.init();
-    CacheHelper.setFirstOpenDone();
+    await CacheHelper.setFirstOpenDone();
     DioHelper.init();
     final themeMode = getInitialThemeMode();
     final locale = getInitialLanguage();
@@ -34,7 +35,7 @@ class AppInitializer {
 
     final accessToken = CacheHelper.getToken();
 
-    bool tokenValid = false;
+    var tokenValid = false;
 
     if (accessToken != null) {
       DioHelper.setToken(accessToken);
@@ -43,7 +44,7 @@ class AppInitializer {
 
     // شغل الـ authService عشان يجيب الـ user data لو الـ token valid
     if (tokenValid) {
-      authService.refresh();
+      unawaited(Future.microtask(authService.refresh));
     }
 
     return InitializationResult(

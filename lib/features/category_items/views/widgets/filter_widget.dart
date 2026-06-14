@@ -1,16 +1,17 @@
+import 'dart:async';
+
+import 'package:bynona/core/utils/context_extensions.dart';
+import 'package:bynona/core/utils/responsive_helper.dart';
+import 'package:bynona/core/widgets/custom_button.dart';
+import 'package:bynona/core/widgets/custom_modal_sheet.dart';
+import 'package:bynona/features/category_items/models/attribute_model.dart';
+import 'package:bynona/features/category_items/models/category_items_response/brand.dart';
+import 'package:bynona/features/category_items/models/product_models.dart';
+import 'package:bynona/features/category_items/viewmodels/category_items_cubit.dart';
+import 'package:bynona/features/category_items/viewmodels/category_items_state.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../core/utils/context_extensions.dart';
-import '../../../../core/utils/responsive_helper.dart';
-import '../../../../core/widgets/custom_button.dart';
-import '../../../../core/widgets/custom_modal_sheet.dart';
-import '../../models/attribute_model.dart';
-import '../../models/category_items_response/brand.dart';
-import '../../models/product_models.dart';
-import '../../viewmodels/category_items_cubit.dart';
-import '../../viewmodels/category_items_state.dart';
 
 class _AttributeSection extends StatelessWidget {
   const _AttributeSection({
@@ -151,20 +152,21 @@ class FilterWidget extends StatelessWidget {
               borderRadius: BorderRadius.circular(12.toR),
               onTap: () {
                 final cubit = context.read<CategoryItemsCubit>();
-                showCustomModalBottomSheet(
-                  context: context,
-                  builder: (context) {
+                unawaited(
+                  showCustomModalBottomSheet<void>(
+                    context: context,
+                    builder: (context) {
                     final currentFilter = cubit.state.activeFilter;
 
-                    final List<Brand> availableBrands =
+                    final availableBrands =
                         cubit.state.globalBrands;
-                    final List<AttributeData> availableAttributes =
+                    final availableAttributes =
                         cubit.state.globalAttributes;
 
                     final minPossible = cubit.state.minPrice;
                     final maxPossible = cubit.state.maxPrice;
 
-                    final ValueNotifier<Brand?> selectedBrandNotifier =
+                    final selectedBrandNotifier =
                         ValueNotifier<Brand?>(
                           availableBrands.any(
                                 (b) => b.id == currentFilter?.brandId,
@@ -174,14 +176,14 @@ class FilterWidget extends StatelessWidget {
                                 )
                               : null,
                         );
-                    final ValueNotifier<RangeValues> priceRangeNotifier =
+                    final priceRangeNotifier =
                         ValueNotifier<RangeValues>(
                           currentFilter?.priceRange ??
                               RangeValues(minPossible, maxPossible),
                         );
 
                     // Map of attribute key to selected IDs
-                    final Map<String, Set<int>> initialSelections = {};
+                    final initialSelections = <String, Set<int>>{};
                     if (currentFilter?.attributeIds != null) {
                       // Rebuild the selections map from the flat list of IDs
                       for (final attr in availableAttributes) {
@@ -198,8 +200,7 @@ class FilterWidget extends StatelessWidget {
                       }
                     }
 
-                    final ValueNotifier<Map<String, Set<int>>>
-                    selectedAttributesNotifier =
+                    final selectedAttributesNotifier =
                         ValueNotifier<Map<String, Set<int>>>(initialSelections);
 
                     return ValueListenableBuilder<Brand?>(
@@ -417,9 +418,8 @@ class FilterWidget extends StatelessWidget {
                                               ),
                                               onPressed: () {
                                                 // Flatten all selected attribute IDs into a single list
-                                                final List<int>
-                                                flatAttributeIds = [];
-                                                for (var ids
+                                                final flatAttributeIds = <int>[];
+                                                for (final ids
                                                     in selectedAttributes
                                                         .values) {
                                                   flatAttributeIds.addAll(ids);
@@ -450,7 +450,7 @@ class FilterWidget extends StatelessWidget {
                       ),
                     );
                   },
-                );
+                ));
               },
               child: Padding(
                 padding: EdgeInsetsDirectional.symmetric(vertical: 10.toH),

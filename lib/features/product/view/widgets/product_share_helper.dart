@@ -1,13 +1,12 @@
 import 'dart:io';
 
+import 'package:bynona/core/service/deep_link_service.dart';
+import 'package:bynona/core/utils/context_extensions.dart';
+import 'package:bynona/features/product/model/product_details_response.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
-
-import '../../../../core/service/deep_link_service.dart';
-import '../../../../core/utils/context_extensions.dart';
-import '../../model/product_details_response.dart';
 
 class ProductShareHelper {
   static Future<void> shareProduct(
@@ -18,13 +17,13 @@ class ProductShareHelper {
     String? displayPrice,
     int? discountPercentage,
   }) async {
-    final String imagePath = selectedVariant?.imagePath ?? product.displayImage;
+    final imagePath = selectedVariant?.imagePath ?? product.displayImage;
 
     // 1. Generate Deep Link
     final link = DeepLinkService.generateProductLink(product.id);
 
     // 2. Construct Share Text
-    final StringBuffer shareMessage = StringBuffer()
+    final shareMessage = StringBuffer()
       ..writeln('🌟 ${product.name} 🌟')
       ..writeln();
 
@@ -61,7 +60,7 @@ class ProductShareHelper {
     if (imagePath.isNotEmpty) {
       try {
         imageFile = await _downloadImage(imagePath);
-      } catch (e) {
+      } on Object catch (e) {
         debugPrint('Error downloading image for share: $e');
         // Fallback to text only if image fails
       }
@@ -79,12 +78,12 @@ class ProductShareHelper {
   static Future<XFile?> _downloadImage(String url) async {
     try {
       final tempDir = await getTemporaryDirectory();
-      final String fileName = url.split('/').last;
-      final String filePath = '${tempDir.path}/$fileName';
+      final fileName = url.split('/').last;
+      final filePath = '${tempDir.path}/$fileName';
       final file = File(filePath);
 
       // Check if we already have it to avoid re-downloading
-      if (await file.exists()) {
+      if (file.existsSync()) {
         return XFile(filePath);
       }
 
@@ -93,7 +92,7 @@ class ProductShareHelper {
         return XFile(filePath, mimeType: 'image/jpeg'); // Assuming JPEG/PNG
       }
       return null;
-    } catch (e) {
+    } on Object catch (e) {
       debugPrint('Failed to download image: $e');
       rethrow;
     }

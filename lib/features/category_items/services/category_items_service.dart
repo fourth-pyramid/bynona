@@ -1,6 +1,6 @@
-import '../../../../../core/service/dio_helper.dart';
-import '../models/attribute_model.dart';
-import '../models/category_items_response/category_items_response.dart';
+import 'package:bynona/core/service/dio_helper.dart';
+import 'package:bynona/features/category_items/models/attribute_model.dart';
+import 'package:bynona/features/category_items/models/category_items_response/category_items_response.dart';
 
 enum ItemFetchType { category, recently, offers }
 
@@ -28,7 +28,7 @@ class CategoryItemsService {
               'categoryId is required for category fetch type',
             );
           }
-          url = "filter/product";
+          url = 'filter/product';
           queryParams['category_id'] = categoryId;
 
           // Add filter parameters
@@ -49,10 +49,10 @@ class CategoryItemsService {
           }
           break;
         case ItemFetchType.recently:
-          url = "latset-product";
+          url = 'latset-product';
           break;
         case ItemFetchType.offers:
-          url = "filter/product";
+          url = 'filter/product';
           queryParams['sort'] = 'offers';
           break;
       }

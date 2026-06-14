@@ -1,4 +1,4 @@
-import 'product.dart';
+import 'package:bynona/features/product/model/product.dart';
 
 class ProductListResponse {
   ProductListResponse({this.success, this.message, this.data});
@@ -6,10 +6,10 @@ class ProductListResponse {
   factory ProductListResponse.fromJson(Map<String, dynamic> json) {
     Data? parsedData;
     if (json['data'] is Map<String, dynamic>) {
-      parsedData = Data.fromJson(json['data']);
+      parsedData = Data.fromJson(json['data'] as Map<String, dynamic>);
     } else if (json['data'] is List) {
       parsedData = Data(
-        data: (json['data'] as List)
+        data: (json['data'] as List<dynamic>)
             .map((e) => Product.fromJson(e as Map<String, dynamic>))
             .toList(),
       );

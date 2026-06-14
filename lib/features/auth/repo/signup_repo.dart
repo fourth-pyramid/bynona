@@ -1,5 +1,5 @@
-import '../model/signup_response.dart';
-import '../service/signup_service.dart';
+import 'package:bynona/features/auth/model/signup_response.dart';
+import 'package:bynona/features/auth/service/signup_service.dart';
 
 class SignupRepo {
   SignupRepo({required this.signupService});

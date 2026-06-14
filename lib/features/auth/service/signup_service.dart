@@ -1,5 +1,5 @@
-import '../../../core/service/dio_helper.dart';
-import '../model/signup_response.dart';
+import 'package:bynona/core/service/dio_helper.dart';
+import 'package:bynona/features/auth/model/signup_response.dart';
 
 class SignupService {
   Future<SignupResponse> signup({
@@ -23,7 +23,7 @@ class SignupService {
         },
       );
 
-      return SignupResponse.fromJson(response.data);
+      return SignupResponse.fromJson(response.data as Map<String, dynamic>);
     } catch (e) {
       rethrow;
     }

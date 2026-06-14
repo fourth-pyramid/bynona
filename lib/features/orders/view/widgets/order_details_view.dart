@@ -1,16 +1,17 @@
+import 'dart:async';
+
+import 'package:bynona/core/di/locator.dart';
+import 'package:bynona/core/utils/context_extensions.dart';
+import 'package:bynona/core/utils/responsive_helper.dart';
+import 'package:bynona/core/widgets/divider.dart';
+import 'package:bynona/features/orders/view_model/order_details_cubit/order_details_cubit.dart';
+import 'package:bynona/features/orders/view_model/order_details_cubit/order_details_state.dart';
+import 'package:bynona/l10n/app_localizations.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:internet_state_manager/internet_state_manager.dart';
 import 'package:intl/intl.dart';
-
-import '../../../../core/di/locator.dart';
-import '../../../../core/utils/context_extensions.dart';
-import '../../../../core/utils/responsive_helper.dart';
-import '../../../../core/widgets/divider.dart';
-import '../../../../l10n/app_localizations.dart';
-import '../../view_model/order_details_cubit/order_details_cubit.dart';
-import '../../view_model/order_details_cubit/order_details_state.dart';
 
 class OrderDetailsView extends StatelessWidget {
   const OrderDetailsView({required this.orderId, super.key});
@@ -19,7 +20,11 @@ class OrderDetailsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => BlocProvider(
-    create: (context) => getIt<OrderDetailsCubit>()..getOrderDetails(orderId),
+    create: (context) {
+      final cubit = getIt<OrderDetailsCubit>();
+      unawaited(cubit.getOrderDetails(orderId));
+      return cubit;
+    },
     child: Scaffold(
       appBar: AppBar(
         title: Text(context.l10n.order_details_text),

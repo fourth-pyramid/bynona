@@ -1,6 +1,5 @@
+import 'package:bynona/core/utils/context_extensions.dart';
 import 'package:flutter/material.dart';
-
-import '../../../core/utils/context_extensions.dart';
 
 class SignWithGoogle extends StatelessWidget {
   const SignWithGoogle({super.key});

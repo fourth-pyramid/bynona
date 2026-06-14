@@ -1,20 +1,25 @@
+import 'dart:async';
+
+import 'package:bynona/core/di/locator.dart';
+import 'package:bynona/core/utils/context_extensions.dart';
+import 'package:bynona/features/notification/view_model/notification_cubit.dart';
+import 'package:bynona/features/notification/view_model/notification_state.dart';
+import 'package:bynona/features/notification/widget/notification_list.dart';
+import 'package:bynona/features/notification/widget/notification_tab.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:internet_state_manager/internet_state_manager.dart';
-
-import '../../core/di/locator.dart';
-import '../../core/utils/context_extensions.dart';
-import 'view_model/notification_cubit.dart';
-import 'view_model/notification_state.dart';
-import 'widget/notification_list.dart';
-import 'widget/notification_tab.dart';
 
 class NotificationView extends StatelessWidget {
   const NotificationView({super.key});
 
   @override
   Widget build(BuildContext context) => BlocProvider(
-    create: (context) => getIt<NotificationCubit>()..getNotifications(),
+    create: (context) {
+      final cubit = getIt<NotificationCubit>();
+      unawaited(cubit.getNotifications());
+      return cubit;
+    },
     child: Builder(
       builder: (context) => Scaffold(
         appBar: AppBar(
@@ -24,7 +29,7 @@ class NotificationView extends StatelessWidget {
         body: InternetStateManager(
           noInternetScreen: const NoInternetScreen(),
           onRestoreInternetConnection: () =>
-              context.read<NotificationCubit>().getNotifications(),
+              unawaited(context.read<NotificationCubit>().getNotifications()),
           child: BlocBuilder<NotificationCubit, NotificationState>(
             buildWhen: (previous, current) => previous.status != current.status,
             builder: (context, state) {

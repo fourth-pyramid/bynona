@@ -1,13 +1,12 @@
+import 'package:bynona/core/utils/context_extensions.dart';
+import 'package:bynona/core/widgets/custom_loading_indicator.dart';
+import 'package:bynona/features/home/viewmodels/home_cubit.dart';
+import 'package:bynona/features/home/viewmodels/home_state.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
-import '../../../../core/utils/context_extensions.dart';
-import '../../../../core/widgets/custom_loading_indicator.dart';
-import '../../viewmodels/home_cubit.dart';
-import '../../viewmodels/home_state.dart';
 
 class HomeBannerSlider extends StatelessWidget {
   const HomeBannerSlider({super.key});

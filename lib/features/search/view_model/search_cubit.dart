@@ -1,7 +1,7 @@
+import 'package:bynona/features/product/model/product.dart';
+import 'package:bynona/features/search/repo/search_repo.dart';
+import 'package:bynona/features/search/view_model/search_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../repo/search_repo.dart';
-import 'search_state.dart';
-import '../../product/model/product.dart';
 
 class SearchCubit extends Cubit<SearchState> {
   SearchCubit(this._searchRepo) : super(const SearchState());
@@ -47,7 +47,7 @@ class SearchCubit extends Cubit<SearchState> {
           ),
         );
       }
-    } catch (e) {
+    } on Object catch (e) {
       emit(
         state.copyWith(
           status: SearchStatus.failure,
@@ -87,7 +87,7 @@ class SearchCubit extends Cubit<SearchState> {
           isLoadingMore: false,
         ),
       );
-    } catch (e) {
+    } on Object catch (e) {
       emit(state.copyWith(isLoadingMore: false, errorMessage: e.toString()));
     }
   }

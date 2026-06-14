@@ -12,7 +12,7 @@ class User {
   });
 
   factory User.fromJson(Map<String, dynamic> json) => User(
-    id: json['id'] ?? 0,
+    id: (json['id'] as int?) ?? 0,
     firstName: json['first_name']?.toString() ?? '',
     lastName: json['last_name']?.toString() ?? '',
     userType: json['user_type']?.toString() ?? '',
@@ -20,10 +20,10 @@ class User {
     phone: json['phone']?.toString() ?? '',
     isVerified: (json['is_verfived'] ?? 0) == 1,
     createdAt: json['created_at'] != null
-        ? DateTime.tryParse(json['created_at'])
+        ? DateTime.tryParse(json['created_at'] as String)
         : null,
     updatedAt: json['updated_at'] != null
-        ? DateTime.tryParse(json['updated_at'])
+        ? DateTime.tryParse(json['updated_at'] as String)
         : null,
   );
   final int id;

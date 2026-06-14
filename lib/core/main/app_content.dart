@@ -1,19 +1,18 @@
+import 'dart:async';
+
+import 'package:bynona/core/service/cache_helper.dart';
+import 'package:bynona/core/theme/app_theme.dart';
+import 'package:bynona/features/auth/auth_view.dart';
+import 'package:bynona/features/notification/service/push_notification_service.dart';
+import 'package:bynona/features/onboarding/on_boarding_view.dart';
+import 'package:bynona/features/product/view/product_details_view.dart';
+import 'package:bynona/features/setting_profile/view_model/language_cubit/language_cubit.dart';
+import 'package:bynona/features/setting_profile/view_model/theme_cubit/theme_cubit.dart';
+import 'package:bynona/features/wholesale_or_retail/wholesale_or_retail_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
-import '../../features/auth/auth_view.dart';
-import '../../features/notification/service/push_notification_service.dart';
-import '../../features/product/view/product_details_view.dart';
-import '../../features/setting_profile/view_model/language_cubit/language_cubit.dart';
-import '../../features/setting_profile/view_model/theme_cubit/theme_cubit.dart';
-
-import '../../features/onboarding/on_boarding_view.dart';
-
-import '../../features/wholesale_or_retail/wholesale_or_retail_view.dart';
-import '../service/cache_helper.dart';
-import '../theme/app_theme.dart';
 
 class AppContent extends StatefulWidget {
   const AppContent({
@@ -37,7 +36,7 @@ class _AppContentState extends State<AppContent> {
   @override
   void initState() {
     super.initState();
-    PushNotificationService.initialize();
+    unawaited(PushNotificationService.initialize());
   }
 
   @override

@@ -1,14 +1,15 @@
+import 'dart:async';
+
+import 'package:bynona/core/di/locator.dart';
+import 'package:bynona/features/auth/view_model/login_cubit/login_cubit.dart';
+import 'package:bynona/features/auth/view_model/signup_cubit/signup_cubit.dart';
+import 'package:bynona/features/auth/widgets/auth_header.dart';
+import 'package:bynona/features/auth/widgets/form/login_form.dart';
+import 'package:bynona/features/auth/widgets/form/signup_form.dart';
+import 'package:bynona/features/notification/service/push_notification_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:internet_state_manager/internet_state_manager.dart';
-
-import '../../core/di/locator.dart';
-import '../notification/service/push_notification_service.dart';
-import 'view_model/login_cubit/login_cubit.dart';
-import 'view_model/signup_cubit/signup_cubit.dart';
-import 'widgets/auth_header.dart';
-import 'widgets/form/login_form.dart';
-import 'widgets/form/signup_form.dart';
 
 class AuthView extends StatefulWidget {
   const AuthView({super.key, this.startWithLogin = true});
@@ -27,7 +28,7 @@ class _AuthViewState extends State<AuthView> {
     _isLoginNotifier = ValueNotifier<bool>(widget.startWithLogin);
 
     // Best Practice: Sync FCM token when entering the login/signup view
-    PushNotificationService.updateTokenToServer();
+    unawaited(PushNotificationService.updateTokenToServer());
   }
 
   @override

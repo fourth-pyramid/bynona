@@ -1,6 +1,5 @@
+import 'package:bynona/core/utils/context_extensions.dart';
 import 'package:flutter/material.dart';
-
-import '../../../../core/utils/context_extensions.dart';
 
 class NotificationTabs extends StatelessWidget {
   const NotificationTabs({
@@ -64,8 +63,8 @@ class NotificationTabs extends StatelessWidget {
   }) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
-    final bool isSelected = selectedIndex == index;
-    final String displayText = count > 0 ? '$title ($count)' : title;
+    final isSelected = selectedIndex == index;
+    final displayText = count > 0 ? '$title ($count)' : title;
 
     return Expanded(
       child: GestureDetector(

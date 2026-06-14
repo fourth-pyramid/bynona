@@ -1,4 +1,4 @@
-import 'category_items_data.dart';
+import 'package:bynona/features/category_items/models/category_items_response/category_items_data.dart';
 
 class CategoryItemsResponse {
   CategoryItemsResponse({this.success, this.message, this.data});

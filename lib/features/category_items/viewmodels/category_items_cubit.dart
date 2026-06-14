@@ -1,15 +1,12 @@
 import 'dart:async';
 
+import 'package:bynona/features/category_items/models/category_items_response/category_product.dart';
+import 'package:bynona/features/category_items/models/product_models.dart';
+import 'package:bynona/features/category_items/repositories/category_items_repo.dart';
+import 'package:bynona/features/category_items/services/category_items_service.dart';
+import 'package:bynona/features/category_items/viewmodels/category_items_state.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../models/attribute_model.dart';
-import '../models/category_items_response/brand.dart';
-import '../models/category_items_response/category_product.dart';
-import '../models/product_models.dart';
-import '../repositories/category_items_repo.dart';
-import '../services/category_items_service.dart';
-import 'category_items_state.dart';
 
 class CategoryItemsCubit extends Cubit<CategoryItemsState> {
   CategoryItemsCubit({
@@ -55,10 +52,10 @@ class CategoryItemsCubit extends Cubit<CategoryItemsState> {
       final extraction = _extractAttributes(products);
 
       // Fetch global attributes and brands only once if empty
-      List<AttributeData> globalAttrs = state.globalAttributes;
-      List<Brand> globalBrnds = state.globalBrands;
-      double minPrice = extraction.minPrice;
-      double maxPrice = extraction.maxPrice;
+      var globalAttrs = state.globalAttributes;
+      var globalBrnds = state.globalBrands;
+      var minPrice = extraction.minPrice;
+      var maxPrice = extraction.maxPrice;
 
       if (globalAttrs.isEmpty) {
         try {
@@ -70,8 +67,8 @@ class CategoryItemsCubit extends Cubit<CategoryItemsState> {
               extraction.minPrice;
           maxPrice =
               double.tryParse(attrResponse.data.maxPrice) ??
-              extraction.maxPrice;
-        } catch (e) {
+                extraction.maxPrice;
+        } on Object catch (e) {
           debugPrint('Error fetching global attributes: $e');
         }
       } else {
@@ -97,7 +94,7 @@ class CategoryItemsCubit extends Cubit<CategoryItemsState> {
           maxPrice: maxPrice,
         ),
       );
-    } catch (e) {
+    } on Object catch (e) {
       emit(
         state.copyWith(
           status: CategoryItemsStatus.failure,
@@ -128,7 +125,7 @@ class CategoryItemsCubit extends Cubit<CategoryItemsState> {
         sort: _getSortString(state.activeSort),
       );
 
-      final List<CategoryProduct> newProducts = response.data?.data ?? [];
+      final newProducts = response.data?.data ?? [];
       final updatedProducts = List<CategoryProduct>.from(state.products)
         ..addAll(newProducts);
 
@@ -150,7 +147,7 @@ class CategoryItemsCubit extends Cubit<CategoryItemsState> {
           maxPrice: extraction.maxPrice,
         ),
       );
-    } catch (e) {
+    } on Object catch (e) {
       emit(state.copyWith(isLoadingMore: false, errorMessage: e.toString()));
       debugPrint(e.toString());
     }
@@ -159,12 +156,12 @@ class CategoryItemsCubit extends Cubit<CategoryItemsState> {
   void applyFilter(ProductFilter filter) {
     emit(state.copyWith(activeFilter: () => filter));
     // Refetch items from API with filter
-    fetchItems();
+    unawaited(fetchItems());
   }
 
   void applySort(ProductSort sort) {
     emit(state.copyWith(activeSort: () => sort));
-    fetchItems();
+    unawaited(fetchItems());
   }
 
   String? _getSortString(ProductSort? sort) {
@@ -188,7 +185,7 @@ class CategoryItemsCubit extends Cubit<CategoryItemsState> {
   void resetFilter() {
     emit(state.copyWith(activeFilter: () => null));
     // Refetch items without filter
-    fetchItems();
+    unawaited(fetchItems());
   }
 
   List<String> _extractBrands(List<CategoryProduct> products) =>
@@ -197,13 +194,13 @@ class CategoryItemsCubit extends Cubit<CategoryItemsState> {
 
   ({Map<String, List<String>> attributes, double minPrice, double maxPrice})
   _extractAttributes(List<CategoryProduct> products) {
-    final Map<String, Set<String>> attributesMap = {};
-    double minPrice = double.infinity;
-    double maxPrice = -double.infinity;
+    final attributesMap = <String, Set<String>>{};
+    var minPrice = double.infinity;
+    var maxPrice = -double.infinity;
 
     for (final product in products) {
       // Calculate price bounds
-      final double price = double.tryParse(product.displayPrice) ?? 0.0;
+      final price = double.tryParse(product.displayPrice) ?? 0.0;
       if (price < minPrice) minPrice = price;
       if (price > maxPrice) maxPrice = price;
 

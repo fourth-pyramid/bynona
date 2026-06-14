@@ -1,5 +1,5 @@
+import 'package:bynona/features/product/model/product_details_response.dart';
 import 'package:flutter/material.dart';
-import '../model/product_details_response.dart';
 
 class ProductDetailsController extends ChangeNotifier {
   ProductDetailsController(this.product) {
@@ -28,7 +28,7 @@ class ProductDetailsController extends ChangeNotifier {
         _selectedAttributes.addAll(initialVariant.attributes!);
       }
       _selectedQuantity = initialVariant.minQuantity;
-    } else if (product.properties?.values.isNotEmpty == true) {
+    } else if (product.properties?.values.isNotEmpty ?? false) {
       product.properties!.values.forEach((key, values) {
         if (values.isNotEmpty) {
           _selectedAttributes[key] = values.first;
@@ -39,8 +39,8 @@ class ProductDetailsController extends ChangeNotifier {
   }
 
   void updateAttribute(String key, String value) {
-    final String normalizedKey = key.trim().toLowerCase();
-    final bool isColor = normalizedKey == 'color' || normalizedKey == 'اللون';
+    final normalizedKey = key.trim().toLowerCase();
+    final isColor = normalizedKey == 'color' || normalizedKey == 'اللون';
     _selectedAttributes[key] = value;
 
     if (product.variants != null && product.variants!.isNotEmpty) {
@@ -97,8 +97,8 @@ class ProductDetailsController extends ChangeNotifier {
   }
 
   void updateQuantity(int quantity) {
-    final int minQty = _selectedVariant?.minQuantity ?? product.minQuantity;
-    final int maxQty = _selectedVariant?.stock ?? product.stock;
+    final minQty = _selectedVariant?.minQuantity ?? product.minQuantity;
+    final maxQty = _selectedVariant?.stock ?? product.stock;
 
     if (quantity < minQty) {
       _selectedQuantity = minQty;
@@ -111,8 +111,8 @@ class ProductDetailsController extends ChangeNotifier {
   }
 
   void _capQuantity() {
-    final int minQty = _selectedVariant?.minQuantity ?? product.minQuantity;
-    final int maxQty = _selectedVariant?.stock ?? product.stock;
+    final minQty = _selectedVariant?.minQuantity ?? product.minQuantity;
+    final maxQty = _selectedVariant?.stock ?? product.stock;
 
     if (_selectedQuantity < minQty) {
       _selectedQuantity = minQty;
@@ -131,12 +131,12 @@ class ProductDetailsController extends ChangeNotifier {
       return product.properties?.values[attrKey] ?? [];
     }
 
-    final String normalizedAttrKey = attrKey.trim().toLowerCase();
-    final bool isColor =
+    final normalizedAttrKey = attrKey.trim().toLowerCase();
+    final isColor =
         normalizedAttrKey == 'color' || normalizedAttrKey == 'اللون';
-    final String? selectedColor = _selectedAttributes.entries
+    final selectedColor = _selectedAttributes.entries
         .where((e) {
-          final String k = e.key.trim().toLowerCase();
+          final k = e.key.trim().toLowerCase();
           return k == 'color' || k == 'اللون';
         })
         .map((e) => e.value)
@@ -156,12 +156,11 @@ class ProductDetailsController extends ChangeNotifier {
           .where(
             (v) =>
                 v.stock > 0 &&
-                v.attributes?.entries.any((e) {
-                      final String k = e.key.trim().toLowerCase();
+                (v.attributes?.entries.any((e) {
+                      final k = e.key.trim().toLowerCase();
                       return (k == 'color' || k == 'اللون') &&
                           e.value == selectedColor;
-                    }) ==
-                    true,
+                    }) ?? false),
           )
           .map((v) => v.attributes?[attrKey])
           .whereType<String>()

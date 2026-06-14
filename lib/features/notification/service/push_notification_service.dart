@@ -1,13 +1,13 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:awesome_notifications/awesome_notifications.dart';
+import 'package:bynona/core/service/cache_helper.dart';
+import 'package:bynona/core/service/dio_helper.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
-
-import '../../../core/service/cache_helper.dart';
-import '../../../core/service/dio_helper.dart';
 
 /// ================= BACKGROUND HANDLER =================
 @pragma('vm:entry-point')
@@ -50,20 +50,22 @@ class PushNotificationService {
       debugPrint('🔔 Notification permission: ${settings.authorizationStatus}');
 
       /// -------- Foreground Messages --------
-      FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+      FirebaseMessaging.onMessage.listen((message) {
         debugPrint('🔔 Foreground message received');
         debugPrint('📦 Data: ${message.data}');
 
         if (message.notification != null) {
-          AwesomeNotifications().createNotification(
-            content: NotificationContent(
-              id: Random().nextInt(2147483647),
-              channelKey: 'basic_channel',
-              icon: 'resource://drawable/ic_notification',
-              title: message.notification!.title,
-              body: message.notification!.body,
-              payload: message.data.map(
-                (key, value) => MapEntry(key, value.toString()),
+          unawaited(
+            AwesomeNotifications().createNotification(
+              content: NotificationContent(
+                id: Random().nextInt(2147483647),
+                channelKey: 'basic_channel',
+                icon: 'resource://drawable/ic_notification',
+                title: message.notification!.title,
+                body: message.notification!.body,
+                payload: message.data.map(
+                  (key, value) => MapEntry(key, value.toString()),
+                ),
               ),
             ),
           );
@@ -71,7 +73,7 @@ class PushNotificationService {
       });
 
       /// -------- Open App From Notification --------
-      FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
+      FirebaseMessaging.onMessageOpenedApp.listen((message) {
         debugPrint('📲 App opened from notification');
         // handle navigation here
       });
@@ -85,11 +87,11 @@ class PushNotificationService {
       }
 
       /// -------- TOKEN REFRESH (IMPORTANT) --------
-      _fcm.onTokenRefresh.listen((String newToken) async {
+      _fcm.onTokenRefresh.listen((newToken) async {
         debugPrint('🔄 FCM Token refreshed: $newToken');
         await sendTokenToBackend(newToken);
       });
-    } catch (e) {
+    } on Object catch (e) {
       debugPrint('❌ Push Notification Init Error: $e');
     }
   }
@@ -100,7 +102,7 @@ class PushNotificationService {
       if (token != null) {
         await sendTokenToBackend(token);
       }
-    } catch (e) {
+    } on Object catch (e) {
       debugPrint('❌ Update Token To Server Error: $e');
     }
   }
@@ -108,7 +110,7 @@ class PushNotificationService {
   static Future<String> _getDeviceId() async {
     final prefs = await SharedPreferences.getInstance();
 
-    String? deviceId = prefs.getString('device_id');
+    var deviceId = prefs.getString('device_id');
 
     if (deviceId == null) {
       deviceId = const Uuid().v4();
@@ -139,7 +141,7 @@ class PushNotificationService {
       } else {
         debugPrint('❌ Failed to send token: ${response.statusCode}');
       }
-    } catch (e) {
+    } on Object catch (e) {
       debugPrint('🔴 Send token error: $e');
     }
   }

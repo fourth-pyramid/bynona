@@ -1,13 +1,14 @@
+import 'dart:async';
+
+import 'package:bynona/core/utils/context_extensions.dart';
+import 'package:bynona/core/utils/custom_snack_bar.dart';
+import 'package:bynona/core/utils/responsive_helper.dart';
+import 'package:bynona/core/widgets/custom_button.dart';
+import 'package:bynona/core/widgets/custom_form_field.dart';
+import 'package:bynona/features/setting_profile/service/profile_service.dart';
+import 'package:bynona/features/setting_profile/view_model/profile_cubit/profile_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../core/utils/context_extensions.dart';
-import '../../../core/utils/custom_snack_bar.dart';
-import '../../../core/utils/responsive_helper.dart';
-import '../../../core/widgets/custom_button.dart';
-import '../../../core/widgets/custom_form_field.dart';
-import '../service/profile_service.dart';
-import '../view_model/profile_cubit/profile_cubit.dart';
 
 class ChangeName extends StatefulWidget {
   const ChangeName({super.key, this.firstName, this.lastName});
@@ -128,9 +129,11 @@ class _ChangeNameState extends State<ChangeName> {
                       return;
                     }
 
-                    context.read<ProfileCubit>().updateName(
-                      firstName: firstNameToSend,
-                      lastName: lastNameToSend,
+                    unawaited(
+                      context.read<ProfileCubit>().updateName(
+                        firstName: firstNameToSend,
+                        lastName: lastNameToSend,
+                      ),
                     );
                   }
                 },

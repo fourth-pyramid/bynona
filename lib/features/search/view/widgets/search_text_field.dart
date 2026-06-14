@@ -1,12 +1,13 @@
+import 'dart:async';
+
+import 'package:bynona/core/di/locator.dart';
+import 'package:bynona/core/utils/context_extensions.dart';
+import 'package:bynona/core/utils/navigation_helper.dart';
+import 'package:bynona/core/utils/responsive_helper.dart';
+import 'package:bynona/features/search/view/search_view.dart';
+import 'package:bynona/features/search/view_model/search_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../core/di/locator.dart';
-import '../../../../core/utils/context_extensions.dart';
-import '../../../../core/utils/navigation_helper.dart';
-import '../../../../core/utils/responsive_helper.dart';
-import '../../view_model/search_cubit.dart';
-import '../search_view.dart';
 
 class SearchTextField extends StatefulWidget {
   const SearchTextField({super.key});
@@ -38,11 +39,13 @@ class _SearchTextFieldState extends State<SearchTextField> {
       readOnly: true,
       onTap: () {
         _focusNode.unfocus();
-        navigateWithTransition(
-          context,
-          BlocProvider(
-            create: (context) => getIt<SearchCubit>(),
-            child: const SearchView(),
+        unawaited(
+          navigateWithTransition<void>(
+            context,
+            BlocProvider(
+              create: (context) => getIt<SearchCubit>(),
+              child: const SearchView(),
+            ),
           ),
         );
       },

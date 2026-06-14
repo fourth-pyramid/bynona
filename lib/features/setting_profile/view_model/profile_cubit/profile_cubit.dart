@@ -1,9 +1,9 @@
+import 'package:bynona/core/di/locator.dart';
+import 'package:bynona/core/service/auth_service.dart';
+import 'package:bynona/features/auth/model/user.dart';
+import 'package:bynona/features/setting_profile/service/profile_service.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../core/service/auth_service.dart';
-import '../../../../core/di/locator.dart';
-import '../../../auth/model/user.dart';
-import '../../service/profile_service.dart';
 
 part 'profile_state.dart';
 
@@ -21,7 +21,7 @@ class ProfileCubit extends Cubit<ProfileState> {
       } else {
         emit(ProfileError('Failed to load profile'));
       }
-    } catch (e) {
+    } on Object catch (e) {
       emit(ProfileError(e.toString()));
     }
   }
@@ -35,7 +35,7 @@ class ProfileCubit extends Cubit<ProfileState> {
         lastName: lastName,
       );
 
-      if (response.success == true && response.data != null) {
+      if ((response.success ?? false) && response.data != null) {
         final authService = getIt<AuthService>();
         await authService.updateUser(response.data!);
 
@@ -43,7 +43,7 @@ class ProfileCubit extends Cubit<ProfileState> {
       } else {
         emit(ProfileError(response.message ?? 'Unknown Error'));
       }
-    } catch (e) {
+    } on Object catch (e) {
       emit(ProfileError(e.toString()));
     }
   }
@@ -54,7 +54,7 @@ class ProfileCubit extends Cubit<ProfileState> {
     try {
       final response = await _profileService.updateProfile(email: email);
 
-      if (response.success == true && response.data != null) {
+      if ((response.success ?? false) && response.data != null) {
         final authService = getIt<AuthService>();
         await authService.updateUser(response.data!);
 
@@ -62,7 +62,7 @@ class ProfileCubit extends Cubit<ProfileState> {
       } else {
         emit(ProfileError(response.message ?? 'Unknown Error'));
       }
-    } catch (e) {
+    } on Object catch (e) {
       emit(ProfileError(e.toString()));
     }
   }
@@ -73,7 +73,7 @@ class ProfileCubit extends Cubit<ProfileState> {
     try {
       final response = await _profileService.updateProfile(phone: phone);
 
-      if (response.success == true && response.data != null) {
+      if ((response.success ?? false) && response.data != null) {
         final authService = getIt<AuthService>();
         await authService.updateUser(response.data!);
 
@@ -81,7 +81,7 @@ class ProfileCubit extends Cubit<ProfileState> {
       } else {
         emit(ProfileError(response.message ?? 'Unknown Error'));
       }
-    } catch (e) {
+    } on Object catch (e) {
       emit(ProfileError(e.toString()));
     }
   }
@@ -100,7 +100,7 @@ class ProfileCubit extends Cubit<ProfileState> {
         confirmPassword: confirmPassword,
       );
 
-      if (response.success == true && response.data != null) {
+      if ((response.success ?? false) && response.data != null) {
         final authService = getIt<AuthService>();
         await authService.updateUser(response.data!);
 
@@ -113,7 +113,7 @@ class ProfileCubit extends Cubit<ProfileState> {
       } else {
         emit(ProfileError(response.message ?? 'Unknown Error'));
       }
-    } catch (e) {
+    } on Object catch (e) {
       emit(ProfileError(e.toString()));
     }
   }

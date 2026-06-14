@@ -1,11 +1,11 @@
 // ignore_for_file: avoid_classes_with_only_static_members
 
+import 'dart:async';
 import 'dart:convert';
 
+import 'package:bynona/features/auth/model/user.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
-import '../../features/auth/model/user.dart';
 
 class CacheHelper {
   static SharedPreferences? _prefs;
@@ -18,7 +18,7 @@ class CacheHelper {
 
   static Future<bool> setFirstOpenDone() async {
     if (_prefs == null) return false;
-    return await _prefs!.setBool('is_first_open', false);
+    return _prefs!.setBool('is_first_open', false);
   }
 
   static bool isFirstOpen() {
@@ -37,7 +37,7 @@ class CacheHelper {
     return _prefs!.getString('access_token');
   }
 
-  static Future clearToken() async {
+  static Future<void> clearToken() async {
     if (_prefs == null) return;
     await _prefs!.remove('access_token');
   }
@@ -64,20 +64,20 @@ class CacheHelper {
     final now = DateTime.now().millisecondsSinceEpoch;
 
     if (now > expiry) {
-      clearRefreshToken();
+      unawaited(clearRefreshToken());
       return null;
     }
 
     return _prefs!.getString('refresh_token');
   }
 
-  static Future clearRefreshToken() async {
+  static Future<void> clearRefreshToken() async {
     if (_prefs == null) return;
     await _prefs!.remove('refresh_token');
     await _prefs!.remove('refresh_token_expiry');
   }
 
-  static Future clearAll() async {
+  static Future<void> clearAll() async {
     if (_prefs == null) return;
     await _prefs!.clear();
   }
@@ -96,13 +96,13 @@ class CacheHelper {
     try {
       final userMap = jsonDecode(userString) as Map<String, dynamic>;
       return User.fromJson(userMap);
-    } catch (e) {
+    } on Object catch (e) {
       debugPrint('Error decoding user data: $e');
       return null;
     }
   }
 
-  static Future clearUser() async {
+  static Future<void> clearUser() async {
     if (_prefs == null) return;
     await _prefs!.remove('user_data');
   }
@@ -110,7 +110,7 @@ class CacheHelper {
   // ======== Price Mode ========
   static Future<bool> savePriceMode(String mode) async {
     if (_prefs == null) return false;
-    return await _prefs!.setString('price_mode', mode);
+    return _prefs!.setString('price_mode', mode);
   }
 
   static String? getPriceMode() {

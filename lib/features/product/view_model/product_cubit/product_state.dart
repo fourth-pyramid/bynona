@@ -1,5 +1,5 @@
+import 'package:bynona/features/product/model/product_details_response.dart';
 import 'package:equatable/equatable.dart';
-import '../../model/product_details_response.dart';
 
 enum ProductStatus { initial, loading, success, failure }
 

@@ -1,9 +1,8 @@
+import 'package:bynona/core/utils/context_extensions.dart';
+import 'package:bynona/core/utils/responsive_helper.dart';
+import 'package:bynona/core/widgets/logo.dart';
+import 'package:bynona/features/auth/widgets/triangel_printer.dart';
 import 'package:flutter/material.dart';
-
-import '../../../core/utils/context_extensions.dart';
-import '../../../core/utils/responsive_helper.dart';
-import '../../../core/widgets/logo.dart';
-import 'triangel_printer.dart';
 
 class AuthHeader extends StatelessWidget {
   const AuthHeader({
@@ -12,7 +11,8 @@ class AuthHeader extends StatelessWidget {
     super.key,
   });
   final bool isLogin;
-  final Function(bool) onTabChanged;
+  // ignore: avoid_positional_boolean_parameters
+  final void Function(bool) onTabChanged;
 
   @override
   Widget build(BuildContext context) => Stack(

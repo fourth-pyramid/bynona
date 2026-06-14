@@ -1,6 +1,6 @@
+import 'package:bynona/features/auth/repo/otp_repo.dart';
+import 'package:bynona/features/auth/view_model/forgot_password_cubit/forgot_password_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../repo/otp_repo.dart';
-import 'forgot_password_state.dart';
 
 class ForgotPasswordCubit extends Cubit<ForgotPasswordState> {
   ForgotPasswordCubit({required this.otpRepo})

@@ -1,9 +1,8 @@
+import 'package:bynona/core/models/brand.dart';
+import 'package:bynona/core/models/category.dart';
+import 'package:bynona/core/models/offer.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart' hide Category;
-
-import '../../../core/models/brand.dart';
-import '../../../core/models/category.dart';
-import '../../../core/models/offer.dart';
 
 @immutable
 class Product extends Equatable {
@@ -84,13 +83,13 @@ class Product extends Equatable {
 
   String get displayPrice => price != '0'
       ? price
-      : (variants?.isNotEmpty == true ? variants!.first.price : '0');
+      : (variants?.isNotEmpty ?? false ? variants!.first.price : '0');
   String get displayImage => imagePath.isNotEmpty
       ? imagePath
-      : (variants?.isNotEmpty == true ? variants!.first.imagePath : '');
+      : (variants?.isNotEmpty ?? false ? variants!.first.imagePath : '');
 
   int get displayStock =>
-      (variants?.isNotEmpty == true) ? variants!.first.stock : (stock ?? 0);
+      (variants?.isNotEmpty ?? false) ? variants!.first.stock : (stock ?? 0);
 
   Map<String, dynamic> toJson() => {
     'id': id,
@@ -156,7 +155,7 @@ class Variant extends Equatable {
         const [],
     attributes: json['attributes'] is Map<String, dynamic>
         ? (json['attributes'] as Map<String, dynamic>).map(
-            (k, v) => MapEntry(k.toString(), v.toString()),
+            (k, v) => MapEntry(k, v.toString()),
           )
         : null,
     offers: (json['offers'] as List<dynamic>?)

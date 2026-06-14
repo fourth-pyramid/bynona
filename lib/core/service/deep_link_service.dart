@@ -1,16 +1,16 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
-import 'package:app_links/app_links.dart';
 
-import '../../features/wholesale_or_retail/view_model/price_mode_cubit.dart';
-import 'cache_helper.dart';
-import '../di/locator.dart';
+import 'package:app_links/app_links.dart';
+import 'package:bynona/core/di/locator.dart';
+import 'package:bynona/core/service/cache_helper.dart';
+import 'package:bynona/features/wholesale_or_retail/view_model/price_mode_cubit.dart';
+import 'package:flutter/material.dart';
 
 class DeepLinkService {
   DeepLinkService._();
   static final DeepLinkService instance = DeepLinkService._();
 
-  StreamSubscription? _linkSubscription;
+  StreamSubscription<Uri>? _linkSubscription;
   GlobalKey<NavigatorState>? _navigatorKey;
   final _appLinks = AppLinks();
 
@@ -21,7 +21,7 @@ class DeepLinkService {
   /// Initialize the deep link service with navigator key
   void initialize(GlobalKey<NavigatorState> navigatorKey) {
     _navigatorKey = navigatorKey;
-    _handleInitialUri();
+    unawaited(_handleInitialUri());
     _handleIncomingLinks();
   }
 
@@ -30,9 +30,9 @@ class DeepLinkService {
     try {
       final initialUri = await _appLinks.getInitialLink();
       if (initialUri != null) {
-        handleDeepLink(initialUri);
+        await handleDeepLink(initialUri);
       }
-    } catch (e) {
+    } on Object catch (_) {
       // Handle error silently
     }
   }
@@ -40,9 +40,7 @@ class DeepLinkService {
   /// Listen to incoming links while the app is running
   void _handleIncomingLinks() {
     _linkSubscription = _appLinks.uriLinkStream.listen(
-      (Uri uri) {
-        handleDeepLink(uri);
-      },
+      handleDeepLink,
       onError: (err) {
         // Handle error silently
       },
@@ -52,9 +50,9 @@ class DeepLinkService {
   /// Process the deep link URI and navigate to the appropriate screen
   Future<void> handleDeepLink(Uri uri) async {
     // Wait for navigator to be ready if it's not yet
-    int retries = 0;
+    var retries = 0;
     while (_navigatorKey?.currentContext == null && retries < 10) {
-      await Future.delayed(const Duration(milliseconds: 500));
+      await Future<void>.delayed(const Duration(milliseconds: 500));
       retries++;
     }
 
@@ -105,7 +103,7 @@ class DeepLinkService {
     _navigatorKey!.currentState?.popUntil((route) => route.isFirst);
 
     // Push the product details view
-    _navigatorKey!.currentState?.pushNamed('/product', arguments: productId);
+    unawaited(_navigatorKey!.currentState?.pushNamed('/product', arguments: productId));
   }
 
   /// Generate a shareable link for a product
@@ -114,7 +112,9 @@ class DeepLinkService {
 
   /// Dispose the service
   void dispose() {
-    _linkSubscription?.cancel();
+    if (_linkSubscription != null) {
+      unawaited(_linkSubscription!.cancel());
+    }
     _linkSubscription = null;
   }
 }

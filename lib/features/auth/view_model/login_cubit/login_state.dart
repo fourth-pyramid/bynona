@@ -1,5 +1,5 @@
+import 'package:bynona/features/auth/model/login_response.dart';
 import 'package:equatable/equatable.dart';
-import '../../model/login_response.dart';
 
 enum LoginStatus { initial, loading, success, failure, emailNotVerified }
 

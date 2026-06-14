@@ -1,9 +1,11 @@
+import 'dart:async';
+
+import 'package:bynona/core/di/locator.dart';
+import 'package:bynona/core/service/cache_helper.dart';
+import 'package:bynona/core/service/dio_helper.dart';
+import 'package:bynona/features/cart/viewmodels/cart_cubit.dart';
+import 'package:bynona/features/favorites/viewmodels/favorite_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../core/service/cache_helper.dart';
-import '../../../core/service/dio_helper.dart';
-import '../../../core/di/locator.dart';
-import '../../favorites/viewmodels/favorite_cubit.dart';
-import '../../cart/viewmodels/cart_cubit.dart';
 
 enum PriceMode { wholesale, retail }
 
@@ -26,11 +28,11 @@ class PriceModeCubit extends Cubit<PriceModeState> {
   void setPriceMode(PriceMode mode) {
     final modeString = mode == PriceMode.wholesale ? 'wholesale' : 'retail';
     DioHelper.setPriceMode(modeString);
-    CacheHelper.savePriceMode(modeString);
+    unawaited(CacheHelper.savePriceMode(modeString));
 
     // Refresh Favorites and Cart data to reflect new prices
-    getIt<FavoriteCubit>().getFavorites();
-    getIt<CartCubit>().getCart();
+    unawaited(getIt<FavoriteCubit>().getFavorites());
+    unawaited(getIt<CartCubit>().getCart());
 
     emit(PriceModeState(mode));
   }

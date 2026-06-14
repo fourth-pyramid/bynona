@@ -1,7 +1,6 @@
+import 'package:bynona/features/auth/repo/signup_repo.dart';
+import 'package:bynona/features/auth/view_model/signup_cubit/signup_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../repo/signup_repo.dart';
-import 'signup_state.dart';
 
 class SignupCubit extends Cubit<SignupState> {
   SignupCubit({required this.repository}) : super(const SignupState());
@@ -28,7 +27,7 @@ class SignupCubit extends Cubit<SignupState> {
       );
 
       emit(state.copyWith(status: SignupStatus.success, result: result));
-    } catch (e) {
+    } on Object catch (e) {
       emit(
         state.copyWith(
           status: SignupStatus.failure,

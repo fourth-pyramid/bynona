@@ -1,7 +1,7 @@
-import '../../../core/service/cache_helper.dart';
-import '../../auth/model/user.dart';
-import '../../../core/service/dio_helper.dart';
-import '../model/profile_update_response.dart';
+import 'package:bynona/core/service/cache_helper.dart';
+import 'package:bynona/core/service/dio_helper.dart';
+import 'package:bynona/features/auth/model/user.dart';
+import 'package:bynona/features/setting_profile/model/profile_update_response.dart';
 
 class ProfileService {
   Future<ProfileUpdateResponse> updateProfile({
@@ -16,7 +16,7 @@ class ProfileService {
     /// نجيب الداتا القديمة من الكاش
     CacheHelper.getUser();
 
-    final Map<String, dynamic> data = {};
+    final data = <String, dynamic>{};
 
     /// فقط الحقول اللي اتغيرت تتبعت
     if (firstName != null) data['first_name'] = firstName;
@@ -37,8 +37,8 @@ class ProfileService {
         data: data,
       );
 
-      return ProfileUpdateResponse.fromJson(response.data);
-    } catch (e) {
+      return ProfileUpdateResponse.fromJson(response.data as Map<String, dynamic>);
+    } on Exception catch (e) {
       return ProfileUpdateResponse(success: false, message: e.toString());
     }
   }

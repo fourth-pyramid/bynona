@@ -1,9 +1,9 @@
-import '../../../core/service/dio_helper.dart';
+import 'package:bynona/core/service/dio_helper.dart';
 
 class OrdersService {
   Future<Map<String, dynamic>> getOrders() async {
     final response = await DioHelper.getData(url: 'orders');
-    return response.data;
+    return response.data as Map<String, dynamic>;
   }
 
   Future<Map<String, dynamic>> getOrderDetails(int orderId) async {
@@ -11,6 +11,6 @@ class OrdersService {
       url: 'order',
       query: {'order_id': orderId},
     );
-    return response.data;
+    return response.data as Map<String, dynamic>;
   }
 }

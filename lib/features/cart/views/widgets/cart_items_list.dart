@@ -1,12 +1,13 @@
+import 'dart:async';
+
+import 'package:bynona/core/utils/context_extensions.dart';
+import 'package:bynona/core/utils/custom_snack_bar.dart';
+import 'package:bynona/core/utils/responsive_helper.dart';
+import 'package:bynona/features/cart/models/cart_response.dart';
+import 'package:bynona/features/cart/viewmodels/cart_cubit.dart';
+import 'package:bynona/features/cart/views/widgets/cart_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../core/utils/context_extensions.dart';
-import '../../../../core/utils/custom_snack_bar.dart';
-import '../../../../core/utils/responsive_helper.dart';
-import '../../models/cart_response.dart';
-import '../../viewmodels/cart_cubit.dart';
-import 'cart_item.dart';
 
 class CartItemsList extends StatelessWidget {
   const CartItemsList({required this.items, super.key});
@@ -38,7 +39,7 @@ class CartItemsList extends StatelessWidget {
           confirmDismiss: (direction) async =>
               await showDialog<bool>(
                 context: context,
-                builder: (BuildContext context) => AlertDialog(
+                builder: (context) => AlertDialog(
                   title: Text(context.l10n.delete_confirmation_title),
                   content: Text(
                     '${context.l10n.delete_confirmation_message_text} (${item.name}) ${context.l10n.from_cart_text}؟',
@@ -60,7 +61,7 @@ class CartItemsList extends StatelessWidget {
               ) ??
               false,
           onDismissed: (direction) {
-            context.read<CartCubit>().removeItem(cartItemId: item.id);
+            unawaited(context.read<CartCubit>().removeItem(cartItemId: item.id));
             CustomSnackBar.show(
               context,
               '${context.l10n.removed_text} ${item.name} ${context.l10n.from_cart_text}',

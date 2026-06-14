@@ -1,5 +1,5 @@
-import '../model/otp_response.dart';
-import '../service/reset_password_service.dart';
+import 'package:bynona/features/auth/model/otp_response.dart';
+import 'package:bynona/features/auth/service/reset_password_service.dart';
 
 class ResetPasswordRepo {
   ResetPasswordRepo({required this.resetPasswordService});
@@ -10,7 +10,7 @@ class ResetPasswordRepo {
     required String newPassword,
     required String passwordConfirm,
     required String resetToken,
-  }) async => await ResetPasswordService.resetPassword(
+  }) async => ResetPasswordService.resetPassword(
     email: email,
     newPassword: newPassword,
     passwordConfirm: passwordConfirm,

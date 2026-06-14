@@ -1,7 +1,6 @@
+import 'package:bynona/core/utils/responsive_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-
-import '../utils/responsive_helper.dart';
 
 /// App text styles with responsive sizing
 class AppTextStyles {

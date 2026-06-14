@@ -1,17 +1,17 @@
+import 'dart:async';
+
+import 'package:bynona/core/di/locator.dart';
+import 'package:bynona/core/enums/request_status.dart';
+import 'package:bynona/core/service/auth_service.dart';
+import 'package:bynona/core/utils/context_extensions.dart';
+import 'package:bynona/core/utils/responsive_helper.dart';
+import 'package:bynona/core/utils/show_login_dialog.dart';
+import 'package:bynona/core/widgets/custom_button.dart';
+import 'package:bynona/features/cart/viewmodels/cart_cubit.dart';
+import 'package:bynona/features/product/model/product_details_response.dart';
+import 'package:bynona/features/product/view/widgets/quantity_selector.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../core/di/locator.dart';
-import '../../../../core/enums/request_status.dart';
-import '../../../../core/service/auth_service.dart';
-import '../../../../core/utils/context_extensions.dart';
-import '../../../../core/utils/responsive_helper.dart';
-import '../../../../core/utils/show_login_dialog.dart';
-import '../../../../core/widgets/custom_button.dart';
-import '../../../cart/models/cart_response.dart';
-import '../../../cart/viewmodels/cart_cubit.dart';
-import '../../model/product_details_response.dart';
-import 'quantity_selector.dart';
 
 class ProductBottomActionBar extends StatefulWidget {
   const ProductBottomActionBar({
@@ -45,13 +45,13 @@ class _ProductBottomActionBarState extends State<ProductBottomActionBar>
 
   @override
   Widget build(BuildContext context) {
-    final int minQty =
+    final minQty =
         widget.selectedVariant?.minQuantity ?? widget.product.minQuantity;
-    final int maxQty =
+    final maxQty =
         widget.selectedVariant?.stock ?? widget.product.displayStock;
 
     // Use selectedQuantity directly since the controller handles capping correctly
-    final int effectiveQuantity = widget.selectedQuantity;
+    final effectiveQuantity = widget.selectedQuantity;
 
     return SafeArea(
       child: Padding(
@@ -174,11 +174,11 @@ class _AddToCartButton extends StatelessWidget {
   Widget build(BuildContext context) => BlocBuilder<CartCubit, CartState>(
     bloc: getIt<CartCubit>(),
     builder: (context, cartState) {
-      final bool isLoading = cartState.actionStatus == RequestStatus.loading;
-      final Cart? cart = cartState.cart;
+      final isLoading = cartState.actionStatus == RequestStatus.loading;
+      final cart = cartState.cart;
 
-      final int targetPropertyId = selectedVariant?.id ?? product.id;
-      final bool isInCart =
+      final targetPropertyId = selectedVariant?.id ?? product.id;
+      final isInCart =
           cart?.items.any((item) => item.id == targetPropertyId) ?? false;
 
       return CustomButton(
@@ -193,9 +193,11 @@ class _AddToCartButton extends StatelessWidget {
             ? null
             : () {
                 if (getIt<AuthService>().isLoggedIn) {
-                  getIt<CartCubit>().addToCart(
-                    propertyId: selectedVariant?.id ?? product.id,
-                    quantity: effectiveQuantity,
+                  unawaited(
+                    getIt<CartCubit>().addToCart(
+                      propertyId: selectedVariant?.id ?? product.id,
+                      quantity: effectiveQuantity,
+                    ),
                   );
                 } else {
                   showLoginDialog(context);

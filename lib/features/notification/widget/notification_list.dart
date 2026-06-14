@@ -1,11 +1,12 @@
+import 'dart:async';
+
+import 'package:bynona/core/utils/context_extensions.dart';
+import 'package:bynona/core/utils/responsive_helper.dart';
+import 'package:bynona/features/notification/view_model/notification_cubit.dart';
+import 'package:bynona/features/notification/view_model/notification_state.dart';
+import 'package:bynona/features/notification/widget/notification_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../core/utils/context_extensions.dart';
-import '../../../../core/utils/responsive_helper.dart';
-import '../view_model/notification_cubit.dart';
-import '../view_model/notification_state.dart';
-import 'notification_item.dart';
 
 class NotificationList extends StatefulWidget {
   const NotificationList({super.key});
@@ -32,7 +33,7 @@ class _NotificationListState extends State<NotificationList> {
 
   void _onScroll() {
     if (_isBottom) {
-      context.read<NotificationCubit>().loadMoreNotifications();
+      unawaited(context.read<NotificationCubit>().loadMoreNotifications());
     }
   }
 

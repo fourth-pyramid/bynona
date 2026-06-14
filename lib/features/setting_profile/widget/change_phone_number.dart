@@ -1,21 +1,26 @@
+import 'dart:async';
+
+import 'package:bynona/core/service/cache_helper.dart';
+import 'package:bynona/core/utils/context_extensions.dart';
+import 'package:bynona/core/utils/custom_snack_bar.dart';
+import 'package:bynona/core/utils/responsive_helper.dart';
+import 'package:bynona/core/widgets/custom_button.dart';
+import 'package:bynona/features/setting_profile/service/profile_service.dart';
+import 'package:bynona/features/setting_profile/view_model/profile_cubit/profile_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:phone_text_field/phone_text_field.dart';
-
-import '../../../core/service/cache_helper.dart';
-import '../../../core/utils/context_extensions.dart';
-import '../../../core/utils/custom_snack_bar.dart';
-import '../../../core/utils/responsive_helper.dart';
-import '../../../core/widgets/custom_button.dart';
-import '../service/profile_service.dart';
-import '../view_model/profile_cubit/profile_cubit.dart';
 
 class ChangePhoneNumber extends StatelessWidget {
   const ChangePhoneNumber({super.key});
 
   @override
   Widget build(BuildContext context) => BlocProvider(
-    create: (context) => ProfileCubit(ProfileService())..getProfile(),
+    create: (context) {
+      final cubit = ProfileCubit(ProfileService());
+      unawaited(cubit.getProfile());
+      return cubit;
+    },
     child: const _ChangePhoneNumberBody(),
   );
 }
@@ -107,7 +112,7 @@ class _ChangePhoneNumberBodyState extends State<_ChangePhoneNumberBody> {
                       final currentUser = CacheHelper.getUser();
 
                       if (currentUser != null) {
-                        cubit.updatePhone(phone: _phoneNumberNotifier.value);
+                        unawaited(cubit.updatePhone(phone: _phoneNumberNotifier.value));
                       } else {
                         CustomSnackBar.show(
                           context,

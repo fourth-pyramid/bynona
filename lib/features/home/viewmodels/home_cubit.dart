@@ -1,7 +1,6 @@
+import 'package:bynona/features/home/repositories/home_repository.dart';
+import 'package:bynona/features/home/viewmodels/home_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../repositories/home_repository.dart';
-import 'home_state.dart';
 
 class HomeCubit extends Cubit<HomeState> {
   HomeCubit({required this.repository}) : super(const HomeState());
@@ -24,7 +23,7 @@ class HomeCubit extends Cubit<HomeState> {
       emit(
         state.copyWith(bannerStatus: RequestStatus.success, banners: banners),
       );
-    } catch (e) {
+    } on Object catch (e) {
       emit(
         state.copyWith(
           bannerStatus: RequestStatus.failure,
@@ -44,7 +43,7 @@ class HomeCubit extends Cubit<HomeState> {
           offerProducts: response.data?.data ?? [],
         ),
       );
-    } catch (e) {
+    } on Object catch (e) {
       emit(
         state.copyWith(
           offersStatus: RequestStatus.failure,
@@ -64,7 +63,7 @@ class HomeCubit extends Cubit<HomeState> {
           recentlyProducts: response.data?.data ?? [],
         ),
       );
-    } catch (e) {
+    } on Object catch (e) {
       emit(
         state.copyWith(
           recentlyStatus: RequestStatus.failure,
@@ -101,7 +100,7 @@ class HomeCubit extends Cubit<HomeState> {
           hasReachedMax: currentPage >= lastPage,
         ),
       );
-    } catch (e) {
+    } on Object catch (e) {
       emit(
         state.copyWith(
           allProductsStatus: RequestStatus.failure,

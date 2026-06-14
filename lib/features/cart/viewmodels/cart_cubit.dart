@@ -1,11 +1,10 @@
 import 'dart:async';
 
+import 'package:bynona/core/enums/request_status.dart';
+import 'package:bynona/features/cart/models/cart_response.dart';
+import 'package:bynona/features/cart/repositories/cart_repo.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../core/enums/request_status.dart';
-import '../models/cart_response.dart';
-import '../repositories/cart_repo.dart';
 
 part 'cart_state.dart';
 
@@ -28,12 +27,12 @@ class CartCubit extends Cubit<CartState> {
 
       // Merge with pending quantities if any exist
       if (newCart != null && _pendingQuantities.isNotEmpty) {
-        double newTotal = 0.0;
+        var newTotal = 0.0;
         final updatedItems = newCart.items.map((item) {
           if (_pendingQuantities.containsKey(item.id)) {
             final pendingQ = _pendingQuantities[item.id]!;
-            final double basePrice = double.tryParse(item.price) ?? 0.0;
-            double unitPrice = basePrice;
+            final basePrice = double.tryParse(item.price) ?? 0.0;
+            var unitPrice = basePrice;
             if (item.offers != null && item.offers!.isNotEmpty) {
               final discountPercentage = item.offers!.first.discountPrice;
               unitPrice = basePrice * (1 - (discountPercentage / 100));
@@ -60,7 +59,7 @@ class CartCubit extends Cubit<CartState> {
       } else {
         emit(state.copyWith(status: RequestStatus.success, cart: newCart));
       }
-    } catch (e) {
+    } on Object catch (e) {
       if (!silent) {
         emit(
           state.copyWith(
@@ -87,7 +86,7 @@ class CartCubit extends Cubit<CartState> {
           successType: CartSuccessType.added,
         ),
       );
-    } catch (e) {
+    } on Object catch (e) {
       emit(
         state.copyWith(
           actionStatus: RequestStatus.failure,
@@ -106,11 +105,11 @@ class CartCubit extends Cubit<CartState> {
 
     // 2. Optimistic Update UI immediately
     if (state.cart != null) {
-      double newTotal = 0.0;
+      var newTotal = 0.0;
       final updatedItems = state.cart!.items.map((item) {
         if (item.id == cartItemId) {
-          final double basePrice = double.tryParse(item.price) ?? 0.0;
-          double unitPrice = basePrice;
+          final basePrice = double.tryParse(item.price) ?? 0.0;
+          var unitPrice = basePrice;
           if (item.offers != null && item.offers!.isNotEmpty) {
             final discountPercentage = item.offers!.first.discountPrice;
             unitPrice = basePrice * (1 - (discountPercentage / 100));
@@ -154,7 +153,7 @@ class CartCubit extends Cubit<CartState> {
               successType: CartSuccessType.updated,
             ),
           );
-        } catch (e) {
+        } on Object catch (e) {
           _pendingQuantities.remove(cartItemId);
           _debounceTimers.remove(cartItemId);
           // On error, we rely on getCart to eventually sync or user to retry
@@ -179,15 +178,15 @@ class CartCubit extends Cubit<CartState> {
     try {
       // Optimistically update UI
       if (previousCart != null) {
-        double newTotal = 0.0;
+        var newTotal = 0.0;
         final updatedItems = previousCart.items
             .where((item) => item.id != cartItemId)
             .map((item) {
               if (item.lineTotal != null) {
                 newTotal += item.lineTotal!;
               } else {
-                final double basePrice = double.tryParse(item.price) ?? 0.0;
-                double unitPrice = basePrice;
+                final basePrice = double.tryParse(item.price) ?? 0.0;
+                var unitPrice = basePrice;
                 if (item.offers != null && item.offers!.isNotEmpty) {
                   final discountPercentage = item.offers!.first.discountPrice;
                   unitPrice = basePrice * (1 - (discountPercentage / 100));
@@ -238,7 +237,7 @@ class CartCubit extends Cubit<CartState> {
       );
       // Refresh to confirm
       await getCart(silent: true);
-    } catch (e) {
+    } on Object catch (e) {
       // Rollback on error
       emit(
         state.copyWith(
@@ -252,7 +251,7 @@ class CartCubit extends Cubit<CartState> {
 
   void reset() {
     _pendingQuantities.clear();
-    for (var timer in _debounceTimers.values) {
+    for (final timer in _debounceTimers.values) {
       timer.cancel();
     }
     _debounceTimers.clear();
@@ -261,7 +260,7 @@ class CartCubit extends Cubit<CartState> {
 
   @override
   Future<void> close() {
-    for (var timer in _debounceTimers.values) {
+    for (final timer in _debounceTimers.values) {
       timer.cancel();
     }
     return super.close();

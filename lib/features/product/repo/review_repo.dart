@@ -1,4 +1,4 @@
-import '../service/review_service.dart';
+import 'package:bynona/features/product/service/review_service.dart';
 
 class ReviewRepo {
   ReviewRepo(this._reviewService);
@@ -8,7 +8,7 @@ class ReviewRepo {
     required int productId,
     required double rate,
     required String comment,
-  }) async => await _reviewService.addReview(
+  }) async => _reviewService.addReview(
     productId: productId,
     rate: rate,
     comment: comment,

@@ -1,5 +1,5 @@
-import '../../product/model/product_list_response.dart';
-import '../service/search_service.dart';
+import 'package:bynona/features/product/model/product_list_response.dart';
+import 'package:bynona/features/search/service/search_service.dart';
 
 class SearchRepo {
   SearchRepo(this._searchService);
@@ -15,6 +15,6 @@ class SearchRepo {
       page: page,
       perPage: perPage,
     );
-    return ProductListResponse.fromJson(response.data);
+    return ProductListResponse.fromJson(response.data as Map<String, dynamic>);
   }
 }

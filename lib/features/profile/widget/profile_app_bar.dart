@@ -1,11 +1,12 @@
-import 'package:flutter/material.dart';
+import 'dart:async';
 
-import '../../../core/di/locator.dart';
-import '../../../core/service/auth_service.dart';
-import '../../../core/utils/context_extensions.dart';
-import '../../../core/utils/navigation_helper.dart';
-import '../../../core/widgets/logo.dart';
-import '../../auth/auth_view.dart';
+import 'package:bynona/core/di/locator.dart';
+import 'package:bynona/core/service/auth_service.dart';
+import 'package:bynona/core/utils/context_extensions.dart';
+import 'package:bynona/core/utils/navigation_helper.dart';
+import 'package:bynona/core/widgets/logo.dart';
+import 'package:bynona/features/auth/auth_view.dart';
+import 'package:flutter/material.dart';
 
 class ProfileAppbar extends StatelessWidget {
   const ProfileAppbar({super.key});
@@ -50,11 +51,13 @@ class ProfileAppbar extends StatelessWidget {
             else
               GestureDetector(
                 onTap: () {
-                  navigateWithTransition(
-                    context,
-                    const AuthView(),
-                    type: TransitionType.fade,
-                    replace: true,
+                  unawaited(
+                    navigateWithTransition<void>(
+                      context,
+                      const AuthView(),
+                      type: TransitionType.fade,
+                      replace: true,
+                    ),
                   );
                 },
                 child: Column(

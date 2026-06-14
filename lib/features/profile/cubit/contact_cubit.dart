@@ -1,6 +1,6 @@
+import 'package:bynona/features/profile/model/contact_model.dart';
+import 'package:bynona/features/profile/repo/contact_repo.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../model/contact_model.dart';
-import '../repo/contact_repo.dart';
 
 part 'contact_state.dart';
 

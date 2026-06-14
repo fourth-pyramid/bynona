@@ -1,17 +1,18 @@
+import 'dart:async';
+
+import 'package:bynona/core/utils/context_extensions.dart';
+import 'package:bynona/core/utils/custom_snack_bar.dart';
+import 'package:bynona/core/utils/navigation_helper.dart';
+import 'package:bynona/core/utils/responsive_helper.dart';
+import 'package:bynona/core/widgets/custom_button.dart';
+import 'package:bynona/core/widgets/custom_form_field.dart';
+import 'package:bynona/features/auth/view_model/signup_cubit/signup_cubit.dart';
+import 'package:bynona/features/auth/view_model/signup_cubit/signup_state.dart';
+import 'package:bynona/features/auth/widgets/forget_password/otp_view.dart';
+import 'package:bynona/features/auth/widgets/sign_with_google.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:phone_text_field/phone_text_field.dart';
-
-import '../../../../core/utils/context_extensions.dart';
-import '../../../../core/utils/custom_snack_bar.dart';
-import '../../../../core/utils/navigation_helper.dart';
-import '../../../../core/utils/responsive_helper.dart';
-import '../../../../core/widgets/custom_button.dart';
-import '../../../../core/widgets/custom_form_field.dart';
-import '../../view_model/signup_cubit/signup_cubit.dart';
-import '../../view_model/signup_cubit/signup_state.dart';
-import '../forget_password/otp_view.dart';
-import '../sign_with_google.dart';
 
 class SignupForm extends StatefulWidget {
   const SignupForm({super.key});
@@ -59,10 +60,12 @@ class _SignupFormState extends State<SignupForm> {
             context,
             state.response?.message ?? context.l10n.success_text,
           );
-          navigateWithTransition(
-            type: TransitionType.fade,
-            context,
-            OtpView(email: _emailController.text.trim()),
+          unawaited(
+            navigateWithTransition<void>(
+              type: TransitionType.fade,
+              context,
+              OtpView(email: _emailController.text.trim()),
+            ),
           );
         } else if (state.status == SignupStatus.failure) {
           CustomSnackBar.show(
@@ -212,13 +215,15 @@ class _SignupFormState extends State<SignupForm> {
                   text: Text(context.l10n.auth_register),
                   onPressed: () {
                     if (_formKey.currentState!.validate()) {
-                      context.read<SignupCubit>().signup(
-                        firstName: _firstNameController.text,
-                        lastName: _lastNameController.text,
-                        email: _emailController.text,
-                        phone: _phoneController.text,
-                        password: _passwordController.text,
-                        passwordConfirmation: _confirmPasswordController.text,
+                      unawaited(
+                        context.read<SignupCubit>().signup(
+                          firstName: _firstNameController.text,
+                          lastName: _lastNameController.text,
+                          email: _emailController.text,
+                          phone: _phoneController.text,
+                          password: _passwordController.text,
+                          passwordConfirmation: _confirmPasswordController.text,
+                        ),
                       );
                     }
                   },

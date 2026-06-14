@@ -1,19 +1,20 @@
+import 'dart:async';
+
+import 'package:bynona/core/utils/context_extensions.dart';
+import 'package:bynona/core/utils/custom_snack_bar.dart';
+import 'package:bynona/core/utils/navigation_helper.dart';
+import 'package:bynona/core/utils/responsive_helper.dart';
+import 'package:bynona/core/widgets/custom_button.dart';
+import 'package:bynona/core/widgets/custom_faded_button.dart';
+import 'package:bynona/core/widgets/custom_form_field.dart';
+import 'package:bynona/features/auth/view_model/login_cubit/login_cubit.dart';
+import 'package:bynona/features/auth/view_model/login_cubit/login_state.dart';
+import 'package:bynona/features/auth/widgets/forget_password/forget_password_view.dart';
+import 'package:bynona/features/auth/widgets/forget_password/otp_view.dart';
+import 'package:bynona/features/auth/widgets/sign_with_google.dart';
+import 'package:bynona/features/wholesale_or_retail/wholesale_or_retail_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../core/utils/context_extensions.dart';
-import '../../../../core/utils/custom_snack_bar.dart';
-import '../../../../core/utils/navigation_helper.dart';
-import '../../../../core/utils/responsive_helper.dart';
-import '../../../../core/widgets/custom_button.dart';
-import '../../../../core/widgets/custom_faded_button.dart';
-import '../../../../core/widgets/custom_form_field.dart';
-import '../../../wholesale_or_retail/wholesale_or_retail_view.dart';
-import '../../view_model/login_cubit/login_cubit.dart';
-import '../../view_model/login_cubit/login_state.dart';
-import '../forget_password/forget_password_view.dart';
-import '../forget_password/otp_view.dart';
-import '../sign_with_google.dart';
 
 class LoginForm extends StatefulWidget {
   const LoginForm({super.key});
@@ -49,16 +50,20 @@ class _LoginFormState extends State<LoginForm> {
       child: BlocConsumer<LoginCubit, LoginState>(
         listener: (context, state) {
           if (state.status == LoginStatus.success) {
-            navigateWithTransition(
-              context,
-              const PurchaseTypeView(),
-              type: TransitionType.fade,
+            unawaited(
+              navigateWithTransition<void>(
+                context,
+                const PurchaseTypeView(),
+                type: TransitionType.fade,
+              ),
             );
           } else if (state.status == LoginStatus.emailNotVerified) {
-            navigateWithTransition(
-              context,
-              OtpView(email: _emailController.text.trim()),
-              type: TransitionType.fade,
+            unawaited(
+              navigateWithTransition<void>(
+                context,
+                OtpView(email: _emailController.text.trim()),
+                type: TransitionType.fade,
+              ),
             );
           } else if (state.status == LoginStatus.failure) {
             CustomSnackBar.show(
@@ -123,10 +128,12 @@ class _LoginFormState extends State<LoginForm> {
                 alignment: Alignment.centerRight,
                 child: TextButton(
                   onPressed: () {
-                    navigateWithTransition(
-                      context,
-                      const ForgetPasswordView(),
-                      type: TransitionType.fade,
+                    unawaited(
+                      navigateWithTransition<void>(
+                        context,
+                        const ForgetPasswordView(),
+                        type: TransitionType.fade,
+                      ),
                     );
                   },
                   child: Text(
@@ -146,10 +153,12 @@ class _LoginFormState extends State<LoginForm> {
                     child: CustomFadeButton(
                       text: context.l10n.skip_text,
                       onPressed: () {
-                        navigateWithTransition(
-                          context,
-                          const PurchaseTypeView(),
-                          replace: true,
+                        unawaited(
+                          navigateWithTransition<void>(
+                            context,
+                            const PurchaseTypeView(),
+                            replace: true,
+                          ),
                         );
                       },
                     ),
@@ -163,9 +172,11 @@ class _LoginFormState extends State<LoginForm> {
                         if (!_formKey.currentState!.validate()) {
                           return;
                         }
-                        context.read<LoginCubit>().login(
-                          email: _emailController.text.trim(),
-                          password: _passwordController.text.trim(),
+                        unawaited(
+                          context.read<LoginCubit>().login(
+                            email: _emailController.text.trim(),
+                            password: _passwordController.text.trim(),
+                          ),
                         );
                       },
                     ),

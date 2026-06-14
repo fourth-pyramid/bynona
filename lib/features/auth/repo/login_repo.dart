@@ -1,9 +1,11 @@
-import '../../../core/service/auth_service.dart';
-import '../../../core/service/cache_helper.dart';
-import '../../../core/di/locator.dart';
-import '../model/login_response.dart';
-import '../service/login_service.dart';
-import '../../notification/service/push_notification_service.dart';
+import 'dart:async';
+
+import 'package:bynona/core/di/locator.dart';
+import 'package:bynona/core/service/auth_service.dart';
+import 'package:bynona/core/service/cache_helper.dart';
+import 'package:bynona/features/auth/model/login_response.dart';
+import 'package:bynona/features/auth/service/login_service.dart';
+import 'package:bynona/features/notification/service/push_notification_service.dart';
 
 class LoginRepo {
   LoginRepo({required this.loginService});
@@ -30,7 +32,7 @@ class LoginRepo {
         await authService.login(response.token!, response.user!);
 
         // Send FCM token to backend
-        PushNotificationService.updateTokenToServer();
+        unawaited(PushNotificationService.updateTokenToServer());
       }
     }
 

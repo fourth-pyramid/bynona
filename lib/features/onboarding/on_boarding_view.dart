@@ -1,5 +1,5 @@
-import 'widgets/on_boarding_page.dart';
-import '../../l10n/app_localizations.dart';
+import 'package:bynona/features/onboarding/widgets/on_boarding_page.dart';
+import 'package:bynona/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 class OnboardingView extends StatefulWidget {

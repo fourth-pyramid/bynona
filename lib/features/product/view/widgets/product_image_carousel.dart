@@ -1,8 +1,9 @@
+import 'dart:async';
+
+import 'package:bynona/core/utils/responsive_helper.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
-
-import '../../../../core/utils/responsive_helper.dart';
 
 class ProductImageCarousel extends StatefulWidget {
   const ProductImageCarousel({required this.images, super.key});
@@ -76,7 +77,7 @@ class _ProductImageCarouselState extends State<ProductImageCarousel> {
 
                   return GestureDetector(
                     onTap: () {
-                      _carouselController.animateToPage(index);
+                      unawaited(_carouselController.animateToPage(index));
                       _currentImageIndexNotifier.value = index;
                     },
                     child: Padding(

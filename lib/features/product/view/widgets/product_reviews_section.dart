@@ -1,10 +1,9 @@
+import 'package:bynona/core/utils/context_extensions.dart';
+import 'package:bynona/core/utils/responsive_helper.dart';
+import 'package:bynona/features/product/model/product_details_response.dart';
+import 'package:bynona/features/product/view/widgets/review_summary_card.dart';
+import 'package:bynona/features/product/view/widgets/stars_widget.dart';
 import 'package:flutter/material.dart';
-
-import '../../../../core/utils/context_extensions.dart';
-import '../../../../core/utils/responsive_helper.dart';
-import '../../model/product_details_response.dart';
-import 'review_summary_card.dart';
-import 'stars_widget.dart';
 
 class ProductReviewsSection extends StatelessWidget {
   const ProductReviewsSection({required this.product, super.key});
@@ -49,7 +48,7 @@ class _ReviewItem extends StatelessWidget {
   final ProductReview review;
 
   String formatDate(String date) {
-    final DateTime parsedDate = DateTime.parse(date);
+    final parsedDate = DateTime.parse(date);
     return '${parsedDate.day.toString().padLeft(2, '0')}/'
         '${parsedDate.month.toString().padLeft(2, '0')}/'
         '${parsedDate.year}';

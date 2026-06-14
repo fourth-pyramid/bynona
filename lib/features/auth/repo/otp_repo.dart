@@ -1,29 +1,29 @@
-import '../model/otp_response.dart';
-import '../service/otp_service.dart';
+import 'package:bynona/features/auth/model/otp_response.dart';
+import 'package:bynona/features/auth/service/otp_service.dart';
 
 class OtpRepo {
   OtpRepo({required this.otpService});
   final OtpService otpService;
 
   Future<OtpResponse> resendOtp({required String email}) async =>
-      await otpService.resendOtp(email: email);
+      otpService.resendOtp(email: email);
 
   Future<OtpResponse> verifyOtp({
     required String email,
     required String otp,
-  }) async => await otpService.verifyOtp(email: email, otp: otp);
+  }) async => otpService.verifyOtp(email: email, otp: otp);
 
   Future<OtpResponse> sendEmailForForgetPassword({
     required String email,
-  }) async => await otpService.sendEmailForForgetPassword(email: email);
+  }) async => otpService.sendEmailForForgetPassword(email: email);
 
   Future<OtpResponse> sendCodeForForgetPassword({
     required String email,
     required String otp,
   }) async =>
-      await otpService.sendCodeForForgetPassword(email: email, otp: otp);
+      otpService.sendCodeForForgetPassword(email: email, otp: otp);
 
   Future<OtpResponse> resendOtpForForgetPassword({
     required String email,
-  }) async => await otpService.resendOtpForForgetPassword(email: email);
+  }) async => otpService.resendOtpForForgetPassword(email: email);
 }

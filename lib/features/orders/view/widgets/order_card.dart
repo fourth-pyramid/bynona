@@ -1,5 +1,5 @@
+import 'package:bynona/core/utils/responsive_helper.dart';
 import 'package:flutter/material.dart';
-import '../../../../core/utils/responsive_helper.dart';
 
 class OrderCard extends StatelessWidget {
   const OrderCard({

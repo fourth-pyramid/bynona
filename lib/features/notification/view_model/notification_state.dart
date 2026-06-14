@@ -1,6 +1,5 @@
+import 'package:bynona/features/notification/model/notification_model.dart';
 import 'package:equatable/equatable.dart';
-
-import '../model/notification_model.dart';
 
 enum NotificationStatus { initial, loading, success, failure }
 

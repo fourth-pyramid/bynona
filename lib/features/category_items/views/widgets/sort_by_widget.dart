@@ -1,13 +1,14 @@
+import 'dart:async';
+
+import 'package:bynona/core/utils/context_extensions.dart';
+import 'package:bynona/core/utils/responsive_helper.dart';
+import 'package:bynona/core/widgets/custom_button.dart';
+import 'package:bynona/core/widgets/custom_modal_sheet.dart';
+import 'package:bynona/features/category_items/models/product_models.dart';
+import 'package:bynona/features/category_items/viewmodels/category_items_cubit.dart';
+import 'package:bynona/features/category_items/viewmodels/category_items_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../core/utils/context_extensions.dart';
-import '../../../../core/utils/responsive_helper.dart';
-import '../../../../core/widgets/custom_button.dart';
-import '../../../../core/widgets/custom_modal_sheet.dart';
-import '../../models/product_models.dart';
-import '../../viewmodels/category_items_cubit.dart';
-import '../../viewmodels/category_items_state.dart';
 
 class SortWidget extends StatelessWidget {
   const SortWidget({super.key});
@@ -26,13 +27,14 @@ class SortWidget extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12.toR),
                   onTap: () {
                     final cubit = context.read<CategoryItemsCubit>();
-                    showCustomModalBottomSheet(
-                      context: context,
-                      builder: (context) {
+                    unawaited(
+                      showCustomModalBottomSheet<void>(
+                        context: context,
+                        builder: (context) {
                         final activeSort = cubit.state.activeSort;
-                        final ValueNotifier<int> selectedOptionNotifier =
+                        final selectedOptionNotifier =
                             ValueNotifier<int>(activeSort?.index ?? 1);
-                        final List<String> options = [
+                        final options = <String>[
                           context.l10n.most_popular_text,
                           context.l10n.a_to_z_text,
                           context.l10n.z_to_a_text,
@@ -90,7 +92,7 @@ class SortWidget extends StatelessWidget {
                           ),
                         );
                       },
-                    );
+                    ));
                   },
                   child: Padding(
                     padding: EdgeInsetsDirectional.symmetric(vertical: 10.toH),

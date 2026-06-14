@@ -1,16 +1,17 @@
+import 'dart:async';
+
+import 'package:bynona/core/di/locator.dart';
+import 'package:bynona/core/service/auth_service.dart';
+import 'package:bynona/core/utils/context_extensions.dart';
+import 'package:bynona/core/utils/custom_snack_bar.dart';
+import 'package:bynona/core/utils/responsive_helper.dart';
+import 'package:bynona/core/utils/show_login_dialog.dart';
+import 'package:bynona/core/widgets/custom_button.dart';
+import 'package:bynona/core/widgets/custom_form_field.dart';
+import 'package:bynona/features/product/view_model/reviews_cubit/review_cubit.dart';
+import 'package:bynona/features/product/view_model/reviews_cubit/review_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../core/di/locator.dart';
-import '../../../../core/service/auth_service.dart';
-import '../../../../core/utils/context_extensions.dart';
-import '../../../../core/utils/custom_snack_bar.dart';
-import '../../../../core/utils/responsive_helper.dart';
-import '../../../../core/utils/show_login_dialog.dart';
-import '../../../../core/widgets/custom_button.dart';
-import '../../../../core/widgets/custom_form_field.dart';
-import '../../view_model/reviews_cubit/review_cubit.dart';
-import '../../view_model/reviews_cubit/review_state.dart';
 
 class AddReviewSection extends StatefulWidget {
   const AddReviewSection({required this.productId, super.key});
@@ -75,7 +76,7 @@ class _AddReviewSectionState extends State<AddReviewSection> {
             /// submit button
             BlocBuilder<ReviewCubit, ReviewState>(
               builder: (context, state) {
-                final bool isLoading = state.status == ReviewStatus.loading;
+                final isLoading = state.status == ReviewStatus.loading;
                 return CustomButton(
                   width: 60, // Set a smaller width for the icon/text button
                   onPressed: isLoading
@@ -89,10 +90,12 @@ class _AddReviewSectionState extends State<AddReviewSection> {
                               );
                               return;
                             }
-                            context.read<ReviewCubit>().addReview(
-                              productId: widget.productId,
-                              rate: _rateNotifier.value,
-                              comment: _commentController.text.trim(),
+                            unawaited(
+                              context.read<ReviewCubit>().addReview(
+                                productId: widget.productId,
+                                rate: _rateNotifier.value,
+                                comment: _commentController.text.trim(),
+                              ),
                             );
                             _commentController.clear();
                             _commentFocusNode.unfocus();

@@ -2,9 +2,9 @@ class OrdersResponse {
   OrdersResponse({required this.success, required this.data});
 
   factory OrdersResponse.fromJson(Map<String, dynamic> json) => OrdersResponse(
-    success: json['success'],
+    success: (json['success'] as bool?) ?? false,
     data: List<OrderModel>.from(
-      (json['data'] as List).map((x) => OrderModel.fromJson(x)),
+      (json['data'] as List<dynamic>).map((x) => OrderModel.fromJson(x as Map<String, dynamic>)),
     ),
   );
 
@@ -22,11 +22,11 @@ class OrderModel {
   });
 
   factory OrderModel.fromJson(Map<String, dynamic> json) => OrderModel(
-    id: json['id'],
-    orderNumber: json['orderNumber'] ?? json['order_number'],
-    createdAt: DateTime.parse(json['createdAt'] ?? json['created_at']),
-    status: json['status'],
-    type: json['sale_type'],
+    id: (json['id'] as num?)?.toInt() ?? 0,
+    orderNumber: (json['orderNumber'] ?? json['order_number'])?.toString() ?? '',
+    createdAt: DateTime.parse((json['createdAt'] ?? json['created_at']) as String),
+    status: json['status']?.toString() ?? '',
+    type: json['sale_type']?.toString() ?? '',
   );
 
   final int id;

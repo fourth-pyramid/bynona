@@ -1,11 +1,12 @@
-import 'package:flutter/material.dart';
+import 'dart:async';
 
-import '../../features/product/model/product.dart';
-import '../../features/product/view/product_details_view.dart';
-import '../utils/context_extensions.dart';
-import '../utils/navigation_helper.dart';
-import 'app_grid_card.dart';
-import 'favorite_button.dart';
+import 'package:bynona/core/utils/context_extensions.dart';
+import 'package:bynona/core/utils/navigation_helper.dart';
+import 'package:bynona/core/widgets/app_grid_card.dart';
+import 'package:bynona/core/widgets/favorite_button.dart';
+import 'package:bynona/features/product/model/product.dart';
+import 'package:bynona/features/product/view/product_details_view.dart';
+import 'package:flutter/material.dart';
 
 class ProductGridCard extends StatelessWidget {
   const ProductGridCard({required this.product, super.key});
@@ -35,10 +36,14 @@ class ProductGridCard extends StatelessWidget {
       discountLabel: context.l10n.discount_text,
       priceLabel: context.l10n.egp_text,
       favoriteButton: FavoriteButton(productId: product.id, product: product),
-      onTap: () => navigateWithTransition(
-        context,
-        ProductDetailsView(productId: product.id),
-      ),
+      onTap: () {
+        unawaited(
+          navigateWithTransition<void>(
+            context,
+            ProductDetailsView(productId: product.id),
+          ),
+        );
+      },
     );
   }
 }

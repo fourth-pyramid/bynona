@@ -39,8 +39,8 @@ class ThemeCubit extends Cubit<ThemeState> {
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString(_themeKey, themeMode.toString());
-    } catch (e) {
-      debugPrint("Error saving theme: $e");
+    } on Object catch (e) {
+      debugPrint('Error saving theme: $e');
     }
   }
 }

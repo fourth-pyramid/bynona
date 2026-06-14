@@ -1,6 +1,6 @@
-import '../../../core/service/cache_helper.dart';
-import '../../../core/service/dio_helper.dart';
-import '../model/login_response.dart';
+import 'package:bynona/core/service/cache_helper.dart';
+import 'package:bynona/core/service/dio_helper.dart';
+import 'package:bynona/features/auth/model/login_response.dart';
 
 class EmailNotVerifiedException implements Exception {
   EmailNotVerifiedException(this.message);
@@ -23,19 +23,19 @@ class LoginService {
 
       final json = response.data;
       if (json is! Map<String, dynamic>) {
-        throw Exception("Invalid response format from server");
+        throw Exception('Invalid response format from server');
       }
 
       final loginResponse = LoginResponse.fromJson(json);
 
-      if (loginResponse.status == "error" &&
-          loginResponse.message == "Please verify your email first") {
+      if (loginResponse.status == 'error' &&
+          loginResponse.message == 'Please verify your email first') {
         throw EmailNotVerifiedException(loginResponse.message);
       }
 
       return loginResponse;
     } on CustomDioError catch (e) {
-      if (e.message == "Please verify your email first") {
+      if (e.message == 'Please verify your email first') {
         throw EmailNotVerifiedException(e.message);
       }
       throw Exception(e.message);

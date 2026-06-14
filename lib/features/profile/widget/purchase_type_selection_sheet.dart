@@ -1,9 +1,10 @@
+import 'dart:async';
+
+import 'package:bynona/core/utils/context_extensions.dart';
+import 'package:bynona/core/utils/responsive_helper.dart';
+import 'package:bynona/features/wholesale_or_retail/view_model/price_mode_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../core/utils/context_extensions.dart';
-import '../../../core/utils/responsive_helper.dart';
-import '../../wholesale_or_retail/view_model/price_mode_cubit.dart';
 
 class PurchaseTypeSelectionSheet extends StatelessWidget {
   const PurchaseTypeSelectionSheet({super.key});
@@ -78,25 +79,27 @@ class PurchaseTypeSelectionSheet extends StatelessWidget {
   }
 
   void _showConfirmationDialog(BuildContext context, PriceMode newMode) {
-    showDialog(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(context.l10n.change_purchase_type_confirmation_title),
-        content: Text(context.l10n.change_purchase_type_confirmation_message),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext),
-            child: Text(context.l10n.cancel_text),
-          ),
-          TextButton(
-            onPressed: () {
-              context.read<PriceModeCubit>().setPriceMode(newMode);
-              Navigator.pop(dialogContext); // Close dialog
-              Navigator.pop(context); // Close bottom sheet
-            },
-            child: Text(context.l10n.confirm_text),
-          ),
-        ],
+    unawaited(
+      showDialog<void>(
+        context: context,
+        builder: (dialogContext) => AlertDialog(
+          title: Text(context.l10n.change_purchase_type_confirmation_title),
+          content: Text(context.l10n.change_purchase_type_confirmation_message),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              child: Text(context.l10n.cancel_text),
+            ),
+            TextButton(
+              onPressed: () {
+                context.read<PriceModeCubit>().setPriceMode(newMode);
+                Navigator.pop(dialogContext); // Close dialog
+                Navigator.pop(context); // Close bottom sheet
+              },
+              child: Text(context.l10n.confirm_text),
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -1,14 +1,15 @@
+import 'dart:async';
+
+import 'package:bynona/core/service/dio_helper.dart';
+import 'package:bynona/core/utils/context_extensions.dart';
+import 'package:bynona/core/utils/governorates_data.dart';
+import 'package:bynona/core/utils/navigation_helper.dart';
+import 'package:bynona/core/utils/responsive_helper.dart';
+import 'package:bynona/core/widgets/custom_loading_indicator.dart';
+import 'package:bynona/features/setting_profile/model/address_model.dart';
+import 'package:bynona/features/setting_profile/widget/add_new_address.dart';
 import 'package:flutter/material.dart';
 import 'package:internet_state_manager/internet_state_manager.dart';
-
-import '../../../core/service/dio_helper.dart';
-import '../../../core/utils/context_extensions.dart';
-import '../../../core/utils/governorates_data.dart';
-import '../../../core/utils/navigation_helper.dart';
-import '../../../core/utils/responsive_helper.dart';
-import '../../../core/widgets/custom_loading_indicator.dart';
-import '../model/address_model.dart';
-import 'add_new_address.dart';
 
 final List<String> egyptGovernorates = egyptGovernoratesList
     .map((e) => e.name)
@@ -43,9 +44,11 @@ class _ChangeAddressState extends State<ChangeAddress> {
     try {
       final response = await DioHelper.getData(url: 'address');
       // ignore: avoid_dynamic_calls
-      final List data = response.data['data']['data'];
-      return data.map((e) => Address.fromJson(e)).toList();
-    } catch (e) {
+      final data = response.data['data']['data'] as List<dynamic>;
+      return data
+          .map((e) => Address.fromJson(e as Map<String, dynamic>))
+          .toList();
+    } on Exception {
       return [];
     }
   }
@@ -65,7 +68,7 @@ class _ChangeAddressState extends State<ChangeAddress> {
         },
       );
       return true;
-    } catch (e) {
+    } on Exception {
       return false;
     }
   }
@@ -87,7 +90,7 @@ class _ChangeAddressState extends State<ChangeAddress> {
         },
       );
       return true;
-    } catch (e) {
+    } on Exception {
       return false;
     }
   }
@@ -96,7 +99,7 @@ class _ChangeAddressState extends State<ChangeAddress> {
     try {
       await DioHelper.deleteData(url: 'address/delete/$id');
       return true;
-    } catch (e) {
+    } on Exception {
       return false;
     }
   }
@@ -106,27 +109,29 @@ class _ChangeAddressState extends State<ChangeAddress> {
   }
 
   void _confirmDeleteAddress(Address address) {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(context.l10n.delete_address_title_text),
-        content: Text(
-          '${context.l10n.delete_confirmation_message_text} "${address.nameAddress}"?',
+    unawaited(
+      showDialog<void>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: Text(context.l10n.delete_address_title_text),
+          content: Text(
+            '${context.l10n.delete_confirmation_message_text} "${address.nameAddress}"?',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: Text(context.l10n.cancel_text),
+            ),
+            ElevatedButton(
+              onPressed: () async {
+                Navigator.pop(context);
+                final success = await deleteAddress(address.id);
+                if (success) _refreshAddresses();
+              },
+              child: Text(context.l10n.delete_text),
+            ),
+          ],
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(context.l10n.cancel_text),
-          ),
-          ElevatedButton(
-            onPressed: () async {
-              Navigator.pop(context);
-              final success = await deleteAddress(address.id);
-              if (success) _refreshAddresses();
-            },
-            child: Text(context.l10n.delete_text),
-          ),
-        ],
       ),
     );
   }
@@ -140,7 +145,7 @@ class _ChangeAddressState extends State<ChangeAddress> {
           const AddNewAddress(),
           type: TransitionType.fade,
         );
-        if (result == true) {
+        if (result ?? false) {
           _refreshAddresses();
         }
       },
@@ -213,7 +218,7 @@ class _ChangeAddressState extends State<ChangeAddress> {
                             AddNewAddress(address: address),
                             type: TransitionType.fade,
                           );
-                          if (result == true) {
+                          if (result ?? false) {
                             _refreshAddresses();
                           }
                         },

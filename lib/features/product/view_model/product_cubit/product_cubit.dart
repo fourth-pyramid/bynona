@@ -1,10 +1,9 @@
 import 'dart:async';
 
+import 'package:bynona/features/product/repo/product_repo.dart';
+import 'package:bynona/features/product/view_model/product_cubit/product_state.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../repo/product_repo.dart';
-import 'product_state.dart';
 
 class ProductCubit extends Cubit<ProductState> {
   ProductCubit({required this.repository}) : super(const ProductState());
@@ -15,7 +14,7 @@ class ProductCubit extends Cubit<ProductState> {
 
   void refreshData({bool showLoading = true}) {
     if (_currentProductId != null) {
-      fetchProduct(productId: _currentProductId!, showLoading: showLoading);
+      unawaited(fetchProduct(productId: _currentProductId!, showLoading: showLoading));
     }
   }
 
@@ -33,7 +32,7 @@ class ProductCubit extends Cubit<ProductState> {
       final response = await repository.getProduct(productId: productId);
 
       emit(state.copyWith(status: ProductStatus.success, product: response));
-    } catch (e) {
+    } on Object catch (e) {
       emit(
         state.copyWith(
           status: ProductStatus.failure,

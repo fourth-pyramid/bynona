@@ -1,4 +1,4 @@
-import '../../../core/service/dio_helper.dart';
+import 'package:bynona/core/service/dio_helper.dart';
 
 class ReviewService {
   Future<void> addReview({

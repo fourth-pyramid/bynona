@@ -1,5 +1,5 @@
-import '../model/notification_model.dart';
-import '../service/notification_service.dart';
+import 'package:bynona/features/notification/model/notification_model.dart';
+import 'package:bynona/features/notification/service/notification_service.dart';
 
 class NotificationRepo {
   NotificationRepo(this._service);
@@ -17,7 +17,7 @@ class NotificationRepo {
     try {
       final response = await _service.getNotifications(page: page);
       final rawData = response['data'] as Map<String, dynamic>;
-      final List<dynamic> data = rawData['data'] as List<dynamic>;
+      final data = rawData['data'] as List<dynamic>;
 
       final notifications = data
           .map(

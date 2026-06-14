@@ -1,29 +1,30 @@
 // ignore_for_file: avoid_dynamic_calls
 
+import 'dart:async';
+
+import 'package:bynona/core/di/locator.dart';
+import 'package:bynona/core/service/auth_service.dart';
+import 'package:bynona/core/utils/context_extensions.dart';
+import 'package:bynona/core/utils/navigation_helper.dart';
+import 'package:bynona/core/utils/responsive_helper.dart';
+import 'package:bynona/core/widgets/custom_modal_sheet.dart';
+import 'package:bynona/features/auth/auth_view.dart';
+import 'package:bynona/features/favorites/viewmodels/favorite_cubit.dart';
+import 'package:bynona/features/notification/notification_view.dart';
+import 'package:bynona/features/orders/view/order_view.dart';
+import 'package:bynona/features/profile/contact_us_view.dart';
+import 'package:bynona/features/profile/privacy_policy_view.dart';
+import 'package:bynona/features/profile/widget/language_selection_sheet.dart';
+import 'package:bynona/features/profile/widget/profile_app_bar.dart';
+import 'package:bynona/features/profile/widget/purchase_type_selection_sheet.dart';
+import 'package:bynona/features/profile/widget/theme_selection_sheet.dart';
+import 'package:bynona/features/setting_profile/setting_profile_view.dart';
+import 'package:bynona/features/setting_profile/view_model/language_cubit/language_cubit.dart';
+import 'package:bynona/features/setting_profile/view_model/theme_cubit/theme_cubit.dart';
+import 'package:bynona/features/wholesale_or_retail/view_model/price_mode_cubit.dart';
+import 'package:bynona/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../core/di/locator.dart';
-import '../../core/service/auth_service.dart';
-import '../../core/utils/context_extensions.dart';
-import '../../core/utils/navigation_helper.dart';
-import '../../core/utils/responsive_helper.dart';
-import '../../core/widgets/custom_modal_sheet.dart';
-import '../../l10n/app_localizations.dart';
-import '../auth/auth_view.dart';
-import '../favorites/viewmodels/favorite_cubit.dart';
-import '../notification/notification_view.dart';
-import '../orders/view/order_view.dart';
-import '../setting_profile/setting_profile_view.dart';
-import '../setting_profile/view_model/language_cubit/language_cubit.dart';
-import '../setting_profile/view_model/theme_cubit/theme_cubit.dart';
-import '../wholesale_or_retail/view_model/price_mode_cubit.dart';
-import 'contact_us_view.dart';
-import 'privacy_policy_view.dart';
-import 'widget/language_selection_sheet.dart';
-import 'widget/profile_app_bar.dart';
-import 'widget/purchase_type_selection_sheet.dart';
-import 'widget/theme_selection_sheet.dart';
 
 class ProfileView extends StatelessWidget {
   const ProfileView({super.key, this.goToFavourte});
@@ -81,11 +82,11 @@ class ProfileView extends StatelessWidget {
                                     .change_personal_information_text,
                                 'image': 'assets/icons/personal.png',
                                 'onTap': () {
-                                  navigateWithTransition(
+                                  unawaited(navigateWithTransition<void>(
                                     context,
                                     const SettingProfileView(),
                                     type: TransitionType.fade,
-                                  );
+                                  ));
                                 },
                               },
                             {
@@ -100,11 +101,11 @@ class ProfileView extends StatelessWidget {
                                 'subtitle': context.l10n.orders_text,
                                 'image': 'assets/icons/more.png',
                                 'onTap': () {
-                                  navigateWithTransition(
+                                  unawaited(navigateWithTransition<void>(
                                     context,
                                     const OrderView(),
                                     type: TransitionType.fade,
-                                  );
+                                  ));
                                 },
                               },
                           ],
@@ -118,43 +119,43 @@ class ProfileView extends StatelessWidget {
                                 'subtitle': context.l10n.notifications_text,
                                 'image': 'assets/icons/notification.png',
                                 'onTap': () {
-                                  navigateWithTransition(
+                                  unawaited(navigateWithTransition<void>(
                                     context,
                                     const NotificationView(),
                                     type: TransitionType.fade,
-                                  );
+                                  ));
                                 },
                               },
                             {
                               'title': context.l10n.change_language_text,
                               'subtitle': languageText,
                               'image': 'assets/icons/tran.png',
-                              'onTap': () => showCustomModalBottomSheet(
+                              'onTap': () => unawaited(showCustomModalBottomSheet<void>(
                                 context: context,
                                 builder: (context) =>
                                     const LanguageSelectionSheet(),
-                              ),
+                              )),
                             },
                             {
                               'title': context.l10n.enable_dark_mode_text,
                               'subtitle': themeText,
                               'icon': Icons.brightness_6,
-                              'onTap': () => showCustomModalBottomSheet(
+                              'onTap': () => unawaited(showCustomModalBottomSheet<void>(
                                 context: context,
                                 builder: (context) =>
                                     const ThemeSelectionSheet(),
-                              ),
+                              )),
                             },
                             {
                               'title':
                                   context.l10n.choose_your_type_of_shopping,
                               'subtitle': purchaseTypeText,
                               'icon': Icons.storefront_outlined,
-                              'onTap': () => showCustomModalBottomSheet(
+                              'onTap': () => unawaited(showCustomModalBottomSheet<void>(
                                 context: context,
                                 builder: (context) =>
                                     const PurchaseTypeSelectionSheet(),
-                              ),
+                              )),
                             },
                           ],
                         },
@@ -168,22 +169,22 @@ class ProfileView extends StatelessWidget {
                               'title': context.l10n.contact_us_text,
                               'icon': Icons.headset_mic_outlined,
                               'onTap': () {
-                                navigateWithTransition(
+                                unawaited(navigateWithTransition<void>(
                                   context,
                                   const ContactUsView(),
                                   type: TransitionType.fade,
-                                );
+                                ));
                               },
                             },
                             {
                               'title': context.l10n.privacy_policy_text,
                               'icon': Icons.privacy_tip_outlined,
                               'onTap': () {
-                                navigateWithTransition(
+                                unawaited(navigateWithTransition<void>(
                                   context,
                                   const PrivacyPolicyView(),
                                   type: TransitionType.fade,
-                                );
+                                ));
                               },
                             },
                             {
@@ -209,7 +210,7 @@ class ProfileView extends StatelessWidget {
                         separatorBuilder: (_, _) => SizedBox(height: 20.toH),
                         itemBuilder: (context, sectionIndex) {
                           final section = sections[sectionIndex];
-                          final items = section['items'] as List<dynamic>;
+                          final items = section['items']! as List<dynamic>;
 
                           return Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -219,7 +220,7 @@ class ProfileView extends StatelessWidget {
                                   horizontal: 12.0.toH,
                                 ),
                                 child: Text(
-                                  section['title'] as String,
+                                  section['title']! as String,
                                   style: theme.textTheme.titleMedium?.copyWith(
                                     fontWeight: FontWeight.bold,
                                   ),
@@ -242,14 +243,14 @@ class ProfileView extends StatelessWidget {
                                           backgroundColor: theme.cardColor,
                                           child: item['icon'] != null
                                               ? Icon(
-                                                  item['icon'],
+                                                  item['icon'] as IconData,
                                                   color:
                                                       item['color'] as Color? ??
                                                       theme.iconTheme.color,
                                                 )
                                               : (item['image'] != null
                                                     ? Image.asset(
-                                                        item['image'],
+                                                        item['image'] as String,
                                                         width: 18.toW,
                                                         height: 18.toH,
                                                         color:
@@ -317,7 +318,7 @@ class ProfileView extends StatelessWidget {
     AuthService authService,
     AppLocalizations localizations,
   ) {
-    showDialog(
+    unawaited(showDialog<void>(
       context: context,
       builder: (_) => AlertDialog(
         title: Text(localizations.logout_confirmation_text),
@@ -335,16 +336,16 @@ class ProfileView extends StatelessWidget {
 
               if (!context.mounted) return;
 
-              Navigator.pushAndRemoveUntil(
+              unawaited(Navigator.pushAndRemoveUntil<void>(
                 context,
-                MaterialPageRoute(builder: (_) => const AuthView()),
+                MaterialPageRoute<void>(builder: (_) => const AuthView()),
                 (route) => false,
-              );
+              ));
             },
             child: Text(localizations.logout_text),
           ),
         ],
       ),
-    );
+    ));
   }
 }

@@ -1,8 +1,10 @@
+import 'dart:async';
+
+import 'package:bynona/core/service/cache_helper.dart';
+import 'package:bynona/core/service/dio_helper.dart';
+import 'package:bynona/features/auth/model/user.dart';
+import 'package:bynona/features/notification/service/push_notification_service.dart';
 import 'package:flutter/foundation.dart';
-import '../../../features/auth/model/user.dart';
-import '../../../features/notification/service/push_notification_service.dart';
-import 'cache_helper.dart';
-import 'dio_helper.dart';
 
 class AuthService extends ChangeNotifier {
   AuthService() {
@@ -62,7 +64,7 @@ class AuthService extends ChangeNotifier {
     DioHelper.setToken('');
 
     // Best Practice: Update FCM token to use unauthenticated endpoint immediately after logout
-    PushNotificationService.updateTokenToServer();
+    unawaited(PushNotificationService.updateTokenToServer());
 
     notifyListeners();
   }

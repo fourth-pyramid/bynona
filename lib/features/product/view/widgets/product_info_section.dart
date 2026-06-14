@@ -1,13 +1,14 @@
-import 'package:flutter/material.dart';
+import 'dart:async';
 
-import '../../../../core/models/offer.dart' as core_offer;
-import '../../../../core/utils/context_extensions.dart';
-import '../../../../core/utils/responsive_helper.dart';
-import '../../../../core/widgets/favorite_button.dart';
-import '../../model/product.dart' as core_product;
-import '../../model/product_details_response.dart';
-import 'product_image_carousel.dart';
-import 'product_share_helper.dart';
+import 'package:bynona/core/models/offer.dart' as core_offer;
+import 'package:bynona/core/utils/context_extensions.dart';
+import 'package:bynona/core/utils/responsive_helper.dart';
+import 'package:bynona/core/widgets/favorite_button.dart';
+import 'package:bynona/features/product/model/product.dart' as core_product;
+import 'package:bynona/features/product/model/product_details_response.dart';
+import 'package:bynona/features/product/view/widgets/product_image_carousel.dart';
+import 'package:bynona/features/product/view/widgets/product_share_helper.dart';
+import 'package:flutter/material.dart';
 
 class ProductInfoSection extends StatelessWidget {
   const ProductInfoSection({
@@ -22,7 +23,7 @@ class ProductInfoSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     /// 1. Construction of image list
-    final List<String> images = _getImages();
+    final images = _getImages();
 
     /// 2. Price and Offer calculations
     final displayPrice = selectedVariant?.price ?? product.displayPrice;
@@ -31,7 +32,7 @@ class ProductInfoSection extends StatelessWidget {
 
     double? discountedPrice;
     if (activeOffer?.disscountPrice != null) {
-      final discountPercentage = activeOffer!.disscountPrice.toDouble();
+      final discountPercentage = activeOffer!.disscountPrice;
       discountedPrice = price - (price * discountPercentage / 100);
     }
 
@@ -64,8 +65,8 @@ class ProductInfoSection extends StatelessWidget {
   }
 
   List<String> _getImages() {
-    final String mainImage = selectedVariant?.imagePath ?? product.displayImage;
-    final List<String> variantImages =
+    final mainImage = selectedVariant?.imagePath ?? product.displayImage;
+    final variantImages =
         selectedVariant?.imagesPath ?? product.imagesPath;
 
     return [if (mainImage.isNotEmpty) mainImage, ...variantImages];
@@ -147,13 +148,15 @@ class _ActionsRow extends StatelessWidget {
           child: IconButton(
             icon: Icon(Icons.share, color: context.theme.primaryColor),
             onPressed: () {
-              ProductShareHelper.shareProduct(
-                context,
-                product: product,
-                selectedVariant: selectedVariant,
-                discountedPrice: discountedPrice,
-                displayPrice: displayPrice,
-                discountPercentage: activeOffer?.disscountPrice.toInt(),
+              unawaited(
+                ProductShareHelper.shareProduct(
+                  context,
+                  product: product,
+                  selectedVariant: selectedVariant,
+                  discountedPrice: discountedPrice,
+                  displayPrice: displayPrice,
+                  discountPercentage: activeOffer?.disscountPrice.toInt(),
+                ),
               );
             },
           ),

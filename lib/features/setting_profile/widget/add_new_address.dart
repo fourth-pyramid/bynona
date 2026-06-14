@@ -1,13 +1,12 @@
+import 'package:bynona/core/service/dio_helper.dart';
+import 'package:bynona/core/utils/address_formatter.dart';
+import 'package:bynona/core/utils/context_extensions.dart';
+import 'package:bynona/core/utils/governorates_data.dart';
+import 'package:bynona/core/utils/responsive_helper.dart';
+import 'package:bynona/core/widgets/custom_button.dart';
+import 'package:bynona/core/widgets/custom_form_field.dart';
+import 'package:bynona/features/setting_profile/model/address_model.dart';
 import 'package:flutter/material.dart';
-
-import '../../../core/service/dio_helper.dart';
-import '../../../core/utils/address_formatter.dart';
-import '../../../core/utils/context_extensions.dart';
-import '../../../core/utils/governorates_data.dart';
-import '../../../core/utils/responsive_helper.dart';
-import '../../../core/widgets/custom_button.dart';
-import '../../../core/widgets/custom_form_field.dart';
-import '../model/address_model.dart';
 
 class AddNewAddress extends StatefulWidget {
   const AddNewAddress({super.key, this.address});
@@ -39,7 +38,7 @@ class _AddNewAddressState extends State<AddNewAddress> {
   void initState() {
     super.initState();
     String? initialGovernorate;
-    String initialAddressText = widget.address?.address ?? '';
+    var initialAddressText = widget.address?.address ?? '';
 
     if (widget.address != null) {
       for (final gov in governorates) {
@@ -109,7 +108,7 @@ class _AddNewAddressState extends State<AddNewAddress> {
         );
       }
       return true;
-    } catch (e) {
+    } on Object {
       return false;
     }
   }
@@ -160,7 +159,7 @@ class _AddNewAddressState extends State<AddNewAddress> {
                           ),
                           items: governorates
                               .map(
-                                (String value) => DropdownMenuItem<String>(
+                                (value) => DropdownMenuItem<String>(
                                   value: value,
                                   child: Text(value),
                                 ),

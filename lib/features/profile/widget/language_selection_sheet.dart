@@ -1,8 +1,9 @@
+import 'dart:async';
+
+import 'package:bynona/core/utils/context_extensions.dart';
+import 'package:bynona/features/setting_profile/view_model/language_cubit/language_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../core/utils/context_extensions.dart';
-import '../../setting_profile/view_model/language_cubit/language_cubit.dart';
 
 class LanguageSelectionSheet extends StatelessWidget {
   const LanguageSelectionSheet({super.key});
@@ -48,7 +49,7 @@ class LanguageSelectionSheet extends StatelessWidget {
           return;
         }
 
-        context.read<LanguageCubit>().changeLanguage(value);
+        unawaited(context.read<LanguageCubit>().changeLanguage(value));
         Navigator.pop(context);
       },
       leading: Text(flagText, style: const TextStyle(fontSize: 24)),

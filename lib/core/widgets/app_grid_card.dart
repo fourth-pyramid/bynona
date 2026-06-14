@@ -1,7 +1,6 @@
+import 'package:bynona/core/utils/responsive_helper.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-
-import '../utils/responsive_helper.dart';
 
 class AppGridCard extends StatelessWidget {
   const AppGridCard({

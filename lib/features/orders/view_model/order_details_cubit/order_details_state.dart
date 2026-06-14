@@ -1,5 +1,5 @@
+import 'package:bynona/features/orders/model/order_details_model.dart';
 import 'package:equatable/equatable.dart';
-import '../../model/order_details_model.dart';
 
 enum OrderDetailsStatus { initial, loading, success, failure }
 

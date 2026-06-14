@@ -1,16 +1,15 @@
+import 'package:bynona/core/utils/context_extensions.dart';
+import 'package:bynona/core/widgets/app_grid_card.dart';
+import 'package:bynona/core/widgets/app_sliver_grid.dart';
+import 'package:bynona/core/widgets/custom_loading_indicator.dart';
+import 'package:bynona/core/widgets/product_grid_card.dart';
+import 'package:bynona/features/home/viewmodels/home_cubit.dart';
+import 'package:bynona/features/home/viewmodels/home_state.dart';
+import 'package:bynona/features/product/model/product.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:skeletonizer/skeletonizer.dart';
-
-import '../../../../core/utils/context_extensions.dart';
-import '../../../../core/widgets/app_grid_card.dart';
-import '../../../../core/widgets/app_sliver_grid.dart';
-import '../../../../core/widgets/custom_loading_indicator.dart';
-import '../../../../core/widgets/product_grid_card.dart';
-import '../../../product/model/product.dart';
-import '../../viewmodels/home_cubit.dart';
-import '../../viewmodels/home_state.dart';
 
 class HomeAllProductsSection extends StatelessWidget {
   const HomeAllProductsSection({super.key});

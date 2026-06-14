@@ -1,5 +1,5 @@
+import 'package:bynona/features/product/model/product.dart';
 import 'package:equatable/equatable.dart';
-import '../../product/model/product.dart';
 
 enum SearchStatus { initial, loading, success, failure, empty }
 

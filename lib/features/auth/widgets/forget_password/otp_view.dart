@@ -1,19 +1,20 @@
+import 'dart:async';
+
+import 'package:bynona/core/di/locator.dart';
+import 'package:bynona/core/utils/context_extensions.dart';
+import 'package:bynona/core/utils/custom_snack_bar.dart';
+import 'package:bynona/core/utils/navigation_helper.dart';
+import 'package:bynona/core/utils/responsive_helper.dart';
+import 'package:bynona/core/widgets/custom_button.dart';
+import 'package:bynona/features/auth/auth_view.dart';
+import 'package:bynona/features/auth/view_model/otp_cubit/otp_cubit.dart';
+import 'package:bynona/features/auth/view_model/otp_cubit/otp_state.dart';
+import 'package:bynona/features/auth/widgets/forget_password/reset_password_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:otp_text_field/otp_field.dart';
 import 'package:otp_text_field/otp_field_style.dart';
 import 'package:otp_text_field/style.dart';
-
-import '../../../../core/di/locator.dart';
-import '../../../../core/utils/context_extensions.dart';
-import '../../../../core/utils/custom_snack_bar.dart';
-import '../../../../core/utils/navigation_helper.dart';
-import '../../../../core/utils/responsive_helper.dart';
-import '../../../../core/widgets/custom_button.dart';
-import '../../auth_view.dart';
-import '../../view_model/otp_cubit/otp_cubit.dart';
-import '../../view_model/otp_cubit/otp_state.dart';
-import 'reset_password_view.dart';
 
 class OtpView extends StatelessWidget {
   const OtpView({
@@ -44,21 +45,25 @@ class OtpView extends StatelessWidget {
           listener: (context, state) {
             if (state.status == OtpStatus.success) {
               if (state.flowType == OtpFlowType.forgotPassword) {
-                navigateWithTransition(
-                  type: TransitionType.fade,
-                  context,
-                  ResetPasswordView(
-                    email: email,
-                    resetToken: state.resetToken ?? '',
+                unawaited(
+                  navigateWithTransition<void>(
+                    type: TransitionType.fade,
+                    context,
+                    ResetPasswordView(
+                      email: email,
+                      resetToken: state.resetToken ?? '',
+                    ),
                   ),
                 );
               } else if (state.flowType == OtpFlowType.signup) {
                 CustomSnackBar.show(context, state.message);
-                navigateWithTransition(
-                  context,
-                  const AuthView(),
-                  type: TransitionType.fade,
-                  replace: true,
+                unawaited(
+                  navigateWithTransition<void>(
+                    context,
+                    const AuthView(),
+                    type: TransitionType.fade,
+                    replace: true,
+                  ),
                 );
               }
             } else if (state.status == OtpStatus.error) {

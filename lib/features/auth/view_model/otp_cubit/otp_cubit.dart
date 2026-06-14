@@ -1,7 +1,8 @@
 import 'dart:async';
+
+import 'package:bynona/features/auth/repo/otp_repo.dart';
+import 'package:bynona/features/auth/view_model/otp_cubit/otp_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../repo/otp_repo.dart';
-import 'otp_state.dart';
 
 class OtpCubit extends Cubit<OtpState> {
   OtpCubit({required this.otpRepo, required OtpFlowType flowType})

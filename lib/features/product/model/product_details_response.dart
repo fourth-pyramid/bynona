@@ -99,7 +99,7 @@ class ProductDetail {
   Map<int, int> get ratingDistribution {
     final distribution = {5: 0, 4: 0, 3: 0, 2: 0, 1: 0};
     if (reviews == null) return distribution;
-    for (var review in reviews!) {
+    for (final review in reviews!) {
       final rate = review.rate.round();
       if (rate >= 1 && rate <= 5) {
         distribution[rate] = (distribution[rate] ?? 0) + 1;
@@ -128,7 +128,7 @@ class ProductDetail {
   }
 
   int get displayStock =>
-      (variants?.isNotEmpty == true) ? variants!.first.stock : stock;
+      (variants?.isNotEmpty ?? false) ? variants!.first.stock : stock;
 
   final int id;
   final int minQuantity;
@@ -361,11 +361,11 @@ class ProductVariant {
     minQuantity: json['min_quantity'] is int ? json['min_quantity'] as int : 1,
     stock: json['stock'] is int ? json['stock'] as int : 0,
     imagePath: json['image_path'] as String? ?? '',
-    imagesPath: List<String>.from((json['images_path'] ?? const []) as List),
+    imagesPath: List<String>.from((json['images_path'] ?? const <dynamic>[]) as List<dynamic>),
     attributes: json['attributes'] is Map<String, dynamic>
         ? (json['attributes'] as Map<String, dynamic>).map(
             (k, v) => MapEntry(
-              ProductDetail._normalizeKey(k.toString()),
+              ProductDetail._normalizeKey(k),
               v.toString(),
             ),
           )

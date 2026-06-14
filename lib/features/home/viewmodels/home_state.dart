@@ -1,8 +1,7 @@
+import 'package:bynona/features/home/models/banner_model.dart';
+import 'package:bynona/features/product/model/product.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
-
-import '../../product/model/product.dart';
-import '../models/banner_model.dart';
 
 enum RequestStatus { initial, loading, success, failure }
 

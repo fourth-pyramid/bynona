@@ -1,16 +1,16 @@
+import 'dart:async';
+
+import 'package:bynona/core/utils/context_extensions.dart';
+import 'package:bynona/core/utils/navigation_helper.dart';
+import 'package:bynona/core/utils/responsive_helper.dart';
+import 'package:bynona/features/categories/viewmodels/category_cubit.dart';
+import 'package:bynona/features/categories/viewmodels/category_state.dart';
+import 'package:bynona/features/categories/views/widgets/category_list_item.dart';
+import 'package:bynona/features/category_items/services/category_items_service.dart';
+import 'package:bynona/features/category_items/views/category_items_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:internet_state_manager/internet_state_manager.dart';
-
-import '../../../core/utils/context_extensions.dart';
-import '../../../core/utils/navigation_helper.dart';
-import '../../../core/utils/responsive_helper.dart';
-import '../../category_items/services/category_items_service.dart';
-import '../../category_items/views/category_items_view.dart';
-import '../models/category.dart';
-import '../viewmodels/category_cubit.dart';
-import '../viewmodels/category_state.dart';
-import 'widgets/category_list_item.dart';
 
 class CategoriesView extends StatefulWidget {
   const CategoriesView({super.key});
@@ -22,7 +22,7 @@ class CategoriesView extends StatefulWidget {
 class _CategoriesViewState extends State<CategoriesView> {
   @override
   void initState() {
-    context.read<CategoryCubit>().getCategories();
+    unawaited(context.read<CategoryCubit>().getCategories());
     super.initState();
   }
 
@@ -32,7 +32,7 @@ class _CategoriesViewState extends State<CategoriesView> {
     body: SafeArea(
       child: InternetStateManager(
         onRestoreInternetConnection: () {
-          context.read<CategoryCubit>().getCategories();
+          unawaited(context.read<CategoryCubit>().getCategories());
         },
         child: Column(
           children: [
@@ -60,17 +60,19 @@ class _CategoriesViewState extends State<CategoriesView> {
                     child: ListView.builder(
                       itemCount: state.categories.length,
                       itemBuilder: (context, index) {
-                        final Category category = state.categories[index];
+                        final category = state.categories[index];
                         return CategoryListItem(
                           image: category.imagePath ?? '',
                           title: category.name,
                           onTap: () {
-                            navigateWithTransition(
-                              context,
-                              CategoryItemsView(
-                                fetchType: ItemFetchType.category,
-                                categoryName: category.name,
-                                categoryId: category.id,
+                            unawaited(
+                              navigateWithTransition<void>(
+                                context,
+                                CategoryItemsView(
+                                  fetchType: ItemFetchType.category,
+                                  categoryName: category.name,
+                                  categoryId: category.id,
+                                ),
                               ),
                             );
                           },

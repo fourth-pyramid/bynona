@@ -1,7 +1,6 @@
+import 'package:bynona/core/utils/responsive_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:skeletonizer/skeletonizer.dart';
-
-import '../utils/responsive_helper.dart';
 
 class AppSliverGrid<T> extends StatelessWidget {
   const AppSliverGrid({

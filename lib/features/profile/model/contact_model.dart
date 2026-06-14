@@ -8,11 +8,11 @@ class ContactModel {
   });
 
   factory ContactModel.fromJson(Map<String, dynamic> json) => ContactModel(
-    email: json['email'],
-    phone: json['phone'],
-    whatsapp: json['whatsapp'],
-    facebook: json['facebook'],
-    address: json['address'],
+    email: json['email'] as String?,
+    phone: json['phone'] as String?,
+    whatsapp: json['whatsapp'] as String?,
+    facebook: json['facebook'] as String?,
+    address: json['address'] as String?,
   );
   final String? email;
   final String? phone;

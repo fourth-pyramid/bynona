@@ -1,7 +1,6 @@
-import '../theme/app_colors.dart';
+import 'package:bynona/core/theme/app_colors.dart';
+import 'package:bynona/core/utils/responsive_helper.dart';
 import 'package:flutter/material.dart';
-
-import '../utils/responsive_helper.dart';
 
 class CustomFadeButton extends StatelessWidget {
   const CustomFadeButton({

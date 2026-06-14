@@ -1,6 +1,6 @@
+import 'package:bynona/features/auth/repo/reset_password_repo.dart';
+import 'package:bynona/features/auth/view_model/reset_password_cubit/reset_password_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../repo/reset_password_repo.dart';
-import 'reset_password_state.dart';
 
 class ResetPasswordCubit extends Cubit<ResetPasswordState> {
   ResetPasswordCubit({required this.resetPasswordRepo})

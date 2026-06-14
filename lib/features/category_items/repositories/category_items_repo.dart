@@ -1,6 +1,6 @@
-import '../models/category_items_response/category_items_response.dart';
-import '../models/attribute_model.dart';
-import '../services/category_items_service.dart';
+import 'package:bynona/features/category_items/models/attribute_model.dart';
+import 'package:bynona/features/category_items/models/category_items_response/category_items_response.dart';
+import 'package:bynona/features/category_items/services/category_items_service.dart';
 
 class CategoryItemsRepo {
   CategoryItemsRepo({required this.service});
@@ -16,7 +16,7 @@ class CategoryItemsRepo {
     String? sort,
     double? minPrice,
     double? maxPrice,
-  }) async => await service.getItems(
+  }) async => service.getItems(
     fetchType: fetchType,
     categoryId: categoryId,
     page: page,
@@ -29,5 +29,5 @@ class CategoryItemsRepo {
   );
 
   Future<AttributeResponse> getGlobalAttributes() async =>
-      await service.getGlobalAttributes();
+      service.getGlobalAttributes();
 }

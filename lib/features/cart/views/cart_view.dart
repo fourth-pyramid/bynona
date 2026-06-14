@@ -1,13 +1,14 @@
+import 'dart:async';
+
+import 'package:bynona/core/enums/request_status.dart';
+import 'package:bynona/core/utils/context_extensions.dart';
+import 'package:bynona/core/utils/responsive_helper.dart';
+import 'package:bynona/features/cart/viewmodels/cart_cubit.dart';
+import 'package:bynona/features/cart/views/widgets/cart_information.dart';
+import 'package:bynona/features/cart/views/widgets/cart_items_list.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:internet_state_manager/internet_state_manager.dart';
-
-import '../../../core/enums/request_status.dart';
-import '../../../core/utils/context_extensions.dart';
-import '../../../core/utils/responsive_helper.dart';
-import '../viewmodels/cart_cubit.dart';
-import 'widgets/cart_information.dart';
-import 'widgets/cart_items_list.dart';
 
 class ProductsCart extends StatefulWidget {
   const ProductsCart({super.key, this.gnToHome});
@@ -22,7 +23,7 @@ class _ProductsCartState extends State<ProductsCart> {
   void initState() {
     super.initState();
 
-    context.read<CartCubit>().getCart();
+    unawaited(context.read<CartCubit>().getCart());
   }
 
   @override
@@ -79,7 +80,7 @@ class _ProductsCartState extends State<ProductsCart> {
                       return true;
                     }
 
-                    for (int i = 0; i < prevCart.items.length; i++) {
+                    for (var i = 0; i < prevCart.items.length; i++) {
                       if (prevCart.items[i].id != currCart.items[i].id) {
                         return true;
                       }

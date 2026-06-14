@@ -1,8 +1,7 @@
+import 'package:bynona/core/enums/request_status.dart';
+import 'package:bynona/features/cart/repositories/checkout_repo.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../core/enums/request_status.dart';
-import '../repositories/checkout_repo.dart';
 
 part 'checkout_state.dart';
 
@@ -28,7 +27,7 @@ class CheckoutCubit extends Cubit<CheckoutState> {
       emit(
         state.copyWith(checkoutStatus: RequestStatus.success, message: message),
       );
-    } catch (e) {
+    } on Object catch (e) {
       emit(
         state.copyWith(
           checkoutStatus: RequestStatus.failure,
@@ -50,7 +49,7 @@ class CheckoutCubit extends Cubit<CheckoutState> {
           shippingFee: result,
         ),
       );
-    } catch (e) {
+    } on Object catch (e) {
       emit(
         state.copyWith(
           shippingFeeStatus: RequestStatus.failure,

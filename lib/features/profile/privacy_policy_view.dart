@@ -1,7 +1,6 @@
+import 'package:bynona/core/utils/context_extensions.dart';
+import 'package:bynona/core/utils/responsive_helper.dart';
 import 'package:flutter/material.dart';
-
-import '../../core/utils/context_extensions.dart';
-import '../../core/utils/responsive_helper.dart';
 
 class PrivacyPolicyView extends StatelessWidget {
   const PrivacyPolicyView({super.key});

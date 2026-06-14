@@ -1,12 +1,13 @@
+import 'dart:async';
+
+import 'package:bynona/core/utils/navigation_helper.dart';
+import 'package:bynona/core/utils/responsive_helper.dart';
+import 'package:bynona/core/widgets/app_list_card.dart';
+import 'package:bynona/features/product/model/product_summary.dart';
+import 'package:bynona/features/product/view/product_details_view.dart';
+import 'package:bynona/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:skeletonizer/skeletonizer.dart';
-
-import '../../features/product/model/product_summary.dart';
-import '../../features/product/view/product_details_view.dart';
-import '../../l10n/app_localizations.dart';
-import '../utils/navigation_helper.dart';
-import '../utils/responsive_helper.dart';
-import 'app_list_card.dart';
 
 class AppSliverList<T> extends StatelessWidget {
   const AppSliverList({
@@ -98,8 +99,8 @@ class AppSliverList<T> extends StatelessWidget {
     required T originalItem,
   }) {
     final price = double.tryParse(product.price) ?? 0;
-    double finalPrice = price;
-    String oldPrice = '';
+    var finalPrice = price;
+    var oldPrice = '';
     int? discount;
 
     if (product.offers.isNotEmpty) {
@@ -120,9 +121,11 @@ class AppSliverList<T> extends StatelessWidget {
       priceLabel: AppLocalizations.of(context)!.egp_text,
       discountLabel: AppLocalizations.of(context)!.discount_text,
       onTap: () {
-        navigateWithTransition(
-          context,
-          ProductDetailsView(productId: product.id),
+        unawaited(
+          navigateWithTransition<void>(
+            context,
+            ProductDetailsView(productId: product.id),
+          ),
         );
       },
     );

@@ -1,4 +1,4 @@
-import 'pivot.dart';
+import 'package:bynona/features/category_items/models/category_items_response/pivot.dart';
 
 class ItemCategory {
   ItemCategory({this.id, this.name, this.imagePath, this.pivot});

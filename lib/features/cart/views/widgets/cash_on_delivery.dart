@@ -1,26 +1,27 @@
 // ignore_for_file: deprecated_member_use
 
+import 'dart:async';
+
+import 'package:bynona/core/di/locator.dart';
+import 'package:bynona/core/enums/request_status.dart';
+import 'package:bynona/core/service/auth_service.dart';
+import 'package:bynona/core/service/dio_helper.dart';
+import 'package:bynona/core/utils/address_formatter.dart';
+import 'package:bynona/core/utils/context_extensions.dart';
+import 'package:bynona/core/utils/custom_snack_bar.dart';
+import 'package:bynona/core/utils/governorates_data.dart';
+import 'package:bynona/core/utils/responsive_helper.dart';
+import 'package:bynona/core/widgets/custom_button.dart';
+import 'package:bynona/core/widgets/custom_form_field.dart';
+import 'package:bynona/core/widgets/custom_loading_indicator.dart';
+import 'package:bynona/core/widgets/divider.dart';
+import 'package:bynona/features/cart/viewmodels/cart_cubit.dart';
+import 'package:bynona/features/cart/viewmodels/checkout_cubit.dart';
+import 'package:bynona/features/setting_profile/model/address_model.dart';
+import 'package:bynona/features/setting_profile/widget/change_adress.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:internet_state_manager/internet_state_manager.dart';
-
-import '../../../../core/di/locator.dart';
-import '../../../../core/enums/request_status.dart';
-import '../../../../core/service/auth_service.dart';
-import '../../../../core/service/dio_helper.dart';
-import '../../../../core/utils/address_formatter.dart';
-import '../../../../core/utils/context_extensions.dart';
-import '../../../../core/utils/custom_snack_bar.dart';
-import '../../../../core/utils/governorates_data.dart';
-import '../../../../core/utils/responsive_helper.dart';
-import '../../../../core/widgets/custom_button.dart';
-import '../../../../core/widgets/custom_form_field.dart';
-import '../../../../core/widgets/custom_loading_indicator.dart';
-import '../../../../core/widgets/divider.dart';
-import '../../../setting_profile/model/address_model.dart';
-import '../../../setting_profile/widget/change_adress.dart';
-import '../../viewmodels/cart_cubit.dart';
-import '../../viewmodels/checkout_cubit.dart';
 
 /// Consolidated state for checkout form to reduce rebuilds
 class _CheckoutFormState {
@@ -115,7 +116,7 @@ class _CashOnDeliveryContentState extends State<_CashOnDeliveryContent> {
       final response = await DioHelper.getData(url: 'address');
       final data = response.data as Map<String, dynamic>;
       final innerData = data['data'] as Map<String, dynamic>;
-      final List listData = innerData['data'] as List;
+      final listData = innerData['data'] as List;
       final addresses = listData
           .map((e) => Address.fromJson(e as Map<String, dynamic>))
           .toList();
@@ -128,24 +129,24 @@ class _CashOnDeliveryContentState extends State<_CashOnDeliveryContent> {
       } else {
         // No addresses, fetch default shipping
         if (mounted) {
-          context.read<CheckoutCubit>().getShippingFee();
+          unawaited(context.read<CheckoutCubit>().getShippingFee());
         }
       }
       return addresses;
-    } catch (e) {
+    } on Object catch (_) {
       if (_isDisposed) return [];
       // Show error to user instead of silent failure
       if (mounted) {
         CustomSnackBar.show(context, 'Failed to load addresses');
         // Still fetch default shipping
-        context.read<CheckoutCubit>().getShippingFee();
+          unawaited(context.read<CheckoutCubit>().getShippingFee());
       }
       return [];
     }
   }
 
   void _selectAddress(Address address) {
-    String? govName = address.governorate;
+    var govName = address.governorate;
 
     // Extract governorate from address format "Governorate - City - Street"
     if (govName == null && address.address.contains(' - ')) {
@@ -163,7 +164,7 @@ class _CashOnDeliveryContentState extends State<_CashOnDeliveryContent> {
       clearGovernorate: true,
     );
 
-    context.read<CheckoutCubit>().getShippingFee(governorateId: govId);
+    unawaited(context.read<CheckoutCubit>().getShippingFee(governorateId: govId));
   }
 
   void _selectTemporaryAddress(bool isTemporary) {
@@ -178,9 +179,9 @@ class _CashOnDeliveryContentState extends State<_CashOnDeliveryContent> {
     final currentGov = _formStateNotifier.value.selectedGovernorate;
     if (currentGov != null) {
       final govId = getGovernorateIdByName(currentGov);
-      context.read<CheckoutCubit>().getShippingFee(governorateId: govId);
+      unawaited(context.read<CheckoutCubit>().getShippingFee(governorateId: govId));
     } else {
-      context.read<CheckoutCubit>().getShippingFee();
+      unawaited(context.read<CheckoutCubit>().getShippingFee());
     }
   }
 
@@ -192,7 +193,7 @@ class _CashOnDeliveryContentState extends State<_CashOnDeliveryContent> {
     );
 
     final govId = getGovernorateIdByName(governorate);
-    context.read<CheckoutCubit>().getShippingFee(governorateId: govId);
+    unawaited(context.read<CheckoutCubit>().getShippingFee(governorateId: govId));
   }
 
   /// ===================== Validators =====================
@@ -236,7 +237,7 @@ class _CashOnDeliveryContentState extends State<_CashOnDeliveryContent> {
       return;
     }
 
-    String address = '';
+    var address = '';
     int? govId;
 
     if (formState.isTemporaryAddress) {
@@ -255,7 +256,7 @@ class _CashOnDeliveryContentState extends State<_CashOnDeliveryContent> {
       final selectedAddress = formState.selectedAddress!;
       address = selectedAddress.address;
 
-      String? govName = selectedAddress.governorate;
+      var govName = selectedAddress.governorate;
       if (govName == null && address.contains(' - ')) {
         final parts = address.split(' - ');
         if (getGovernorateIdByName(parts[0]) != null) {
@@ -271,17 +272,19 @@ class _CashOnDeliveryContentState extends State<_CashOnDeliveryContent> {
     }
 
     // Sanitize phone number
-    String rawPhone = _phoneController.text.trim().replaceAll(' ', '');
+    var rawPhone = _phoneController.text.trim().replaceAll(' ', '');
     if (rawPhone.startsWith('0')) {
       rawPhone = rawPhone.substring(1);
     }
-    final String finalPhone = '+20$rawPhone';
+    final finalPhone = '+20$rawPhone';
 
-    context.read<CheckoutCubit>().checkout(
-      userAddress: address,
-      userName: _fullNameController.text.trim(),
-      userPhone: finalPhone,
-      governorateId: govId,
+    unawaited(
+      context.read<CheckoutCubit>().checkout(
+        userAddress: address,
+        userName: _fullNameController.text.trim(),
+        userPhone: finalPhone,
+        governorateId: govId,
+      ),
     );
   }
 
@@ -462,9 +465,9 @@ class _CashOnDeliveryContentState extends State<_CashOnDeliveryContent> {
         builder: (context, state) => ValueListenableBuilder<_CheckoutFormState>(
           valueListenable: _formStateNotifier,
           builder: (context, formState, _) {
-            final double subtotal = double.tryParse(widget.totalPrice) ?? 0;
-            final double shipping = double.tryParse(formState.shippingFee) ?? 0;
-            final double total = subtotal + shipping;
+            final subtotal = double.tryParse(widget.totalPrice) ?? 0;
+            final shipping = double.tryParse(formState.shippingFee) ?? 0;
+            final total = subtotal + shipping;
 
             return Column(
               children: [
@@ -475,13 +478,11 @@ class _CashOnDeliveryContentState extends State<_CashOnDeliveryContent> {
                       context.l10n.shipping_fee_text,
                       style: context.textTheme.bodyMedium,
                     ),
-                    formState.isLoadingShipping
-                        ? const SizedBox(
+                    if (formState.isLoadingShipping) const SizedBox(
                             height: 20,
                             width: 20,
                             child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : Text(
+                          ) else Text(
                             '${formState.shippingFee} ${context.l10n.egp_text}',
                             style: context.textTheme.bodyMedium,
                           ),
@@ -513,7 +514,7 @@ class _CashOnDeliveryContentState extends State<_CashOnDeliveryContent> {
       BlocConsumer<CheckoutCubit, CheckoutState>(
         listener: (context, state) {
           if (state.checkoutStatus == RequestStatus.success) {
-            getIt<CartCubit>().getCart();
+            unawaited(getIt<CartCubit>().getCart());
             CustomSnackBar.show(context, state.message ?? '');
             Navigator.pop(context);
           } else if (state.checkoutStatus == RequestStatus.failure) {
@@ -624,7 +625,7 @@ class _TemporaryAddressForm extends StatelessWidget {
           ),
           items: egyptGovernorates
               .map(
-                (String value) =>
+                (value) =>
                     DropdownMenuItem<String>(value: value, child: Text(value)),
               )
               .toList(),

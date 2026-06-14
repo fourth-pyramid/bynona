@@ -1,7 +1,6 @@
+import 'package:bynona/core/utils/context_extensions.dart';
+import 'package:bynona/core/utils/responsive_helper.dart';
 import 'package:flutter/material.dart';
-
-import '../../../../core/utils/context_extensions.dart';
-import '../../../../core/utils/responsive_helper.dart';
 
 class QuantitySelector extends StatelessWidget {
   const QuantitySelector({
@@ -19,14 +18,14 @@ class QuantitySelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final int limit = maxQuantity ?? (minQuantity + 10);
-    final int effectiveLimit = limit < minQuantity ? minQuantity : limit;
+    final limit = maxQuantity ?? (minQuantity + 10);
+    final effectiveLimit = limit < minQuantity ? minQuantity : limit;
 
-    final int displayLimit = (effectiveLimit - minQuantity + 1) > 50
+    final displayLimit = (effectiveLimit - minQuantity + 1) > 50
         ? minQuantity + 49
         : effectiveLimit;
 
-    final List<int> quantities = List.generate(
+    final quantities = List<int>.generate(
       displayLimit - minQuantity + 1,
       (index) => minQuantity + index,
     );

@@ -1,13 +1,14 @@
-import '../../../core/theme/app_colors.dart';
-import '../../../core/utils/responsive_helper.dart';
-import '../../../core/widgets/custom_button.dart';
-import '../../../core/widgets/custom_faded_button.dart';
-import '../../../core/utils/navigation_helper.dart';
-import '../../../l10n/app_localizations.dart';
+import 'dart:async';
+
+import 'package:bynona/core/theme/app_colors.dart';
+import 'package:bynona/core/utils/navigation_helper.dart';
+import 'package:bynona/core/utils/responsive_helper.dart';
+import 'package:bynona/core/widgets/custom_button.dart';
+import 'package:bynona/core/widgets/custom_faded_button.dart';
+import 'package:bynona/features/auth/auth_view.dart';
+import 'package:bynona/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
-
-import '../../auth/auth_view.dart';
 
 class OnboardingPage extends StatelessWidget {
   const OnboardingPage({
@@ -84,10 +85,12 @@ class OnboardingPage extends StatelessWidget {
                   children: [
                     CustomButton(
                       onPressed: () {
-                        navigateWithTransition(
-                          context,
-                          const AuthView(),
-                          replace: true,
+                        unawaited(
+                          navigateWithTransition<void>(
+                            context,
+                            const AuthView(),
+                            replace: true,
+                          ),
                         );
                       },
                       text: Text(localization.login_button),
@@ -95,10 +98,12 @@ class OnboardingPage extends StatelessWidget {
                     SizedBox(height: 16.toH),
                     CustomFadeButton(
                       onPressed: () {
-                        navigateWithTransition(
-                          context,
-                          const AuthView(startWithLogin: false),
-                          replace: true,
+                        unawaited(
+                          navigateWithTransition<void>(
+                            context,
+                            const AuthView(startWithLogin: false),
+                            replace: true,
+                          ),
                         );
                       },
                       text: localization.sign_up_button,
@@ -110,9 +115,11 @@ class OnboardingPage extends StatelessWidget {
                   width: double.infinity,
                   child: CustomButton(
                     onPressed: () {
-                      controller.nextPage(
-                        duration: const Duration(milliseconds: 400),
-                        curve: Curves.easeOut,
+                      unawaited(
+                        controller.nextPage(
+                          duration: const Duration(milliseconds: 400),
+                          curve: Curves.easeOut,
+                        ),
                       );
                     },
                     text: Text(localization.next_button),

@@ -1,5 +1,5 @@
-import 'category_product.dart';
-import 'link.dart';
+import 'package:bynona/features/category_items/models/category_items_response/category_product.dart';
+import 'package:bynona/features/category_items/models/category_items_response/link.dart';
 
 class CategoryItemsData {
   CategoryItemsData({

@@ -1,19 +1,17 @@
+import 'package:bynona/core/di/locator.dart';
+import 'package:bynona/core/main/app_content.dart';
+import 'package:bynona/core/main/app_initializer.dart';
+import 'package:bynona/core/service/deep_link_service.dart';
+import 'package:bynona/features/setting_profile/view_model/language_cubit/language_cubit.dart';
+import 'package:bynona/features/setting_profile/view_model/theme_cubit/theme_cubit.dart';
+import 'package:bynona/features/wholesale_or_retail/view_model/price_mode_cubit.dart';
+import 'package:bynona/firebase_options.dart';
+import 'package:bynona/l10n/app_localizations.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:internet_state_manager/internet_state_manager.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
-import 'core/main/app_content.dart';
-import 'core/main/app_initializer.dart';
-import 'core/service/deep_link_service.dart';
-import 'core/di/locator.dart';
-
-import 'features/setting_profile/view_model/language_cubit/language_cubit.dart';
-import 'features/setting_profile/view_model/theme_cubit/theme_cubit.dart';
-import 'firebase_options.dart';
-import 'features/wholesale_or_retail/view_model/price_mode_cubit.dart';
-import 'l10n/app_localizations.dart';
 
 // Global navigator key for deep linking
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();

@@ -19,7 +19,7 @@ class PrettyDioLogger extends Interceptor {
   }
 
   @override
-  void onResponse(Response response, ResponseInterceptorHandler handler) {
+  void onResponse(Response<dynamic> response, ResponseInterceptorHandler handler) {
     _print('✅ RESPONSE ✅ [${response.statusCode}]');
     _print('URL: ${response.requestOptions.uri}');
     if (response.data != null) {
@@ -48,13 +48,13 @@ class PrettyDioLogger extends Interceptor {
   }
 
   // ignore: strict_top_level_inference
-  void _printJson(json) {
+  void _printJson(Object? json) {
     if (json is Map || json is List) {
       try {
         const encoder = JsonEncoder.withIndent('  ');
         final prettyString = encoder.convert(json);
-        prettyString.split('\n').forEach((element) => _print(element));
-      } catch (e) {
+        prettyString.split('\n').forEach(_print);
+      } on Object catch (_) {
         _print(json.toString());
       }
     } else {

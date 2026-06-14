@@ -1,5 +1,5 @@
-import '../../../core/service/dio_helper.dart';
-import '../model/otp_response.dart';
+import 'package:bynona/core/service/dio_helper.dart';
+import 'package:bynona/features/auth/model/otp_response.dart';
 
 class OtpService {
   Future<OtpResponse> resendOtp({required String email}) async {
@@ -8,8 +8,8 @@ class OtpService {
         url: 'resend-otp',
         data: {'email': email},
       );
-      return OtpResponse.fromJson(res.data);
-    } catch (e) {
+      return OtpResponse.fromJson(res.data as Map<String, dynamic>);
+    } on Exception {
       return OtpResponse(success: false, message: 'حدث خطأ، حاول مرة أخرى');
     }
   }
@@ -23,8 +23,8 @@ class OtpService {
         url: 'verify-otp',
         data: {'email': email, 'otp': otp},
       );
-      return OtpResponse.fromJson(res.data);
-    } catch (e) {
+      return OtpResponse.fromJson(res.data as Map<String, dynamic>);
+    } on Exception {
       return OtpResponse(success: false, message: 'حدث خطأ، حاول مرة أخرى');
     }
   }
@@ -37,8 +37,8 @@ class OtpService {
         url: 'sendEmail',
         data: {'email': email},
       );
-      return OtpResponse.fromJson(res.data);
-    } catch (e) {
+      return OtpResponse.fromJson(res.data as Map<String, dynamic>);
+    } on Exception {
       return OtpResponse(success: false, message: 'حدث خطأ، حاول مرة أخرى');
     }
   }
@@ -52,8 +52,8 @@ class OtpService {
         url: 'sendCode',
         data: {'email': email, 'otp': otp},
       );
-      return OtpResponse.fromJson(res.data);
-    } catch (e) {
+      return OtpResponse.fromJson(res.data as Map<String, dynamic>);
+    } on Exception {
       return OtpResponse(success: false, message: 'حدث خطأ، حاول مرة أخرى');
     }
   }
@@ -66,8 +66,8 @@ class OtpService {
         url: 'forgotPassword/resend-otp',
         data: {'email': email},
       );
-      return OtpResponse.fromJson(res.data);
-    } catch (e) {
+      return OtpResponse.fromJson(res.data as Map<String, dynamic>);
+    } on Exception {
       return OtpResponse(success: false, message: 'حدث خطأ، حاول مرة أخرى');
     }
   }

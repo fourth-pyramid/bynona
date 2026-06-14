@@ -1,6 +1,6 @@
+import 'package:bynona/features/product/repo/review_repo.dart';
+import 'package:bynona/features/product/view_model/reviews_cubit/review_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../repo/review_repo.dart';
-import 'review_state.dart';
 
 class ReviewCubit extends Cubit<ReviewState> {
   ReviewCubit(this._reviewRepo) : super(const ReviewState());
@@ -20,7 +20,7 @@ class ReviewCubit extends Cubit<ReviewState> {
         comment: comment,
       );
       emit(state.copyWith(status: ReviewStatus.success));
-    } catch (e) {
+    } on Object catch (e) {
       emit(
         state.copyWith(
           status: ReviewStatus.failure,

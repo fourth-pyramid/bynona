@@ -1,9 +1,8 @@
 // ignore_for_file: avoid_dynamic_calls
 
+import 'package:bynona/core/service/dio_helper.dart';
+import 'package:bynona/features/categories/models/category.dart';
 import 'package:flutter/rendering.dart';
-
-import '../../../core/service/dio_helper.dart';
-import '../models/category.dart';
 
 class CategoryService {
   Future<List<Category>> getCategories() async {

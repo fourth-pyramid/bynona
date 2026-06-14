@@ -1,9 +1,9 @@
+import 'package:bynona/core/service/dio_helper.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
-import '../../../core/service/dio_helper.dart';
 
 class SearchService {
-  Future<Response> getSearchProducts({
+  Future<Response<dynamic>> getSearchProducts({
     required String searchText,
     int page = 1,
     int perPage = 10,

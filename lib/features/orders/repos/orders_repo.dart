@@ -1,6 +1,6 @@
-import '../model/order_details_model.dart';
-import '../model/order_model.dart';
-import '../services/orders_service.dart';
+import 'package:bynona/features/orders/model/order_details_model.dart';
+import 'package:bynona/features/orders/model/order_model.dart';
+import 'package:bynona/features/orders/services/orders_service.dart';
 
 class OrdersRepo {
   OrdersRepo(this._ordersService);

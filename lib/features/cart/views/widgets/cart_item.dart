@@ -1,11 +1,12 @@
+import 'dart:async';
+
+import 'package:bynona/core/models/offer.dart';
+import 'package:bynona/core/utils/context_extensions.dart';
+import 'package:bynona/core/utils/responsive_helper.dart';
+import 'package:bynona/features/cart/viewmodels/cart_cubit.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../core/models/offer.dart';
-import '../../../../core/utils/context_extensions.dart';
-import '../../../../core/utils/responsive_helper.dart';
-import '../../viewmodels/cart_cubit.dart';
 
 class CartItemWidget extends StatefulWidget {
   const CartItemWidget({
@@ -187,9 +188,11 @@ class _CartItemWidgetState extends State<CartItemWidget> {
                                   : () {
                                       final newQ = q + 1;
                                       _quantityNotifier.value = newQ;
-                                      context.read<CartCubit>().updateQuantity(
-                                        cartItemId: widget.cartItemId,
-                                        quantity: newQ,
+                                      unawaited(
+                                        context.read<CartCubit>().updateQuantity(
+                                          cartItemId: widget.cartItemId,
+                                          quantity: newQ,
+                                        ),
                                       );
                                     },
                             ),
@@ -210,9 +213,11 @@ class _CartItemWidgetState extends State<CartItemWidget> {
                                   : () {
                                       final newQ = q - 1;
                                       _quantityNotifier.value = newQ;
-                                      context.read<CartCubit>().updateQuantity(
-                                        cartItemId: widget.cartItemId,
-                                        quantity: newQ,
+                                      unawaited(
+                                        context.read<CartCubit>().updateQuantity(
+                                          cartItemId: widget.cartItemId,
+                                          quantity: newQ,
+                                        ),
                                       );
                                     },
                             ),

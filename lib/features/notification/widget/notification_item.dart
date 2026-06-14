@@ -1,17 +1,18 @@
+import 'dart:async';
+
+import 'package:bynona/core/di/locator.dart';
+import 'package:bynona/core/utils/custom_snack_bar.dart';
+import 'package:bynona/core/utils/responsive_helper.dart';
+import 'package:bynona/features/cart/models/cart_response.dart';
+import 'package:bynona/features/cart/repositories/cart_repo.dart';
+import 'package:bynona/features/favorites/repositories/favorite_repo.dart';
+import 'package:bynona/features/notification/model/notification_model.dart';
+import 'package:bynona/features/notification/view_model/notification_cubit.dart';
+import 'package:bynona/features/orders/view/widgets/order_details_view.dart';
+import 'package:bynona/features/product/view/product_details_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
-
-import '../../../../core/utils/custom_snack_bar.dart';
-import '../../../../core/utils/responsive_helper.dart';
-import '../../../core/di/locator.dart';
-import '../../cart/models/cart_response.dart';
-import '../../cart/repositories/cart_repo.dart';
-import '../../favorites/repositories/favorite_repo.dart';
-import '../../orders/view/widgets/order_details_view.dart';
-import '../../product/view/product_details_view.dart';
-import '../model/notification_model.dart';
-import '../view_model/notification_cubit.dart';
 
 class NotificationItem extends StatelessWidget {
   const NotificationItem({required this.notification, super.key});
@@ -56,7 +57,7 @@ class NotificationItem extends StatelessWidget {
           final cartResponse = results[0];
           final favoritesResponse = results[1] as Map<String, dynamic>?;
 
-          bool isInCart = false;
+          var isInCart = false;
           if (cartResponse != null && cartResponse is CartResponse) {
             final cart = cartResponse.cart;
             if (cart != null) {
@@ -64,20 +65,20 @@ class NotificationItem extends StatelessWidget {
             }
           }
 
-          bool isInFavorites = false;
+          var isInFavorites = false;
           if (favoritesResponse != null &&
               (favoritesResponse['data'] as Map<String, dynamic>?) != null &&
               ((favoritesResponse['data'] as Map<String, dynamic>)['data']
                       as List?) !=
                   null) {
-            final List data =
+            final data =
                 (favoritesResponse['data'] as Map<String, dynamic>)['data']
                     as List;
-            for (var e in data) {
+            for (final e in data) {
               final item = e as Map<String, dynamic>;
               final id = item['id'] is int
                   ? item['id']
-                  : (item['id'] is String ? int.tryParse(item['id']) : null);
+                  : (item['id'] is String ? int.tryParse(item['id'] as String) : null);
               if (id == productId) {
                 isInFavorites = true;
                 break;
@@ -124,7 +125,7 @@ class NotificationItem extends StatelessWidget {
             }
             return;
           }
-        } catch (e) {
+        } on Exception {
           // If error fetching, assume it might not be available or show error
           if (context.mounted) _showErrorMessage(context);
           return;
@@ -135,22 +136,22 @@ class NotificationItem extends StatelessWidget {
 
       // Navigate to product details for product-related notifications
       if (productId != null && _shouldNavigateToProduct(notification.type)) {
-        Navigator.push(
+        unawaited(Navigator.push<void>(
           context,
-          MaterialPageRoute(
+          MaterialPageRoute<void>(
             builder: (context) => ProductDetailsView(productId: productId),
           ),
-        );
+        ));
       }
       // Navigate to order details for order-related notifications
       else if (orderId != null &&
           notification.type == NotificationType.orderStatus) {
-        Navigator.push(
+        unawaited(Navigator.push<void>(
           context,
-          MaterialPageRoute(
+          MaterialPageRoute<void>(
             builder: (context) => OrderDetailsView(orderId: orderId),
           ),
-        );
+        ));
       }
       // Show error message if no valid data
       else {
@@ -250,7 +251,7 @@ class NotificationItem extends StatelessWidget {
       case NotificationType.orderShipped:
       case NotificationType.paymentSuccess:
       case NotificationType.orderStatus:
-        final bool isCancelled =
+        final isCancelled =
             notification.subtitle.contains('إلغاء') ||
             notification.title.contains('إلغاء') ||
             (notification.data != null &&

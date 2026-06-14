@@ -1,12 +1,13 @@
-import 'package:flutter/material.dart';
+import 'dart:async';
 
-import '../../../../core/utils/context_extensions.dart';
-import '../../../../core/utils/navigation_helper.dart';
-import '../../../../core/utils/responsive_helper.dart';
-import '../../../../core/widgets/custom_button.dart';
-import '../../../../core/widgets/custom_faded_button.dart';
-import '../../models/cart_response.dart';
-import 'cash_on_delivery.dart';
+import 'package:bynona/core/utils/context_extensions.dart';
+import 'package:bynona/core/utils/navigation_helper.dart';
+import 'package:bynona/core/utils/responsive_helper.dart';
+import 'package:bynona/core/widgets/custom_button.dart';
+import 'package:bynona/core/widgets/custom_faded_button.dart';
+import 'package:bynona/features/cart/models/cart_response.dart';
+import 'package:bynona/features/cart/views/widgets/cash_on_delivery.dart';
+import 'package:flutter/material.dart';
 
 class CartInformation extends StatelessWidget {
   const CartInformation({required this.cart, super.key, this.gnToHome});
@@ -77,12 +78,14 @@ class CartInformation extends StatelessWidget {
                   child: CustomButton(
                     text: Text(context.l10n.checkout_text),
                     onPressed: () {
-                      navigateWithTransition(
-                        context,
-                        CashOnDelivery(
-                          totalPrice: totalPrice.toStringAsFixed(2),
+                      unawaited(
+                        navigateWithTransition<void>(
+                          context,
+                          CashOnDelivery(
+                            totalPrice: totalPrice.toStringAsFixed(2),
+                          ),
+                          type: TransitionType.fade,
                         ),
-                        type: TransitionType.fade,
                       );
                     },
                   ),

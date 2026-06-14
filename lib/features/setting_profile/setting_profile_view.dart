@@ -1,25 +1,30 @@
+import 'dart:async';
+
+import 'package:bynona/core/utils/context_extensions.dart';
+import 'package:bynona/core/utils/custom_snack_bar.dart';
+import 'package:bynona/core/utils/navigation_helper.dart';
+import 'package:bynona/core/utils/responsive_helper.dart';
+import 'package:bynona/features/setting_profile/service/profile_service.dart';
+import 'package:bynona/features/setting_profile/view_model/profile_cubit/profile_cubit.dart';
+import 'package:bynona/features/setting_profile/widget/change_adress.dart';
+import 'package:bynona/features/setting_profile/widget/change_name.dart';
+import 'package:bynona/features/setting_profile/widget/change_password.dart';
+import 'package:bynona/features/setting_profile/widget/change_phone_number.dart';
+import 'package:bynona/features/setting_profile/widget/setting_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:internet_state_manager/internet_state_manager.dart';
-
-import '../../core/utils/context_extensions.dart';
-import '../../core/utils/custom_snack_bar.dart';
-import '../../core/utils/navigation_helper.dart';
-import '../../core/utils/responsive_helper.dart';
-import 'service/profile_service.dart';
-import 'view_model/profile_cubit/profile_cubit.dart';
-import 'widget/change_adress.dart';
-import 'widget/change_name.dart';
-import 'widget/change_password.dart';
-import 'widget/change_phone_number.dart';
-import 'widget/setting_item.dart';
 
 class SettingProfileView extends StatelessWidget {
   const SettingProfileView({super.key});
 
   @override
   Widget build(BuildContext context) => BlocProvider(
-    create: (context) => ProfileCubit(ProfileService())..getProfile(),
+    create: (context) {
+      final cubit = ProfileCubit(ProfileService());
+      unawaited(cubit.getProfile());
+      return cubit;
+    },
     child: const _SettingProfileViewBody(),
   );
 }
@@ -74,13 +79,15 @@ class _SettingProfileViewBodyState extends State<_SettingProfileViewBody> {
                           icon: Icons.person,
                           onTap: () {
                             if (state is ProfileLoaded) {
-                              navigateWithTransition(
-                                context,
-                                ChangeName(
-                                  firstName: state.user.firstName,
-                                  lastName: state.user.lastName,
+                              unawaited(
+                                navigateWithTransition<void>(
+                                  context,
+                                  ChangeName(
+                                    firstName: state.user.firstName,
+                                    lastName: state.user.lastName,
+                                  ),
+                                  type: TransitionType.fade,
                                 ),
-                                type: TransitionType.fade,
                               );
                             }
                           },
@@ -92,10 +99,12 @@ class _SettingProfileViewBodyState extends State<_SettingProfileViewBody> {
                           subtitle: context.l10n.change_phone_persnol_text,
                           icon: Icons.phone,
                           onTap: () {
-                            navigateWithTransition(
-                              context,
-                              const ChangePhoneNumber(),
-                              type: TransitionType.fade,
+                            unawaited(
+                              navigateWithTransition<void>(
+                                context,
+                                const ChangePhoneNumber(),
+                                type: TransitionType.fade,
+                              ),
                             );
                           },
                         ),
@@ -105,10 +114,12 @@ class _SettingProfileViewBodyState extends State<_SettingProfileViewBody> {
                           subtitle: context.l10n.change_your_password_text,
                           icon: Icons.lock,
                           onTap: () {
-                            navigateWithTransition(
-                              context,
-                              const ChangePasswordSetting(),
-                              type: TransitionType.fade,
+                            unawaited(
+                              navigateWithTransition<void>(
+                                context,
+                                const ChangePasswordSetting(),
+                                type: TransitionType.fade,
+                              ),
                             );
                           },
                         ),
@@ -118,10 +129,12 @@ class _SettingProfileViewBodyState extends State<_SettingProfileViewBody> {
                           subtitle: context.l10n.edit_address_text,
                           icon: Icons.location_on,
                           onTap: () {
-                            navigateWithTransition(
-                              context,
-                              const ChangeAddress(),
-                              type: TransitionType.fade,
+                            unawaited(
+                              navigateWithTransition<void>(
+                                context,
+                                const ChangeAddress(),
+                                type: TransitionType.fade,
+                              ),
                             );
                           },
                         ),

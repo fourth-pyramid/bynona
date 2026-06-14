@@ -1,4 +1,4 @@
-import '../models/product_models.dart';
+import 'package:bynona/features/category_items/models/product_models.dart';
 
 class ProductController {
   ProductController(this._allProducts)

@@ -1,6 +1,6 @@
-import '../models/cart_response.dart';
+import 'package:bynona/features/cart/models/cart_response.dart';
 // import '../../../core/service/cart_service.dart';
-import '../services/cart_service.dart';
+import 'package:bynona/features/cart/services/cart_service.dart';
 
 class CartRepo {
   CartRepo({required this.service});

@@ -1,14 +1,13 @@
+import 'package:bynona/core/di/locator.dart';
+import 'package:bynona/core/utils/responsive_helper.dart';
+import 'package:bynona/core/widgets/app_sliver_grid.dart';
+import 'package:bynona/core/widgets/product_grid_card.dart';
+import 'package:bynona/features/favorites/viewmodels/favorite_cubit.dart';
+import 'package:bynona/features/product/model/product.dart';
+import 'package:bynona/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:internet_state_manager/internet_state_manager.dart';
-
-import '../../../core/di/locator.dart';
-import '../../../core/utils/responsive_helper.dart';
-import '../../../core/widgets/app_sliver_grid.dart';
-import '../../../core/widgets/product_grid_card.dart';
-import '../../../l10n/app_localizations.dart';
-import '../../product/model/product.dart';
-import '../viewmodels/favorite_cubit.dart';
 
 class FavoritesView extends StatelessWidget {
   const FavoritesView({super.key});
@@ -26,11 +25,11 @@ class FavoritesView extends StatelessWidget {
             value: getIt<FavoriteCubit>(),
             child: BlocBuilder<FavoriteCubit, FavoriteState>(
               builder: (context, state) {
-                final List<Product> products = state is FavoriteLoaded
+                final products = state is FavoriteLoaded
                     ? state.favoriteProducts
                     : state is FavoriteSuccess
                     ? state.favoriteProducts
-                    : [];
+                    : <Product>[];
 
                 final isLoading = state is FavoriteLoading;
                 final isError = state is FavoriteError;
