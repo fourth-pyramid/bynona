@@ -63,6 +63,6 @@ class DefaultFirebaseOptions {
     messagingSenderId: '909256496140',
     projectId: 'bynona-24a0c',
     storageBucket: 'bynona-24a0c.firebasestorage.app',
-    iosBundleId: 'com.example.baynona',
+    iosBundleId: 'fourthpyramid.bynona.app',
   );
 }
