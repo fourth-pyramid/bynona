@@ -5,6 +5,7 @@ A modern Flutter-based e-commerce mobile application that supports both wholesal
 ## 📱 Features
 
 ### Core Features
+
 - **Dual Purchase Modes**: Switch between wholesale and retail pricing
 - **Multi-language Support**: Full English and Arabic localization
 - **Theme Support**: Light and dark mode themes
@@ -21,6 +22,7 @@ A modern Flutter-based e-commerce mobile application that supports both wholesal
 - **Offline Support**: Connectivity monitoring and offline state handling
 
 ### Technical Features
+
 - **State Management**: BLoC pattern with flutter_bloc
 - **Dependency Injection**: GetIt service locator
 - **Network Caching**: Cached network images for optimal performance
@@ -31,15 +33,17 @@ A modern Flutter-based e-commerce mobile application that supports both wholesal
 ## 🛠️ Tech Stack
 
 ### Framework & Language
+
 - **Flutter SDK**: ^3.10.0
 - **Dart**: ^3.10.0
 
 ### Key Dependencies
+
 - **State Management**: `flutter_bloc` (^9.1.1)
 - **Dependency Injection**: `get_it` (^8.0.2)
 - **Networking**: `dio` (^5.9.0)
 - **Local Storage**: `shared_preferences` (^2.5.3)
-- **Firebase**: 
+- **Firebase**:
   - `firebase_core` (^4.3.0)
   - `firebase_messaging` (^16.1.0)
 - **Notifications**: `awesome_notifications` (^0.10.1)
@@ -51,7 +55,7 @@ A modern Flutter-based e-commerce mobile application that supports both wholesal
   - `skeletonizer` (^2.1.1)
   - `flutter_screenutil` (^5.9.3)
   - `circle_nav_bar` (^2.2.0)
-- **Connectivity**: 
+- **Connectivity**:
   - `connectivity_plus` (^7.0.0)
   - `internet_state_manager` (^1.10.1+3)
 - **Utilities**:
@@ -64,19 +68,19 @@ A modern Flutter-based e-commerce mobile application that supports both wholesal
 Before running this project, ensure you have the following installed:
 
 1. **Flutter SDK** (version 3.10.0 or higher)
-   - Download from: https://flutter.dev/docs/get-started/install
+   - Download from: <https://flutter.dev/docs/get-started/install>
    - Verify installation: `flutter --version`
 
 2. **Dart SDK** (comes with Flutter)
 
 3. **Android Studio** or **Xcode** (for iOS development)
-   - Android Studio: https://developer.android.com/studio
+   - Android Studio: <https://developer.android.com/studio>
    - Xcode: Available on Mac App Store (macOS only)
 
 4. **Git** (for version control)
 
 5. **Firebase Account** (for push notifications)
-   - Create a project at: https://console.firebase.google.com
+   - Create a project at: <https://console.firebase.google.com>
 
 ## 🚀 Getting Started
 
@@ -103,12 +107,13 @@ This project uses Firebase for push notifications. The Firebase configuration fi
 
 If you need to set up your own Firebase project:
 
-1. Create a new Firebase project at https://console.firebase.google.com
+1. Create a new Firebase project at <https://console.firebase.google.com>
 2. Add Android and/or iOS apps to your Firebase project
 3. Download the configuration files:
    - For Android: Download `google-services.json` and place it in `android/app/`
    - For iOS: Download `GoogleService-Info.plist` and place it in `ios/Runner/`
 4. Run the FlutterFire CLI to generate `firebase_options.dart`:
+
    ```bash
    flutter pub global activate flutterfire_cli
    flutterfire configure
@@ -116,12 +121,14 @@ If you need to set up your own Firebase project:
 
 ### 4. Run the Application
 
-#### For Android:
+#### For Android
+
 ```bash
 flutter run
 ```
 
-#### For iOS (macOS only):
+#### For iOS (macOS only)
+
 ```bash
 cd ios
 pod install
@@ -129,7 +136,8 @@ cd ..
 flutter run
 ```
 
-#### For a specific device:
+#### For a specific device
+
 ```bash
 # List available devices
 flutter devices
@@ -169,14 +177,17 @@ lib/
 ## 🌍 Localization
 
 The app supports two languages:
+
 - **English** (en)
 - **Arabic** (ar)
 
 Localization files are located in `lib/l10n/`:
+
 - `app_en.arb` - English translations
 - `app_ar.arb` - Arabic translations
 
 To add or modify translations, edit the respective `.arb` files and run:
+
 ```bash
 flutter gen-l10n
 ```
@@ -188,23 +199,27 @@ The app supports both light and dark themes. Users can switch between themes in 
 ## 🔧 Build Configuration
 
 ### Development Build
+
 ```bash
 flutter run --debug
 ```
 
 ### Release Build
 
-#### Android APK:
+#### Android APK
+
 ```bash
 flutter build apk --release
 ```
 
-#### Android App Bundle (for Play Store):
+#### Android App Bundle (for Play Store)
+
 ```bash
 flutter build appbundle --release
 ```
 
-#### iOS (macOS only):
+#### iOS (macOS only)
+
 ```bash
 flutter build ios --release
 ```
@@ -212,6 +227,7 @@ flutter build ios --release
 ## 📦 Assets
 
 The project uses the following asset directories:
+
 - `assets/on_boarding/` - Onboarding screen images
 - `assets/images/` - General application images
 - `assets/icons/` - Application icons
@@ -219,6 +235,7 @@ The project uses the following asset directories:
 ## 🧪 Testing
 
 Run tests with:
+
 ```bash
 flutter test
 ```
@@ -232,12 +249,14 @@ flutter test
    - Run `flutterfire configure` to regenerate Firebase configuration
 
 2. **Dependency conflicts**
+
    ```bash
    flutter clean
    flutter pub get
    ```
 
 3. **iOS build issues**
+
    ```bash
    cd ios
    pod deintegrate
@@ -262,11 +281,13 @@ flutter test
 The app requires the following permissions:
 
 ### Android
+
 - Internet access
 - Network state
 - Notification permissions
 
 ### iOS
+
 - Network access
 - Push notification permissions
 
